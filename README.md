@@ -1,3 +1,16 @@
+# みらい議会＠高山市
+
+高山市議会の記録（議案、一般質問と答弁、委員会の質疑）を、AI と一緒に読める形に並べたサイトの、ソースコードとデータです。高山市・高山市議会の公式のものではなく、政党が運営するものでもありません。個人（とまと）が作っています。
+
+- もとにしたテンプレート：チームみらいの「みらい議会」の地方議会版 [bakumon-mirai/local-mirai-gikai](https://github.com/bakumon-mirai/local-mirai-gikai)（AGPL-3.0）。高山市版は、一般質問の答弁と委員会の質疑を入れるために、データの形と画面を大きく作り替えています。
+- 高山市版の説明と起動の手順：[README_TAKAYAMA.md](README_TAKAYAMA.md)
+- データの決まり：[takayama/README.md](takayama/README.md)
+- 市の資料の出典：[takayama/sources/README.md](takayama/sources/README.md)
+
+ここから下は、テンプレートの README です。
+
+---
+
 # みらい議会 地方議会版 ベーステンプレート
 
 チームみらいが開発・公開している [みらい議会](https://github.com/team-mirai/mirai-gikai)（国会版）を、

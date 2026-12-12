@@ -16,7 +16,7 @@
   [bakumon-mirai/local-mirai-gikai](https://github.com/bakumon-mirai/local-mirai-gikai)（`main` ブランチ、コミット `9ad44f3`）を `git clone` で取り込んだもの（GitHub の Fork ではありません）。
 - ライセンス：[AGPL-3.0](LICENSE)（テンプレートと同じ。LICENSE とソースコード内の著作権表示は変えていません）。
   テンプレートの [FORK_GUIDELINES.md](FORK_GUIDELINES.md) に沿って、名称・ロゴ・配色・免責文言を変えています。
-- 作業ブランチ：`takayama`
+- ブランチ：作業用のリポジトリは `takayama`、公開用のリポジトリは `main`（公開用は、作業用から `takayama/scripts/sync_public.py` で写したもの。`takayama/README.md` の「公開用の写し」）
 
 ### 本家テンプレートからの変更点（2026-12-01）
 
@@ -97,6 +97,9 @@
 ---
 
 ## Codespaces で起動する
+
+> [!NOTE]
+> いまは Codespaces を使っていません（2026年12月に、手元のパソコンで動かす形に移しました）。この節は、そのときの手順の記録です。コマンドの中のリポジトリの名前とブランチの名前は、当時のものです。
 
 ### 前提
 
