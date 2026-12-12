@@ -9,6 +9,7 @@ import { QuestionChatView } from "@/features/general-questions/client/components
 import { getGeneralQuestionById } from "@/features/general-questions/server/loaders/get-general-question-by-id";
 import { questionHasAnswers } from "@/features/general-questions/shared/utils/answer-status";
 import { formatQuestionDate } from "@/features/general-questions/shared/utils/format-question-date";
+import { buildQuestionSourceBox } from "@/features/general-questions/shared/utils/question-source-box";
 import { questionTypeLabel } from "@/features/general-questions/shared/utils/question-type-label";
 import { routes } from "@/lib/routes";
 import { toSafeExternalUrl } from "@/lib/utils/safe-url";
@@ -55,13 +56,15 @@ export default async function GeneralQuestionDetailPage({ params }: Props) {
     : routes.questions();
   const typeLabel = questionTypeLabel(question.question_type);
   const questionDate = formatQuestionDate(question.question_date);
-  const safeSourceUrl = toSafeExternalUrl(question.source_url);
-  const sourceHref =
-    safeSourceUrl ?? toSafeExternalUrl(siteConfig.councilBaseUrl);
-  // 高山市版: 出典は会議録ではなく通告の PDF なので、文字を「出典を見る」にしている
-  const sourceLabel = safeSourceUrl
-    ? "出典を見る"
-    : `${siteConfig.councilName} 公式サイトを見る`;
+  // 高山市版: 下の枠（説明の文・出典の行・リンク）。答弁があるかで、出典の行とリンクの数が変わる（2026-12-12）
+  const sourceBox = buildQuestionSourceBox({
+    hasAnswers: questionHasAnswers(question),
+    councilName: siteConfig.councilName,
+    sessionName: session?.name ?? null,
+    sourceUrl: toSafeExternalUrl(question.source_url),
+    minutesSearchUrl: toSafeExternalUrl(siteConfig.councilMinutesSearchUrl),
+    councilBaseUrl: toSafeExternalUrl(siteConfig.councilBaseUrl),
+  });
 
   return (
     <Container className="py-8">
@@ -108,23 +111,46 @@ export default async function GeneralQuestionDetailPage({ params }: Props) {
         </div>
       )}
 
-      {sourceHref && (
+      {sourceBox && (
         <div className="mt-8 rounded-2xl border border-mirai-border bg-white p-5">
           <p className="text-xs text-mirai-text-secondary leading-relaxed">
-            {/* 高山市版: 答弁が1つも無い質問は「通告だけ」の文 */}
-            {questionHasAnswers(question)
-              ? "質問の項目は、議会が公表した通告によります。答弁は、会議録をもとに、答弁した人が述べたことを要約したものです。正確な発言は、公式会議録をご確認ください。"
-              : "質問の項目は、議会が公表した通告によります。答弁は、会議録が公開されたあとに掲載します。"}
+            {sourceBox.note}
           </p>
-          <a
-            href={sourceHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-primary-accent hover:underline"
-          >
-            {sourceLabel}
-            <ExternalLink className="w-4 h-4" />
-          </a>
+          {sourceBox.sourceLine ? (
+            <>
+              <p className="mt-2 text-xs text-mirai-text-secondary leading-relaxed">
+                {sourceBox.sourceLine}
+              </p>
+              {/* 幅の狭い画面（sm 未満）では縦に並べる */}
+              <div className="mt-2 flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:gap-x-6">
+                {sourceBox.links.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-primary-accent hover:underline"
+                  >
+                    {link.label}
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                ))}
+              </div>
+            </>
+          ) : (
+            sourceBox.links.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-primary-accent hover:underline"
+              >
+                {link.label}
+                <ExternalLink className="w-4 h-4" />
+              </a>
+            ))
+          )}
         </div>
       )}
     </Container>

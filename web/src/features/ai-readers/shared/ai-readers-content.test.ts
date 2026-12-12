@@ -17,6 +17,22 @@ describe("buildAiReadersDocument", () => {
     );
   });
 
+  it("「このサイトについて」と「人に伝えるとき」の1行目（2026-12-12 の文）", () => {
+    const doc = buildAiReadersDocument({
+      sessionNames: [],
+      lastUpdated: null,
+      committeeReviewCount: 0,
+    });
+    const first = (heading: string) =>
+      doc.sections.find((s) => s.heading === heading)?.lines[0];
+    expect(first("このサイトについて")).toBe(
+      "・高山市や高山市議会の公式サイトではありません。政党が運営するものでもありません。個人が、市議会の公表資料をもとに作ったまとめです。"
+    );
+    expect(first("人に伝えるとき")).toBe(
+      "・内容を引用するときは、各ページの「出典」にある市の資料（提出議案の資料、一般質問通告書、会議録、委員会記録）を示してください。"
+    );
+  });
+
   it("どの行も「・」で始まる", () => {
     const doc = buildAiReadersDocument({
       sessionNames: [],

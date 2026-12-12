@@ -59,6 +59,12 @@ export const siteConfig = {
   /** 議案・議決結果の一覧ページ */
   councilBillsDetailUrl:
     "https://www.city.takayama.lg.jp/shisei/1002436/index.html",
+  /**
+   * 高山市版: 会議録検索システムのトップ（一般質問の詳細と、委員会の審査の出典のリンク。2026-12-12）。
+   * 空文字列ならリンクを出さない
+   */
+  councilMinutesSearchUrl:
+    "https://ssp.kaigiroku.net/tenant/takayama/pg/index.html" as string,
   twitterHashtag: "みらい議会高山市", // # なし
   /**
    * ★ このサイト自身のソースコード公開先リポジトリ URL

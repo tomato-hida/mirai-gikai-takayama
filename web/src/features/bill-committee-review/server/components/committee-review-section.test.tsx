@@ -10,6 +10,7 @@ import {
   COLLAPSE_LABEL,
   CommitteeReviewSection,
   EXPAND_LABEL,
+  MINUTES_LINK_LABEL,
 } from "./committee-review-section";
 
 function exchange(no: number): CommitteeExchange {
@@ -454,5 +455,30 @@ describe("CommitteeReviewSection の令和7年3月の形", () => {
       )
     ).toBeInTheDocument();
     expect(screen.getByText("―")).toBeInTheDocument();
+  });
+});
+
+describe("CommitteeReviewSection の出典", () => {
+  it("出典の字のすぐあとに、会議録検索システムへのリンク（新しいタブ）", () => {
+    const { container } = render(
+      <CommitteeReviewSection reviews={[record(1)]} />
+    );
+    const source = screen.getByText(
+      "出典：高山市議会 総務環境委員会記録（令和8年3月3日、令和8年3月11日）。高山市議会の会議録検索システムで読めます。"
+    );
+    const link = screen.getByRole("link", { name: MINUTES_LINK_LABEL });
+    expect(link).toHaveAttribute(
+      "href",
+      "https://ssp.kaigiroku.net/tenant/takayama/pg/index.html"
+    );
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    expect(source.nextElementSibling).toBe(link);
+    expect(container.querySelectorAll("a[target=_blank]")).toHaveLength(1);
+  });
+
+  it("委員会の審査が無い議案では、何も出さない", () => {
+    const { container } = render(<CommitteeReviewSection reviews={[]} />);
+    expect(container.innerHTML).toBe("");
   });
 });

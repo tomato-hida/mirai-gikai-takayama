@@ -1,8 +1,11 @@
+import { ExternalLink } from "lucide-react";
 import type { ReactNode } from "react";
 import {
   ChatBubbleAnswer,
   ChatBubbleQuestion,
 } from "@/components/chat/chat-bubbles";
+import { siteConfig } from "@/config/site.config";
+import { toSafeExternalUrl } from "@/lib/utils/safe-url";
 import type {
   CommitteeExchangeView,
   CommitteePartRow,
@@ -25,6 +28,9 @@ const CELL_COUNT_ZERO = `${CELL} max-sm:pt-0`;
 
 /** 委員会の一覧から飛ぶ先（1つ目の委員会の欄に付ける） */
 export const COMMITTEE_REVIEW_ANCHOR = "committee-review";
+
+/** 出典のすぐあとのリンクの文言（2026-12-12） */
+export const MINUTES_LINK_LABEL = "会議録検索システムを見る";
 
 /** 開け閉めのボタンの文言 */
 export const EXPAND_LABEL = "続きを開く";
@@ -90,6 +96,9 @@ function CommitteeReview({
   toggleId: string;
   discussionToggleId: string;
 }) {
+  const minutesSearchUrl = toSafeExternalUrl(
+    siteConfig.councilMinutesSearchUrl
+  );
   return (
     // 飛んだ先で見出しが固定のヘッダー（1000px 未満は下端 80px、以上は 2段で 128px）に隠れないように
     <section
@@ -305,9 +314,23 @@ function CommitteeReview({
           </ClampedBlock>
         )}
 
-        <p className="text-xs leading-relaxed text-mirai-text-secondary">
-          {view.sourceText}
-        </p>
+        <div>
+          <p className="text-xs leading-relaxed text-mirai-text-secondary">
+            {view.sourceText}
+          </p>
+          {/* 高山市版: 出典のすぐあとに、会議録検索システムへのリンク（URL が空なら出さない。2026-12-12） */}
+          {minutesSearchUrl && (
+            <a
+              href={minutesSearchUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-primary-accent hover:underline"
+            >
+              {MINUTES_LINK_LABEL}
+              <ExternalLink className="w-4 h-4" />
+            </a>
+          )}
+        </div>
       </div>
     </section>
   );
