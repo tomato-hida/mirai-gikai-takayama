@@ -11,6 +11,7 @@ import {
   NO_RONTEN_NOTE,
   PARTS_NOTE,
   RONTEN_SOURCES_HEADING,
+  rontenRoundLabel,
 } from "./build-committee-review-view";
 
 function record(
@@ -736,5 +737,78 @@ describe("buildCommitteeReviewView（令和7年3月の形）", () => {
     expect(v.summaryLines.some((x) => x.startsWith("本会議の質疑"))).toBe(
       false
     );
+  });
+});
+
+describe("buildCommitteeReviewView（論点整理の回が2つある一括審査。令和7年6月の議第63・68・69号の形）", () => {
+  const rounds = [
+    { date: "2025-06-05", bills: ["議第63号"], sources: ["まとめ5日"] },
+    {
+      date: "2025-06-13",
+      bills: ["議第68号", "議第69号"],
+      sources: ["まとめ13日"],
+    },
+  ];
+  const base = record({}, {});
+  const r = record(
+    { ronten_date: "2025-06-05", shinsa_dates: ["2025-06-17"] },
+    {
+      joint_bills: ["議第63号", "議第68号", "議第69号"],
+      ronten_sources: ["まとめ5日", "まとめ13日"],
+      ronten_rounds: rounds,
+      points: [
+        { ...base.review.points[0], round: 1 },
+        { ...base.review.points[1], round: 2 },
+      ],
+    }
+  );
+
+  it("回の名前は「令和7年6月5日（議第63号）」「令和7年6月13日（議第68号・議第69号）」", () => {
+    expect(rontenRoundLabel(rounds[0])).toBe("令和7年6月5日（議第63号）");
+    expect(rontenRoundLabel(rounds[1])).toBe(
+      "令和7年6月13日（議第68号・議第69号）"
+    );
+  });
+
+  it("まとめの行は、論点整理の日を2つ、議案を添えて並べる", () => {
+    const v = buildCommitteeReviewView(r);
+    expect(v.summaryLines[1]).toBe(
+      "論点整理：令和7年6月5日（議第63号）、令和7年6月13日（議第68号・議第69号）"
+    );
+    expect(v.summaryLines[2]).toBe("審査：令和7年6月17日");
+  });
+
+  it("委員長のまとめは回ごとに分け、頭に日と議案。文は「」に入れるだけ", () => {
+    const v = buildCommitteeReviewView(r);
+    expect(v.rontenSourceGroups).toEqual([
+      { heading: "令和7年6月5日（議第63号）", sources: ["「まとめ5日」"] },
+      {
+        heading: "令和7年6月13日（議第68号・議第69号）",
+        sources: ["「まとめ13日」"],
+      },
+    ]);
+  });
+
+  it("論点の表に回の列を出し、論点ごとにどの回かを書く", () => {
+    const v = buildCommitteeReviewView(r);
+    expect(v.hasPointRounds).toBe(true);
+    expect(v.points.map((p) => p.round)).toEqual([
+      "令和7年6月5日（議第63号）",
+      "令和7年6月13日（議第68号・議第69号）",
+    ]);
+  });
+
+  it("出典の日は、2つの論点整理の日と審査の日", () => {
+    expect(buildCommitteeReviewView(r).sourceText).toBe(
+      "出典：高山市議会 総務環境委員会記録（令和7年6月5日、令和7年6月13日、令和7年6月17日）。高山市議会の会議録検索システムで読めます。"
+    );
+  });
+
+  it("ronten_rounds を持たない審査は、回の列もまとめの分け方も無い（いままでのまま）", () => {
+    const v = buildCommitteeReviewView(base);
+    expect(v.hasPointRounds).toBe(false);
+    expect(v.rontenSourceGroups).toBeNull();
+    expect(v.points.every((p) => p.round === null)).toBe(true);
+    expect(v.summaryLines[1]).toBe("論点整理：令和8年3月3日");
   });
 });

@@ -45,6 +45,8 @@ SUMMARY_PDF_MARK = "gaiyou"
 # （「提出議案について」は 0108gian.pdf・0702gian.pdf、追加提出議案の資料は 070302_kisyakaiken_tuika.pdf）
 PRESS_PDF_MARK = "kisyakaiken"
 PRESS_PDF_NAME = re.compile(r"^\d{4}gian\.pdf$")
+# 追加提出議案などの目次（令和7年6月の tsuikateisyutugian_mokuji.pdf）。これも議案ごとの PDF ではない
+INDEX_PDF_MARK = "mokuji"
 
 # JSON の status → DB の bill_status_enum（DB の値は増やさない）
 #   reported（報告終了）       → reported
@@ -85,9 +87,14 @@ def source_urls(base: str, sources: list[str]) -> list[str]:
 
 
 def is_summary_pdf(source: str) -> bool:
-    """概要・記者会見の資料など、議案ごとの PDF ではない総括の資料か（ファイル名で見分ける。#page= は外して見る）。"""
+    """概要・記者会見の資料・目次など、議案ごとの PDF ではない総括の資料か（ファイル名で見分ける。#page= は外して見る）。"""
     name = source.split("#", 1)[0].rstrip("/").rsplit("/", 1)[-1]
-    return SUMMARY_PDF_MARK in name or PRESS_PDF_MARK in name or PRESS_PDF_NAME.match(name) is not None
+    return (
+        SUMMARY_PDF_MARK in name
+        or PRESS_PDF_MARK in name
+        or INDEX_PDF_MARK in name
+        or PRESS_PDF_NAME.match(name) is not None
+    )
 
 
 def format_date_ja(iso: str) -> str:
@@ -433,6 +440,8 @@ def committee_members(review: dict) -> set[str]:
     names: set[str] = set()
     # 論点整理の回が無い委員会（予算決算特別委員会）は ronten が null なので、審査の記録だけ
     files = [review["ronten"]["file"]] if review.get("ronten") else []
+    # 論点整理の回が2つある一括審査（令和7年6月の議第63・68・69号）は、もう1つの回の記録も合わせる
+    files += [m["file"] for m in (review.get("ronten") or {}).get("more") or [] if m["file"] not in files]
     # 区切りを持つ議案（3月の議第28号）は、区切りの日の記録（2日分）も合わせる
     files += [p["file"] for p in review["shinsa"].get("parts") or [] if p["file"] not in files]
     if review["shinsa"]["file"] not in files:
@@ -501,6 +510,36 @@ def build_committee_review(r: dict, where: str) -> tuple[dict, str]:
         )
     others = [e for e in exchanges_src if not e.get("points")]
 
+    # 論点整理の回が2つある一括審査（令和7年6月の議第63・68・69号。下書きの ronten.more）だけ：
+    # 回ごとの日・議案・委員長のまとめの全文（ronten_rounds）と、論点ごとの回の番号（round。1から）を持つ。
+    # ほかの審査の review は変えない（項目を足さない）
+    rounds = None
+    more = (rt or {}).get("more") or []
+    if more:
+        more_bills = [n for m in more for n in m["bill_numbers"]]
+        main_bills = [n for n in r["bill_numbers"] if n not in more_bills]
+        if not main_bills or len(set(more_bills)) != len(more_bills) or not set(more_bills) < set(r["bill_numbers"]):
+            fail(f"{where}: ronten.more の議案が、まとまりの議案と合いません")
+        hs = {(x.get("honkaigi_shitsugi") or {}).get("text") for x in [rt, *more]}
+        if len(hs) != 1:
+            # 回ごとに本会議の質疑の言葉が違う形は、変換が対応していない
+            fail(f"{where}: 論点整理の回ごとに本会議の質疑の言葉が違います（変換が対応していない形）")
+        rounds = [{"date": rt["date"], "bills": main_bills, "sources": [x["text"] for x in rt["sources"]]}]
+        round_of: dict[int, int] = {}
+        for i, m in enumerate(more, start=2):
+            rounds.append({"date": m["date"], "bills": list(m["bill_numbers"]), "sources": [x["text"] for x in m["sources"]]})
+            for no in m["point_nos"]:
+                if no in round_of:
+                    fail(f"{where}: 論点{no} が2つの回にあります")
+                round_of[no] = i
+        if len({x["date"] for x in rounds}) != len(rounds):
+            fail(f"{where}: 論点整理の回の日が重なっています")
+        nos = {p["no"] for p in points}
+        if not set(round_of) <= nos:
+            fail(f"{where}: ronten.more の point_nos に、論点に無い番号があります")
+        for p in points:
+            p["round"] = round_of.get(p["no"], 1)
+
     exchanges = []
     for e in exchanges_src:
         w = f"{where} {'区切り' + str(e['part']) + ' ' if 'part' in e else ''}やり取り{e['no']}"
@@ -561,7 +600,8 @@ def build_committee_review(r: dict, where: str) -> tuple[dict, str]:
         "joint_bills": list(r["bill_numbers"]),
         # 論点整理の回があって、本会議の質疑の言葉が記録に無い議案（令和7年3月の福祉文教 議第12号）は null のまま
         "honkaigi_shitsugi": rt["honkaigi_shitsugi"]["text"] if rt and rt.get("honkaigi_shitsugi") else None,
-        "ronten_sources": [x["text"] for x in rt["sources"]] if rt else [],
+        # 論点整理の回が2つある一括審査は、回の順に、どの回のまとめもつなぐ（検索と、回を分けない読み方のため）
+        "ronten_sources": [x for rd in rounds for x in rd["sources"]] if rounds else ([x["text"] for x in rt["sources"]] if rt else []),
         "discussion": {
             "held": bool(dis["held"]),
             "quotes": [x["text"] for x in dis["quotes"]],
@@ -573,6 +613,8 @@ def build_committee_review(r: dict, where: str) -> tuple[dict, str]:
         "after": [{"role": x["role"], "summary": x["summary"]} for x in sh.get("after") or []],
         "points": points,
     }
+    if rounds:
+        review["ronten_rounds"] = rounds
     if points:
         # 論点が無い議案は「論点のほか」も無いので other を持たない
         review["other"] = {"count": len(others), "questioners": questioners_of(others)}
@@ -834,6 +876,7 @@ export interface TakayamaSeedCommitteePoint {{
   count: number;
   questioners: string[];
   related: TakayamaSeedCommitteeRelated[];
+  round?: number;
 }}
 
 export interface TakayamaSeedCommitteeExchange {{
@@ -886,6 +929,7 @@ export interface TakayamaSeedCommitteeReview {{
     has_ronten?: false;
     method?: string;
     parts?: TakayamaSeedCommitteePart[];
+    ronten_rounds?: {{ date: string; bills: string[]; sources: string[] }}[];
   }};
   search_text: string;
   exchange_count: number;

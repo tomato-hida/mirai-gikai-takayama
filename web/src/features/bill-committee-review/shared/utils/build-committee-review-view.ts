@@ -1,6 +1,7 @@
 import type {
   CommitteeExchangeGroup,
   CommitteePartRow,
+  CommitteeRontenRound,
   CommitteeReviewRecord,
   CommitteeReviewView,
 } from "../types";
@@ -60,6 +61,14 @@ export const NO_QUESTIONER = "―";
 /** 委員長のまとめの見出し */
 export const RONTEN_SOURCES_HEADING = "論点整理での委員長のまとめ";
 
+/** 論点の表の「論点整理の回」の列の見出し（論点整理の回が2つある一括審査だけ） */
+export const POINT_ROUND_HEADING = "論点整理の回";
+
+/** 論点整理の回の名前：「令和7年6月5日（議第63号）」「令和7年6月13日（議第68号・議第69号）」 */
+export function rontenRoundLabel(rd: CommitteeRontenRound): string {
+  return `${formatReiwaDate(rd.date)}（${rd.bills.join("・")}）`;
+}
+
 /** 1〜20 を丸数字に（それより大きいものは数字のまま） */
 export function circledNumber(n: number): string {
   return n >= 1 && n <= CIRCLED.length ? CIRCLED[n - 1] : String(n);
@@ -92,7 +101,12 @@ export function buildCommitteeReviewView(
 ): CommitteeReviewView {
   const r = record.review;
   const summaryLines: string[] = [record.committee_name];
-  if (record.ronten_date) {
+  // 論点整理の回が2つある一括審査（令和7年6月の議第63・68・69号）だけ、回ごとの日と議案を並べる
+  const rounds =
+    r.ronten_rounds && r.ronten_rounds.length > 0 ? r.ronten_rounds : null;
+  if (rounds) {
+    summaryLines.push(`論点整理：${rounds.map(rontenRoundLabel).join("、")}`);
+  } else if (record.ronten_date) {
     summaryLines.push(`論点整理：${formatReiwaDate(record.ronten_date)}`);
   }
   if (record.shinsa_dates.length > 0) {
@@ -129,6 +143,10 @@ export function buildCommitteeReviewView(
       speaker: x.speaker_is_member ? `${x.speaker}委員` : x.speaker,
       quote: x.quote,
     })),
+    round:
+      rounds && p.round && rounds[p.round - 1]
+        ? rontenRoundLabel(rounds[p.round - 1])
+        : null,
   }));
 
   const other =
@@ -205,7 +223,11 @@ export function buildCommitteeReviewView(
     : null;
 
   const dates = [
-    ...(record.ronten_date ? [record.ronten_date] : []),
+    ...(rounds
+      ? rounds.map((x) => x.date)
+      : record.ronten_date
+        ? [record.ronten_date]
+        : []),
     ...record.shinsa_dates,
   ].map(formatReiwaDate);
 
@@ -238,6 +260,13 @@ export function buildCommitteeReviewView(
         ? COMMITTEE_REVIEW_NOTES_NO_RONTEN
         : COMMITTEE_REVIEW_NOTES,
     rontenSources: r.ronten_sources.map((x) => `「${x}」`),
+    rontenSourceGroups: rounds
+      ? rounds.map((x) => ({
+          heading: rontenRoundLabel(x),
+          sources: x.sources.map((s) => `「${s}」`),
+        }))
+      : null,
+    hasPointRounds: rounds !== null,
     hasPoints: r.points.length > 0,
     points,
     other,

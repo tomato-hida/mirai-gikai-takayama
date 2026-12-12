@@ -40,6 +40,11 @@
           "question_lines": [137],          // 議員（◆）の発言の開始行（複数可）
           "answers": [
             {"lines": [144], "summary": "…。…。"}   // 答弁（◎）の発言の開始行（同じ人のみ。人ごとに分ける）
+            // あとから出た訂正は、任意の欄 source_date（"2025-06-10" の形）を付けた答弁にする:
+            //   {"source_date": "2025-06-10", "lines": [89], "summary": "…。…。"}
+            //   lines は、その日の会議録の切り分け（全部の発言）から引く（その議員の行の範囲の外でもよい。◎ に限る）。
+            //   その ◎ は、その日のほかの議員の下書きでは使わない（使ったものとして数える）。
+            //   欄が無い答弁は、これまでどおり、その議員の発言の中からだけ引く。
           ]
         }
       ]
@@ -108,6 +113,16 @@ SESSIONS = {
             "2025-03-05": "2025-03-05_dai2gou",
             "2025-03-06": "2025-03-06_dai3gou",
             "2025-03-07": "2025-03-07_dai4gou",
+        },
+    },
+    "reiwa7-06-teireikai": {
+        "label": "令和7年第4回定例会",
+        "drafted_on": "2026-12-12",
+        "drafts": DRAFTS_ROOT / "reiwa7-06-teireikai",
+        "date_file": {
+            "2025-06-09": "2025-06-09_dai2gou",
+            "2025-06-10": "2025-06-10_dai3gou",
+            "2025-06-11": "2025-06-11_dai4gou",
         },
     },
 }
@@ -180,6 +195,57 @@ def roster_names() -> set[str]:
     return {n for n in names if len(n) >= 2}
 
 
+def day_speeches(date: str) -> dict[int, dict]:
+    """その日の会議録の切り分けの、全部の発言（開始行で引く）。source_date の答弁に使う。"""
+    split = load_split(date)
+    return {s["start_line"]: s for s in split["segments"] if s["kind"] == "speech"}
+
+
+def source_date_claims(path: Path) -> dict[tuple[str, int], str]:
+    """同じ場所のほかの下書きが、source_date で使っている ◎（(日, 行) → 議員名）。"""
+    out: dict[tuple[str, int], str] = {}
+    for p in sorted(path.resolve().parent.glob("*.json")):
+        if p.resolve() == path.resolve():
+            continue
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        for it in d.get("items", []):
+            for ex in it.get("exchanges", []) or []:
+                for a in ex.get("answers", []) or []:
+                    if a.get("source_date"):
+                        for ln in a.get("lines") or []:
+                            out[(a["source_date"], ln)] = d.get("questioner")
+    return out
+
+
+def own_lines_of_others(path: Path, date: str) -> dict[int, str]:
+    """同じ場所のほかの下書きのうち、date の日の議員が、自分の発言から使っている行（行 → 議員名）。"""
+    qs = load_questions()
+    out: dict[int, str] = {}
+    for p in sorted(path.resolve().parent.glob("*.json")):
+        if p.resolve() == path.resolve():
+            continue
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        q = qs.get(d.get("questioner"))
+        if not q or q["date"] != date:
+            continue
+        for it in d.get("items", []):
+            for ex in it.get("exchanges", []) or []:
+                for a in ex.get("answers", []) or []:
+                    if not a.get("source_date"):
+                        for ln in a.get("lines") or []:
+                            out[ln] = d["questioner"]
+        for u in d.get("unmatched", []):
+            for ln in u.get("lines", []):
+                out[ln] = d["questioner"]
+    return out
+
+
 def speeches_of(name: str, q: dict) -> list[dict]:
     split = load_split(q["date"])
     return [s for s in split["segments"] if s["kind"] == "speech" and s["questioner"] == name]
@@ -227,6 +293,9 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
         errs.append("同じ小項目が2回あります")
     used_answers: list[int] = []
     used_questions: set[int] = set()
+    source_used: set[tuple[str, int]] = set()
+    claims = source_date_claims(path)
+    claimed_here = {ln for (dt, ln), who in claims.items() if dt == q["date"]}
     for it in d.get("items", []):
         label = it.get("item")
         st, match = it.get("status"), it.get("match")
@@ -273,14 +342,36 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
                 lines = a.get("lines") or []
                 roles = set()
                 src = ""
-                for ln in lines:
-                    s = sp.get(ln)
-                    if not s or s["marker"] != "◎":
-                        errs.append(f"{label}#{ei}: lines {ln} は答弁（◎）の発言の開始行ではありません")
+                sdate = a.get("source_date")
+                if sdate is not None:
+                    if sdate not in DATE_FILE:
+                        errs.append(f"{label}#{ei}: source_date {sdate} は会期 {SESSION_SLUG} の会議録の日ではありません")
                         continue
-                    roles.add(s["role"])
-                    src += s["text"]
-                    used_answers.append(ln)
+                    dsp = day_speeches(sdate)
+                    for ln in lines:
+                        s = dsp.get(ln)
+                        if not s or s["marker"] != "◎":
+                            errs.append(f"{label}#{ei}: lines {ln} は {sdate} の答弁（◎）の発言の開始行ではありません")
+                            continue
+                        roles.add(s["role"])
+                        src += s["text"]
+                        if (sdate, ln) in source_used:
+                            errs.append(f"{label}#{ei}: {sdate} の {ln} 行は、この下書きで2回使われています")
+                        source_used.add((sdate, ln))
+                        if sdate == q["date"] and ln in sp:
+                            used_answers.append(ln)
+                        other = claims.get((sdate, ln)) or own_lines_of_others(path, sdate).get(ln)
+                        if other:
+                            errs.append(f"{label}#{ei}: {sdate} の {ln} 行は、{other} の下書きでも使われています")
+                else:
+                    for ln in lines:
+                        s = sp.get(ln)
+                        if not s or s["marker"] != "◎":
+                            errs.append(f"{label}#{ei}: lines {ln} は答弁（◎）の発言の開始行ではありません")
+                            continue
+                        roles.add(s["role"])
+                        src += s["text"]
+                        used_answers.append(ln)
                 if len(roles) > 1:
                     errs.append(f"{label}#{ei}: 1つの answers に複数の役職 {roles}。人ごとに分ける")
                 summ = a.get("summary", "")
@@ -312,7 +403,10 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
     dup = {ln for ln in used_answers if used_answers.count(ln) > 1}
     if dup:
         errs.append(f"同じ答弁が2回使われています: {sorted(dup)}")
-    miss = sorted(set(all_answers) - set(used_answers))
+    taken = sorted(set(used_answers) & claimed_here)
+    if taken:
+        errs.append(f"ほかの議員の下書きが source_date で使っている答弁を、この下書きでも使っています: {taken}")
+    miss = sorted(set(all_answers) - set(used_answers) - claimed_here)
     if miss:
         errs.append(f"どこにも入っていない答弁（◎）: {miss}（items か unmatched に入れる）")
     missq = sorted(set(all_questions) - used_questions)
@@ -334,6 +428,26 @@ def cmd_check(path: str) -> None:
             print("  - " + e)
         sys.exit(1)
     print("OK")
+
+
+def answer_out(a: dict, file: str, sp: dict) -> dict:
+    """下書きの答弁1つを、answers.json の形にする。source_date があれば、その日の会議録から写す。"""
+    if a.get("source_date"):
+        file = f"{KAIGI_DIR}/{DATE_FILE[a['source_date']]}.txt"
+        sp = day_speeches(a["source_date"])
+    return {
+        "answerer_role": sp[a["lines"][0]]["role"],
+        "summary": a["summary"],
+        "sources": [
+            {
+                "file": file,
+                "start_line": ln,
+                "end_line": sp[ln]["end_line"],
+                "text": sp[ln]["text"],
+            }
+            for ln in a["lines"]
+        ],
+    }
 
 
 def cmd_merge() -> None:
@@ -368,22 +482,7 @@ def cmd_merge() -> None:
                             "question_speeches": [
                                 {"start_line": ln, "end_line": sp[ln]["end_line"]} for ln in ex["question_lines"]
                             ],
-                            "answers": [
-                                {
-                                    "answerer_role": sp[a["lines"][0]]["role"],
-                                    "summary": a["summary"],
-                                    "sources": [
-                                        {
-                                            "file": file,
-                                            "start_line": ln,
-                                            "end_line": sp[ln]["end_line"],
-                                            "text": sp[ln]["text"],
-                                        }
-                                        for ln in a["lines"]
-                                    ],
-                                }
-                                for a in ex["answers"]
-                            ],
+                            "answers": [answer_out(a, file, sp) for a in ex["answers"]],
                         }
                     )
                 its.append(

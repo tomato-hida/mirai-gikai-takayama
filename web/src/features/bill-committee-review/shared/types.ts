@@ -16,6 +16,18 @@ export type CommitteePoint = {
   count: number;
   questioners: string[];
   related: CommitteeRelated[];
+  /** 論点整理の回が2つある一括審査（令和7年6月の議第63・68・69号）だけ：この論点の回（ronten_rounds の番号。1から） */
+  round?: number;
+};
+
+/** 論点整理の回（論点整理の回が2つある一括審査だけ） */
+export type CommitteeRontenRound = {
+  /** 論点整理の日（"2025-06-05"） */
+  date: string;
+  /** その回で論点整理をした議案 */
+  bills: string[];
+  /** その回の委員長のまとめの全文 */
+  sources: string[];
 };
 
 export type CommitteeExchange = {
@@ -95,6 +107,11 @@ export type CommitteeReviewBody = {
   method?: string;
   /** 区切りを持つ議案だけ：審査の区切り（記録の順） */
   parts?: CommitteePart[];
+  /**
+   * 論点整理の回が2つある一括審査（令和7年6月の議第63・68・69号）だけ：回ごとの日・議案・まとめ（回の順）。
+   * このとき ronten_sources は、どの回のまとめも回の順につないだもの
+   */
+  ronten_rounds?: CommitteeRontenRound[];
 };
 
 /** DB の1行（画面に要る列だけ。search_text は取らない） */
@@ -114,6 +131,8 @@ export type CommitteePointRow = {
   countLabel: string;
   questioners: string;
   related: { speaker: string; quote: string }[];
+  /** 論点整理の回が2つある一括審査だけ：「令和7年6月5日（議第63号）」。ほかは null */
+  round: string | null;
 };
 
 export type CommitteeExchangeView = {
@@ -166,6 +185,10 @@ export type CommitteeReviewView = {
   notes: readonly string[];
   /** 論点整理での委員長のまとめ（「」に入れたもの） */
   rontenSources: string[];
+  /** 論点整理の回が2つある一括審査だけ：回ごとのまとめ（見出しは「令和7年6月5日（議第63号）」）。ほかは null */
+  rontenSourceGroups: { heading: string; sources: string[] }[] | null;
+  /** 論点の表に「論点整理の回」の列を出すか（論点整理の回が2つある一括審査だけ true） */
+  hasPointRounds: boolean;
   /** 論点が無い議案は false（論点の表を出さない） */
   hasPoints: boolean;
   points: CommitteePointRow[];

@@ -482,3 +482,92 @@ describe("CommitteeReviewSection の出典", () => {
     expect(container.innerHTML).toBe("");
   });
 });
+
+describe("CommitteeReviewSection（論点整理の回が2つある一括審査）", () => {
+  function joint(): CommitteeReviewRecord {
+    const r = record(1);
+    return {
+      ...r,
+      ronten_date: "2025-06-05",
+      shinsa_dates: ["2025-06-17"],
+      review: {
+        ...r.review,
+        joint_bills: ["議第63号", "議第68号", "議第69号"],
+        ronten_sources: ["まとめ5日", "まとめ13日"],
+        ronten_rounds: [
+          { date: "2025-06-05", bills: ["議第63号"], sources: ["まとめ5日"] },
+          {
+            date: "2025-06-13",
+            bills: ["議第68号", "議第69号"],
+            sources: ["まとめ13日"],
+          },
+        ],
+        points: [
+          {
+            no: 1,
+            text: "論点の一",
+            missing: null,
+            count: 1,
+            questioners: ["水野千惠子"],
+            related: [],
+            round: 1,
+          },
+          {
+            no: 2,
+            text: "論点の二",
+            missing: null,
+            count: 0,
+            questioners: [],
+            related: [],
+            round: 2,
+          },
+        ],
+        other: { count: 0, questioners: [] },
+      },
+    };
+  }
+
+  it("まとめを回ごとに、頭に日と議案を付けて出し、論点の表に「論点整理の回」の列を足す", () => {
+    const { container } = render(
+      <CommitteeReviewSection reviews={[joint()]} />
+    );
+    expect(screen.getAllByText("令和7年6月5日（議第63号）").length).toBe(2);
+    expect(
+      screen.getAllByText("令和7年6月13日（議第68号・議第69号）").length
+    ).toBe(2);
+    expect(screen.getByText("「まとめ5日」")).toBeInTheDocument();
+    expect(screen.getByText("「まとめ13日」")).toBeInTheDocument();
+    const heads = [...container.querySelectorAll("thead th")].map(
+      (x) => x.textContent
+    );
+    expect(heads).toEqual([
+      "委員会が決めた論点",
+      "論点整理の回",
+      "質疑",
+      "尋ねた委員",
+    ]);
+    // 幅の狭い画面の箱でも分かるように、列の名前を data-label に持つ
+    expect(
+      container.querySelectorAll('td[data-label="論点整理の回："]').length
+    ).toBe(2);
+  });
+
+  it("回を持たない審査の表は、列が3つのまま", () => {
+    const r = joint();
+    const plain: CommitteeReviewRecord = {
+      ...r,
+      review: {
+        ...r.review,
+        ronten_rounds: undefined,
+        ronten_sources: ["まとめ"],
+        points: r.review.points.map(({ round: _round, ...p }) => p),
+      },
+    };
+    const { container } = render(<CommitteeReviewSection reviews={[plain]} />);
+    const heads = [...container.querySelectorAll("thead th")].map(
+      (x) => x.textContent
+    );
+    expect(heads).toEqual(["委員会が決めた論点", "質疑", "尋ねた委員"]);
+    expect(screen.queryByText("令和7年6月5日（議第63号）")).toBeNull();
+  });
+});

@@ -14,6 +14,7 @@ import type {
 import {
   buildCommitteeReviewView,
   PARTS_EXPLANATION_NOTE,
+  POINT_ROUND_HEADING,
   RONTEN_SOURCES_HEADING,
 } from "../../shared/utils/build-committee-review-view";
 
@@ -135,30 +136,64 @@ function CommitteeReview({
           ))}
         </div>
 
-        {view.rontenSources.length > 0 && (
+        {/* 論点整理の回が2つある一括審査は、回ごとに分けて、頭に日と議案を書く */}
+        {view.rontenSourceGroups ? (
           <div className="text-sm leading-relaxed">
             <p className="font-semibold">{RONTEN_SOURCES_HEADING}</p>
-            <div className="mt-1 space-y-1">
-              {view.rontenSources.map((x) => (
-                <p key={x}>{x}</p>
+            <div className="mt-1 space-y-3">
+              {view.rontenSourceGroups.map((g) => (
+                <div key={g.heading}>
+                  <p className="font-semibold">{g.heading}</p>
+                  <div className="mt-1 space-y-1">
+                    {g.sources.map((x) => (
+                      <p key={x}>{x}</p>
+                    ))}
+                  </div>
+                </div>
               ))}
             </div>
           </div>
+        ) : (
+          view.rontenSources.length > 0 && (
+            <div className="text-sm leading-relaxed">
+              <p className="font-semibold">{RONTEN_SOURCES_HEADING}</p>
+              <div className="mt-1 space-y-1">
+                {view.rontenSources.map((x) => (
+                  <p key={x}>{x}</p>
+                ))}
+              </div>
+            </div>
+          )
         )}
 
         {/* 論点が無い議案は、論点の表を出さない */}
         {view.hasPoints && (
           <table className="w-full table-fixed border-collapse text-sm max-sm:block">
-            <colgroup className="max-sm:hidden">
-              <col className="w-[52%]" />
-              <col className="w-[20%]" />
-              <col className="w-[28%]" />
-            </colgroup>
+            {/* 論点整理の回が2つある一括審査だけ、「論点整理の回」の列を足す（ほかの表は変えない） */}
+            {view.hasPointRounds ? (
+              <colgroup className="max-sm:hidden">
+                <col className="w-[36%]" />
+                <col className="w-[26%]" />
+                <col className="w-[12%]" />
+                <col className="w-[26%]" />
+              </colgroup>
+            ) : (
+              <colgroup className="max-sm:hidden">
+                <col className="w-[52%]" />
+                <col className="w-[20%]" />
+                <col className="w-[28%]" />
+              </colgroup>
+            )}
             <thead className="max-sm:hidden">
               <tr className="bg-gray-50 text-left">
                 <th className="border border-gray-300 px-2 py-2 font-semibold">
                   委員会が決めた論点
                 </th>
+                {view.hasPointRounds && (
+                  <th className="border border-gray-300 px-2 py-2 font-semibold">
+                    {POINT_ROUND_HEADING}
+                  </th>
+                )}
                 <th className="border border-gray-300 px-2 py-2 font-semibold">
                   質疑
                 </th>
@@ -190,6 +225,14 @@ function CommitteeReview({
                       </div>
                     )}
                   </td>
+                  {view.hasPointRounds && (
+                    <td
+                      className={CELL_COUNT}
+                      data-label={`${POINT_ROUND_HEADING}：`}
+                    >
+                      {p.round}
+                    </td>
+                  )}
                   <td
                     className={p.count > 0 ? CELL_COUNT : CELL_COUNT_ZERO}
                     data-label="質疑："
@@ -204,6 +247,7 @@ function CommitteeReview({
               {view.other && (
                 <tr className={ROW}>
                   <td className={CELL}>論点のほかの質疑</td>
+                  {view.hasPointRounds && <td className={CELL_WHO} />}
                   <td className={CELL_COUNT} data-label="質疑：">
                     {view.other.countLabel}
                   </td>

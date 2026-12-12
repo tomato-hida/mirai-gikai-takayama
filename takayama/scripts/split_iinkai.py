@@ -32,6 +32,16 @@
   指した行が、空でなく、記号でも、ふつうの続きの形（全角の空白1つ）でも、半角の空白でも始まらず、
   発言のすぐあとに来ることを確かめる（違えば止まる）
 
+例外（CONTINUATION_AFTER_BRACKET）:
+- 〔「なし」と呼ぶ者あり〕のような〔…〕の行をはさんで、見出しの無いまま前の発言の人が話を続けている所を、
+  記録のファイルと、続きの始めの行番号で指す（令和7年6月18日の予算決算の240行。238行の委員長の
+  「他に御質疑はありませんか。」、239行の〔「なし」と呼ぶ者あり〕のあとの、240・241行の委員長の言葉）。
+  指した行から、ふつうの続きの形（全角の空白1つ）の行が続くところまでを、1つの発言（kind: "speech"）にする。
+  記号・見出し・役職・氏名は、〔…〕の行の前の発言のものを写し、"continued_from" にその発言の始めの行を入れる。
+  〔…〕の行は、これまでどおり発言ではない（kind: "other"）。指した行が、ふつうの続きの形であること、
+  その前の行が1つ以上の〔…〕の行で、さらにその前が発言の終わりであることを確かめる（違えば止まる）。
+  この表に無い所は、これまでと同じ切り分けで、出す JSON も変わらない
+
 例外（UNLISTED_LINES）:
 - 出席者の一覧に載っていない理事者の見出しを、記録のファイルと行番号で指し、役職だけを当てる（speaker は null）
   （令和7年3月14日の予算決算の735・738行「◎森本総務課職員」）
@@ -95,6 +105,15 @@ FILES = [
     # 令和7年第2回定例会（3月）高山駅西地区まちづくり構想に関する特別委員会（議第35号。3月5日は審査の進め方の協議）
     "2025-03-05_ekinishi_ronten.txt",
     "2025-03-13_ekinishi_shinsa.txt",
+    # 令和7年第4回定例会（6月）総務環境委員会
+    "2025-06-05_soumu-kankyou_ronten.txt",
+    "2025-06-13_soumu-kankyou_shinsa.txt",
+    # 令和7年第4回定例会（6月）産業建設委員会（6月13日は追加議案（議第68〜70号）の論点整理、6月17日は5件の審査）
+    "2025-06-05_sangyou-kensetsu_ronten.txt",
+    "2025-06-13_sangyou-kensetsu_ronten.txt",
+    "2025-06-17_sangyou-kensetsu_shinsa.txt",
+    # 令和7年第4回定例会（6月）予算決算特別委員会
+    "2025-06-18_yosan-kessan_shinsa.txt",
 ]
 
 # 行の頭に全角の空白が無いが、前の発言の続きとして扱う行（記録のファイル → 行番号。1 から数える）
@@ -104,6 +123,12 @@ CONTINUATION_LINES: dict[str, set[int]] = {
     # 238行・246行（委員長の「休憩を解いて、会議を続行します。」）の続き。行の頭が全角の空白6つ（2026-12-10）
     "2025-03-18_jichi-sougou_shinsa.txt": {239, 247},
 }
+# 〔…〕の行をはさんだ、見出しの無い続き（記録のファイル → 続きの始めの行番号。1 から数える）
+CONTINUATION_AFTER_BRACKET: dict[str, set[int]] = {
+    # 238行（委員長「他に御質疑はありませんか。」）、239行〔「なし」と呼ぶ者あり〕のあとの240・241行（委員長。2026-12-12）
+    "2025-06-18_yosan-kessan_shinsa.txt": {240},
+}
+BRACKET_RE = re.compile(r"^　*〔.*〕$")
 # 出席者の一覧に載っていない理事者の見出し（記録のファイル → 行番号 → 見出しの役職）。
 # 一覧に無い人は氏名を当てず、speaker と roster_line は null にする（2026-12-10、令和7年3月14日の予算決算）
 UNLISTED_LINES: dict[str, dict[int, str]] = {
@@ -224,6 +249,14 @@ def split_file(name: str) -> dict:
         if t == "" or t[0] in "○◆◎" or CONT_RE.match(t) or (t[0].isspace() and t[0] != "　"):
             fail(f"{name}: 続きとして指した {n} 行目が、空か、記号か、ふつうの続きの形（全角の空白1つ）か、半角の空白で始まります")
 
+    after_bracket = CONTINUATION_AFTER_BRACKET.get(name, set())
+    used_after: set[int] = set()
+    for n in after_bracket:
+        if not (2 <= n <= len(lines)) or not CONT_RE.match(lines[n - 1]):
+            fail(f"{name}: 〔…〕のあとの続きとして指した {n} 行目が、ふつうの続きの形（全角の空白1つ）ではありません")
+        if not BRACKET_RE.match(lines[n - 2]):
+            fail(f"{name}: 〔…〕のあとの続きとして指した {n} 行目の前の行が、〔…〕の行ではありません")
+
     def push_other(i: int) -> None:
         if segments and segments[-1]["kind"] == "other" and segments[-1]["end_line"] == i:
             segments[-1]["end_line"] = i + 1
@@ -267,6 +300,21 @@ def split_file(name: str) -> dict:
                 }
             )
             continue
+        if (i + 1) in after_bracket:
+            # 〔…〕の行の前の発言を探す（あいだは〔…〕の行だけ）
+            k = len(segments) - 1
+            if k < 1 or segments[k]["kind"] != "other" or not all(BRACKET_RE.match(t) for t in segments[k]["lines"]) or segments[k - 1]["kind"] != "speech":
+                fail(f"{name}: 〔…〕のあとの続きとして指した {i + 1} 行目の前が、発言のあとの〔…〕の行だけではありません")
+            prev = segments[k - 1]
+            start = i
+            i += 1
+            while i < len(lines) and not HEAD_RE.match(lines[i]) and CONT_RE.match(lines[i]):
+                i += 1
+            used_after.add(start + 1)
+            seg = {key: prev[key] for key in ("kind", "marker", "type", "heading", "role", "speaker", "roster_line")}
+            seg.update({"continued_from": prev["start_line"], "start_line": start + 1, "end_line": i, "lines": lines[start:i]})
+            segments.append(seg)
+            continue
         if line and line[0] in "○◆◎":
             fail(f"{name}: {i + 1} 行目の頭に記号がありますが、見出しの形ではありません")
         push_other(i)
@@ -274,6 +322,8 @@ def split_file(name: str) -> dict:
 
     if used_unlisted != set(UNLISTED_LINES.get(name, {})):
         fail(f"{name}: 一覧に無い見出しとして指した行 {sorted(set(UNLISTED_LINES.get(name, {})) - used_unlisted)} が、見出しの行ではありません")
+    if used_after != after_bracket:
+        fail(f"{name}: 〔…〕のあとの続きとして指した行 {sorted(after_bracket - used_after)} を使いませんでした")
     if used_cont != cont_lines:
         fail(f"{name}: 続きとして指した行 {sorted(cont_lines - used_cont)} が、発言のすぐあとにありません")
 

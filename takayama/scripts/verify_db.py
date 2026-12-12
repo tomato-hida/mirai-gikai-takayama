@@ -296,6 +296,7 @@ def main() -> None:
 
     # ---- 4. 委員会の審査ごと ----
     db_reviews = {(*bill_key_by_id.get(r["bill_id"], (None, None)), r["committee_name"]): r for r in reviews}
+    n_rounds_reviews = 0
     r_fields = [
         "joint_key", "ronten_date", "shinsa_dates", "review", "search_text", "exchange_count", "point_count",
         "no_question_point_count", "untouched_count", "discussion_statement_count", "part_count", "committee_order",
@@ -307,6 +308,16 @@ def main() -> None:
         check(d is not None, f"{label} が DB に無い（匿名で読めない）")
         if d:
             compare_fields(label, r, d, r_fields)
+            # 論点整理の回が2つある一括審査（令和7年6月の議第63・68・69号）：回ごとのまとめと、論点の回を、DB の review で確かめる
+            # （review 全体は上で生成物と比べている。ここでは形が崩れていないかを、DB の値だけで見る）
+            rounds = (d.get("review") or {}).get("ronten_rounds")
+            if rounds is not None:
+                n_rounds_reviews += 1
+                rv = d["review"]
+                check(len(rounds) >= 2 and rounds[0].get("date") == d["ronten_date"], f"{label}：論点整理の回の1つ目の日が ronten_date と違う")
+                check([x for rd in rounds for x in rd.get("sources", [])] == rv.get("ronten_sources"), f"{label}：回ごとのまとめをつないだものが ronten_sources と違う")
+                check(sorted(n for rd in rounds for n in rd.get("bills", [])) == sorted(rv.get("joint_bills", [])), f"{label}：回の議案が一括審査の議案と違う")
+                check(all(1 <= p.get("round", 0) <= len(rounds) for p in rv.get("points", [])), f"{label}：論点の回の番号が回の数の外")
 
     # ---- 5. 原文の列は断られる ----
     for column in ("raw_text", "answer_raw_text"):
@@ -352,7 +363,7 @@ def main() -> None:
     print(
         "照合 OK："
         f"会期{len(sessions)}・議案{len(bills)}・中身{len(contents)}・タグ{len(tags)}・組{len(bills_tags)}、"
-        f"一般質問{len(questions)}、委員会の審査{len(reviews)}。"
+        f"一般質問{len(questions)}、委員会の審査{len(reviews)}（論点整理の回が2つある審査{n_rounds_reviews}）。"
         f"原文の列は断られる。読めてはいけない表{forbidden_ok}/{len(FORBIDDEN_TABLES)}は0行か断られる。"
         f"書き込みは断られる（{write_refused}）"
     )

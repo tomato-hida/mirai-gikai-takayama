@@ -5,10 +5,11 @@
 使い方（リポジトリ直下で。Windows の Git Bash には pdftotext が付いている）:
     pdftotext -raw -enc UTF-8 takayama/sources/ippann2609.pdf takayama/sources/ippann2609.raw.txt
     python takayama/scripts/extract_questions_pdf.py          # すべての会期
-    python takayama/scripts/extract_questions_pdf.py 12       # 令和8年12月だけ（03・06・09・12・r7-03 のどれか）
+    python takayama/scripts/extract_questions_pdf.py 12       # 令和8年12月だけ（03・06・09・12・r7-03・r7-06 のどれか）
 
 会期ごとの入力・出力は SESSIONS にある。キーは令和8年が月（03・06・09・12）、令和7年は「r7-」＋月。
 - r7-03：takayama/sources/ippan2503.raw.txt → takayama/data/reiwa7-03-teireikai.questions.json
+- r7-06：takayama/sources/isshitu2506.raw.txt → takayama/data/reiwa7-06-teireikai.questions.json
 - 03：takayama/sources/ippan2603-03.raw.txt → takayama/data/reiwa8-03-teireikai.questions.json
 - 06：takayama/sources/ippan2606-02.raw.txt → takayama/data/reiwa8-06-teireikai.questions.json
 - 09：takayama/sources/ippann2609.raw.txt → takayama/data/reiwa8-09-teireikai.questions.json
@@ -190,6 +191,37 @@ SESSIONS: dict[str, dict] = {
         # 文字版の段落の改行（倉田博之ほか）は、令和8年と同じく記さない
         "notice_text_differences": [
             {"questioner": "西田稔", "location": "2-⑤", "kind": "ふりがな", "detail": "文字版は「橘曙覧(たちばなあけみ)」と読みを括弧で入れている"},
+        ],
+    },
+    "r7-06": {
+        "year": 2025,  # 令和7年
+        "raw_txt": "isshitu2506.raw.txt",
+        "pdf": "isshitu2506.pdf",
+        "out_json": "reiwa7-06-teireikai.questions.json",
+        "source_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/717/isshitu2506.pdf",
+        "session_slug": "reiwa7-06-teireikai",
+        "title": "令和７年第４回高山市議会定例会 一般質問",
+        "footer_re": re.compile(r"^-\s*(\d+)\s*-$"),
+        "tsuukoku_txt": "kaigiroku/tsuukoku_062000sr.txt",
+        "attendance_txt": "kaigiroku/2025-06-02_dai1gou.txt",
+        "speech_txts": [
+            "kaigiroku/2025-06-09_dai2gou.txt",
+            "kaigiroku/2025-06-10_dai3gou.txt",
+            "kaigiroku/2025-06-11_dai4gou.txt",
+        ],
+        "drafted_on": "2026-12-12",
+        "ruby_fixes": [],
+        # PDF から取り出した文字では「ＤＭＯ」「ＤＭＣ」の Ｄ・Ｍ が、ローマ数字の字（Ⅾ U+216E・Ⅿ U+216F）になる。
+        # 文言は PDF のとおりにする決まりなので、そのままにして、違いとして記す
+        "notice_text_differences": [
+            {"questioner": "松山篤夫", "location": "2-⑥", "kind": "桁区切り", "detail": "文字版は桁区切りが半角の「,」、PDF は全角の「，」（1か所）"},
+            {"questioner": "車戸明良", "location": "1（大項目の題）・1-①・1-③", "kind": "空白", "detail": "文字版は「Ｂｉｇ　Ｂｒｉｄｇｅ」と全角の空白、PDF から取り出した文字は半角の空白（4か所）"},
+            {"questioner": "車戸明良", "location": "1-①・2-①〜⑥", "kind": "字の違い", "detail": "文字版は「ＤＭＯ」「ＤＭＣ」と全角の英字、PDF から取り出した文字は「ⅮⅯＯ」「ＤⅯＣ」で、Ｄ・Ｍ の一部がローマ数字の字（Ⅾ・Ⅿ）になる（ⅮⅯＯ 10か所、ＤⅯＣ 3か所）"},
+            {"questioner": "西本泰輝", "location": "1-②", "kind": "小数点", "detail": "文字版は小数点が半角の「.」、PDF は全角の「．」（4か所）"},
+            {"questioner": "丸山純平", "location": "2-①", "kind": "空白", "detail": "文字版は「第九次総合計画　実施計画」と全角の空白、PDF から取り出した文字は半角の空白"},
+            {"questioner": "倉田博之", "location": "1-①", "kind": "空白", "detail": "文字版は「①契約の目的　②契約の方法」のように全角の空白、PDF から取り出した文字は半角の空白（3か所）"},
+            {"questioner": "倉田博之", "location": "1-②", "kind": "桁区切り・小数点", "detail": "文字版は「２３,９１１.４８㎡」と半角の「,」「.」、PDF は全角の「，」「．」"},
+            {"questioner": "倉田博之", "location": "1-③", "kind": "空白", "detail": "PDF は「べきものだ。 工事未完了」と句点のあとに空白があり、文字版には無い"},
         ],
     },
 }

@@ -20,7 +20,8 @@
 委員会ごとのファイルと、議案（一括審査はまとまり）ごとの範囲・論点・委員長の言葉の行は、下の会期ごとの表（SESSIONS）に持つ。
 いまは令和8年第2回定例会（3月、reiwa8-03-teireikai）、第4回定例会（6月、reiwa8-06-teireikai）、
 第5回定例会（9月、reiwa8-09-teireikai。産業建設委員会だけ）、
-令和7年第1回定例会（3月、reiwa7-03-teireikai。総務環境・福祉文教・産業建設委員会と、特別委員会2つ（駅西 ekinishi・自総 jichi-sougou））。
+令和7年第1回定例会（3月、reiwa7-03-teireikai。総務環境・福祉文教・産業建設委員会と、特別委員会2つ（駅西 ekinishi・自総 jichi-sougou））、
+令和7年第4回定例会（6月、reiwa7-06-teireikai。総務環境・産業建設・予算決算特別委員会。表と論点は Claude Code が記録から作った）。
 check は、下書きの置き場所 takayama/committee/drafts/<会期>/<委員会>/ から会期と委員会を決める。
 下書きは、まとまりごとに1つ。ファイル名は議案番号を「・」でつないだもの（「議第17号・議第18号.json」）。
 論点は、論点整理の日の委員長のまとめを「、」の切れ目で分けたもの（チャットの側で決めた分け方。文字は変えない）。
@@ -54,6 +55,10 @@ check が確かめること:
   「質疑はないようですので…質疑を終わります」の委員長の言葉（{line, text}）。line が表の no_question_line で、text が
   その行と一字も同じ。範囲に ◆（と副委員長の ○ の質疑）が無いこと。exchanges があるのに no_question が入っていれば誤り
   （質疑がある議案は null。3月の下書きには項目が無く、無いときは null と同じ）
+- 議案の論点整理の日が委員会のものと違うとき（表の議案の ronten。令和7年6月の議第70号）は、その日の記録で ronten を確かめる。
+  一括審査で論点整理の回が2つあるとき（表の議案の ronten_more。令和7年6月の議第63・68・69号）は、ronten.more に、もう1つの回の
+  date・file・bill_numbers・point_nos（表と同じ）・honkaigi_shitsugi・sources（その回の記録の行と一字も同じ）を持ち、
+  point_nos の論点の text は、その回の sources にあること。表に ronten_more が無い議案は ronten.more を持たない
 - 論点整理の回が無い委員会（表で "ronten": None。予算決算特別委員会と、論点整理の回の記録が手元に無い委員会（令和7年3月の
   自治基本条例等及び総合計画に関する特別委員会 jichi-sougou。回が無かったとは確かめていない））：下書きの ronten は null で、論点・委員長の
   まとめ・本会議の質疑の言葉を持たない。やり取りの points はすべて空、point_clue は null。points に番号があれば誤り。
@@ -135,6 +140,10 @@ COMMITTEE_ROOT = REPO_ROOT / "takayama" / "committee"
 #   shinsa: 審査の日の記録が委員会の shinsa と違う議案だけ（3月の予算決算特別委員会の18日の7件）。無ければ委員会の shinsa
 #   discussion.line が None：委員間討議について委員長の言葉が無い議案（3月の議第30号）。下書きの quotes は空
 #   no_question_line: 委員の質疑が無かった議案（範囲に ◆ が1つも無い）だけ。「質疑はないようですので…質疑を終わります」の行
+#   ronten: 論点整理の日の記録が委員会の ronten と違う議案だけ（令和7年6月の産業建設 議第70号。6月13日）。無ければ委員会の ronten
+#   ronten_more: 一括審査で論点整理の回が2つあるとき（令和7年6月の議第63・68・69号）の、もう1つの回。
+#               [{date, file, bill_numbers, honkaigi_line, source_lines, point_nos}]。points はどちらの回の論点も通しの番号で並べ、
+#               point_nos がこの回の論点。下書きは ronten.more に {date, file, bill_numbers, honkaigi_shitsugi, sources, point_nos} を持つ
 # 会期ごとに持つ（SESSIONS）。下書きの置き場所 drafts/<会期>/<委員会>/ から会期を決める
 YK_0316 = {"date": "2026-03-16", "file": "2026-03-16_yosan-kessan_shinsa.txt"}
 YK_0317 = {"date": "2026-03-17", "file": "2026-03-17_yosan-kessan_shinsa.txt"}
@@ -1248,11 +1257,154 @@ COMMITTEES_R7_0303 = {
     },
 }
 
+# 令和7年第4回定例会（6月）（2026-12-12 追加。第28段階）。表と論点は Claude Code が記録から作った（論点は委員長のまとめの文の「、」の切れ目。字は記録のまま）
+SK7_0613_RONTEN = {"date": "2025-06-13", "file": "2025-06-13_sangyou-kensetsu_ronten.txt"}
+COMMITTEES_R7_0606 = {
+    "soumu-kankyou": {
+        "name": "総務環境委員会",
+        "ronten": {"date": "2025-06-05", "file": "2025-06-05_soumu-kankyou_ronten.txt"},
+        "shinsa": {"date": "2025-06-13", "file": "2025-06-13_soumu-kankyou_shinsa.txt"},
+        "bills": [
+            {
+                "bill_numbers": ["議第61号"],
+                "range": [49, 152],
+                "honkaigi_line": 29,
+                "source_lines": [36],
+                # 「市民税、市たばこ税の額への影響」は「、」で切ると「市民税」だけが残り、何についての論点か分からなくなるので1つにした
+                "points": [
+                    "改正の背景や経緯",
+                    "市民税、市たばこ税の額への影響",
+                    "たばこ税の市の対応",
+                    "市民への周知",
+                ],
+                "discussion": {"held": False, "line": 147},
+                "result_lines": [151],
+            },
+            {
+                "bill_numbers": ["議第62号"],
+                "range": [157, 194],
+                "honkaigi_line": 46,
+                "source_lines": [52],
+                "points": [
+                    "県の所管の変更ですとか手続について",
+                ],
+                "discussion": {"held": False, "line": 189},
+                "result_lines": [193],
+            },
+            {
+                "bill_numbers": ["議第64号"],
+                "range": [199, 252],
+                "honkaigi_line": 62,
+                "source_lines": [68],
+                "points": [
+                    "無償譲渡をすることを市が判断した理由",
+                    "町内会が市に土地を提供したときの経緯",
+                    "土砂災害危険区域の関係",
+                ],
+                "discussion": {"held": False, "line": 247},
+                "result_lines": [251],
+            },
+        ],
+    },
+    # 産業建設：論点整理は6月5日（議第63・65号）と6月13日（追加の議第68・69・70号）。審査は6月17日。
+    # 議第63・68・69号は審査の日に一括（47行）。論点は2つの回のまとめ：委員会の ronten（6月5日）の議第63号の論点と、
+    # ronten_more（6月13日）の議第68・69号の論点を、通しの番号で持つ（ronten_more の point_nos がどの論点か）。
+    # 議第70号は、議案の ronten（6月13日）で委員会の ronten を替える
+    "sangyou-kensetsu": {
+        "name": "産業建設委員会",
+        "ronten": {"date": "2025-06-05", "file": "2025-06-05_sangyou-kensetsu_ronten.txt"},
+        "shinsa": {"date": "2025-06-17", "file": "2025-06-17_sangyou-kensetsu_shinsa.txt"},
+        "bills": [
+            {
+                "bill_numbers": ["議第63号", "議第68号", "議第69号"],
+                "range": [47, 226],
+                "honkaigi_line": 33,
+                "source_lines": [39, 40],
+                "points": [
+                    "今回の契約内容についての確認、入札等を含めて",
+                    "今回の２億５,８５０万円ということに対する工事内容を明らかに",
+                    "仮置場の考え方",
+                    "最終的な残土処理の方向性",
+                    "この入札における入札の内容",
+                    "工事内容の確認",
+                    "地元との協議の状況、また、課題",
+                    "工事後の車田からの道路の利用",
+                    "工事後の残土を盛り立てた後の跡地の整備の関係",
+                    "錦町からの工事をしていくときの高低差の安全性の確認",
+                ],
+                "ronten_more": [
+                    {
+                        **SK7_0613_RONTEN,
+                        "bill_numbers": ["議第68号", "議第69号"],
+                        "honkaigi_line": 27,
+                        "source_lines": [33],
+                        "point_nos": [5, 6, 7, 8, 9, 10],
+                    },
+                ],
+                "discussion": {"held": False, "line": 221},
+                "result_lines": [225],
+            },
+            {
+                "bill_numbers": ["議第65号"],
+                "range": [227, 265],
+                "honkaigi_line": 49,
+                "source_lines": [55],
+                "points": [
+                    "現状及び利用実績等の確認",
+                    "残地の処分の関係",
+                    "残地利用の関係",
+                ],
+                "discussion": {"held": False, "line": 260},
+                "result_lines": [264],
+            },
+            {
+                "bill_numbers": ["議第70号"],
+                "ronten": SK7_0613_RONTEN,
+                "range": [266, 329],
+                "honkaigi_line": 45,
+                "source_lines": [52],
+                "points": [
+                    "ＪＲとの協定内容の確認",
+                    "通行止め期間に対する安全対策でありますとか対応策",
+                ],
+                "discussion": {"held": False, "line": 324},
+                "result_lines": [328],
+            },
+        ],
+    },
+    # 予算決算特別委員会（6月18日）。論点整理の回が無い（"ronten": None）。74〜93行の委員長・副委員長の互選は、どの議案の範囲にも入れない。
+    # 議第66号の240・241行（質疑の終結と委員間討議の申出を尋ねる言葉）は、239行の〔「なし」と呼ぶ者あり〕のあとの見出しの無い委員長の言葉
+    # （split_iinkai.py の CONTINUATION_AFTER_BRACKET）。議第67号は質疑0問（273行）で、申出を尋ねずに委員間討議を省略（274行）
+    "yosan-kessan": {
+        "name": "予算決算特別委員会",
+        "ronten": None,
+        "shinsa": {"date": "2025-06-18", "file": "2025-06-18_yosan-kessan_shinsa.txt"},
+        "bills": [
+            {
+                "bill_numbers": ["議第66号"],
+                "range": [94, 248],
+                "points": [],
+                "discussion": {"held": False, "line": 243},
+                "result_lines": [247],
+            },
+            {
+                "bill_numbers": ["議第67号"],
+                "range": [253, 279],
+                "points": [],
+                "discussion": {"held": False, "line": 274},
+                "result_lines": [278],
+                "no_question_line": 273,
+            },
+        ],
+    },
+}
+
 SESSIONS = {
     "reiwa8-03-teireikai": COMMITTEES_0303,
     "reiwa8-06-teireikai": COMMITTEES_0306,
     "reiwa8-09-teireikai": COMMITTEES_0309,
     "reiwa7-03-teireikai": COMMITTEES_R7_0303,
+    "reiwa7-06-teireikai": COMMITTEES_R7_0606,
 }
 
 # 数字の直後の2文字には「。」も含める（「１件。」が「１件でございます」で通らないように）。
@@ -1356,19 +1508,30 @@ def cmd_show(bill: str, session: str | None = None, part_no: int | None = None) 
         return
     if part_no is not None:
         sys.exit(f"{bill} は区切り（parts）を持たない議案です")
-    if c["ronten"] is None:
+    rnt = b.get("ronten", c["ronten"])
+    if rnt is None:
         print("## 論点整理：この委員会には論点整理の回（の記録）が無い（ronten は null）")
     else:
-        r_lines = load_lines(c["ronten"]["file"])
-        print(f"## 論点整理 {c['ronten']['date']} {c['ronten']['file']}")
+        r_lines = load_lines(rnt["file"])
+        print(f"## 論点整理 {rnt['date']} {rnt['file']}")
         if b["honkaigi_line"] is None:
             print("[本会議の質疑の言葉：記録に無い（honkaigi_shitsugi は null）]")
         else:
             print(f"[{b['honkaigi_line']}] {r_lines[b['honkaigi_line'] - 1]}")
         for ln in b["source_lines"]:
             print(f"[{ln}] {r_lines[ln - 1]}")
+        more_nos = {no for m in b.get("ronten_more", []) for no in m["point_nos"]}
         for i, p in enumerate(b["points"], 1):
-            print(f"  論点{i}: {p}")
+            if i not in more_nos:
+                print(f"  論点{i}: {p}")
+        for m in b.get("ronten_more", []):
+            m_lines = load_lines(m["file"])
+            print(f"## 論点整理（もう1つの回。{'・'.join(m['bill_numbers'])}）{m['date']} {m['file']}")
+            print(f"[{m['honkaigi_line']}] {m_lines[m['honkaigi_line'] - 1]}")
+            for ln in m["source_lines"]:
+                print(f"[{ln}] {m_lines[ln - 1]}")
+            for no in m["point_nos"]:
+                print(f"  論点{no}: {b['points'][no - 1]}")
         if not b["points"]:
             print("  論点: なし")
     a, z = b["range"]
@@ -1619,13 +1782,16 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
     if d.get("session") != session or d.get("committee") != c["name"]:
         errs.append("session か committee が違います")
 
-    RONTEN, SHINSA = c["ronten"], b.get("shinsa", c["shinsa"])
+    # 議案の ronten（令和7年6月の議第70号。論点整理の日が委員会のものと違う）があれば、委員会の ronten を替える
+    RONTEN, SHINSA = b.get("ronten", c["ronten"]), b.get("shinsa", c["shinsa"])
+    # 一括審査で論点整理の回が2つあるとき（令和7年6月の議第63・68・69号）の、もう1つの回
+    MORE = b.get("ronten_more", [])
     s_lines = load_lines(SHINSA["file"])
     s_split = load_split(SHINSA["file"])
     if RONTEN is not None:
         r_lines = load_lines(RONTEN["file"])
         r_split = load_split(RONTEN["file"])
-        names, surnames, roles = name_patterns(r_split, s_split)
+        names, surnames, roles = name_patterns(r_split, *[load_split(m["file"]) for m in MORE], s_split)
     else:
         names, surnames, roles = name_patterns(s_split)
     role_alt = "|".join(sorted((re.escape(r) for r in roles), key=len, reverse=True))
@@ -1662,6 +1828,31 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
         check_honkaigi(rt, b["honkaigi_line"], r_lines, errs)
         check_line_texts("ronten.sources", rt.get("sources"), b["source_lines"], r_lines, errs)
         src_texts = [v.get("text") or "" for v in rt.get("sources") or [] if isinstance(v, dict)]
+        # もう1つの回（ronten.more）。表に ronten_more が無い議案は、項目を持たない
+        more_src: dict[int, list[str]] = {}
+        if not MORE:
+            if "more" in rt:
+                errs.append("ronten.more は、表で論点整理の回が2つある一括審査（ronten_more）だけが持つ")
+        else:
+            dm = rt.get("more")
+            if not isinstance(dm, list) or len(dm) != len(MORE):
+                errs.append(f"ronten.more は表の ronten_more と同じ数（{len(MORE)}）の配列")
+                dm = []
+            for i, (m, tm) in enumerate(zip(dm, MORE), 1):
+                if not isinstance(m, dict):
+                    errs.append(f"ronten.more {i}: dict にする")
+                    continue
+                for k in ("date", "file", "bill_numbers", "point_nos"):
+                    if m.get(k) != tm[k]:
+                        errs.append(f"ronten.more {i}: {k} は {tm[k]}")
+                extra = set(m) - {"date", "file", "bill_numbers", "honkaigi_shitsugi", "sources", "point_nos"}
+                if extra:
+                    errs.append(f"ronten.more {i}: 持ってよいのは date・file・bill_numbers・honkaigi_shitsugi・sources・point_nos だけ（今 {sorted(extra)}）")
+                m_lines = load_lines(tm["file"])
+                check_honkaigi(m, tm["honkaigi_line"], m_lines, errs)
+                check_line_texts(f"ronten.more {i}.sources", m.get("sources"), tm["source_lines"], m_lines, errs)
+                for no in tm["point_nos"]:
+                    more_src[no] = [v.get("text") or "" for v in m.get("sources") or [] if isinstance(v, dict)]
         pts = rt.get("points")
         if not isinstance(pts, list):
             errs.append("ronten.points は配列（論点が出なかった議案は空）")
@@ -1671,8 +1862,8 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
         for p, want in zip(pts, b["points"]):
             if p.get("text") != want:
                 errs.append(f"論点{p.get('no')}: text が表の文字と違います")
-            if not any(p.get("text") and p.get("text") in t for t in src_texts):
-                errs.append(f"論点{p.get('no')}: text が sources のどの行にもありません")
+            if not any(p.get("text") and p.get("text") in t for t in more_src.get(p.get("no"), src_texts)):
+                errs.append(f"論点{p.get('no')}: text が sources のどの行にもありません" + ("（ronten.more の回の sources）" if p.get("no") in more_src else ""))
             if p.get("missing") is not None and not isinstance(p.get("missing"), str):
                 errs.append(f"論点{p.get('no')}: missing は null か文字")
 
