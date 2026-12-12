@@ -1,0 +1,3 @@
+# 高山市版: 会議録・通告の文字版は、取り込んだまま（CRLF）持つ。行番号と一字一致の確認がこの形を前提にしている
+takayama/sources/kaigiroku/*.txt -text
+takayama/sources/iinkai/*.txt -text

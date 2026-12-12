@@ -1,0 +1,56 @@
+// みらい議会＠高山市の GitHub Codespaces 設定
+// 使い方は README_TAKAYAMA.md を参照。
+// 作成時に自動で行うのは .env の用意と pnpm install まで。
+// Supabase とアプリの起動は自動にせず、README の手順で手で打つ。
+{
+  "name": "mirai-gikai-takayama",
+  "image": "mcr.microsoft.com/devcontainers/base:bookworm",
+
+  "features": {
+    // テンプレートの web / admin は engines.node = 24.x、CI は pnpm 10
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "24",
+      "pnpmVersion": "10"
+    },
+    // Supabase をローカルで動かすため（コンテナの中で Docker を使う）
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    // takayama/scripts の変換・照合スクリプト用（OS の python3 を入れる）
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "os-provided"
+    },
+    // パソコンから gh codespace ssh でコマンドを打つため
+    "ghcr.io/devcontainers/features/sshd:1": {
+      "version": "latest"
+    }
+  },
+
+  // Supabase（Docker）と Next.js 2つを同時に動かすため、4コア以上を求める
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "16gb"
+  },
+
+  "containerEnv": {
+    // pnpm install の postinstall で git の pre-commit フック（lint:fix の自動実行）を入れない
+    "SKIP_INSTALL_SIMPLE_GIT_HOOKS": "1"
+  },
+
+  // .env が無いときだけ .env.example から作る（.env はコミット対象外）
+  "postCreateCommand": "cp -n .env.example .env && pnpm install --frozen-lockfile",
+
+  // 手元のパソコンへの転送（gh codespace ports forward）を基本にする。
+  // ポートの公開範囲は private（既定）のまま。public にしないこと。
+  "portsAttributes": {
+    "3002": { "label": "web（公開側）", "onAutoForward": "silent" },
+    "3001": { "label": "admin（管理画面）", "onAutoForward": "silent" },
+    "54421": { "label": "Supabase API", "onAutoForward": "silent" },
+    "54423": { "label": "Supabase Studio", "onAutoForward": "silent" }
+  },
+  "otherPortsAttributes": { "onAutoForward": "ignore" },
+
+  "customizations": {
+    "vscode": {
+      "extensions": ["biomejs.biome"]
+    }
+  }
+}

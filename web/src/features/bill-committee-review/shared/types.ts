@@ -1,0 +1,236 @@
+/**
+ * 高山市版: 議案ごとの委員会の審査（bill_committee_reviews）。
+ * review の形は takayama/scripts/convert_sessions.py の build_committee_review が作るもの。
+ */
+
+export type CommitteeRelated = {
+  speaker: string;
+  speaker_is_member: boolean;
+  quote: string;
+};
+
+export type CommitteePoint = {
+  no: number;
+  text: string;
+  missing: string | null;
+  count: number;
+  questioners: string[];
+  related: CommitteeRelated[];
+};
+
+export type CommitteeExchange = {
+  no: number;
+  questioner: string;
+  /** 記録の見出しの肩書（委員・副委員長） */
+  questioner_title: "委員" | "副委員長";
+  points: number[];
+  question: string;
+  question_is_quote: boolean;
+  answers: { role: string; summary: string }[];
+  untouched: { asked: string[]; answered: string[] } | null;
+  /**
+   * 質疑の途中の委員長の言葉（9月から。記録の文字のまま）。無いやり取りは項目が無い。
+   * after は答弁のあとの委員長の言葉（3月の議第28号から）
+   */
+  chair?: { position: "before" | "during" | "after"; text: string }[];
+  /** 区切りを持つ議案（3月の議第28号）だけ：区切りの no。このとき no は議案を通した番号 */
+  part?: number;
+  /** 区切りを持つ議案だけ：区切りの中の番号（1から） */
+  part_no?: number;
+};
+
+/** 審査の区切り（3月の議第28号。委員長が述べた審査の方法のとおり、款ごとの区切り） */
+export type CommitteePart = {
+  no: number;
+  /** 区切りの名前（委員長の言葉のまま） */
+  label: string;
+  /** 審査の日（"2026-03-16"） */
+  date: string;
+  /** 区切りの初めに説明した理事者の役職（記録の順。説明が無い区切りは空） */
+  explainers: string[];
+  exchange_count: number;
+  questioners: string[];
+  /** 質疑が無い区切り（令和7年3月の議第40号の区切り7）だけ：質疑を終える委員長の言葉 */
+  no_question?: string;
+};
+
+export type CommitteeDiscussionStatement =
+  | {
+      no: number;
+      speaker: string;
+      summary: string;
+    }
+  /** 委員間討議の途中や終わりの委員長の言葉（3月の予算決算 議第29・33号から。記録の文字のまま。番号は無い） */
+  | { chair: true; text: string };
+
+export type CommitteeReviewBody = {
+  /** 一括審査のまとまりの議案番号（1件だけの議案は、その1件だけ） */
+  joint_bills: string[];
+  honkaigi_shitsugi: string | null;
+  /** 論点整理での委員長のまとめの全文 */
+  ronten_sources: string[];
+  discussion: {
+    held: boolean;
+    /** 始めの委員長の言葉（討議が無い議案は「…委員間討議を省略します。」） */
+    quotes: string[];
+    statements: CommitteeDiscussionStatement[];
+    closing: string | null;
+  };
+  /** 採決の結果の委員長の言葉（起立採決は2つ） */
+  results: string[];
+  /**
+   * 採決のあとの理事者の発言（令和7年3月の産業建設 議第32〜34号から）。役職と要約。無い議案は空。
+   * 古い行（この項目が入る前に入れた行）は項目が無いことがある
+   */
+  after?: { role: string; summary: string }[];
+  points: CommitteePoint[];
+  /** 論点が無い議案は持たない（「論点のほか」も無い） */
+  other?: { count: number; questioners: string[] };
+  exchanges: CommitteeExchange[];
+  /** 質疑が0問の議案だけ：「質疑はないようですので…質疑を終わります」の委員長の言葉（6月の議第45号） */
+  no_question?: string;
+  /** 論点整理の回が無い委員会（予算決算特別委員会）だけ false。常任委員会は持たない */
+  has_ronten?: false;
+  /** 区切りを持つ議案（3月の議第28号）だけ：委員長が述べた審査の方法（全文） */
+  method?: string;
+  /** 区切りを持つ議案だけ：審査の区切り（記録の順） */
+  parts?: CommitteePart[];
+};
+
+/** DB の1行（画面に要る列だけ。search_text は取らない） */
+export type CommitteeReviewRecord = {
+  committee_name: string;
+  ronten_date: string | null;
+  shinsa_dates: string[];
+  review: CommitteeReviewBody;
+};
+
+/** 画面用の形 */
+export type CommitteePointRow = {
+  label: string;
+  missing: string | null;
+  /** 質疑の数（0なら、幅の狭い画面で「質疑：」の飾りを出さない） */
+  count: number;
+  countLabel: string;
+  questioners: string;
+  related: { speaker: string; quote: string }[];
+};
+
+export type CommitteeExchangeView = {
+  /** React の key（議案を通した番号。区切りを持たない議案は no と同じ） */
+  key: number;
+  /** 画面に出す番号（区切りを持つ議案は、区切りの中の番号） */
+  no: number;
+  /** 「水野千惠子委員」「益田大輔副委員長」 */
+  questioner: string;
+  pointLabels: string[];
+  question: string;
+  answers: { role: string; summary: string }[];
+  untouched: { asked: string; answered: string } | null;
+  /** 問いの要約の上に出す委員長の言葉（「委員長（問いの前に）：「…」」） */
+  chairBefore: string[];
+  /** 問いの要約の下・答弁の上に出す委員長の言葉（「委員長（問いの途中で）：「…」」） */
+  chairDuring: string[];
+  /** 答弁の下に出す委員長の言葉（「委員長（答弁のあとに）：「…」」。3月の議第28号から） */
+  chairAfter: string[];
+};
+
+/** 区切りの表の1行 */
+export type CommitteePartRow = {
+  no: number;
+  /** 下の区切りの見出しの id（表の区切りの名前から飛ぶ先） */
+  anchorId: string;
+  label: string;
+  dateLabel: string;
+  /** 説明した人の役職を「、」でつないだもの。説明が無い区切りは「説明なし」 */
+  explainers: string;
+  countLabel: string;
+  questioners: string;
+};
+
+/** 質疑の所の、区切りごとのまとまり */
+export type CommitteeExchangeGroup = {
+  no: number;
+  anchorId: string;
+  /** 「区切り1　第８款消防費（令和8年3月16日）　21問」 */
+  heading: string;
+  exchanges: CommitteeExchangeView[];
+  /** 質疑が無い区切りだけ：見出しの下に出す2行（質疑が0問の議案と同じ） */
+  noQuestionLines: string[] | null;
+};
+
+export type CommitteeReviewView = {
+  committeeName: string;
+  summaryLines: string[];
+  /** 欄の注記（常任委員会は4文、論点整理の回が無い委員会は2文） */
+  notes: readonly string[];
+  /** 論点整理での委員長のまとめ（「」に入れたもの） */
+  rontenSources: string[];
+  /** 論点が無い議案は false（論点の表を出さない） */
+  hasPoints: boolean;
+  points: CommitteePointRow[];
+  other: { countLabel: string; questioners: string } | null;
+  exchangesLabel: string;
+  exchanges: CommitteeExchangeView[];
+  /** 区切りを持つ議案だけ：「委員長が述べた審査の方法：「…」」 */
+  methodLine: string | null;
+  /** 区切りを持つ議案だけ：区切りの表 */
+  partRows: CommitteePartRow[] | null;
+  /** 区切りを持つ議案だけ：質疑を区切りごとに分けたもの（exchanges と同じやり取りを、区切りの順に） */
+  exchangeGroups: CommitteeExchangeGroup[] | null;
+  /** 質疑が0問の議案だけ：質疑の所に出す2行（畳まない） */
+  noQuestionLines: string[] | null;
+  /** 採決のあとの理事者の発言（ある議案だけ）。結果の下に出す */
+  after: { heading: string; note: string; lines: string[] } | null;
+  /** 委員間討議があった議案だけ */
+  discussion: {
+    label: string;
+    /** 委員の発言の要約と、委員長の言葉（「委員長：「…」」）を記録の順に */
+    statements: (
+      | { no: number; speaker: string; summary: string }
+      | { chair: true; text: string }
+    )[];
+    closing: string | null;
+  } | null;
+  sourceText: string;
+};
+
+/** 一覧（/sessions/<slug>/committee-reviews）の1行。数の列と見出しだけ（review は引かない） */
+export type CommitteeReviewListRecord = {
+  billId: string;
+  billNumber: string;
+  /** やさしい版の見出し（版を切り替えても、やさしい版のまま） */
+  title: string;
+  committeeName: string;
+  committeeOrder: number;
+  rontenDate: string | null;
+  shinsaDates: string[];
+  exchangeCount: number;
+  pointCount: number;
+  noQuestionPointCount: number;
+  untouchedCount: number;
+  /** 一括審査のまとまりの鍵（1件だけの議案は null） */
+  jointKey: string | null;
+  discussionStatementCount: number;
+  /** 審査の区切りの数（区切りを持たない議案は 0） */
+  partCount: number;
+};
+
+/** 一覧の、委員会ごとのまとまり（画面用の形） */
+export type CommitteeReviewListGroup = {
+  committeeName: string;
+  /** 「論点整理：令和8年3月3日　審査：令和8年3月11日　4件・40問」 */
+  summaryLine: string;
+  /** summaryLine を「　」で分ける前の、折れないひとかたまりずつ */
+  summaryParts: string[];
+  /** 表の1行。一括審査のまとまりは1行（bills に議案番号の順で並ぶ） */
+  rows: {
+    key: string;
+    bills: { billId: string; billNumber: string; title: string }[];
+    joint: boolean;
+    discussion: boolean;
+    exchangeLabel: string;
+    pointLabel: string;
+    untouchedLabel: string;
+  }[];
+};

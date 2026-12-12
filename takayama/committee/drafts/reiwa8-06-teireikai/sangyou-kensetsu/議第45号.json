@@ -1,0 +1,67 @@
+{
+ "session": "reiwa8-06-teireikai",
+ "bill_numbers": [
+  "議第45号"
+ ],
+ "committee": "産業建設委員会",
+ "ronten": {
+  "date": "2026-06-04",
+  "file": "2026-06-04_sangyou-kensetsu_ronten.txt",
+  "honkaigi_shitsugi": {
+   "line": 26,
+   "text": "本会議における質疑はありませんでした。"
+  },
+  "sources": [
+   {
+    "line": 32,
+    "text": "本案の関係については、皆さんの御発言を制限するつもりはありませんけれども、趣旨としては地方自治法の改正に伴う条ずれで、条例の内容自体に変更はないということをちょっと共有させていただきたいというふうに思います。"
+   }
+  ],
+  "points": []
+ },
+ "shinsa": {
+  "date": "2026-06-18",
+  "file": "2026-06-18_sangyou-kensetsu_shinsa.txt",
+  "range": [
+   39,
+   63
+  ],
+  "explanation": {
+   "lines": [
+    41
+   ],
+   "role": "水道部長"
+  },
+  "exchanges": [],
+  "no_question": {
+   "line": 54,
+   "text": "それでは、御質疑はないようですので、以上で質疑を終わります。"
+  },
+  "unmatched": [],
+  "discussion": {
+   "held": false,
+   "quotes": [
+    {
+     "line": 57,
+     "text": "申出がないようですので、委員間討議を省略します。"
+    }
+   ],
+   "statements": [],
+   "closing": null
+  },
+  "results": [
+   {
+    "line": 61,
+    "text": "御異議なしと認めます。"
+   },
+   {
+    "line": 62,
+    "text": "よって、本案は原案のとおり可決すべきものと決しました。"
+   }
+  ]
+ },
+ "doubts": [
+  "採決の結果は、61行「御異議なしと認めます。」と62行「よって、本案は原案のとおり可決すべきものと決しました。」の2行に分かれている（3月は1行）。結果の文の62行だけを results に入れた。"
+ ],
+ "irregular": []
+}

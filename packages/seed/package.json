@@ -1,0 +1,21 @@
+{
+  "name": "@mirai-gikai/seed",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "seed": "tsx main/run.ts",
+    "seed:csv": "tsx csv/import-csv.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@mirai-gikai/supabase": "workspace:*",
+    "@supabase/supabase-js": "^2.57.0",
+    "csv-parse": "^7.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.5.5",
+    "tsx": "^4.19.1",
+    "typescript": "~5.8.0"
+  }
+}

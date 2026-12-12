@@ -1,0 +1,495 @@
+import type { ReactNode } from "react";
+import {
+  ChatBubbleAnswer,
+  ChatBubbleQuestion,
+} from "@/components/chat/chat-bubbles";
+import type {
+  CommitteeExchangeView,
+  CommitteePartRow,
+  CommitteeReviewRecord,
+} from "../../shared/types";
+import {
+  buildCommitteeReviewView,
+  PARTS_EXPLANATION_NOTE,
+  RONTEN_SOURCES_HEADING,
+} from "../../shared/utils/build-committee-review-view";
+
+// 論点の表：幅の狭い画面（sm 未満）では1つの論点を1つの箱に縦に積む。
+// 列の名前は data-label を ::before で出す（HTML の文には入らない）
+const ROW = "align-top max-sm:block max-sm:border max-sm:border-gray-300";
+const CELL = "border border-gray-300 px-2 py-2 max-sm:block max-sm:border-0";
+const CELL_COUNT = `${CELL} max-sm:pt-0 max-sm:before:content-[attr(data-label)]`;
+const CELL_WHO = `${CELL_COUNT} max-sm:empty:hidden`;
+// 質疑が0の論点は「質疑は記録に見当たらない」だけを出す（飾りの「質疑：」を重ねない）
+const CELL_COUNT_ZERO = `${CELL} max-sm:pt-0`;
+
+/** 委員会の一覧から飛ぶ先（1つ目の委員会の欄に付ける） */
+export const COMMITTEE_REVIEW_ANCHOR = "committee-review";
+
+/** 開け閉めのボタンの文言 */
+export const EXPAND_LABEL = "続きを開く";
+export const COLLAPSE_LABEL = "たたむ";
+
+/** やり取り（委員間討議の発言）がこの数以上のときだけ、閉じた状態で高さを抑える（2つ以下は抑えない） */
+export const CLAMP_MIN_EXCHANGES = 3;
+
+// 質疑の一覧。閉じた状態は高さを抑えてはみ出した分を隠し、下の端を薄く消す。
+// 文字は描かれたままなので、見えている文字（innerText）には全部入る。
+// display: none・visibility: hidden・hidden 属性・content-visibility・閉じた <details> は使わない
+const EXCHANGES =
+  "flex flex-col gap-8 border-t border-gray-300 px-3 py-5 pc:px-5";
+const STATEMENTS =
+  "flex flex-col gap-5 border-t border-gray-300 px-3 py-5 pc:px-5";
+const EXCHANGES_CLAMP =
+  "relative max-h-[600px] overflow-hidden peer-checked:max-h-none peer-checked:overflow-visible " +
+  "after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-20 " +
+  "after:bg-linear-to-t after:from-white after:to-transparent peer-checked:after:hidden";
+// 区切りを持つ議案（3月の議第28号）：区切りごとに畳み、閉じた高さは 240px（案B）
+const PART_CLAMP = EXCHANGES_CLAMP.replace("max-h-[600px]", "max-h-[240px]");
+// 区切りの表：幅の狭い画面（sm 未満）では1つの区切りを1つの箱に積む。審査の日と質疑の数は途中で折らない
+const PART_CELL_NOWRAP = `${CELL_COUNT} whitespace-nowrap`;
+
+interface CommitteeReviewSectionProps {
+  reviews: CommitteeReviewRecord[];
+}
+
+/**
+ * 高山市版: 議案の詳細ページの「委員会の審査」の欄。
+ * やさしい版・くわしい版で同じものを出す。委員会の審査が無い議案では何も出さない。
+ * 質疑の一覧は、はじめから全部描き、3問以上なら閉じた状態で高さを抑える（「続きを開く」で全部見える）。
+ */
+export function CommitteeReviewSection({
+  reviews,
+}: CommitteeReviewSectionProps) {
+  if (reviews.length === 0) {
+    return null;
+  }
+  return (
+    <>
+      {reviews.map((record, i) => (
+        <CommitteeReview
+          key={record.committee_name}
+          view={buildCommitteeReviewView(record)}
+          anchorId={i === 0 ? COMMITTEE_REVIEW_ANCHOR : undefined}
+          toggleId={`committee-review-toggle-${i}`}
+          discussionToggleId={`committee-review-discussion-toggle-${i}`}
+        />
+      ))}
+    </>
+  );
+}
+
+function CommitteeReview({
+  view,
+  anchorId,
+  toggleId,
+  discussionToggleId,
+}: {
+  view: ReturnType<typeof buildCommitteeReviewView>;
+  anchorId?: string;
+  toggleId: string;
+  discussionToggleId: string;
+}) {
+  return (
+    // 飛んだ先で見出しが固定のヘッダー（1000px 未満は下端 80px、以上は 2段で 128px）に隠れないように
+    <section
+      id={anchorId}
+      className="my-8 scroll-mt-24 pc:scroll-mt-36"
+      aria-label={`委員会の審査（${view.committeeName}）`}
+    >
+      <h2 className="text-[22px] font-bold mb-4">委員会の審査</h2>
+      <div className="bg-white rounded-lg border p-5 pc:p-6 space-y-6 break-words">
+        <ul className="space-y-1 text-sm leading-relaxed">
+          {view.summaryLines.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+
+        {/* 採決のあとの理事者の発言（ある議案だけ）。結果の行の下に置く */}
+        {view.after && (
+          <div className="text-sm leading-relaxed">
+            <p className="font-semibold">{view.after.heading}</p>
+            <p className="mt-1 text-xs text-mirai-text-secondary">
+              {view.after.note}
+            </p>
+            <div className="mt-2 space-y-2">
+              {view.after.lines.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div className="space-y-1 text-xs leading-relaxed text-mirai-text-secondary">
+          {view.notes.map((note) => (
+            <p key={note}>{note}</p>
+          ))}
+        </div>
+
+        {view.rontenSources.length > 0 && (
+          <div className="text-sm leading-relaxed">
+            <p className="font-semibold">{RONTEN_SOURCES_HEADING}</p>
+            <div className="mt-1 space-y-1">
+              {view.rontenSources.map((x) => (
+                <p key={x}>{x}</p>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* 論点が無い議案は、論点の表を出さない */}
+        {view.hasPoints && (
+          <table className="w-full table-fixed border-collapse text-sm max-sm:block">
+            <colgroup className="max-sm:hidden">
+              <col className="w-[52%]" />
+              <col className="w-[20%]" />
+              <col className="w-[28%]" />
+            </colgroup>
+            <thead className="max-sm:hidden">
+              <tr className="bg-gray-50 text-left">
+                <th className="border border-gray-300 px-2 py-2 font-semibold">
+                  委員会が決めた論点
+                </th>
+                <th className="border border-gray-300 px-2 py-2 font-semibold">
+                  質疑
+                </th>
+                <th className="border border-gray-300 px-2 py-2 font-semibold">
+                  尋ねた委員
+                </th>
+              </tr>
+            </thead>
+            <tbody className="max-sm:block max-sm:space-y-2">
+              {view.points.map((p) => (
+                <tr key={p.label} className={ROW}>
+                  <td className={CELL}>
+                    <p>{p.label}</p>
+                    {p.missing && (
+                      <p className="mt-1 text-xs text-mirai-text-secondary">
+                        {p.missing}
+                      </p>
+                    )}
+                    {p.related.length > 0 && (
+                      <div className="mt-2 text-xs text-mirai-text-secondary">
+                        <p className="font-semibold">関わる発言</p>
+                        <ul className="mt-1 space-y-1">
+                          {p.related.map((r) => (
+                            <li key={`${r.speaker}-${r.quote}`}>
+                              {`${r.speaker}：「${r.quote}」`}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </td>
+                  <td
+                    className={p.count > 0 ? CELL_COUNT : CELL_COUNT_ZERO}
+                    data-label="質疑："
+                  >
+                    {p.countLabel}
+                  </td>
+                  <td className={CELL_WHO} data-label="尋ねた委員：">
+                    {p.questioners}
+                  </td>
+                </tr>
+              ))}
+              {view.other && (
+                <tr className={ROW}>
+                  <td className={CELL}>論点のほかの質疑</td>
+                  <td className={CELL_COUNT} data-label="質疑：">
+                    {view.other.countLabel}
+                  </td>
+                  <td className={CELL_WHO} data-label="尋ねた委員：">
+                    {view.other.questioners}
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        )}
+
+        {view.methodLine && (
+          <p className="text-sm leading-relaxed">{view.methodLine}</p>
+        )}
+
+        {/* 区切りを持つ議案だけ：審査の区切りの表 */}
+        {view.partRows && <PartTable rows={view.partRows} />}
+
+        {/*
+          質疑の一覧は、はじめから全部描く（閉じた <details> の中は、画面の文字を読む型の AI に届かないため）。
+          問いが多いときは、閉じた状態で高さを抑えてはみ出した分を隠す（文字は描かれたまま）
+        */}
+        {/* 区切りを持つ議案は、質疑を区切りごとに分けて、区切りごとに畳む */}
+        {view.exchangeGroups ? (
+          <div className="rounded-lg border border-gray-300">
+            <p className="px-4 py-3 text-sm font-semibold">
+              {view.exchangesLabel}
+            </p>
+            <div className="flex flex-col gap-4 border-t border-gray-300 px-3 py-4 pc:px-5">
+              {view.exchangeGroups.map((g) => (
+                <ClampedBlock
+                  key={g.no}
+                  label={g.heading}
+                  labelId={g.anchorId}
+                  toggleId={`${toggleId}-part-${g.no}`}
+                  collapsible={g.exchanges.length >= CLAMP_MIN_EXCHANGES}
+                  bodyClassName={EXCHANGES}
+                  clampClassName={PART_CLAMP}
+                >
+                  {/* 質疑が無い区切りは、質疑が0問の議案と同じ2行 */}
+                  {g.noQuestionLines && (
+                    <div className="space-y-1 text-sm leading-relaxed">
+                      {g.noQuestionLines.map((line) => (
+                        <p key={line}>{line}</p>
+                      ))}
+                    </div>
+                  )}
+                  {g.exchanges.map((e) => (
+                    <ExchangeItem key={e.key} e={e} />
+                  ))}
+                </ClampedBlock>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <ClampedBlock
+            label={view.exchangesLabel}
+            toggleId={toggleId}
+            collapsible={view.exchanges.length >= CLAMP_MIN_EXCHANGES}
+            bodyClassName={EXCHANGES}
+          >
+            {/* 質疑が0問の議案は、2行だけ（畳まない） */}
+            {view.noQuestionLines && (
+              <div className="space-y-1 text-sm leading-relaxed">
+                {view.noQuestionLines.map((line) => (
+                  <p key={line}>{line}</p>
+                ))}
+              </div>
+            )}
+            {view.exchanges.map((e) => (
+              <ExchangeItem key={e.key} e={e} />
+            ))}
+          </ClampedBlock>
+        )}
+
+        {/* 委員間討議（討議があった議案だけ）。吹き出しは使わず、ただの行 */}
+        {view.discussion && (
+          <ClampedBlock
+            label={view.discussion.label}
+            toggleId={discussionToggleId}
+            collapsible={
+              view.discussion.statements.length >= CLAMP_MIN_EXCHANGES
+            }
+            bodyClassName={STATEMENTS}
+          >
+            {view.discussion.statements.map((x) =>
+              // 討議の途中や終わりの委員長の言葉（記録の文字のまま。ほかの本文と同じ字で、強めない）
+              "chair" in x ? (
+                <p key={x.text} className="text-sm leading-relaxed">
+                  {x.text}
+                </p>
+              ) : (
+                <div key={x.no} className="text-sm leading-relaxed">
+                  <p className="font-semibold">
+                    <span className="mr-2">{x.no}</span>
+                    <span>{x.speaker}</span>
+                  </p>
+                  <p className="mt-1">{x.summary}</p>
+                </div>
+              )
+            )}
+            {view.discussion.closing && (
+              <p className="text-sm leading-relaxed">
+                {view.discussion.closing}
+              </p>
+            )}
+          </ClampedBlock>
+        )}
+
+        <p className="text-xs leading-relaxed text-mirai-text-secondary">
+          {view.sourceText}
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/** 質疑の1つのやり取り（委員長の言葉・問い・答弁・はい・いいえ） */
+function ExchangeItem({ e }: { e: CommitteeExchangeView }) {
+  return (
+    <div className="flex flex-col gap-3">
+      {/* 質疑の途中の委員長の言葉（記録の文字のまま。ほかの本文と同じ字で、強めない） */}
+      {e.chairBefore.map((line) => (
+        <p key={line} className="text-sm leading-relaxed">
+          {line}
+        </p>
+      ))}
+      <ChatBubbleQuestion
+        text={e.question}
+        label={
+          <>
+            <span>{e.no}</span>
+            <span>{e.questioner}</span>
+            {e.pointLabels.map((l) => (
+              <span
+                key={l}
+                className="rounded-full bg-mirai-surface-muted px-2 py-0.5"
+              >
+                {l}
+              </span>
+            ))}
+          </>
+        }
+      />
+      {e.chairDuring.map((line) => (
+        <p key={line} className="text-sm leading-relaxed">
+          {line}
+        </p>
+      ))}
+      {e.answers.map((a, k) => (
+        <ChatBubbleAnswer
+          key={`${a.role}-${k}`}
+          text={a.summary}
+          role={a.role}
+          name=""
+        />
+      ))}
+      {e.untouched && (
+        <div className="ml-10 rounded-lg border border-dashed border-gray-300 px-3 py-2 text-xs leading-relaxed text-mirai-text-secondary">
+          <p className="font-semibold">はい・いいえでは答えていない</p>
+          <p className="mt-1">{e.untouched.asked}</p>
+          <p>{e.untouched.answered}</p>
+        </div>
+      )}
+      {/* 答弁のあとの委員長の言葉（3月の議第28号から。記録の文字のまま） */}
+      {e.chairAfter.map((line) => (
+        <p key={line} className="text-sm leading-relaxed">
+          {line}
+        </p>
+      ))}
+    </div>
+  );
+}
+
+/**
+ * 審査の区切りの表（区切りを持つ議案だけ）。区切りの名前から、下の区切りの見出しへ飛ぶ（JavaScript なし）。
+ * 幅の狭い画面（sm 未満）では、区切りごとの箱に積む
+ */
+function PartTable({ rows }: { rows: CommitteePartRow[] }) {
+  return (
+    <div>
+      <table className="w-full border-collapse text-sm max-sm:block">
+        <thead className="max-sm:hidden">
+          <tr className="bg-gray-50 text-left">
+            {/* 区切りの名前・説明した人・尋ねた委員に幅を割り振り、審査の日と質疑の数は折らずに字の幅だけ */}
+            <th className="w-[26%] border border-gray-300 px-2 py-2 font-semibold">
+              審査の区切り
+            </th>
+            <th className="whitespace-nowrap border border-gray-300 px-2 py-2 font-semibold">
+              審査の日
+            </th>
+            <th className="w-[30%] border border-gray-300 px-2 py-2 font-semibold">
+              説明した人
+            </th>
+            <th className="whitespace-nowrap border border-gray-300 px-2 py-2 font-semibold">
+              質疑
+            </th>
+            <th className="w-[30%] border border-gray-300 px-2 py-2 font-semibold">
+              尋ねた委員
+            </th>
+          </tr>
+        </thead>
+        <tbody className="max-sm:block max-sm:space-y-2">
+          {rows.map((p) => (
+            <tr key={p.no} className={ROW}>
+              <td className={CELL}>
+                <a
+                  href={`#${p.anchorId}`}
+                  className="text-mirai-text underline underline-offset-2"
+                >
+                  {`区切り${p.no}　${p.label}`}
+                </a>
+              </td>
+              <td className={PART_CELL_NOWRAP} data-label="審査の日：">
+                {p.dateLabel}
+              </td>
+              <td className={CELL_COUNT} data-label="説明した人：">
+                {p.explainers}
+              </td>
+              <td className={PART_CELL_NOWRAP} data-label="質疑：">
+                {p.countLabel}
+              </td>
+              <td className={CELL_WHO} data-label="尋ねた委員：">
+                {p.questioners}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="mt-2 text-xs leading-relaxed text-mirai-text-secondary">
+        {PARTS_EXPLANATION_NOTE}
+      </p>
+    </div>
+  );
+}
+
+/**
+ * 見出しの下に一覧を全部描き、collapsible なら閉じた状態で高さを抑えて下の端を薄く消す。
+ * 開け閉めは、隠したチェックボックスとラベルで行う（JavaScript なし。キーボードでも押せる）。
+ * 質疑と委員間討議は、別々の id で別々に開け閉めする
+ */
+function ClampedBlock({
+  label,
+  labelId,
+  toggleId,
+  collapsible,
+  bodyClassName,
+  clampClassName = EXCHANGES_CLAMP,
+  children,
+}: {
+  label: string;
+  /** 見出しの id（区切りの表から飛ぶ先）。飛んだ先で固定のヘッダーに隠れないように scroll-mt を付ける */
+  labelId?: string;
+  toggleId: string;
+  collapsible: boolean;
+  bodyClassName: string;
+  /** 閉じた状態の高さを抑えるクラス（区切りごとの質疑は 240px） */
+  clampClassName?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="group rounded-lg border border-gray-300">
+      {labelId ? (
+        <p
+          id={labelId}
+          className="scroll-mt-24 px-4 py-3 text-sm font-semibold pc:scroll-mt-36"
+        >
+          {label}
+        </p>
+      ) : (
+        <p className="px-4 py-3 text-sm font-semibold">{label}</p>
+      )}
+      {collapsible && (
+        <input type="checkbox" id={toggleId} className="peer sr-only" />
+      )}
+      <div
+        className={
+          collapsible ? `${bodyClassName} ${clampClassName}` : bodyClassName
+        }
+      >
+        {children}
+      </div>
+      {collapsible && (
+        <label
+          htmlFor={toggleId}
+          className="block cursor-pointer select-none border-t border-gray-300 px-4 py-3 text-center text-sm font-semibold text-mirai-text-secondary hover:bg-gray-50 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-[-2px] peer-focus-visible:outline-mirai-text"
+        >
+          {/* いま出していない方は display: none（見えている文字に入らない） */}
+          <span className="group-has-checked:hidden">{EXPAND_LABEL}</span>
+          <span className="hidden group-has-checked:inline">
+            {COLLAPSE_LABEL}
+          </span>
+        </label>
+      )}
+    </div>
+  );
+}

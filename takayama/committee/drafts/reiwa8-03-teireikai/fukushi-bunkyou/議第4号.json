@@ -1,0 +1,79 @@
+{
+ "session": "reiwa8-03-teireikai",
+ "bill_numbers": [
+  "議第4号"
+ ],
+ "committee": "福祉文教委員会",
+ "ronten": {
+  "date": "2026-03-03",
+  "file": "2026-03-03_fukushi-bunkyou_ronten.txt",
+  "honkaigi_shitsugi": {
+   "line": 27,
+   "text": "本会議における質疑はありませんでした。"
+  },
+  "sources": [
+   {
+    "line": 35,
+    "text": "本案については、今日は皆さんのほうから御意見がありませんでしたので、当日は何かお気づきの点がありましたら、また質疑をお願いいたします。"
+   }
+  ],
+  "points": []
+ },
+ "shinsa": {
+  "date": "2026-03-12",
+  "file": "2026-03-12_fukushi-bunkyou_shinsa.txt",
+  "range": [
+   62,
+   89
+  ],
+  "explanation": {
+   "lines": [
+    64
+   ],
+   "role": "市民福祉部長"
+  },
+  "exchanges": [
+   {
+    "no": 1,
+    "questioner": "伊東寿充",
+    "question_lines": [
+     76
+    ],
+    "question_summary": "印鑑登録証明の交付が可能な、例えばコンビニの多機能端末みたいなところのスマートフォンについての、引用法の号ずれという解釈で、市民生活には特段の影響がないと捉えてよいか。",
+    "question_quote": null,
+    "points": [],
+    "point_clue": null,
+    "answers": [
+     {
+      "lines": [
+       78
+      ],
+      "role": "市民課長",
+      "summary": "特段、市民のサービスに影響はない。法の号ずれに伴うもので、特段、移動端末設備の内容に変更があるものではない。"
+     }
+    ],
+    "untouched": null
+   }
+  ],
+  "unmatched": [],
+  "discussion": {
+   "held": false,
+   "quotes": [
+    {
+     "line": 84,
+     "text": "申出がないようですので、委員間討議を省略します。"
+    }
+   ],
+   "statements": [],
+   "closing": null
+  },
+  "results": [
+   {
+    "line": 88,
+    "text": "御異議なしと認めます。よって、本案は原案のとおり可決すべきものと決しました。"
+   }
+  ]
+ },
+ "doubts": [],
+ "irregular": []
+}

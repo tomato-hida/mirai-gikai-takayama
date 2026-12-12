@@ -1,0 +1,458 @@
+// @vitest-environment jsdom
+import "@testing-library/jest-dom/vitest";
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import type {
+  CommitteeExchange,
+  CommitteeReviewRecord,
+} from "../../shared/types";
+import {
+  COLLAPSE_LABEL,
+  CommitteeReviewSection,
+  EXPAND_LABEL,
+} from "./committee-review-section";
+
+function exchange(no: number): CommitteeExchange {
+  return {
+    no,
+    questioner: "水野千惠子",
+    questioner_title: "委員",
+    points: [],
+    question: `問い${no}`,
+    question_is_quote: false,
+    answers: [{ role: "総務課長", summary: `答弁${no}` }],
+    untouched:
+      no === 1 ? { asked: ["はいか"], answered: ["考えている"] } : null,
+  };
+}
+
+function record(n: number, statements = 0): CommitteeReviewRecord {
+  return {
+    committee_name: "総務環境委員会",
+    ronten_date: "2026-03-03",
+    shinsa_dates: ["2026-03-11"],
+    review: {
+      joint_bills: ["議第3号"],
+      honkaigi_shitsugi: null,
+      ronten_sources: ["まとめ"],
+      discussion: {
+        held: statements > 0,
+        quotes: [],
+        statements: Array.from({ length: statements }, (_, i) => ({
+          no: i + 1,
+          speaker: "坂下美千代",
+          summary: `討議${i + 1}`,
+        })),
+        closing: statements > 0 ? "以上で、委員間討議を終結します。" : null,
+      },
+      results: [],
+      points: [],
+      exchanges: Array.from({ length: n }, (_, i) => exchange(i + 1)),
+    },
+  };
+}
+
+describe("CommitteeReviewSection の質疑の一覧", () => {
+  it("<details> を使わず、閉じた状態でも問いと答弁を全部描く", () => {
+    const { container } = render(
+      <CommitteeReviewSection reviews={[record(3)]} />
+    );
+    expect(container.querySelector("details")).toBeNull();
+    expect(container.querySelector("summary")).toBeNull();
+    for (const no of [1, 2, 3]) {
+      expect(screen.getByText(`問い${no}`)).toBeInTheDocument();
+      expect(screen.getByText(`答弁${no}`)).toBeInTheDocument();
+    }
+    expect(screen.getByText("問い：「はいか」")).toBeInTheDocument();
+    expect(screen.getByText("答弁：「考えている」")).toBeInTheDocument();
+    // 見出しは押せる見出しではなく、ただの文
+    const heading = screen.getByText("質疑と答弁の要約（記録の順）　3問", {
+      normalizer: (t) => t,
+    });
+    expect(heading.tagName).toBe("P");
+  });
+
+  it("3問以上は、高さを抑え、下に開け閉めのボタン（チェックボックスとラベル）", () => {
+    const { container } = render(
+      <CommitteeReviewSection reviews={[record(3)]} />
+    );
+    const box = container.querySelector("input[type=checkbox]");
+    expect(box).not.toBeNull();
+    const list = box?.nextElementSibling;
+    expect(list?.className).toContain("max-h-[600px]");
+    expect(list?.className).toContain("overflow-hidden");
+    // 使ってはいけない隠し方を使っていない
+    expect(list?.className).not.toMatch(
+      /(^|\s)(hidden|invisible)(\s|$)|content-visibility/
+    );
+    expect(container.querySelector("[hidden]")).toBeNull();
+    const label = container.querySelector(`label[for="${box?.id}"]`);
+    expect(label).not.toBeNull();
+    expect(screen.getByText(EXPAND_LABEL).className).toContain(
+      "group-has-checked:hidden"
+    );
+    expect(screen.getByText(COLLAPSE_LABEL).className).toMatch(
+      /^hidden group-has-checked:inline/
+    );
+  });
+
+  it("2問以下は、高さを抑えず、ボタンも出さない", () => {
+    const { container } = render(
+      <CommitteeReviewSection reviews={[record(2)]} />
+    );
+    expect(container.querySelector("input[type=checkbox]")).toBeNull();
+    expect(container.querySelector("label")).toBeNull();
+    expect(container.innerHTML).not.toContain("max-h-[600px]");
+    expect(screen.queryByText(EXPAND_LABEL)).toBeNull();
+  });
+
+  it("1つ目の委員会の欄に id=committee-review", () => {
+    const { container } = render(
+      <CommitteeReviewSection reviews={[record(3)]} />
+    );
+    expect(container.querySelector("#committee-review")).not.toBeNull();
+  });
+
+  it("論点が無い議案は論点の表を出さず、委員長のまとめは出す", () => {
+    const { container } = render(
+      <CommitteeReviewSection reviews={[record(1)]} />
+    );
+    expect(container.querySelector("table")).toBeNull();
+    expect(screen.getByText("論点整理での委員長のまとめ")).toBeInTheDocument();
+    expect(screen.getByText("「まとめ」")).toBeInTheDocument();
+    expect(screen.queryByText("論点のほか")).toBeNull();
+  });
+
+  it("委員間討議は、質疑とは別に開け閉めする（3つ以上）", () => {
+    const { container } = render(
+      <CommitteeReviewSection reviews={[record(3, 3)]} />
+    );
+    const boxes = container.querySelectorAll("input[type=checkbox]");
+    expect(boxes).toHaveLength(2);
+    expect(boxes[0].id).not.toBe(boxes[1].id);
+    expect(
+      screen.getByText("委員間討議の発言の要約（記録の順）　3", {
+        normalizer: (t) => t,
+      })
+    ).toBeInTheDocument();
+    expect(screen.getAllByText("坂下美千代委員")).toHaveLength(3);
+    expect(screen.getByText("討議3")).toBeInTheDocument();
+    expect(
+      screen.getByText("「以上で、委員間討議を終結します。」")
+    ).toBeInTheDocument();
+  });
+
+  it("委員間討議の中の委員長の言葉は、記録の順に、番号を付けずにただの行で出す", () => {
+    const r = record(0, 2);
+    r.review.discussion.statements.splice(1, 0, {
+      chair: true,
+      text: "論点にはならないと思いますので。",
+    });
+    const { container } = render(<CommitteeReviewSection reviews={[r]} />);
+    // 見出しの数は委員の発言だけ
+    expect(
+      screen.getByText("委員間討議の発言の要約（記録の順）　2", {
+        normalizer: (t) => t,
+      })
+    ).toBeInTheDocument();
+    const line = screen.getByText(
+      "委員長：「論点にはならないと思いますので。」"
+    );
+    expect(line.tagName).toBe("P");
+    expect(line.className).not.toMatch(/font-semibold|border|bg-/);
+    // 記録の順：討議1 → 委員長 → 討議2
+    const text = container.textContent ?? "";
+    const a = text.indexOf("討議1");
+    const b = text.indexOf("委員長：「論点にはならないと思いますので。」");
+    const c = text.indexOf("討議2");
+    expect(a).toBeLessThan(b);
+    expect(b).toBeLessThan(c);
+  });
+
+  it("委員間討議が無い議案は、討議の欄を出さない", () => {
+    render(<CommitteeReviewSection reviews={[record(3)]} />);
+    expect(screen.queryByText(/委員間討議の発言の要約/)).toBeNull();
+  });
+
+  it("質疑が0問の議案は、2行だけを出し、畳む部品を付けない", () => {
+    const r = record(0);
+    r.review.no_question =
+      "それでは、御質疑はないようですので、以上で質疑を終わります。";
+    const { container } = render(<CommitteeReviewSection reviews={[r]} />);
+    expect(
+      screen.getByText("質疑と答弁の要約（記録の順）　0問", {
+        normalizer: (t) => t,
+      })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("委員の質疑は、記録にありません。")
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "委員長：「それでは、御質疑はないようですので、以上で質疑を終わります。」"
+      )
+    ).toBeInTheDocument();
+    expect(container.querySelector("input[type=checkbox]")).toBeNull();
+    expect(screen.queryByText(EXPAND_LABEL)).toBeNull();
+  });
+
+  it("質疑がある議案には、0問の2行を出さない", () => {
+    render(<CommitteeReviewSection reviews={[record(2)]} />);
+    expect(screen.queryByText("委員の質疑は、記録にありません。")).toBeNull();
+  });
+
+  it("論点整理の回が無い委員会は、注記2文で、委員長のまとめと論点の表と論点の札を出さない", () => {
+    const r = record(3);
+    r.committee_name = "予算決算特別委員会";
+    r.ronten_date = null;
+    r.review.ronten_sources = [];
+    r.review.has_ronten = false;
+    const { container } = render(<CommitteeReviewSection reviews={[r]} />);
+    expect(
+      screen.getByText(
+        "この委員会は、論点整理の回の記録が見当たらないので、論点は載せていません。質疑を記録の順に並べています。"
+      )
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/どの問いをどの論点に当てたか/)).toBeNull();
+    expect(screen.queryByText("論点整理での委員長のまとめ")).toBeNull();
+    expect(container.querySelector("table")).toBeNull();
+    expect(screen.queryByText(/^論点/)).toBeNull();
+    expect(screen.getByText("問い3")).toBeInTheDocument();
+  });
+});
+
+describe("CommitteeReviewSection の委員長の言葉（chair）", () => {
+  it("before は問いの上、during は問いの下・答弁の上に、ただの行で出す", () => {
+    const r = record(1);
+    r.review.exchanges[0] = {
+      ...exchange(1),
+      chair: [
+        { position: "before", text: "前の言葉。" },
+        { position: "during", text: "途中の言葉。" },
+      ],
+    };
+    const { container } = render(<CommitteeReviewSection reviews={[r]} />);
+    const before = screen.getByText("委員長（問いの前に）：「前の言葉。」");
+    const during = screen.getByText("委員長（問いの途中で）：「途中の言葉。」");
+    const question = screen.getByText("問い1");
+    const answer = screen.getByText("答弁1");
+    const follows = (a: Element, b: Element) =>
+      Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(follows(before, question)).toBe(true);
+    expect(follows(question, during)).toBe(true);
+    expect(follows(during, answer)).toBe(true);
+    expect(before.tagName).toBe("P");
+    expect(during.tagName).toBe("P");
+    expect(container.textContent).toContain("委員長（問いの前に）");
+  });
+
+  it("chair が無いやり取りには、委員長の行を出さない", () => {
+    const { container } = render(
+      <CommitteeReviewSection reviews={[record(2)]} />
+    );
+    expect(container.textContent).not.toContain("委員長（問いの");
+  });
+});
+
+describe("CommitteeReviewSection の審査の区切り（3月の議第28号の形）", () => {
+  function partEx(
+    no: number,
+    part: number,
+    partNo: number,
+    extra: Partial<CommitteeExchange> = {}
+  ): CommitteeExchange {
+    return {
+      ...exchange(no),
+      untouched: null,
+      part,
+      part_no: partNo,
+      ...extra,
+    };
+  }
+  const rec28: CommitteeReviewRecord = {
+    committee_name: "予算決算特別委員会",
+    ronten_date: null,
+    shinsa_dates: ["2026-03-16", "2026-03-17"],
+    review: {
+      joint_bills: ["議第28号"],
+      honkaigi_shitsugi: null,
+      ronten_sources: [],
+      discussion: {
+        held: true,
+        quotes: ["委員間討議を行います。"],
+        statements: [
+          { no: 1, speaker: "上嶋希代子", summary: "討議の要約" },
+          { chair: true, text: "２点の理由ということでよろしいですか。" },
+        ],
+        closing: "委員間討議を終結します。",
+      },
+      results: ["起立多数です。"],
+      points: [],
+      exchanges: [
+        partEx(1, 1, 1),
+        partEx(2, 1, 2),
+        partEx(3, 1, 3, {
+          chair: [{ position: "after", text: "款が違いますので。" }],
+        }),
+        partEx(4, 9, 1),
+      ],
+      has_ronten: false,
+      method: "審査の方法の全文",
+      parts: [
+        {
+          no: 1,
+          label: "第８款消防費",
+          date: "2026-03-16",
+          explainers: ["消防長"],
+          exchange_count: 3,
+          questioners: ["水野千惠子"],
+        },
+        {
+          no: 9,
+          label: "一般会計全般",
+          date: "2026-03-17",
+          explainers: [],
+          exchange_count: 1,
+          questioners: ["水野千惠子"],
+        },
+      ],
+    },
+  };
+
+  it("審査の方法の行、区切りの表（説明なし・表の下の1行）、表の名前から区切りの見出しへ飛ぶ", () => {
+    const { container } = render(<CommitteeReviewSection reviews={[rec28]} />);
+    expect(
+      screen.getByText("委員長が述べた審査の方法：「審査の方法の全文」")
+    ).toBeInTheDocument();
+    const heads = [...container.querySelectorAll("thead th")].map(
+      (th) => th.textContent
+    );
+    expect(heads).toEqual([
+      "審査の区切り",
+      "審査の日",
+      "説明した人",
+      "質疑",
+      "尋ねた委員",
+    ]);
+    expect(screen.getByText("説明なし")).toBeInTheDocument();
+    expect(
+      screen.getByText("理事者の説明は要約していません。")
+    ).toBeInTheDocument();
+    // 審査の日は途中で折らない
+    for (const td of container.querySelectorAll(
+      'td[data-label="審査の日："]'
+    )) {
+      expect(td.className).toContain("whitespace-nowrap");
+    }
+    for (const no of [1, 9]) {
+      const a = container.querySelector(
+        `a[href="#committee-review-part-${no}"]`
+      );
+      expect(a).not.toBeNull();
+      const target = container.querySelector(`#committee-review-part-${no}`);
+      expect(target?.tagName).toBe("P");
+    }
+    expect(
+      container.querySelector("#committee-review-part-1")?.textContent
+    ).toBe("区切り1　第８款消防費（令和8年3月16日）　3問");
+  });
+
+  it("区切りごとに畳む（3問以上は閉じた高さ 240px）。閉じたままでも全部の文字を描き、番号は区切りの中の番号", () => {
+    const { container } = render(<CommitteeReviewSection reviews={[rec28]} />);
+    expect(container.querySelector("details")).toBeNull();
+    const toggles = container.querySelectorAll('input[type="checkbox"]');
+    // 区切り1（3問）と委員間討議（2つは畳まないので無い）。区切り9は1問なので畳まない
+    expect(toggles).toHaveLength(1);
+    const body = toggles[0].nextElementSibling as HTMLElement;
+    expect(body.className).toContain("max-h-[240px]");
+    expect(body.className).not.toContain("max-h-[600px]");
+    for (const no of [1, 2, 3, 4]) {
+      expect(screen.getByText(`問い${no}`)).toBeInTheDocument();
+      expect(screen.getByText(`答弁${no}`)).toBeInTheDocument();
+    }
+    // 問いの札の番号：区切り1は 1・2・3、区切り9は 1（議案を通した番号 4 は出さない）
+    expect(container.textContent).toContain("3水野千惠子委員");
+    expect(container.textContent).not.toContain("4水野千惠子委員");
+  });
+
+  it("答弁のあとの委員長の言葉は、そのやり取りの答弁の下に出す", () => {
+    render(<CommitteeReviewSection reviews={[rec28]} />);
+    const after = screen.getByText(
+      "委員長（答弁のあとに）：「款が違いますので。」"
+    );
+    const answer = screen.getByText("答弁3");
+    expect(
+      answer.compareDocumentPosition(after) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+    const nextQuestion = screen.getByText("問い4");
+    expect(
+      after.compareDocumentPosition(nextQuestion) &
+        Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+  });
+});
+
+describe("CommitteeReviewSection の令和7年3月の形", () => {
+  it("採決のあとの発言は、見出し・注記・「役職：要約」を出す。無い議案は出さない", () => {
+    const r = record(1);
+    r.review.after = [{ role: "市長", summary: "発言の要約。" }];
+    render(<CommitteeReviewSection reviews={[r]} />);
+    expect(screen.getByText("採決のあとの発言")).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "議案の審査を終えたあとの発言です。採決には関わりません。"
+      )
+    ).toBeInTheDocument();
+    expect(screen.getByText("市長：発言の要約。")).toBeInTheDocument();
+  });
+
+  it("採決のあとの発言が空なら、塊を出さない", () => {
+    const r = record(1);
+    r.review.after = [];
+    render(<CommitteeReviewSection reviews={[r]} />);
+    expect(screen.queryByText("採決のあとの発言")).toBeNull();
+  });
+
+  it("質疑が無い区切りは、見出しの下に0問の議案と同じ2行を出す", () => {
+    const r = record(1);
+    r.committee_name = "予算決算特別委員会";
+    r.ronten_date = null;
+    r.review.ronten_sources = [];
+    r.review.points = [];
+    r.review.other = undefined;
+    r.review.has_ronten = false;
+    r.review.honkaigi_shitsugi = null;
+    r.review.method = "方法";
+    r.review.exchanges = [{ ...exchange(1), part: 8, part_no: 1 }];
+    r.review.parts = [
+      {
+        no: 7,
+        label: "第１０款災害復旧費、第１１款公債費及び第１２款予備費",
+        date: "2025-03-17",
+        explainers: ["財務部長"],
+        exchange_count: 0,
+        questioners: [],
+        no_question:
+          "御質疑はないようでありますので、以上をもちまして、質疑を終結します。",
+      },
+      {
+        no: 8,
+        label: "歳入全款",
+        date: "2025-03-17",
+        explainers: ["財務部長"],
+        exchange_count: 1,
+        questioners: ["水野千惠子"],
+      },
+    ];
+    render(<CommitteeReviewSection reviews={[r]} />);
+    expect(
+      screen.getByText("委員の質疑は、記録にありません。")
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "委員長：「御質疑はないようでありますので、以上をもちまして、質疑を終結します。」"
+      )
+    ).toBeInTheDocument();
+    expect(screen.getByText("―")).toBeInTheDocument();
+  });
+});

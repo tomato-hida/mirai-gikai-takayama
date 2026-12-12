@@ -1,0 +1,273 @@
+import { describe, expect, it } from "vitest";
+import type { CommitteeReviewListRecord } from "../types";
+import {
+  buildCommitteeReviewList,
+  compareBillNumber,
+} from "./build-committee-review-list";
+
+function rec(
+  overrides: Partial<CommitteeReviewListRecord>
+): CommitteeReviewListRecord {
+  return {
+    billId: "id",
+    billNumber: "議第1号",
+    title: "見出し",
+    committeeName: "総務環境委員会",
+    committeeOrder: 1,
+    rontenDate: "2026-03-03",
+    shinsaDates: ["2026-03-11"],
+    exchangeCount: 8,
+    pointCount: 4,
+    noQuestionPointCount: 0,
+    untouchedCount: 0,
+    jointKey: null,
+    discussionStatementCount: 0,
+    partCount: 0,
+    ...overrides,
+  };
+}
+
+describe("compareBillNumber", () => {
+  it("議案番号を数の順に（議第を先に）", () => {
+    const list = ["議第23号", "請願第1号", "議第3号", "議第19号", "議第6号"];
+    expect([...list].sort(compareBillNumber)).toEqual([
+      "議第3号",
+      "議第6号",
+      "議第19号",
+      "議第23号",
+      "請願第1号",
+    ]);
+  });
+});
+
+describe("buildCommitteeReviewList", () => {
+  it("3月の総務環境委員会の4件の形", () => {
+    const groups = buildCommitteeReviewList([
+      rec({
+        billId: "a",
+        billNumber: "議第23号",
+        exchangeCount: 16,
+        noQuestionPointCount: 2,
+        untouchedCount: 2,
+      }),
+      rec({ billId: "b", billNumber: "議第3号", noQuestionPointCount: 3 }),
+      rec({ billId: "c", billNumber: "議第19号", untouchedCount: 1 }),
+      rec({ billId: "d", billNumber: "議第6号", untouchedCount: 1 }),
+    ]);
+    expect(groups).toHaveLength(1);
+    expect(groups[0].committeeName).toBe("総務環境委員会");
+    expect(groups[0].summaryLine).toBe(
+      "論点整理：令和8年3月3日　審査：令和8年3月11日　4件・40問"
+    );
+    expect(groups[0].summaryParts).toEqual([
+      "論点整理：令和8年3月3日",
+      "審査：令和8年3月11日",
+      "4件・40問",
+    ]);
+    expect(groups[0].rows.map((r) => r.bills[0].billNumber)).toEqual([
+      "議第3号",
+      "議第6号",
+      "議第19号",
+      "議第23号",
+    ]);
+    expect(groups[0].rows[0]).toEqual({
+      key: "bill:b:議第3号",
+      bills: [{ billId: "b", billNumber: "議第3号", title: "見出し" }],
+      joint: false,
+      discussion: false,
+      exchangeLabel: "8問",
+      pointLabel: "4つ（質疑が記録に見当たらないもの 3つ）",
+      untouchedLabel: "なし",
+    });
+    expect(groups[0].rows[3].exchangeLabel).toBe("16問");
+    expect(groups[0].rows[3].untouchedLabel).toBe("2問");
+    expect(groups[0].rows[1].pointLabel).toBe("4つ");
+  });
+
+  it("0問は「0問」、委員会は committee_order の順、日付はまとめる", () => {
+    const groups = buildCommitteeReviewList([
+      rec({
+        committeeName: "予算決算特別委員会",
+        committeeOrder: 4,
+        rontenDate: null,
+        shinsaDates: ["2026-03-16", "2026-03-17"],
+      }),
+      rec({
+        committeeName: "福祉文教委員会",
+        committeeOrder: 2,
+        exchangeCount: 0,
+        shinsaDates: ["2026-03-12"],
+      }),
+      rec({
+        committeeName: "福祉文教委員会",
+        committeeOrder: 2,
+        billNumber: "議第2号",
+        rontenDate: "2026-03-04",
+        shinsaDates: ["2026-03-12"],
+      }),
+    ]);
+    expect(groups.map((g) => g.committeeName)).toEqual([
+      "福祉文教委員会",
+      "予算決算特別委員会",
+    ]);
+    expect(groups[0].summaryLine).toBe(
+      "論点整理：令和8年3月3日、令和8年3月4日　審査：令和8年3月12日　2件・8問"
+    );
+    expect(groups[0].rows[0].exchangeLabel).toBe("0問");
+    expect(groups[1].summaryLine).toBe(
+      "審査：令和8年3月16日、令和8年3月17日　1件・8問"
+    );
+    expect(groups[1].summaryParts).toEqual([
+      "審査：令和8年3月16日、令和8年3月17日",
+      "1件・8問",
+    ]);
+  });
+
+  it("一括審査は1行（議案は番号の順、数は1回だけ）、論点が無い議案と委員間討議", () => {
+    const j = "議第13号・議第20号・議第21号・議第22号";
+    const groups = buildCommitteeReviewList([
+      rec({ billId: "e", billNumber: "議第14号", exchangeCount: 4 }),
+      rec({ billId: "f", billNumber: "議第21号", jointKey: j }),
+      rec({ billId: "g", billNumber: "議第13号", jointKey: j }),
+      rec({ billId: "h", billNumber: "議第22号", jointKey: j }),
+      rec({ billId: "i", billNumber: "議第20号", jointKey: j }),
+      rec({
+        billId: "k",
+        billNumber: "議第4号",
+        exchangeCount: 1,
+        pointCount: 0,
+      }),
+      rec({ billId: "m", billNumber: "議第9号", discussionStatementCount: 15 }),
+    ]);
+    const g = groups[0];
+    expect(g.summaryLine).toBe(
+      "論点整理：令和8年3月3日　審査：令和8年3月11日　7件・21問"
+    );
+    expect(g.rows.map((r) => r.bills.map((b) => b.billNumber))).toEqual([
+      ["議第4号"],
+      ["議第9号"],
+      ["議第13号", "議第20号", "議第21号", "議第22号"],
+      ["議第14号"],
+    ]);
+    expect(g.rows[2].joint).toBe(true);
+    expect(g.rows[2].key).toBe(j);
+    expect(g.rows[0].pointLabel).toBe("論点の表なし");
+    expect(g.rows[1].discussion).toBe(true);
+    expect(g.rows[3].discussion).toBe(false);
+  });
+
+  it("質疑が0問の議案（6月の議第45号の形）：0問、論点の表なし、はい・いいえは「なし」", () => {
+    const groups = buildCommitteeReviewList([
+      rec({
+        billNumber: "議第45号",
+        committeeName: "産業建設委員会",
+        committeeOrder: 3,
+        rontenDate: "2026-06-04",
+        shinsaDates: ["2026-06-18"],
+        exchangeCount: 0,
+        pointCount: 0,
+        noQuestionPointCount: 0,
+        untouchedCount: 0,
+      }),
+    ]);
+    expect(groups[0].summaryLine).toBe(
+      "論点整理：令和8年6月4日　審査：令和8年6月18日　1件・0問"
+    );
+    expect(groups[0].rows[0].exchangeLabel).toBe("0問");
+    expect(groups[0].rows[0].pointLabel).toBe("論点の表なし");
+    expect(groups[0].rows[0].untouchedLabel).toBe("なし");
+  });
+
+  it("論点の数が10以上なら「○個」、9以下は「○つ」（6月の議第43号・議第41号の形）", () => {
+    const groups = buildCommitteeReviewList([
+      rec({ billNumber: "議第41号", pointCount: 7, noQuestionPointCount: 2 }),
+      rec({ billNumber: "議第43号", pointCount: 11, noQuestionPointCount: 1 }),
+      rec({ billNumber: "議第44号", pointCount: 9 }),
+      rec({ billNumber: "議第46号", pointCount: 10 }),
+    ]);
+    expect(groups[0].rows.map((r) => r.pointLabel)).toEqual([
+      "7つ（質疑が記録に見当たらないもの 2つ）",
+      "11個（質疑が記録に見当たらないもの 1つ）",
+      "9つ",
+      "10個",
+    ]);
+  });
+
+  it("論点整理の回が無い委員会（予算決算特別委員会、6月の議第49号の形）：論点整理の日を書かず、論点は「論点整理の記録なし」", () => {
+    const groups = buildCommitteeReviewList([
+      rec({
+        billNumber: "議第45号",
+        committeeName: "産業建設委員会",
+        committeeOrder: 3,
+        rontenDate: "2026-06-04",
+        shinsaDates: ["2026-06-18"],
+        exchangeCount: 0,
+        pointCount: 0,
+      }),
+      rec({
+        billNumber: "議第49号",
+        committeeName: "予算決算特別委員会",
+        committeeOrder: 4,
+        rontenDate: null,
+        shinsaDates: ["2026-06-19"],
+        exchangeCount: 9,
+        pointCount: 0,
+      }),
+    ]);
+    expect(groups.map((g) => g.committeeName)).toEqual([
+      "産業建設委員会",
+      "予算決算特別委員会",
+    ]);
+    expect(groups[0].rows[0].pointLabel).toBe("論点の表なし");
+    expect(groups[1].summaryLine).toBe("審査：令和8年6月19日　1件・9問");
+    expect(groups[1].rows[0].pointLabel).toBe("論点整理の記録なし");
+    expect(groups[1].rows[0].untouchedLabel).toBe("なし");
+  });
+
+  it("審査の区切りを持つ議案（3月の議第28号の形）：論点は「論点整理の記録なし（審査の区切り 9つ）」、審査の日は3つ", () => {
+    const groups = buildCommitteeReviewList([
+      rec({
+        billNumber: "議第24号",
+        committeeName: "予算決算特別委員会",
+        committeeOrder: 4,
+        rontenDate: null,
+        shinsaDates: ["2026-03-16"],
+        exchangeCount: 6,
+        pointCount: 0,
+      }),
+      rec({
+        billNumber: "議第28号",
+        committeeName: "予算決算特別委員会",
+        committeeOrder: 4,
+        rontenDate: null,
+        shinsaDates: ["2026-03-16", "2026-03-17"],
+        exchangeCount: 432,
+        pointCount: 0,
+        untouchedCount: 9,
+        discussionStatementCount: 5,
+        partCount: 9,
+      }),
+      rec({
+        billNumber: "議第29号",
+        committeeName: "予算決算特別委員会",
+        committeeOrder: 4,
+        rontenDate: null,
+        shinsaDates: ["2026-03-18"],
+        exchangeCount: 31,
+        pointCount: 0,
+      }),
+    ]);
+    expect(groups[0].summaryParts).toEqual([
+      "審査：令和8年3月16日、令和8年3月17日、令和8年3月18日",
+      "3件・469問",
+    ]);
+    expect(groups[0].rows.map((r) => r.pointLabel)).toEqual([
+      "論点整理の記録なし",
+      "論点整理の記録なし（審査の区切り 9つ）",
+      "論点整理の記録なし",
+    ]);
+    expect(groups[0].rows[1].exchangeLabel).toBe("432問");
+    expect(groups[0].rows[1].untouchedLabel).toBe("9問");
+    expect(groups[0].rows[1].discussion).toBe(true);
+  });
+});

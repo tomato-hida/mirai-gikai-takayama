@@ -1,0 +1,45 @@
+{
+ "session": "reiwa8-03-teireikai",
+ "bill_numbers": [
+  "議第30号"
+ ],
+ "committee": "予算決算特別委員会",
+ "ronten": null,
+ "shinsa": {
+  "date": "2026-03-18",
+  "file": "2026-03-18_yosan-kessan_shinsa.txt",
+  "range": [
+   430,
+   464
+  ],
+  "explanation": {
+   "lines": [
+    432
+   ],
+   "role": "農政部長"
+  },
+  "exchanges": [],
+  "no_question": {
+   "line": 458,
+   "text": "御質疑はないようでありますので、以上をもちまして、質疑を集結します。"
+  },
+  "unmatched": [],
+  "discussion": {
+   "held": false,
+   "quotes": [],
+   "statements": [],
+   "closing": null
+  },
+  "results": [
+   {
+    "line": 463,
+    "text": "御異議なしと認めます。よって、本案は原案のとおり可決すべきものと決しました。"
+   }
+  ]
+ },
+ "doubts": [
+  "質疑は0問。委員長は質疑を終えたあと（458行）、委員間討議の申出を尋ねず、省略するとも言わずに採決に進んでいる（459行「それでは、これより採決を行いたいと思います。」）。委員間討議についての委員長の言葉は記録に無いので、discussion.quotes は空にした。",
+  "458行の記録は「質疑を集結します」（ほかの議案は「終結」）。no_question には記録の文字のまま入れた。"
+ ],
+ "irregular": []
+}

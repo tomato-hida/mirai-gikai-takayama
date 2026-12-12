@@ -1,0 +1,146 @@
+import { describe, expect, it } from "vitest";
+import {
+  buildAiReadersDocument,
+  toAiReadersMarkdown,
+} from "./ai-readers-content";
+import { latestJapanDate } from "./latest-japan-date";
+
+describe("buildAiReadersDocument", () => {
+  it("会期名を「、」でつなぎ、最終更新日を ○年○月○日 で差し込む", () => {
+    const doc = buildAiReadersDocument({
+      sessionNames: ["会期A", "会期B"],
+      lastUpdated: { year: 2026, month: 12, day: 2 },
+      committeeReviewCount: 0,
+    });
+    expect(doc.sections[0].lines[1]).toBe(
+      "・入っているのは、会期A、会期Bです。最終更新は2026年12月2日です。"
+    );
+  });
+
+  it("どの行も「・」で始まる", () => {
+    const doc = buildAiReadersDocument({
+      sessionNames: [],
+      lastUpdated: null,
+      committeeReviewCount: 4,
+    });
+    for (const line of doc.sections.flatMap((s) => s.lines)) {
+      expect(line.startsWith("・")).toBe(true);
+    }
+  });
+});
+
+describe("委員会の審査の読み方", () => {
+  it("委員会の審査が0件なら節ごと出さない", () => {
+    const doc = buildAiReadersDocument({
+      sessionNames: [],
+      lastUpdated: null,
+      committeeReviewCount: 0,
+    });
+    expect(doc.sections.map((s) => s.heading)).toEqual([
+      "このサイトについて",
+      "書いてあることの読み方",
+      "令和7年以前の会期について",
+      "入っていないもの",
+      "人に伝えるとき",
+    ]);
+  });
+
+  it("1件以上なら「書いてあることの読み方」と「令和7年以前の会期について」の間に出し、件数を差し込む", () => {
+    const doc = buildAiReadersDocument({
+      sessionNames: [],
+      lastUpdated: null,
+      committeeReviewCount: 4,
+    });
+    expect(doc.sections.map((s) => s.heading)).toEqual([
+      "このサイトについて",
+      "書いてあることの読み方",
+      "委員会の審査の読み方",
+      "令和7年以前の会期について",
+      "入っていないもの",
+      "人に伝えるとき",
+    ]);
+    expect(doc.sections[2].lines).toHaveLength(19);
+    expect(doc.sections[2].lines[2]).toBe(
+      "・論点は、委員会が審査の前に行う論点整理での委員長のまとめから、このサイトが切り出したものです。言葉は委員長の言葉のままで、まとめの全文も載せています。問いと答弁は要約です。委員は氏名を、答弁した人は役職だけを書いています。"
+    );
+    expect(doc.sections[2].lines[0]).toBe(
+      "・議案のページの「委員会の審査」は、高山市議会の委員会記録をもとにしています。この欄がある議案は、いまは4件です。"
+    );
+    // 質疑が0問の議案の行は、「質疑は記録に見当たらない」の行のあと
+    expect(doc.sections[2].lines[4]).toMatch(
+      /^・「質疑は記録に見当たらない」は/
+    );
+    expect(doc.sections[2].lines[5]).toBe(
+      "・質疑が「0問」の議案は、審査の回の記録に、委員の質疑が無かった議案です。理事者の説明と採決は行われています。"
+    );
+    expect(doc.sections[2].lines[6]).toBe(
+      "・予算決算特別委員会と、自治基本条例等及び総合計画に関する特別委員会は、論点整理の回の記録が見当たらないので、論点は載せていません。質疑を記録の順に並べています。"
+    );
+    // 質疑の途中の委員長の言葉の行は、予算決算特別委員会の行のあと
+    expect(doc.sections[2].lines[7]).toBe(
+      "・質疑の所に「委員長（問いの前に）」「委員長（問いの途中で）」とあるのは、質疑の途中で、委員長が委員に言った言葉です。記録の文字のままです。"
+    );
+    // 委員間討議の中の委員長の言葉の行は、質疑の途中の委員長の言葉の行のあと
+    expect(doc.sections[2].lines[8]).toBe(
+      "・委員間討議の所に「委員長：」とあるのも、討議の途中や終わりに、委員長が言った言葉です。記録の文字のままです。"
+    );
+    // 審査の区切り（令和8年3月の議第28号、令和7年3月の議第40号）の4行は、委員間討議の委員長の言葉の行のあと
+    expect(doc.sections[2].lines.slice(9, 13)).toEqual([
+      "・予算決算特別委員会の当初予算（令和8年3月の議第28号、令和7年3月の議第40号）は、委員長が審査の初めに述べた方法のとおり、款ごとに区切って質疑が行われました。区切りの名前は委員長の言葉のままで、区切りごとに、質疑を記録の順に並べています。",
+      "・区切りの表の「説明した人」は、その区切りの初めに説明した理事者の役職です。説明の中身は要約していません。",
+      "・答弁を待たせて、あとで答えたときは、記録の順のまま、答えが出た所のやり取りに置いています。そのため、問いとは別の話の答弁が並ぶことがあります。どの問いへの答えかは、その答弁の初めに書いています。前の答弁を、あとで訂正・補足したときも同じです。",
+      "・「委員長（答弁のあとに）」とあるのは、答弁のあとで、委員長が質疑の範囲について言った言葉です。記録の文字のままです。",
+    ]);
+    // 採決のあとの発言の行は、答弁のあとの委員長の言葉の行のあと
+    expect(doc.sections[2].lines[13]).toBe(
+      "・採決のあとに理事者が発言したときは、結果の下に「採決のあとの発言」として載せています。"
+    );
+    // 伏せ字の行は、はい・いいえの行のあと
+    expect(doc.sections[2].lines[14]).toMatch(
+      /^・「はい・いいえでは答えていない」は/
+    );
+    expect(doc.sections[2].lines[15]).toBe(
+      "・記録で伏せ字になっている所は、そう書いています。中身は書いていません。"
+    );
+    expect(doc.sections[2].lines[16]).toBe(
+      "・上のメニューの「委員会」は、この欄がある議案の一覧です。質疑の数は、委員の問いと、それへの答弁の組を1問と数えています。"
+    );
+    expect(doc.sections[2].lines.slice(17)).toEqual([
+      "・一括して審査された議案は、同じ論点と質疑を、それぞれの議案のページに出しています。数は、まとまりで1回だけ数えています。",
+      "・委員間討議は、委員の発言の要約です。発言した委員が言ったことだけを書いています。賛成、反対は、委員が自分でそう言ったときだけ書いています。",
+    ]);
+  });
+});
+
+describe("toAiReadersMarkdown", () => {
+  it("見出しに # を付け、行はそのまま出す", () => {
+    const md = toAiReadersMarkdown({
+      title: "題",
+      intro: "前書き",
+      sections: [
+        { heading: "見出し1", lines: ["・一", "・二"] },
+        { heading: "見出し2", lines: ["・三"] },
+      ],
+    });
+    expect(md).toBe(
+      "# 題\n\n前書き\n\n## 見出し1\n\n・一\n・二\n\n## 見出し2\n\n・三\n"
+    );
+  });
+});
+
+describe("latestJapanDate", () => {
+  it("いちばん新しい時刻を日本時間の日付にする（UTC では前の日）", () => {
+    expect(
+      latestJapanDate([
+        "2026-11-30T00:00:00+00:00",
+        "2026-12-02T15:30:00+00:00",
+        "2026-12-01T10:00:00+00:00",
+      ])
+    ).toEqual({ year: 2026, month: 12, day: 3 });
+  });
+
+  it("空なら null", () => {
+    expect(latestJapanDate([])).toBeNull();
+    expect(latestJapanDate(["not a date"])).toBeNull();
+  });
+});

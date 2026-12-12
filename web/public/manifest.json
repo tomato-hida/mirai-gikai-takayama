@@ -1,0 +1,24 @@
+{
+  "name": "みらい議会＠高山市",
+  "short_name": "みらい議会＠高山市",
+  "description": "高山市議会で、何が出されて、何が質されて、どう答えて、どう決まったか。記録を、AI と一緒に読める形に並べました。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F4F0",
+  "theme_color": "#7a4b32",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons/pwa/icon_android_192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/pwa/icon_android_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

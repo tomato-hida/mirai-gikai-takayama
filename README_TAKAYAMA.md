@@ -1,0 +1,450 @@
+# みらい議会＠高山市
+
+> [!NOTE]
+> **2026-12-01 に、Codespaces で起動を確認しました**（手順は下のとおり。パソコンから `gh codespace ssh` で実行）。
+> 確認したこと：seed で会期1・議案23・タグ4が入る／公開側の一覧に23件が出る／23件すべての詳細で、やさしい版・くわしい版の本文と出典リンクが出る／
+> 「説明をもっと詳しく」の切り替え（Server Action）が動く／フッターに免責文言と出典が出る／管理画面にログインでき、議案23件が一覧に出る。
+> 2026-12-02 に9月定例会の33件を足し、手元で会期2・議案56・タグ8が入ること、9月の議案ページに経過の1行（上程・付託・結果）が出ることを確認しました。
+> lint・型チェック・ビルド・単体テストは GitHub Actions の `code_check.yml` で通っています。
+> 同じ日に、**手元の Windows パソコン（Docker Desktop + Node.js 24）でも起動を確認しました**（下の「手元の Windows パソコンで起動する」）。同じ項目を確かめ、`pnpm lint` も手元で通りました。
+
+## これは何か
+
+- 高山市議会の記録（議案、一般質問と答弁、委員会の質疑）を、AI と一緒に読める形に並べたサイトの、ソースコードとデータです。個人（とまと）が作っています。
+- **高山市・高山市議会の公式サービスではありません。政党チームみらいが運営しているものでもありません。**
+- 土台：チームみらいが公開する [みらい議会](https://github.com/team-mirai/mirai-gikai) の地方議会版テンプレート
+  [bakumon-mirai/local-mirai-gikai](https://github.com/bakumon-mirai/local-mirai-gikai)（`main` ブランチ、コミット `9ad44f3`）を `git clone` で取り込んだもの（GitHub の Fork ではありません）。
+- ライセンス：[AGPL-3.0](LICENSE)（テンプレートと同じ。LICENSE とソースコード内の著作権表示は変えていません）。
+  テンプレートの [FORK_GUIDELINES.md](FORK_GUIDELINES.md) に沿って、名称・ロゴ・配色・免責文言を変えています。
+- 作業ブランチ：`takayama`
+
+### 本家テンプレートからの変更点（2026-12-01）
+
+| 変更 | 主なファイル |
+|---|---|
+| サイト名・自治体名・議会名・URL などを高山市の値に | `web/src/config/site.config.ts`、`admin/src/config/site.config.ts`、`web/public/manifest.json` |
+| 一般質問・委員会・記者会見・AIチャットを無効に（データ・APIキーが無いため） | `web/src/config/site.config.ts` の `features` |
+| 配色を焦茶系（primary `#7a4b32`）に | `web/src/app/globals.css`、`web/src/config/brand.ts`、`web/src/app/layout.tsx`、`web/public/icons/*.svg` |
+| ロゴ（文字だけ）・ファビコン・PWAアイコン・OGP画像・トップ画像を手作りのものに差し替え | `web/public/img/`、`web/public/ogp.jpg`、`web/public/icons/pwa/`、`admin/public/icons/pwa/` |
+| フッターに免責文言3つと、出典（本家・テンプレートへのリンク）を表示。「© Team Mirai」の表示を外した | `web/src/components/layouts/footer/footer.tsx` ほか |
+| FAQ・トップ・管理画面ログインのチームみらい関連の文言を整理 | `web/src/app/faq/page.tsx`、`web/src/components/top/about.tsx` ほか |
+| 令和8年第6回定例会（12月定例会）の議案23件を開発用データに | `takayama/`、`packages/seed/main/` |
+| 令和8年第5回定例会（9月定例会）の議案33件を追加（2026-12-02）。上程日・付託委員会・議決結果を状態の下の1行（`status_note`）で表示 | `takayama/`、`packages/seed/main/` |
+| 状態 `reported` の表示の言葉を「専決処分報告」から「報告終了」に（2026-12-02。公開側4か所・管理画面3か所） | `web/src/features/bills/`、`admin/src/features/bills*/` |
+| 議案番号の一意を、DB 全体から「会期と番号の組」に（2026-12-02。高山市は暦年ごとに番号を1から振り直すため）。変換・照合・seed の鍵も同じ組に | `supabase/migrations/20261202000002_bills_number_unique_per_session.sql`、`takayama/scripts/`、`packages/seed/main/run.ts` |
+| ホームの一番上の画像を外し、キャッチコピーの下に「このサイトの使い方」を置いた（2026-12-03） | `web/src/components/top/hero.tsx` |
+| 「AI で読む方へ」のページ（`/for-ai-readers`）と `/llms.txt` を追加（2026-12-03）。文言は1か所に持ち、会期名と最終更新日（会期・議案・議案の中身・一般質問の `updated_at` のいちばん新しいもの、日本時間）は DB から出す | `web/src/features/ai-readers/`、`web/src/app/(main)/for-ai-readers/`、`web/src/app/llms.txt/` |
+| 議案ごとの委員会の審査の表 `bill_committee_reviews` を追加（2026-12-05）。中身は委員会記録をもとにした論点と、問い・答弁の要約（下書き → `committee_tool.py merge` → 変換 → 照合 → seed。決まりは `takayama/README.md` の「委員会の質疑」）。テンプレートの委員会の機能（`committee_meetings` など）は使わず、切ったまま | `supabase/migrations/20261205000001_bill_committee_reviews.sql`、`takayama/scripts/committee_tool.py`、`takayama/scripts/convert_sessions.py`、`takayama/scripts/verify_seed.py`、`packages/seed/main/run.ts` |
+| 議案の詳細ページに「委員会の審査」の欄を追加（2026-12-05）。経過の1行の下、本文の上。やさしい版・くわしい版で同じもの。質疑の一覧ははじめは畳む。吹き出しは一般質問と共通の部品に | `web/src/features/bill-committee-review/`、`web/src/components/chat/chat-bubbles.tsx`、`web/src/features/bills/server/components/bill-detail/bill-detail-layout.tsx` |
+| 議案の検索で、委員会の審査（論点・問い・答弁の要約など、`search_text`）も探す（2026-12-05）。「AI で読む方へ」・よくあるご質問に委員会の審査の説明 | `web/src/features/search/server/repositories/search-repository.ts`、`web/src/features/ai-readers/`、`web/src/app/(main)/faq/page.tsx` |
+| 委員会の審査の表に、数の列（やり取り・論点・質疑が0の論点・はい・いいえ）と委員会の順を追加（2026-12-05）。変換で数え、照合で確かめる | `supabase/migrations/20261205000002_bill_committee_reviews_counts.sql`、`takayama/scripts/convert_sessions.py`、`takayama/scripts/verify_seed.py` |
+| 上のメニューに「委員会」（委員会の審査があるときだけ）、2段目に「委員会」の段、会期ごとの委員会の審査の一覧 `/sessions/<slug>/committee-reviews`（入口 `/committee-reviews`）を追加（2026-12-05）。3本線の箱に高さの上限とスクロール。テンプレートの `/committees` は切ったまま | `web/src/components/header/`、`web/src/components/layouts/navigation/nav-items.ts`、`web/src/features/bill-committee-review/`、`web/src/app/(main)/committee-reviews/`、`web/src/app/(main)/sessions/[slug]/committee-reviews/`、`web/src/lib/routes.ts` |
+| 議案のカード（会期の議案一覧・ホーム・検索結果）に札「委員会の質疑 ○問」（2026-12-05）。ホームの「このサイトの使い方」、「AI で読む方へ」、よくあるご質問の文を合わせて直した | `web/src/features/bills/`、`web/src/features/search/`、`web/src/components/top/hero.tsx`、`web/src/features/ai-readers/`、`web/src/app/(main)/faq/page.tsx` |
+| 委員会の審査を3月の3つの委員会・21件に（2026-12-05）。表に `joint_key`（一括審査のまとまり）と `discussion_statement_count` を追加し、一括審査は議案ごとに同じ中身の行。欄に委員長のまとめの全文・一括審査の行・委員間討議の発言・副委員長の札、論点が無い議案の形。一覧は一括審査を1行に。「AI で読む方へ」・`/llms.txt` に読み方を2行 | `supabase/migrations/20261205000003_bill_committee_reviews_joint.sql`、`packages/supabase/types/supabase.types.ts`（2列を手で足した）、`takayama/scripts/convert_sessions.py`、`takayama/scripts/verify_seed.py`、`web/src/features/bill-committee-review/`、`web/src/features/ai-readers/` |
+| 委員会の審査に6月の3つの常任委員会・9件を追加（2026-12-06。3月と合わせて30件）。質疑が0問の議案（議第45号）は review に委員長の言葉 `no_question` を持ち、欄に「委員の質疑は、記録にありません。」と委員長の言葉の2行。DB の形は変えていない。「AI で読む方へ」・`/llms.txt` に0問の読み方を1行 | `takayama/committee/reiwa8-06-teireikai.committee.json`、`takayama/scripts/convert_sessions.py`、`takayama/scripts/verify_seed.py`、`web/src/features/bill-committee-review/`、`web/src/features/ai-readers/` |
+| 委員会の審査に予算決算特別委員会（6月19日、議第49号）を追加（2026-12-06。31件）。論点整理の回が無い委員会の形（review に `has_ronten: false`、`ronten_date` は null）。欄は注記2文で論点を出さず、一覧は「論点整理の記録なし」。議第49号のくわしい版に、委員会の記録の返還金の説明を足した。「AI で読む方へ」・`/llms.txt` に1行 | `takayama/scripts/convert_sessions.py`、`takayama/scripts/verify_seed.py`、`takayama/data/reiwa8-06-teireikai.json`、`web/src/features/bill-committee-review/`、`web/src/features/ai-readers/` |
+| 委員会の審査に9月の産業建設委員会（議第73号）を追加（2026-12-06。32件）。質疑の途中の委員長の言葉の形（review のやり取りに `chair`：`[{position: "before" \| "during", text}]`。行番号は持たない）。欄は、問いの上に「委員長（問いの前に）：「…」」、問いの下・答弁の上に「委員長（問いの途中で）：「…」」をただの行で出す。9月の一覧（産業建設委員会の節）、上のメニューの「委員会」は9月へ移る。「AI で読む方へ」・`/llms.txt` に1行 | `takayama/committee/reiwa8-09-teireikai.committee.json`、`takayama/scripts/convert_sessions.py`、`takayama/scripts/verify_seed.py`、`web/src/features/bill-committee-review/`、`web/src/features/ai-readers/` |
+| 委員会の審査に3月の予算決算特別委員会（3月16日、補正予算の議第24〜27号）を追加（2026-12-06。36件）。新しい形は無い（論点整理の回が無い委員会と、質疑0問の組み合わせ）。3月の一覧に予算決算特別委員会の節。議第24号のくわしい版に、委員会の記録の生活保護費の返還金の説明を足した | `takayama/committee/reiwa8-03-teireikai.committee.json`、`takayama/data/reiwa8-03-teireikai.json` |
+| 委員会の審査に3月の予算決算特別委員会（3月18日、特別会計・企業会計の当初予算の議第29〜35号）を追加（2026-12-06。43件）。委員間討議の中の委員長の言葉の形（review の討議の並びに `{chair: true, text}`。行番号は持たず、委員の発言の数に入れない）。欄は討議の並びに「委員長：「…」」のただの行。委員間討議についての委員長の言葉が無い議案（議第30号）は、まとめの行に委員間討議を出さない。3月の一覧の予算決算特別委員会の節は11件で、審査の日を2つ並べる。「AI で読む方へ」・`/llms.txt` に1行 | `takayama/committee/reiwa8-03-teireikai.committee.json`、`takayama/scripts/committee_tool.py`、`takayama/scripts/convert_sessions.py`、`takayama/scripts/verify_seed.py`、`web/src/features/bill-committee-review/`、`web/src/features/ai-readers/` |
+| 委員会の審査に3月の予算決算特別委員会の当初予算（議第28号）を追加（2026-12-06。44件・772問。議第28号は432問）。款ごとの区切りの下書き（`議第28号/part00.json`〜`part09.json`）を、`committee_tool.py merge` が `check-bill` を通してから1つの議案に組み立てる（やり取りは一字も変えず、`part`・`seq` を足す）。review に `method`（委員長が述べた審査の方法）と `parts`（区切りの名前・審査の日・説明した人の役職・質疑の数・尋ねた委員）、やり取りに `part`・`part_no`、答弁のあとの委員長の言葉 `chair` の `position: "after"`。表に `part_count`。欄に審査の方法の行・区切りの表・区切りごとに畳む質疑（閉じた高さ 240px）、一覧の論点の欄は「論点整理の記録なし（審査の区切り 9つ）」、見出しの下の1行は日付の「、」で折れる。「AI で読む方へ」・`/llms.txt` に4行。決まりは `takayama/README.md` の「merge と区切り」「審査の区切り（変換・照合・画面）」 | `supabase/migrations/20261206000001_bill_committee_reviews_part_count.sql`、`packages/supabase/types/supabase.types.ts`（1列を手で足した）、`takayama/committee/reiwa8-03-teireikai.committee.json`、`takayama/scripts/committee_tool.py`、`takayama/scripts/convert_sessions.py`、`takayama/scripts/verify_seed.py`、`web/src/features/bill-committee-review/`、`web/src/features/ai-readers/` |
+| 委員会の審査に令和7年3月定例会の6つの委員会・41件（議案45）を追加（2026-12-11。89件）。新しい形：本会議の質疑の言葉が記録に無い議案（`honkaigi_shitsugi` が null。「本会議の質疑：論点整理の回の記録に、本会議の質疑についての言葉はありません。」の行）、採決のあとの理事者の発言（review の `after`。どの議案も持ち、無い議案は空。結果の下に「採決のあとの発言」の塊）、質疑が無い区切り（review の区切りの `no_question`。区切りの質疑の所に2行、表の尋ねた委員は「―」）、特別委員会2つの順（駅西5・自総6）。一覧の論点の欄「論点は出ていない」を「論点の表なし」に、論点整理の回が無い委員会の注記の頭を「この委員会は、」に。DB の表の列は変えていない | `takayama/scripts/convert_sessions.py`、`takayama/scripts/verify_seed.py`、`web/src/features/bill-committee-review/`、`web/src/features/ai-readers/shared/ai-readers-content.ts`、`packages/seed/main/takayama-data.generated.ts` |
+| 3月の会期の名前を、ほかの定例会と同じ形「令和8年第2回定例会（3月定例会）」に（2026-12-05。slug は変えない） | `takayama/data/reiwa8-03-teireikai.json` |
+| テンプレートの架空データ（サンプル市）を seed から外した | `packages/seed/template-sample/`（参考として保管） |
+| AI 向けの指示を高山市版のルールに差し替え。元の内容とツール設定は参考として退避 | `AGENTS.md`（`CLAUDE.md`・`GEMINI.md` はリンク）、`docs/upstream-dev-rules-reference.md`、`docs/upstream-ai-tools/` |
+| デプロイ・外部送信・自動 PR の設定を止めた（lint・型チェック・ビルド・単体テストの workflow だけ残す） | `.github/_disabled/`、`.github/workflows/code_check.yml` |
+| Codespaces 用の設定を追加 | `.devcontainer/devcontainer.json` |
+| ローカル Supabase の project_id を変更 | `supabase/config.toml` |
+| フォントを `next/font/google` から Fontsource のパッケージに（2026-12-04）。理由は、ビルドと `pnpm dev` のたびに Google へフォントを取りに行き、時々落ちていたため（Code Check の #45・#54 の「Run build」、手元の `pnpm dev` の全ページ 500）。web は `@fontsource-variable/noto-sans-jp`・`@fontsource-variable/lexend-giga`・`@fontsource/zen-maru-gothic`（700）、admin は `@fontsource-variable/geist`・`@fontsource-variable/geist-mono`。どれも SIL Open Font License 1.1。日本語の小分け（unicode-range）はパッケージの CSS のままで、フォントは同じサイト（`/_next/static/media/`）から配る。CSS 変数の名前は前と同じ（`globals.css` の `:root`）。太さ 600（`font-semibold` など）は、前は 700 で描かれていたが、いまは本当の SemiBold で描かれるので少し細く見える | `web/src/app/layout.tsx`、`web/src/app/globals.css`、`admin/src/app/layout.tsx`、`admin/src/app/globals.css` |
+
+### 外に出すときにやること
+
+2026-12-04 に、`公開の準備_調べ.md`（リポジトリの外の作業フォルダ。第1段階の調べ）をもとに見直した。
+
+**済んだもの（2026-12-04）**
+
+- ~~利用規約とプライバシーポリシーがテンプレートの文章のまま~~ → 高山版の文に全文を差し替えた（`web/src/app/(main)/terms/page.tsx`、`web/src/app/(main)/privacy/page.tsx`）。
+- ~~運営者名・問い合わせ先・管轄裁判所が仮の値~~ → `web/src/config/site.config.ts` の `operator` に入れた（運営者名「とまと」、問い合わせは Google フォーム、管轄は「運営者の住所地を管轄する地方裁判所」、立場の開示も入れた）。誤り報告（`externalLinks.report`）も同じフォーム。実名・住所・電話・メールアドレスは入れていない。
+  - 立場の開示の文を「運営者は、高山市議会の会派・議員・候補者と関係のない個人です。」に替えた（2026-12-05。前は「特定の政党・会派・候補者と関係のない個人」で、事実より広かった）
+- ~~外部のスクリプトを読み込む~~ → Google アナリティクス、Vercel Speed Insights、ふりがなの rubyful を外した（パッケージ `@next/third-parties`・`@vercel/speed-insights` も外した）。ページを開いただけで外部へ通信しないことを、画面なしの Edge で確かめた。
+- ~~議案詳細とトップの「免責事項」が AIチャットに触れている~~ → 高山版の文にした（`web/src/features/bills/client/components/bill-detail/bill-disclaimer.tsx`）。
+- 「非公開の試作」の文言を、サイトの説明・`manifest.json`・フッター・トップ・よくあるご質問・OGP 画像から外した。
+- AI チャット・AI インタビューの API（`/api/chat`、`/api/interview/chat`、`/api/interview/complete`）は、`features` が `false` なら 404 を返す。「AIインタビュー受付中」「AIインタビューに協力する」も、`features.aiInterview` が `false` なら DB の設定に関係なく出さない。
+- フォントを Google から取り込むのをやめた（上の変更点の表）。ビルドの結果の CSS・JS に `fonts.googleapis.com`・`fonts.gstatic.com` は無い。
+
+**まだ残っているもの**
+
+- **ソースコードの公開。** 高山市議会事務局の回答（2026-12-11）により、市の資料の PDF の写しは公開のリポジトリに置かない。作業用のリポジトリは履歴に PDF の写しがあるので、公開にしない。公開用のリポジトリを別に作り、`takayama/scripts/export_public.py` で作った写し（履歴なし）を入れる。フッターの「ソースコード（GitHub）」（`sourceCodeUrl`）は、公開用のリポジトリが出来たら付け替える。AGPL-3.0 により、ネットワーク越しに提供するなら改変後のソースコードを公開する必要がある（`FORK_GUIDELINES.md` の 6）。
+- **議案は開発用に `published`（公開）で入れています。** 外部に置く場合は `draft` に戻すか、公開してよいものだけを `published` にすること（`takayama/scripts/convert_sessions.py` の `PUBLISH_STATUS`）。
+- 議案データは「公開前に必ず原典と照合すること」という前提の下書きです（`takayama/data/*.json` の `_note`）。
+- **`/llms.txt` には Basic 認証がかかりません。** `web/src/middleware.ts` は HTML のページだけを認証するため、文字で返す `/llms.txt` は認証なしで読めます。また Basic 認証は、User-Agent に `Chrome-Lighthouse` などを入れると通り抜けられます（`web/src/lib/basic-auth.ts` の `isPageSpeedInsights`）。Basic 認証で隠して外に置くなら、両方を直すこと。
+- **本番の URL。** `NEXT_PUBLIC_WEB_URL` を本番の URL にしないと、OGP 画像などの URL が `http://localhost:3000` を指す（`web/src/lib/env.ts`、`web/src/app/layout.tsx` の `metadataBase`）。
+- **`robots`。** `robots.txt` が無く、メタタグは「検索エンジンに載せてよい」（`web/src/app/layout.tsx` の `robots`）。公開と同時に検索に載ってよいかを決めること。
+- **サイトマップ。** `web/src/app/sitemap.ts` は `VERCEL_URL`（デプロイごとの URL）があればそれを使うので、Vercel に置くと正式な URL が出ないおそれがある。会期・一般質問のページは入っていない。
+- **本番の DB に `db reset` をしない。** `supabase/seed.sql` が流れ、開発用の初期の管理者ログインが作られる。本番にはマイグレーションだけを当てる（2026-12-09 の調べ）。
+- **`pnpm seed` は、表を全部消してから入れ直す**（`packages/seed/shared/helper.ts` の `clearAllData`）。本番に向けるときは気をつける。
+- **クラウドの Supabase で、新しい利用者の登録と匿名ログインを無効にする。** `supabase/config.toml` の設定は手元だけに効き、クラウドの既定は登録あり。
+- **`REVALIDATE_SECRET` は長い乱数にする**（`.env.example` の見本の文字のままにしない）。
+- **正式に公開するなら Basic 認証は使わない。** HTML のページにしか効かず、`/llms.txt`・`/api/*` などは通り抜ける（下の `/llms.txt` の項）。
+- **クラウドの Supabase。** 匿名ログイン（`enable_anonymous_sign_ins`）は無効にしておくこと（切ってある機能のためのもの）。
+- **公開側（web）は、service role の鍵（`SUPABASE_SERVICE_ROLE_KEY`、RLS を通り越す鍵）が無くても動く**（2026-12-09）。web は匿名の鍵（`NEXT_PUBLIC_SUPABASE_ANON_KEY`）でクッキーを持たない client（`packages/supabase/src/public.ts` の `createPublicClient`）で読み、読めるのは決まり（`supabase/migrations/20261209000002_public_read_policies.sql`）で「読むだけ」を許した表だけ：会期・議案（`published` と `coming_soon`）・議案の中身・タグ・会派と会派の賛否・一般質問（原文の2列は読めない）・委員会の審査（親の議案が `published` のもの）。匿名・ログイン済みからの書き込みの権限は外してある。**service role の鍵が要るのは、プレビュー（`/preview/bills/[id]`。鍵が無いと 404）を使うときと、管理画面・seed だけ。** 公開側を外に置くときは、web に service role の鍵を渡さない。本番の DB に当てたら、`takayama/scripts/verify_db.py` を匿名の鍵で流して中身を確かめる（`takayama/README.md`）。
+- 切ってある機能の Server Action（インタビューの作成・評価、報告の公開設定、リアクション、専門家登録、報告の続きの読み込み）は、頭で `features.aiInterview` を見て、切ってあるときは何もせずに断る（2026-12-09。`web/src/features/interview-session/server/utils/interview-feature.ts`）。匿名ログインも無効にしておくこと。
+- フッターで「高山市・高山市議会の公式サイトではありません。」（上の注意書き）と「高山市・高山市議会の公式サービスではありません」（下の免責）が2回出る。
+- 幅の広い画面のサイドメニューに「みらい議会＠高山市（非公式）」と出る（`web/src/components/layouts/desktop-menu/links.tsx`）。
+- 英語の見出し：トップの「About」「Archive」と会期の議案一覧の「Archive」は画像（`web/public/icons/about-typography.svg`、`archive-typography.svg`）。ほかにフッターの「TOP」、絞り込みの「ALL」。
+- トップの「About」に、本家「みらい議会」（国会版）へのボタンがある（残す、と決めてある）。
+- **Google のフォントを取りに行く所が1つ残っている。** `web/src/app/api/og/report/route.tsx`（インタビューの報告の OG 画像）は、画像を作るときにサーバーから `fonts.googleapis.com` へ Noto Sans JP を取りに行く。ビルドとページの表示では動かない。AI インタビューを切ってあり報告が無いので、いまは呼ばれない。インタビューを使うなら、フォントを同じサイトから読む形に直すこと。
+
+---
+
+## Codespaces で起動する
+
+### 前提
+
+- マシンは **4コア（メモリ16GB）以上**を使ってください。Supabase（Docker）と Next.js 2つ（公開側・管理画面）を同時に動かすためです。`.devcontainer/devcontainer.json` でも 4コア以上を求めています。
+- **使い終わったら Codespace を停止してください**（下の「終わるとき」）。止め忘れると無料枠（コア時間）を使い切ります。無料枠の量は GitHub の料金ページで確かめてください。
+- ポートの公開範囲は **private（既定）のまま**にします。public にはしません。
+
+### なぜ app.github.dev の URL ではなく、パソコンへの転送を使うのか
+
+ブラウザで Codespaces を開くと、アプリの URL は `https://…-3002.app.github.dev` のような転送用のドメインになります。高山市版では、それだと次の2つが動きません。
+
+1. **ブラウザから直接 Supabase に問い合わせる処理がある。** `.env` の `NEXT_PUBLIC_SUPABASE_URL` は `http://127.0.0.1:54421` で、ブラウザはこの URL に接続しようとします。
+   - 公開側：すべてのページ（`web/src/app/(main)/layout.tsx` の `AuthGate`）で、匿名ユーザーのサインインをブラウザから行う
+   - 管理画面：ログイン・ログアウト（`admin/src/features/auth/client/lib/auth-client.ts`）、サムネイル画像のアップロード（`admin/src/features/bills-edit/client/lib/thumbnail-storage.ts`）
+2. **Next.js の Server Actions が、Origin とホストの食い違いで弾かれるおそれがある。** 公開側の「やさしい／くわしい」の切り替えや、管理画面の編集はすべて Server Actions です。`next.config.ts` に `serverActions.allowedOrigins` の設定が無いため、転送用ドメインからの送信は拒否されると考えられます。
+
+パソコンのブラウザから `http://localhost:…` で開けば、どちらも Codespace の中と同じ URL になるので、設定を変えずに動きます。
+
+転送するポート：
+
+| ポート | 何か | 必要な理由 |
+|---|---|---|
+| 3002 | web（公開側） | 画面を開く |
+| 3001 | admin（管理画面） | 画面を開く |
+| 54421 | Supabase API | ブラウザから直接使う（匿名サインイン、管理画面ログイン、画像） |
+| 54423 | Supabase Studio | 任意。DB の中身を見たいときだけ |
+
+DB（54432）やメール確認用（54424）は、ブラウザから使わないので転送しません。
+
+### 手順
+
+パソコン側のコマンドは PowerShell、Codespace 側のコマンドは Codespace のターミナルで打ちます。
+Codespace 側のコマンドは、ブラウザのエディタを開かずに、パソコンから `gh codespace ssh -c <Codespaceの名前> -- '<コマンド>'` でも打てます（devcontainer に SSH サーバーを入れてあります。最初に `cd /workspaces/mirai-gikai-takayama` が必要です）。
+ただし、SSH で入ったときは GitHub のログイン情報が無いため、`git pull` / `git push` はエディタのターミナルで打ってください。
+
+**1.（パソコン・初回だけ）GitHub CLI に Codespaces の権限を足す**
+
+```powershell
+gh auth refresh -h github.com -s codespace
+```
+
+**2.（パソコン）Codespace を作る**（4コアのマシン）
+
+```powershell
+gh codespace create -R tomato-hida/mirai-gikai-takayama -b takayama -m standardLinux32gb
+```
+
+作成時に `.env` の用意（`.env.example` からコピー）と `pnpm install` が自動で行われます。数分かかります。
+Codespace の名前は次で確かめられます。
+
+```powershell
+gh codespace list
+```
+
+**3.（パソコン）Codespace のエディタをブラウザで開く**（ターミナルを使うため）
+
+```powershell
+gh codespace code -c <Codespaceの名前> --web
+```
+
+**4.（Codespace のターミナル）Supabase を起動する**（初回は Docker イメージの取得で数分かかります）
+
+```bash
+pnpm exec dotenv -e .env -- npx -y supabase@3.1.0 start
+```
+
+Supabase CLI は、テンプレートの CI と同じ 3.1.0 に固定しています（最新版だと設定ファイルの互換が切れることがあるため）。
+
+**5.（Codespace のターミナル）DB を作り直して、管理者ユーザーと議案56件（9月33・12月23）を入れる**
+
+```bash
+pnpm exec dotenv -e .env -- npx -y supabase@3.1.0 db reset
+```
+
+```bash
+pnpm seed
+```
+
+`pnpm seed` の最後に `Council Sessions: 2`・`Tags: 8`・`Bills: 56` と出れば、全件が入っています。
+（`pnpm db:reset` でも同じことができますが、Supabase CLI の版が固定されないため、上の2つに分けています。）
+
+**6.（Codespace のターミナル）アプリを起動する**（止めるまで動き続けます）
+
+```bash
+pnpm dev
+```
+
+SSH から起動して、接続を切っても動き続けるようにするときは、次のようにします（ログは `/tmp/pnpm-dev.log`）。
+
+```bash
+setsid nohup pnpm dev > /tmp/pnpm-dev.log 2>&1 < /dev/null &
+```
+
+> [!IMPORTANT]
+> 公開側は DB の読み取り結果を最大10分キャッシュします。**アプリを動かしたまま `pnpm seed` で入れ直したとき**は、次でキャッシュを消してください（消さないと、前のデータや存在しない議案が表示されます）。
+>
+> ```bash
+> set -a && . ./.env && set +a && curl -s -X POST http://localhost:3002/api/revalidate -H "Authorization: Bearer $REVALIDATE_SECRET"
+> ```
+
+**7.（パソコン）ポートを転送する**（別の PowerShell で。止めるまで動き続けます）
+
+```powershell
+gh codespace ports forward 3002:3002 3001:3001 54421:54421 -c <Codespaceの名前>
+```
+
+DB の中身を見たいときは、`54423:54423` も足します。
+
+**8.（パソコンのブラウザ）開く**
+
+- 公開側：http://localhost:3002 （議案の一覧は http://localhost:3002/bills ）
+- 管理画面：http://localhost:3001
+
+### 管理画面へのログイン
+
+ローカル用の初期ユーザーが `supabase/seed.sql` で作られます（手順5の `db reset` のとき）。開発用だけの値です。
+
+- メールアドレス：`admin@example.com`
+- パスワード：`admin123456`
+
+公開側と管理画面は同じ `localhost` で Supabase のログイン情報（Cookie）を共有します。公開側を開いたあとに管理画面がログイン画面に戻ることがありますが、ログインし直せば使えます。
+起動直後の1回目は、「ログイン」を押しても画面が変わらないことがありました（ログイン自体は成功していた）。そのときは http://localhost:3001 を開き直してください。
+
+### 確認すること（2026-12-01 に確認済み。データや設定を変えたら、もう一度）
+
+```bash
+python3 takayama/scripts/verify_seed.py
+```
+
+```bash
+pnpm lint
+```
+
+```bash
+pnpm typecheck
+```
+
+- 公開側の会期ごとの議案一覧に、9月33件・12月23件が出るか（`/sessions` から）
+- 議案の詳細で「やさしい／くわしい」が切り替わるか
+- フッターに免責文言3つと出典のリンクが出るか
+- 管理画面にログインできるか
+
+### 終わるとき
+
+1. `pnpm dev` と `gh codespace ports forward` を Ctrl+C で止める
+2. （Codespace のターミナル）Supabase を止める
+
+   ```bash
+   npx -y supabase@3.1.0 stop
+   ```
+
+3. （パソコン）**Codespace を停止する**
+
+   ```powershell
+   gh codespace stop -c <Codespaceの名前>
+   ```
+
+---
+
+## 手元の Windows パソコンで起動する
+
+2026-12-01 に、この手順で起動を確認しました（Windows 11 Home、Docker Desktop 4.101.0、WSL 3.0.5、Node.js 24.22.3、pnpm 10.34.9）。
+
+### 入っているもの
+
+| もの | 入れ方 | 外し方 |
+|---|---|---|
+| WSL（Linux は入れない。Docker 自身の `docker-desktop` だけ） | `winget install --id Microsoft.WSL`（管理者）→ `wsl --install --no-distribution` | `wsl --uninstall` |
+| Docker Desktop（パソコン起動時に自動で立ち上がらない設定） | `winget install --id Docker.DockerDesktop`（管理者） | `winget uninstall --id Docker.DockerDesktop` |
+| Node.js 24 | `winget install --id OpenJS.NodeJS.24`（管理者） | `winget uninstall --id OpenJS.NodeJS.24` |
+| pnpm 10 | `npm install -g pnpm@10` | `npm uninstall -g pnpm` |
+| WSL のメモリ上限 16GB | `%USERPROFILE%\.wslconfig` に `[wsl2]` / `memory=16GB` | ファイルを消す |
+
+### 最初の1回だけ
+
+**Git Bash** で、作業フォルダに移って打ちます（下の「PowerShell で打たない理由」）。
+
+```bash
+cd /c/DEV/takayama/mirai-gikai-takayama
+```
+
+```bash
+git config core.autocrlf input
+```
+
+```bash
+git rm -rq --cached . && git reset -q --hard
+```
+
+上の2つで、このリポジトリのファイルを LF で取り出し直します（lint が LF を求めるため。パソコン全体の git 設定は `core.autocrlf true` のまま）。未コミットの変更が無いときに打ってください。
+
+```bash
+cp -n .env.example .env
+```
+
+`.env` は手元の Supabase の開発用の値だけで動きます（`npx -y supabase@3.1.0 status -o env` が表示する `ANON_KEY`・`SERVICE_ROLE_KEY` と同じ値）。AI 関係のキーは空のままです。公開側（web）は service role の鍵が無くても動きます（プレビューを使うときだけ要ります。上の「外に出す前に」の項）。
+
+```bash
+SKIP_INSTALL_SIMPLE_GIT_HOOKS=1 pnpm install --frozen-lockfile
+```
+
+`SKIP_INSTALL_SIMPLE_GIT_HOOKS=1` で、コミットのたびに lint を自動で直す git のフックを入れません。
+
+### 起動する（毎回）
+
+1. **Docker Desktop を立ち上げる**（スタートメニューから）。画面の左下が「Engine running」になるまで待つ。
+2. **Git Bash** で作業フォルダに移る。
+
+   ```bash
+   cd /c/DEV/takayama/mirai-gikai-takayama
+   ```
+
+3. Supabase を起動する（初回は Docker イメージの取得で数分かかる）。
+
+   ```bash
+   pnpm exec dotenv -e .env -- npx -y supabase@3.1.0 start -x vector
+   ```
+
+   `-x vector` で、ログ集め（analytics）の `vector` を外しています。Windows の Docker Desktop では `vector` が起動と停止をくり返すためです（Docker のポート 2375 を開けば動くが、その設定はしない）。アプリには影響しません。
+
+4. **初回と、データを入れ直したいときだけ**：DB を作り直して、議案56件（9月33・12月23）を入れる。
+
+   ```bash
+   pnpm exec dotenv -e .env -- npx -y supabase@3.1.0 db reset
+   ```
+
+   ```bash
+   pnpm seed
+   ```
+
+   ```bash
+   python takayama/scripts/verify_seed.py
+   ```
+
+   Windows では `python3` ではなく `python` と打ちます（`python3` は Microsoft Store が開くだけ）。
+   DB の中身は Supabase を止めても残ります（`supabase stop` は既定でデータを残す）。2回目からはこの手順を飛ばせます。
+
+5. アプリを起動する（このウィンドウは開いたままにする）。
+
+   ```bash
+   pnpm dev
+   ```
+
+   初めて起動したとき、Windows ファイアウォールの確認画面が出ることがあります。**「キャンセル」で構いません**（パソコンの中の localhost から開くだけなので）。
+
+6. ブラウザで開く。
+   - 公開側：http://localhost:3002 （議案の一覧は http://localhost:3002/bills ）
+   - 管理画面：http://localhost:3001 （`admin@example.com` / `admin123456`。ローカル専用の値）
+
+アプリを動かしたまま `pnpm seed` で入れ直したときは、Codespaces と同じく公開側のキャッシュを消してください。
+
+```bash
+set -a && . ./.env && set +a && curl -s -X POST http://localhost:3002/api/revalidate -H "Authorization: Bearer $REVALIDATE_SECRET"
+```
+
+### 止める
+
+1. `pnpm dev` のウィンドウで **Ctrl+C**
+2. Supabase を止める（データは残る）
+
+   ```bash
+   npx -y supabase@3.1.0 stop
+   ```
+
+3. Docker Desktop を終了する（タスクバー右下の Docker のアイコンを右クリック →「Quit Docker Desktop」）
+4. （任意）WSL の仮想マシンも止めて、メモリを空ける（PowerShell でも可）
+
+   ```bash
+   wsl --shutdown
+   ```
+
+### PowerShell で打たない理由
+
+Windows PowerShell 5.1 で `pnpm` を打つと、`pnpm.ps1` という PowerShell のスクリプト経由になり、引数の `--` が消えます。
+そのため `pnpm exec dotenv -e .env -- npx ... start` が `npx start` のように崩れて動きません。手順は Git Bash（Git for Windows に付属）で打ってください。
+PowerShell での打ち方は確かめていません。
+
+---
+
+## 次の定例会のデータを足す
+
+いま入っている会期は、令和7年第1回臨時会（1月）・第2回定例会（3月）と、令和8年第1回臨時会（1月）・第2回定例会（3月）・第3回臨時会（5月）・第4回定例会（6月）・第5回定例会（9月）・第6回定例会（12月）です。会期ごとの件数は進行メモを見てください。
+前の年（令和7年以前）の会期の入れ方（軽くする線、記者会見の PDF、特別委員会の付託）は [takayama/README.md](takayama/README.md) の「前の年（令和7年以前）の会期を足すとき」にあります。
+変換の決まり（状態・経過の1行・タグ・出典など）は [takayama/README.md](takayama/README.md) にあります。
+
+手順は Git Bash で打ちます（Windows では `python`、Codespaces では `python3`）。
+
+1. 新しい会期の JSON を `takayama/data/` に置く。中身は書き換えない。ファイル名は、定例会なら `reiwa<年>-<月2けた>-teireikai.json`、臨時会なら `reiwa<年>-<月2けた>-rinjikai.json` にそろえる。
+2. seed を生成して、JSON と照合する。
+
+   ```bash
+   python takayama/scripts/convert_sessions.py
+   ```
+
+   ```bash
+   python takayama/scripts/verify_seed.py
+   ```
+
+   未対応の状態や区分が出てくると、変換はエラーで止まります（[takayama/README.md](takayama/README.md) の「次の定例会を足すとき」）。
+
+3. DB に入れ直す（Docker Desktop と Supabase が起動していること）。**seed は DB の議案を全部消してから入れ直します**。管理画面で手で直した内容があれば消えます。
+
+   ```bash
+   pnpm seed
+   ```
+
+   DB の構造から作り直すときは、先に `pnpm exec dotenv -e .env -- npx -y supabase@3.1.0 db reset` を打ちます。
+
+4. アプリが動いているときは、公開側のキャッシュを消す。
+
+   ```bash
+   set -a && . ./.env && set +a && curl -s -X POST http://localhost:3002/api/revalidate -H "Authorization: Bearer $REVALIDATE_SECRET"
+   ```
+
+   **議案番号は年をまたぐと重なります**（高山市は暦年ごとに1から振り直す。例：令和7年と令和8年の「認第１号」）。DB・変換・照合・seed は「会期と番号の組」で区別するので、そのまま入れられます。
+   ただし、**管理画面の次の3つは議案番号だけを鍵にしているので、複数年のデータを入れた状態では使わない**（直していない）：
+   - AI 収集の反映（`admin/src/features/ai-collection/server/actions/apply-drafts.ts`）：番号で議案を1件引くため、同じ番号が2件あると失敗するか、別の年の議案を書き換える
+   - AI 収集に渡す既存の議案番号の一覧（`admin/src/features/ai-collection/server/loaders/get-existing-bill-names.ts`）：年の区別がない
+   - 重複議案の統合（`admin/src/features/bills-merge/server/loaders/get-duplicate-groups.ts`）：別の年の同じ番号を「重複」とまとめてしまう
+
+5. 画面で確かめる：`/sessions` に会期が並ぶ、会期ごとの一覧の件数、議案ページの状態の下の経過の1行、管理画面の議案の件数とタグの絞り込み。
+6. 生成された `packages/seed/main/takayama-data.generated.ts` と JSON をコミットする。
+
+---
+
+## AIチャットを動かしたいとき
+
+高山市版では、APIキーを置かないため AIチャットを無効にしています（`web/src/config/site.config.ts` の `features.aiChat: false`）。動かす場合に必要なものは次のとおりです。**キーの値はこのリポジトリに書かないこと。**
+
+| 用途 | 環境変数 | 必須か |
+|---|---|---|
+| AIチャット（Vercel AI Gateway 経由。モデルは `openai/gpt-4o`） | `AI_GATEWAY_API_KEY` | 必須 |
+| プロンプト管理・LLM の記録（Langfuse） | `LANGFUSE_PUBLIC_KEY`、`LANGFUSE_SECRET_KEY` | 任意（チャットの指示文はコードの中にある） |
+| 管理画面の議案サムネイル画像の生成 | `OPENAI_API_KEY` または `GOOGLE_AI_API_KEY` | 任意（注意：dall-e-2 のほかは本文（content）だけを AI に渡すが、高山市版の本文は出典のリンク一覧だけで、議案の説明の文を含まない） |
+| チャットの利用額の上限（USD） | `CHAT_DAILY_USER_COST_LIMIT_USD` など | 任意（未設定なら既定値） |
+
+設定する場所は次のどちらかです。
+
+- **Codespaces のシークレット**（おすすめ）：GitHub の Settings → Codespaces → Secrets に登録し、このリポジトリに許可する。Codespace の環境変数として入り、`.env` の空の値より優先されます。
+- **`.env`**：Codespace の中の `.env` に書く。`.env` は `.gitignore` でコミット対象から外れています。
+
+キーを置いたら、`features.aiChat` を `true` にします。外部のサービスに送信が発生し、料金がかかることに注意してください。
+
+---
+
+## 止めている自動処理・AI 向けの設定
+
+- GitHub Actions は `code_check.yml`（lint・型チェック・ビルド・単体テスト）だけを残しています。secrets は使わず、Supabase も起動しません。止めたものは [.github/_disabled/README.md](.github/_disabled/README.md) に一覧があります。
+- テンプレートにあった AI ツールの設定・スキル・フックは [docs/upstream-ai-tools/](docs/upstream-ai-tools/README.md) に移してあり、読み込まれません。
+- Codespaces では、`pnpm install` のときに git の pre-commit フック（`lint:fix` の自動実行）を入れないようにしています（`SKIP_INSTALL_SIMPLE_GIT_HOOKS`）。
+- AI エージェント向けのルールは [AGENTS.md](AGENTS.md) です。

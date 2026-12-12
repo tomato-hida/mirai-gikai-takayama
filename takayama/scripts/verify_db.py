@@ -1,0 +1,362 @@
+"""
+DB の中身を、匿名の鍵（anon）で読んで、生成物と照らす（高山市版、2026-12-09）。
+
+  python takayama/scripts/verify_db.py
+
+- 向き先は環境変数 VERIFY_SUPABASE_URL・VERIFY_SUPABASE_ANON_KEY。
+  無ければ、リポジトリの .env の NEXT_PUBLIC_SUPABASE_URL・NEXT_PUBLIC_SUPABASE_ANON_KEY（手元の DB）。
+- 使うのは匿名の鍵だけ。service role の鍵は読まない・使わない。鍵の値は画面に出さない。
+- 標準ライブラリだけで書いてある（PostgREST に HTTP で問い合わせる）。
+
+照らすもの（生成物 packages/seed/main/takayama-data.generated.ts と比べる）：
+
+1. 件数：会期、議案、議案の中身、タグ、議案とタグの組、一般質問、委員会の審査
+2. 議案ごと：会期と番号、名前、状態、経過の1行、公開の状態と日時、PDF、区分（タグ）、
+   中身（やさしい版・くわしい版の題・要約・本文）が一字も同じ
+3. 一般質問ごと：議員名・会派・議席番号・日・順番・要約・題と小項目と答弁の要約（topics）・
+   search_text・出典が一字も同じ
+4. 委員会の審査ごと：review の中身、数の列、search_text、日付が同じ
+5. 一般質問の原文の列（raw_text・answer_raw_text）を名指しで読むと、断られる
+6. 読めてはいけない表（プレビューの札、インタビューなど）が、0行か、断られる
+7. 書き込み（足す）を1つの表に試し、断られる。
+   通ってしまったら、足した行をすぐ消して、止まって知らせる（終わりの値 2）
+
+すべて通れば「照合 OK」と出して 0 で終わる。食い違いがあれば、その場所を出して 1 で終わる。
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+GENERATED = REPO_ROOT / "packages" / "seed" / "main" / "takayama-data.generated.ts"
+BEGIN_MARK = "/* BEGIN_JSON */"
+END_MARK = "/* END_JSON */"
+
+# 匿名で読めてはいけない表（決まりを作っていない表）
+FORBIDDEN_TABLES = [
+    "preview_tokens",
+    "interview_configs",
+    "interview_questions",
+    "interview_sessions",
+    "interview_messages",
+    "interview_report",
+    "interview_rating_feedbacks",
+    "report_reactions",
+    "expert_registrations",
+    "chats",
+    "chat_usage_events",
+    "ai_settings",
+    "topic_analysis_versions",
+    "topic_analysis_topics",
+    "topic_analysis_classifications",
+    "press_conferences",
+    "press_conference_items",
+    "press_conference_turns",
+    "committee_meetings",
+    "committee_meeting_topics",
+    "committees",
+]
+
+# 一般質問で匿名に読ませる列（原文の2つの列は読ませない）
+QUESTION_COLUMNS = (
+    "id,council_session_id,question_type,questioner_name,questioner_party,questioner_number,"
+    "session_day,question_date,question_order,summary,topics,search_text,source_url,publish_status"
+)
+VISIBLE_BILL_STATUSES = ("published", "coming_soon")
+
+errors: list[str] = []
+
+
+def check(cond: bool, message: str) -> None:
+    if not cond:
+        errors.append(message)
+
+
+def read_env_file() -> dict[str, str]:
+    env: dict[str, str] = {}
+    path = REPO_ROOT / ".env"
+    if not path.exists():
+        return env
+    for line in path.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"\s*([A-Z0-9_]+)\s*=\s*(.*)", line)
+        if m:
+            env[m.group(1)] = m.group(2).strip().strip("\"'")
+    return env
+
+
+def target() -> tuple[str, str, str]:
+    url = os.environ.get("VERIFY_SUPABASE_URL", "")
+    key = os.environ.get("VERIFY_SUPABASE_ANON_KEY", "")
+    where = "環境変数 VERIFY_SUPABASE_URL・VERIFY_SUPABASE_ANON_KEY"
+    if not url or not key:
+        env = read_env_file()
+        url = url or env.get("NEXT_PUBLIC_SUPABASE_URL", "")
+        key = key or env.get("NEXT_PUBLIC_SUPABASE_ANON_KEY", "")
+        where = "手元の .env（NEXT_PUBLIC_SUPABASE_URL・NEXT_PUBLIC_SUPABASE_ANON_KEY）"
+    if not url or not key:
+        sys.exit("向き先がありません：VERIFY_SUPABASE_URL と VERIFY_SUPABASE_ANON_KEY を設定してください")
+    if role_of(key) != "anon":
+        sys.exit("渡された鍵が匿名の鍵（role=anon）ではありません。匿名の鍵だけを使います（鍵の値は出しません）")
+    return url.rstrip("/"), key, where
+
+
+def role_of(key: str) -> str | None:
+    """鍵（JWT）の中の role を読む。署名は確かめない（どの鍵かを見分けるだけ）。"""
+    import base64
+
+    parts = key.split(".")
+    if len(parts) != 3:
+        return None
+    payload = parts[1] + "=" * (-len(parts[1]) % 4)
+    try:
+        return json.loads(base64.urlsafe_b64decode(payload)).get("role")
+    except Exception:
+        return None
+
+
+class Api:
+    def __init__(self, url: str, key: str) -> None:
+        self.url = url
+        self.headers = {"apikey": key, "Authorization": "Bearer " + key}
+
+    def request(self, method: str, path: str, body=None, headers=None):
+        h = dict(self.headers)
+        if headers:
+            h.update(headers)
+        data = None
+        if body is not None:
+            data = json.dumps(body).encode("utf-8")
+            h["Content-Type"] = "application/json"
+        req = urllib.request.Request(self.url + "/rest/v1/" + path, data=data, method=method, headers=h)
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                raw = r.read()
+                return r.status, (json.loads(raw) if raw else None)
+        except urllib.error.HTTPError as e:
+            raw = e.read()
+            try:
+                return e.code, json.loads(raw)
+            except Exception:
+                return e.code, {"message": raw[:200].decode("utf-8", "replace")}
+
+    def select_all(self, table: str, columns: str, order: str = "id") -> list[dict]:
+        rows: list[dict] = []
+        step = 500
+        while True:
+            q = f"{table}?select={urllib.parse.quote(columns, safe=',()*:!')}&order={order}"
+            status, data = self.request(
+                "GET", q, headers={"Range-Unit": "items", "Range": f"{len(rows)}-{len(rows) + step - 1}"}
+            )
+            if status not in (200, 206):
+                raise RuntimeError(f"{table} を読めません（{status} {short(data)}）")
+            rows.extend(data)
+            if len(data) < step:
+                return rows
+
+
+def short(data) -> str:
+    if isinstance(data, dict):
+        return f"{data.get('code', '')} {str(data.get('message', ''))[:80]}".strip()
+    return str(data)[:80]
+
+
+def load_generated() -> dict:
+    text = GENERATED.read_text(encoding="utf-8")
+    start = text.index(BEGIN_MARK) + len(BEGIN_MARK)
+    end = text.index(END_MARK)
+    return json.loads(text[start:end])
+
+
+def same_time(a: str | None, b: str | None) -> bool:
+    if a is None or b is None:
+        return a == b
+    return datetime.fromisoformat(a) == datetime.fromisoformat(b)
+
+
+def compare_fields(label: str, expected: dict, actual: dict, fields: list[str]) -> None:
+    for f in fields:
+        check(expected.get(f) == actual.get(f), f"{label}：{f} が生成物と違う")
+
+
+def main() -> None:
+    url, key, where = target()
+    host = urllib.parse.urlparse(url).hostname or "?"
+    print(f"向き先：{host}（{where}。匿名の鍵で読む）")
+    api = Api(url, key)
+    gen = load_generated()
+
+    # ---- 読む ----
+    sessions = api.select_all("council_sessions", "id,name,slug,start_date,end_date,council_url,is_active")
+    tags = api.select_all("tags", "id,label,description,featured_priority")
+    bills = api.select_all(
+        "bills", "id,council_session_id,bill_number,name,status,status_note,publish_status,published_at,pdf_url"
+    )
+    contents = api.select_all("bill_contents", "id,bill_id,difficulty_level,title,summary,content")
+    bills_tags = api.select_all("bills_tags", "bill_id,tag_id", order="bill_id")
+    questions = api.select_all("general_questions", QUESTION_COLUMNS)
+    reviews = api.select_all(
+        "bill_committee_reviews",
+        "id,bill_id,committee_name,joint_key,ronten_date,shinsa_dates,review,search_text,exchange_count,"
+        "point_count,no_question_point_count,untouched_count,discussion_statement_count,part_count,committee_order",
+    )
+
+    slug_by_session = {s["id"]: s["slug"] for s in sessions}
+    bill_key_by_id = {b["id"]: (slug_by_session.get(b["council_session_id"]), b["bill_number"]) for b in bills}
+    tag_label_by_id = {t["id"]: t["label"] for t in tags}
+
+    # ---- 1. 件数 ----
+    gen_bills = [b for b in gen["bills"] if b["publish_status"] in VISIBLE_BILL_STATUSES]
+    gen_bill_keys = {(b["session_slug"], b["bill_number"]) for b in gen_bills}
+    gen_published_keys = {(b["session_slug"], b["bill_number"]) for b in gen_bills if b["publish_status"] == "published"}
+    gen_questions = [q for q in gen["generalQuestions"] if q["publish_status"] == "published"]
+    gen_reviews = [r for r in gen["committeeReviews"] if (r["session_slug"], r["bill_number"]) in gen_published_keys]
+    counts = [
+        ("会期", len(sessions), len(gen["sessions"])),
+        ("議案", len(bills), len(gen_bills)),
+        ("議案の中身", len(contents), len(gen_bills) * 2),
+        ("タグ", len(tags), len(gen["tags"])),
+        ("議案とタグの組", len(bills_tags), len(gen_bills)),
+        ("一般質問", len(questions), len(gen_questions)),
+        ("委員会の審査", len(reviews), len(gen_reviews)),
+    ]
+    for name, actual, expected in counts:
+        check(actual == expected, f"件数：{name} が DB {actual}・生成物 {expected}")
+
+    # ---- 会期・タグ ----
+    db_sessions = {s["slug"]: s for s in sessions}
+    for s in gen["sessions"]:
+        d = db_sessions.get(s["slug"])
+        check(d is not None, f"会期 {s['slug']} が DB に無い")
+        if d:
+            compare_fields(f"会期 {s['slug']}", s, d, ["name", "start_date", "end_date", "council_url", "is_active"])
+    db_tags = {t["label"]: t for t in tags}
+    for t in gen["tags"]:
+        d = db_tags.get(t["label"])
+        check(d is not None, f"タグ {t['label']} が DB に無い")
+        if d:
+            compare_fields(f"タグ {t['label']}", t, d, ["description", "featured_priority"])
+
+    # ---- 2. 議案ごと ----
+    db_bills = {bill_key_by_id[b["id"]]: b for b in bills}
+    check(len(db_bills) == len(bills), "議案：会期と番号の組が重なっている")
+    contents_by_bill: dict[str, dict[str, dict]] = {}
+    for c in contents:
+        contents_by_bill.setdefault(c["bill_id"], {})[c["difficulty_level"]] = c
+    tags_by_bill: dict[str, list[str]] = {}
+    for bt in bills_tags:
+        tags_by_bill.setdefault(bt["bill_id"], []).append(tag_label_by_id.get(bt["tag_id"], "?"))
+    for b in gen_bills:
+        k = (b["session_slug"], b["bill_number"])
+        label = f"議案 {k[0]} {k[1]}"
+        d = db_bills.get(k)
+        check(d is not None, f"{label} が DB に無い（匿名で読めない）")
+        if not d:
+            continue
+        compare_fields(label, b, d, ["name", "status", "status_note", "publish_status", "pdf_url"])
+        check(same_time(b["published_at"], d["published_at"]), f"{label}：published_at が生成物と違う")
+        check(tags_by_bill.get(d["id"]) == [b["category"]], f"{label}：区分（タグ）が生成物と違う")
+        for level in ("normal", "hard"):
+            c = contents_by_bill.get(d["id"], {}).get(level)
+            check(c is not None, f"{label}：{level} の中身が DB に無い")
+            if c:
+                compare_fields(f"{label} {level}", b["contents"][level], c, ["title", "summary", "content"])
+    for k in db_bills:
+        check(k in gen_bill_keys, f"議案 {k[0]} {k[1]} が生成物に無い（DB にだけある）")
+
+    # ---- 3. 一般質問ごと ----
+    def qkey(slug, q):
+        return (slug, q["question_type"], q["session_day"], q["question_order"], q["questioner_name"])
+
+    db_questions = {qkey(slug_by_session.get(q["council_session_id"]), q): q for q in questions}
+    check(len(db_questions) == len(questions), "一般質問：鍵（会期・種類・日・順番・議員名）が重なっている")
+    q_fields = [
+        "questioner_party", "questioner_number", "question_date", "summary", "topics",
+        "search_text", "source_url", "publish_status",
+    ]
+    gen_q_keys = set()
+    for q in gen_questions:
+        k = qkey(q["session_slug"], q)
+        gen_q_keys.add(k)
+        d = db_questions.get(k)
+        label = f"一般質問 {k[0]} {k[2]}日目 {k[3]}番目"
+        check(d is not None, f"{label} が DB に無い（匿名で読めない）")
+        if d:
+            compare_fields(label, q, d, q_fields)
+    for k in db_questions:
+        check(k in gen_q_keys, f"一般質問 {k[0]} {k[2]}日目 {k[3]}番目 が生成物に無い（DB にだけある）")
+
+    # ---- 4. 委員会の審査ごと ----
+    db_reviews = {(*bill_key_by_id.get(r["bill_id"], (None, None)), r["committee_name"]): r for r in reviews}
+    r_fields = [
+        "joint_key", "ronten_date", "shinsa_dates", "review", "search_text", "exchange_count", "point_count",
+        "no_question_point_count", "untouched_count", "discussion_statement_count", "part_count", "committee_order",
+    ]
+    for r in gen_reviews:
+        k = (r["session_slug"], r["bill_number"], r["committee_name"])
+        d = db_reviews.get(k)
+        label = f"委員会の審査 {k[0]} {k[1]} {k[2]}"
+        check(d is not None, f"{label} が DB に無い（匿名で読めない）")
+        if d:
+            compare_fields(label, r, d, r_fields)
+
+    # ---- 5. 原文の列は断られる ----
+    for column in ("raw_text", "answer_raw_text"):
+        status, data = api.request("GET", f"general_questions?select={column}&limit=1")
+        check(status in (401, 403) and isinstance(data, dict) and data.get("code") == "42501",
+              f"一般質問の {column} を匿名で読めてしまう（{status}）")
+    status, data = api.request("GET", "general_questions?select=*&limit=1")
+    check(status in (401, 403), f"一般質問を select=* で匿名で読めてしまう（{status}）")
+
+    # ---- 6. 読めてはいけない表 ----
+    forbidden_ok = 0
+    for table in FORBIDDEN_TABLES:
+        status, data = api.request("GET", f"{table}?select=*&limit=1")
+        ok = (status == 200 and data == []) or status in (401, 403, 404)
+        check(ok, f"{table} が匿名で読める（{status}、{len(data) if isinstance(data, list) else '?'}行）")
+        forbidden_ok += ok
+    status, data = api.request("GET", "bills?select=id&publish_status=not.in.(published,coming_soon)")
+    check(status == 200 and data == [], "下書きなどの議案が匿名で読める")
+
+    # ---- 7. 書き込みは断られる ----
+    probe = {"label": "verify_db の書き込みの試し（残っていたら消す）", "description": None}
+    status, data = api.request("POST", "tags", body=probe, headers={"Prefer": "return=representation"})
+    if status in (200, 201):
+        ids = [row.get("id") for row in (data or []) if isinstance(row, dict)]
+        removed = []
+        for i in ids:
+            s2, _ = api.request("DELETE", f"tags?id=eq.{i}", headers={"Prefer": "return=representation"})
+            removed.append(f"{i}:{s2}")
+        print("!! 匿名の鍵で tags に書き込めてしまった。足した行を消した（id:消したときの返事）：", ", ".join(removed))
+        print("!! 消せていなければ、管理者の側で label が「verify_db の書き込みの試し…」の行を消すこと。ここで止まる。")
+        sys.exit(2)
+    write_refused = f"{status} {short(data)}"
+    check(status in (401, 403), f"tags への書き込みの返事が想定外（{write_refused}）")
+
+    # ---- 結果 ----
+    if errors:
+        print(f"照合 NG：{len(errors)}件")
+        for e in errors[:50]:
+            print("  -", e)
+        if len(errors) > 50:
+            print(f"  …ほか {len(errors) - 50}件")
+        sys.exit(1)
+    print(
+        "照合 OK："
+        f"会期{len(sessions)}・議案{len(bills)}・中身{len(contents)}・タグ{len(tags)}・組{len(bills_tags)}、"
+        f"一般質問{len(questions)}、委員会の審査{len(reviews)}。"
+        f"原文の列は断られる。読めてはいけない表{forbidden_ok}/{len(FORBIDDEN_TABLES)}は0行か断られる。"
+        f"書き込みは断られる（{write_refused}）"
+    )
+
+
+if __name__ == "__main__":
+    main()

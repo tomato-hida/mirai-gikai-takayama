@@ -1,0 +1,740 @@
+import { describe, expect, it } from "vitest";
+import type { CommitteeExchange, CommitteeReviewRecord } from "../types";
+import {
+  buildCommitteeReviewView,
+  COMMITTEE_REVIEW_NOTES,
+  circledNumber,
+  formatReiwaDate,
+  NO_QUESTION_NOTE,
+  NO_HONKAIGI_SHITSUGI_LINE,
+  NO_QUESTIONER,
+  NO_RONTEN_NOTE,
+  PARTS_NOTE,
+  RONTEN_SOURCES_HEADING,
+} from "./build-committee-review-view";
+
+function record(
+  overrides: Partial<CommitteeReviewRecord> = {},
+  review: Partial<CommitteeReviewRecord["review"]> = {}
+): CommitteeReviewRecord {
+  return {
+    committee_name: "総務環境委員会",
+    ronten_date: "2026-03-03",
+    shinsa_dates: ["2026-03-11"],
+    review: {
+      joint_bills: ["議第19号"],
+      honkaigi_shitsugi: "本会議における質疑はありませんでした。",
+      ronten_sources: ["まとめの全文A", "まとめの全文B"],
+      discussion: {
+        held: false,
+        quotes: ["申出がないようですので、委員間討議を省略します。"],
+        statements: [],
+        closing: null,
+      },
+      results: ["御異議なしと認めます。"],
+      points: [
+        {
+          no: 1,
+          text: "取得時期変更の経緯",
+          missing: null,
+          count: 0,
+          questioners: [],
+          related: [
+            { speaker: "消防長", speaker_is_member: false, quote: "言葉A" },
+            { speaker: "水野千惠子", speaker_is_member: true, quote: "言葉B" },
+          ],
+        },
+        {
+          no: 3,
+          text: "請負金額の増額の妥当性",
+          missing: "金額の妥当性を尋ねた問いは見当たらない",
+          count: 2,
+          questioners: ["水野千惠子", "車戸明良"],
+          related: [],
+        },
+      ],
+      other: { count: 0, questioners: [] },
+      exchanges: [
+        {
+          no: 1,
+          questioner: "水野千惠子",
+          questioner_title: "委員",
+          points: [3],
+          question: "どう算出したか。",
+          question_is_quote: false,
+          answers: [{ role: "指令課長", summary: "答えた。" }],
+          untouched: null,
+        },
+        {
+          no: 2,
+          questioner: "車戸明良",
+          questioner_title: "委員",
+          points: [],
+          question: "そういうことを聞いていないです。",
+          question_is_quote: true,
+          answers: [{ role: "市長", summary: "答えた。" }],
+          untouched: { asked: ["問いの言葉"], answered: ["答弁1", "答弁2"] },
+        },
+      ],
+      ...review,
+    },
+    ...overrides,
+  };
+}
+
+describe("formatReiwaDate・circledNumber", () => {
+  it("令和の日付と丸数字にする", () => {
+    expect(formatReiwaDate("2026-03-11")).toBe("令和8年3月11日");
+    expect(formatReiwaDate("2019-05-01")).toBe("令和1年5月1日");
+    expect(circledNumber(1)).toBe("①");
+    expect(circledNumber(20)).toBe("⑳");
+    expect(circledNumber(21)).toBe("21");
+  });
+});
+
+describe("buildCommitteeReviewView", () => {
+  it("1行のまとめ（論点整理の日・審査の日・3つの言葉）", () => {
+    const v = buildCommitteeReviewView(record());
+    expect(v.summaryLines).toEqual([
+      "総務環境委員会",
+      "論点整理：令和8年3月3日",
+      "審査：令和8年3月11日",
+      "本会議の質疑：「本会議における質疑はありませんでした。」",
+      "委員間討議：「申出がないようですので、委員間討議を省略します。」",
+      "結果：「御異議なしと認めます。」",
+    ]);
+  });
+
+  it("審査が2日なら「、」でつなぎ、論点整理の日が空なら出さない", () => {
+    const v = buildCommitteeReviewView(
+      record({
+        ronten_date: null,
+        shinsa_dates: ["2026-03-16", "2026-03-17"],
+      })
+    );
+    expect(v.summaryLines.slice(0, 2)).toEqual([
+      "総務環境委員会",
+      "審査：令和8年3月16日、令和8年3月17日",
+    ]);
+    expect(v.sourceText).toBe(
+      "出典：高山市議会 総務環境委員会記録（令和8年3月16日、令和8年3月17日）。高山市議会の会議録検索システムで読めます。"
+    );
+  });
+
+  it("出典は論点整理の日、審査の日の順", () => {
+    expect(buildCommitteeReviewView(record()).sourceText).toBe(
+      "出典：高山市議会 総務環境委員会記録（令和8年3月3日、令和8年3月11日）。高山市議会の会議録検索システムで読めます。"
+    );
+  });
+
+  it("数が0の論点と related（委員には「委員」を付ける）", () => {
+    const p = buildCommitteeReviewView(record()).points[0];
+    expect(p.label).toBe("① 取得時期変更の経緯");
+    expect(p.count).toBe(0);
+    expect(p.countLabel).toBe("質疑は記録に見当たらない");
+    expect(p.questioners).toBe("");
+    expect(p.related).toEqual([
+      { speaker: "消防長", quote: "言葉A" },
+      { speaker: "水野千惠子委員", quote: "言葉B" },
+    ]);
+  });
+
+  it("missing と、尋ねた委員を「、」でつなぐ", () => {
+    const p = buildCommitteeReviewView(record()).points[1];
+    expect(p.label).toBe("③ 請負金額の増額の妥当性");
+    expect(p.count).toBe(2);
+    expect(p.countLabel).toBe("2問");
+    expect(p.questioners).toBe("水野千惠子、車戸明良");
+    expect(p.missing).toBe("金額の妥当性を尋ねた問いは見当たらない");
+  });
+
+  it("論点のほかが0なら行を出さない、1以上なら数と委員", () => {
+    expect(buildCommitteeReviewView(record()).other).toBeNull();
+    const v = buildCommitteeReviewView(
+      record(
+        {},
+        { other: { count: 13, questioners: ["水野千惠子", "榎隆司"] } }
+      )
+    );
+    expect(v.other).toEqual({
+      countLabel: "13問",
+      questioners: "水野千惠子、榎隆司",
+    });
+  });
+
+  it("やり取り：委員・論点の札・question_is_quote・untouched", () => {
+    const v = buildCommitteeReviewView(record());
+    expect(v.exchangesLabel).toBe("質疑と答弁の要約（記録の順）　2問");
+    expect(v.exchanges[0]).toEqual({
+      key: 1,
+      no: 1,
+      questioner: "水野千惠子委員",
+      pointLabels: ["論点③"],
+      question: "どう算出したか。",
+      answers: [{ role: "指令課長", summary: "答えた。" }],
+      untouched: null,
+      chairBefore: [],
+      chairDuring: [],
+      chairAfter: [],
+    });
+    expect(v.exchanges[1].pointLabels).toEqual(["論点のほか"]);
+    expect(v.exchanges[1].question).toBe(
+      "「そういうことを聞いていないです。」"
+    );
+    expect(v.exchanges[1].untouched).toEqual({
+      asked: "問い：「問いの言葉」",
+      answered: "答弁：「答弁1」、「答弁2」",
+    });
+  });
+
+  it("質疑の途中の委員長の言葉（chair）：前は chairBefore、途中は chairDuring に、記録の文字のまま「」で", () => {
+    const base = record();
+    const v = buildCommitteeReviewView(
+      record(
+        {},
+        {
+          exchanges: [
+            {
+              ...base.review.exchanges[0],
+              chair: [
+                {
+                  position: "before",
+                  text: "条ずれの部分からの質疑でお願いいたします。",
+                },
+              ],
+            },
+            {
+              ...base.review.exchanges[1],
+              chair: [
+                {
+                  position: "during",
+                  text: "条文整理に関する質疑でお願いいたします。",
+                },
+                { position: "before", text: "前の言葉。" },
+              ],
+            },
+          ],
+        }
+      )
+    );
+    expect(v.exchanges[0].chairBefore).toEqual([
+      "委員長（問いの前に）：「条ずれの部分からの質疑でお願いいたします。」",
+    ]);
+    expect(v.exchanges[0].chairDuring).toEqual([]);
+    expect(v.exchanges[1].chairBefore).toEqual([
+      "委員長（問いの前に）：「前の言葉。」",
+    ]);
+    expect(v.exchanges[1].chairDuring).toEqual([
+      "委員長（問いの途中で）：「条文整理に関する質疑でお願いいたします。」",
+    ]);
+    // chair が無いやり取り（3月・6月）は、どちらも空
+    const plain = buildCommitteeReviewView(record());
+    expect(plain.exchanges.map((e) => [e.chairBefore, e.chairDuring])).toEqual([
+      [[], []],
+      [[], []],
+    ]);
+  });
+
+  it("委員長のまとめを「」に入れ、注記は4文", () => {
+    const v = buildCommitteeReviewView(record());
+    expect(v.rontenSources).toEqual(["「まとめの全文A」", "「まとめの全文B」"]);
+    expect(COMMITTEE_REVIEW_NOTES).toEqual([
+      "問いと答弁は、委員会記録をもとにした要約です。",
+      "論点は、論点整理での委員長のまとめから、このサイトが切り出したものです。",
+      "どの問いをどの論点に当てたかは、このサイトの読み方です。",
+      "「質疑は記録に見当たらない」は、その論点を直接尋ねた問いが記録に無いということで、審査をしていないという意味ではありません。",
+    ]);
+    expect(RONTEN_SOURCES_HEADING).toBe("論点整理での委員長のまとめ");
+  });
+
+  it("一括審査の行（件数は joint_bills から）と、結果が2つ", () => {
+    const v = buildCommitteeReviewView(
+      record(
+        {},
+        {
+          joint_bills: ["議第13号", "議第20号", "議第21号", "議第22号"],
+          results: [
+            "御異議がありますので、起立により採決します。",
+            "起立多数です。",
+          ],
+        }
+      )
+    );
+    expect(v.summaryLines).toEqual([
+      "総務環境委員会",
+      "論点整理：令和8年3月3日",
+      "審査：令和8年3月11日",
+      "一括審査：議第13号、議第20号、議第21号、議第22号（この4件は一括して審査されました。論点と質疑は4件に共通です）",
+      "本会議の質疑：「本会議における質疑はありませんでした。」",
+      "委員間討議：「申出がないようですので、委員間討議を省略します。」",
+      "結果：「御異議がありますので、起立により採決します。」「起立多数です。」",
+    ]);
+  });
+
+  it("委員間討議（討議があった議案だけ）", () => {
+    expect(buildCommitteeReviewView(record()).discussion).toBeNull();
+    const v = buildCommitteeReviewView(
+      record(
+        {},
+        {
+          discussion: {
+            held: true,
+            quotes: ["申出がありましたので、これより委員間討議を行います。"],
+            statements: [
+              { no: 1, speaker: "坂下美千代", summary: "要約1。" },
+              { no: 2, speaker: "伊東寿充", summary: "要約2。" },
+            ],
+            closing: "以上で、委員間討議を終結します。",
+          },
+        }
+      )
+    );
+    expect(v.summaryLines[4]).toBe(
+      "委員間討議：「申出がありましたので、これより委員間討議を行います。」"
+    );
+    expect(v.discussion).toEqual({
+      label: "委員間討議の発言の要約（記録の順）　2",
+      statements: [
+        { no: 1, speaker: "坂下美千代委員", summary: "要約1。" },
+        { no: 2, speaker: "伊東寿充委員", summary: "要約2。" },
+      ],
+      closing: "「以上で、委員間討議を終結します。」",
+    });
+  });
+
+  it("副委員長の札と、論点が無い議案（札も other も無い）", () => {
+    const v = buildCommitteeReviewView(
+      record(
+        {},
+        {
+          points: [],
+          other: undefined,
+          exchanges: [
+            {
+              no: 1,
+              questioner: "益田大輔",
+              questioner_title: "副委員長",
+              points: [],
+              question: "問い。",
+              question_is_quote: false,
+              answers: [{ role: "農務課長", summary: "答えた。" }],
+              untouched: null,
+            },
+          ],
+        }
+      )
+    );
+    expect(v.hasPoints).toBe(false);
+    expect(v.other).toBeNull();
+    expect(v.exchanges[0].questioner).toBe("益田大輔副委員長");
+    expect(v.exchanges[0].pointLabels).toEqual([]);
+  });
+
+  it("質疑が0問の議案（6月の議第45号の形）：見出しは0問、委員長の言葉を2行目に", () => {
+    const v = buildCommitteeReviewView(
+      record(
+        {},
+        {
+          points: [],
+          other: undefined,
+          exchanges: [],
+          no_question:
+            "それでは、御質疑はないようですので、以上で質疑を終わります。",
+        }
+      )
+    );
+    expect(v.exchangesLabel).toBe("質疑と答弁の要約（記録の順）　0問");
+    expect(v.exchanges).toEqual([]);
+    expect(v.noQuestionLines).toEqual([
+      NO_QUESTION_NOTE,
+      "委員長：「それでは、御質疑はないようですので、以上で質疑を終わります。」",
+    ]);
+    expect(NO_QUESTION_NOTE).toBe("委員の質疑は、記録にありません。");
+    expect(v.hasPoints).toBe(false);
+    expect(v.rontenSources).toEqual(["「まとめの全文A」", "「まとめの全文B」"]);
+  });
+
+  it("質疑がある議案（no_question を持たない3月の形）は、0問の2行を出さない", () => {
+    expect(buildCommitteeReviewView(record()).noQuestionLines).toBeNull();
+  });
+
+  it("論点整理の回が無い委員会（予算決算特別委員会）：注記は2文、論点整理と本会議の質疑の行・論点の札は出さない", () => {
+    const v = buildCommitteeReviewView(
+      record(
+        {
+          committee_name: "予算決算特別委員会",
+          ronten_date: null,
+          shinsa_dates: ["2026-06-19"],
+        },
+        {
+          honkaigi_shitsugi: null,
+          ronten_sources: [],
+          points: [],
+          other: undefined,
+          has_ronten: false,
+        }
+      )
+    );
+    expect(v.summaryLines).toEqual([
+      "予算決算特別委員会",
+      "審査：令和8年6月19日",
+      "委員間討議：「申出がないようですので、委員間討議を省略します。」",
+      "結果：「御異議なしと認めます。」",
+    ]);
+    expect(v.notes).toEqual([
+      "問いと答弁は、委員会記録をもとにした要約です。",
+      NO_RONTEN_NOTE,
+    ]);
+    expect(v.rontenSources).toEqual([]);
+    expect(v.hasPoints).toBe(false);
+    expect(v.exchanges.every((e) => e.pointLabels.length === 0)).toBe(true);
+    expect(v.sourceText).toBe(
+      "出典：高山市議会 予算決算特別委員会記録（令和8年6月19日）。高山市議会の会議録検索システムで読めます。"
+    );
+  });
+
+  it("委員間討議の中の委員長の言葉（3月の議第29・33号の形）：記録の順に「委員長：「…」」で、番号も数も付けない", () => {
+    const v = buildCommitteeReviewView(
+      record(
+        {},
+        {
+          discussion: {
+            held: true,
+            quotes: ["申出がありましたので、これより委員間討議を行います。"],
+            statements: [
+              { no: 1, speaker: "坂下美千代", summary: "要約1。" },
+              { chair: true, text: "論点にはならないと思いますので。" },
+              { no: 2, speaker: "伊東寿充", summary: "要約2。" },
+              { chair: true, text: "ほかにありませんか。" },
+            ],
+            closing: "以上で、委員間討議を終結します。",
+          },
+        }
+      )
+    );
+    expect(v.discussion).toEqual({
+      label: "委員間討議の発言の要約（記録の順）　2",
+      statements: [
+        { no: 1, speaker: "坂下美千代委員", summary: "要約1。" },
+        { chair: true, text: "委員長：「論点にはならないと思いますので。」" },
+        { no: 2, speaker: "伊東寿充委員", summary: "要約2。" },
+        { chair: true, text: "委員長：「ほかにありませんか。」" },
+      ],
+      closing: "「以上で、委員間討議を終結します。」",
+    });
+  });
+
+  it("委員間討議についての委員長の言葉が無い議案（3月の議第30号の形）：まとめの行に委員間討議を出さず、質疑は0問の形", () => {
+    const v = buildCommitteeReviewView(
+      record(
+        {
+          committee_name: "予算決算特別委員会",
+          ronten_date: null,
+          shinsa_dates: ["2026-03-18"],
+        },
+        {
+          honkaigi_shitsugi: null,
+          ronten_sources: [],
+          points: [],
+          other: undefined,
+          has_ronten: false,
+          discussion: {
+            held: false,
+            quotes: [],
+            statements: [],
+            closing: null,
+          },
+          exchanges: [],
+          no_question:
+            "御質疑はないようでありますので、以上で質疑を終わります。",
+        }
+      )
+    );
+    expect(v.summaryLines).toEqual([
+      "予算決算特別委員会",
+      "審査：令和8年3月18日",
+      "結果：「御異議なしと認めます。」",
+    ]);
+    expect(v.discussion).toBeNull();
+    expect(v.noQuestionLines).toEqual([
+      NO_QUESTION_NOTE,
+      "委員長：「御質疑はないようでありますので、以上で質疑を終わります。」",
+    ]);
+  });
+
+  it("常任委員会（has_ronten を持たない）の注記は4文のまま", () => {
+    expect(buildCommitteeReviewView(record()).notes).toEqual(
+      COMMITTEE_REVIEW_NOTES
+    );
+  });
+
+  it("常任委員会と、論点整理の回が無い委員会（区切りを持たない）は、審査の方法・区切りの表・区切りごとの質疑を持たない", () => {
+    for (const v of [
+      buildCommitteeReviewView(record()),
+      buildCommitteeReviewView(
+        record({ ronten_date: null }, { has_ronten: false, points: [] })
+      ),
+    ]) {
+      expect(v.methodLine).toBeNull();
+      expect(v.partRows).toBeNull();
+      expect(v.exchangeGroups).toBeNull();
+      expect(v.exchanges.map((e) => [e.key, e.no])).toEqual([
+        [1, 1],
+        [2, 2],
+      ]);
+      expect(v.exchanges.every((e) => e.chairAfter.length === 0)).toBe(true);
+    }
+  });
+});
+
+describe("buildCommitteeReviewView（審査の区切りを持つ議案。3月の議第28号の形）", () => {
+  const ex = (
+    no: number,
+    part: number,
+    partNo: number,
+    extra: Partial<CommitteeExchange> = {}
+  ): CommitteeExchange => ({
+    no,
+    questioner: "坂下美千代",
+    questioner_title: "委員",
+    points: [],
+    question: `問い${no}`,
+    question_is_quote: false,
+    answers: [{ role: "建設部長", summary: `答弁${no}` }],
+    untouched: null,
+    part,
+    part_no: partNo,
+    ...extra,
+  });
+  const parts28 = record(
+    {
+      committee_name: "予算決算特別委員会",
+      ronten_date: null,
+      shinsa_dates: ["2026-03-16", "2026-03-17"],
+    },
+    {
+      joint_bills: ["議第28号"],
+      honkaigi_shitsugi: null,
+      ronten_sources: [],
+      points: [],
+      other: undefined,
+      has_ronten: false,
+      method:
+        "一般会計については、最初に歳出の第８款消防費を、…採決するという方法で行いたいと思いますので、御了承願います。",
+      parts: [
+        {
+          no: 1,
+          label: "第８款消防費",
+          date: "2026-03-16",
+          explainers: ["消防長"],
+          exchange_count: 2,
+          questioners: ["益田大輔", "平戸芳文"],
+        },
+        {
+          no: 9,
+          label: "一般会計全般",
+          date: "2026-03-17",
+          explainers: [],
+          exchange_count: 1,
+          questioners: ["中村匠郎"],
+        },
+      ],
+      exchanges: [
+        ex(1, 1, 1, { questioner: "益田大輔" }),
+        ex(2, 1, 2, {
+          questioner: "平戸芳文",
+          chair: [{ position: "after", text: "款が違いますので。" }],
+        }),
+        ex(3, 9, 1, {
+          questioner: "中村匠郎",
+          chair: [{ position: "before", text: "では、次の質疑に。" }],
+        }),
+      ],
+    }
+  );
+
+  it("注記は3文（3文目は区切りの文）、審査の方法の行は全文を「」に入れる", () => {
+    const v = buildCommitteeReviewView(parts28);
+    expect(v.notes).toEqual([
+      COMMITTEE_REVIEW_NOTES[0],
+      NO_RONTEN_NOTE,
+      PARTS_NOTE,
+    ]);
+    expect(PARTS_NOTE).toBe(
+      "この議案は、委員長が述べた審査の方法のとおり、款ごとに区切って質疑が行われました。区切りの名前は委員長の言葉のままです。"
+    );
+    expect(v.methodLine).toBe(
+      "委員長が述べた審査の方法：「一般会計については、最初に歳出の第８款消防費を、…採決するという方法で行いたいと思いますので、御了承願います。」"
+    );
+    expect(v.summaryLines[1]).toBe("審査：令和8年3月16日、令和8年3月17日");
+  });
+
+  it("区切りの表：審査の日、説明した人（説明が無ければ「説明なし」）、質疑の数、尋ねた委員（「、」でつなぐだけ）、飛ぶ先", () => {
+    expect(buildCommitteeReviewView(parts28).partRows).toEqual([
+      {
+        no: 1,
+        anchorId: "committee-review-part-1",
+        label: "第８款消防費",
+        dateLabel: "令和8年3月16日",
+        explainers: "消防長",
+        countLabel: "2問",
+        questioners: "益田大輔、平戸芳文",
+      },
+      {
+        no: 9,
+        anchorId: "committee-review-part-9",
+        label: "一般会計全般",
+        dateLabel: "令和8年3月17日",
+        explainers: "説明なし",
+        countLabel: "1問",
+        questioners: "中村匠郎",
+      },
+    ]);
+  });
+
+  it("質疑は区切りごとに分け、見出しに区切りの名前・日・問いの数、番号は区切りの中の番号", () => {
+    const v = buildCommitteeReviewView(parts28);
+    expect(v.exchangesLabel).toBe("質疑と答弁の要約（記録の順）　3問");
+    expect(v.exchangeGroups?.map((g) => g.heading)).toEqual([
+      "区切り1　第８款消防費（令和8年3月16日）　2問",
+      "区切り9　一般会計全般（令和8年3月17日）　1問",
+    ]);
+    expect(
+      v.exchangeGroups?.map((g) => g.exchanges.map((e) => [e.key, e.no]))
+    ).toEqual([
+      [
+        [1, 1],
+        [2, 2],
+      ],
+      [[3, 1]],
+    ]);
+    // 論点整理の回が無いので、論点の札は付けない
+    expect(v.exchanges.every((e) => e.pointLabels.length === 0)).toBe(true);
+  });
+
+  it("答弁のあとの委員長の言葉は chairAfter に、記録の文字のまま「」で（前・途中には入れない）", () => {
+    const v = buildCommitteeReviewView(parts28);
+    expect(v.exchanges[1].chairAfter).toEqual([
+      "委員長（答弁のあとに）：「款が違いますので。」",
+    ]);
+    expect(v.exchanges[1].chairBefore).toEqual([]);
+    expect(v.exchanges[1].chairDuring).toEqual([]);
+    expect(v.exchanges[2].chairBefore).toEqual([
+      "委員長（問いの前に）：「では、次の質疑に。」",
+    ]);
+    expect(v.exchanges[2].chairAfter).toEqual([]);
+  });
+});
+
+describe("buildCommitteeReviewView（令和7年3月の形）", () => {
+  it("論点整理の回があって本会議の質疑の言葉が無い議案（議第12号の形）は、決めた文の行を出す", () => {
+    const v = buildCommitteeReviewView(record({}, { honkaigi_shitsugi: null }));
+    expect(v.summaryLines).toContain(
+      "本会議の質疑：論点整理の回の記録に、本会議の質疑についての言葉はありません。"
+    );
+    expect(NO_HONKAIGI_SHITSUGI_LINE).toBe(
+      "本会議の質疑：論点整理の回の記録に、本会議の質疑についての言葉はありません。"
+    );
+  });
+
+  it("論点整理の回が無い委員会は、本会議の質疑の行を出さない", () => {
+    const v = buildCommitteeReviewView(
+      record(
+        { ronten_date: null },
+        { honkaigi_shitsugi: null, has_ronten: false, points: [] }
+      )
+    );
+    expect(v.summaryLines.some((x) => x.startsWith("本会議の質疑"))).toBe(
+      false
+    );
+  });
+
+  it("注記の2文目は「この委員会は、」で始まる（委員会の名前を持たない）", () => {
+    expect(NO_RONTEN_NOTE).toBe(
+      "この委員会は、論点整理の回の記録が見当たらないので、論点は載せていません。質疑を記録の順に並べています。"
+    );
+  });
+
+  it("採決のあとの発言は、見出し・注記・「役職：要約」。空なら出さない", () => {
+    const v = buildCommitteeReviewView(
+      record({}, { after: [{ role: "市長", summary: "発言の要約。" }] })
+    );
+    expect(v.after).toEqual({
+      heading: "採決のあとの発言",
+      note: "議案の審査を終えたあとの発言です。採決には関わりません。",
+      lines: ["市長：発言の要約。"],
+    });
+    expect(
+      buildCommitteeReviewView(record({}, { after: [] })).after
+    ).toBeNull();
+    expect(buildCommitteeReviewView(record()).after).toBeNull();
+  });
+
+  it("質疑が無い区切りは、表が「0問」「―」、質疑の所に0問の議案と同じ2行", () => {
+    const ex: CommitteeExchange = {
+      no: 1,
+      questioner: "伊東寿充",
+      questioner_title: "委員",
+      points: [],
+      question: "問い1",
+      question_is_quote: false,
+      answers: [{ role: "財政課長", summary: "答弁1" }],
+      untouched: null,
+      part: 8,
+      part_no: 1,
+    };
+    const v = buildCommitteeReviewView(
+      record(
+        {
+          committee_name: "予算決算特別委員会",
+          ronten_date: null,
+          shinsa_dates: ["2025-03-14", "2025-03-17"],
+        },
+        {
+          joint_bills: ["議第40号"],
+          honkaigi_shitsugi: null,
+          ronten_sources: [],
+          points: [],
+          other: undefined,
+          has_ronten: false,
+          method: "方法",
+          parts: [
+            {
+              no: 7,
+              label: "第１０款災害復旧費、第１１款公債費及び第１２款予備費",
+              date: "2025-03-17",
+              explainers: ["農政部長", "財務部長"],
+              exchange_count: 0,
+              questioners: [],
+              no_question:
+                "御質疑はないようでありますので、以上をもちまして、質疑を終結します。",
+            },
+            {
+              no: 8,
+              label: "歳入全款",
+              date: "2025-03-17",
+              explainers: ["財務部長"],
+              exchange_count: 1,
+              questioners: ["伊東寿充"],
+            },
+          ],
+          exchanges: [ex],
+        }
+      )
+    );
+    expect(v.partRows?.[0].countLabel).toBe("0問");
+    expect(v.partRows?.[0].questioners).toBe(NO_QUESTIONER);
+    expect(NO_QUESTIONER).toBe("―");
+    expect(v.exchangeGroups?.[0].exchanges).toEqual([]);
+    expect(v.exchangeGroups?.[0].noQuestionLines).toEqual([
+      NO_QUESTION_NOTE,
+      "委員長：「御質疑はないようでありますので、以上をもちまして、質疑を終結します。」",
+    ]);
+    expect(v.exchangeGroups?.[1].noQuestionLines).toBeNull();
+    expect(v.partRows?.[1].questioners).toBe("伊東寿充");
+    // 論点整理の回が無い委員会なので、本会議の質疑の行は無い
+    expect(v.summaryLines.some((x) => x.startsWith("本会議の質疑"))).toBe(
+      false
+    );
+  });
+});

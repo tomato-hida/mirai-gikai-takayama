@@ -1,0 +1,67 @@
+import type { Route } from "next";
+import Link from "next/link";
+import { Container } from "@/components/layouts/container";
+import { siteConfig } from "@/config/site.config";
+import { routes } from "@/lib/routes";
+
+/**
+ * 高山市版: ホームの一番上。画像は置かず、キャッチコピーとサイトの使い方を文字で出す。
+ * 「・」は箇条書きの部品を使わず、文字のまま出す。
+ */
+export function Hero() {
+  return (
+    // モバイルではヘッダー（fixed top-4 h-16）の下から始める。md: 以上は MainLayout の上余白がある
+    <Container className="pt-24 pb-2 md:pt-6">
+      {/* 3行の切れ目は <br /> で固定。1行に入らない幅では、その行の中で折れる */}
+      {/* 後ろに青海波（globals.css の bg-seigaiha）。地の色はこの場所の背景（main の bg-mirai-surface）と同じ。
+          横は -mx-3 と px-3 で打ち消し、文字の横の位置は変えない */}
+      <p className="bg-seigaiha [--seigaiha-ground:var(--color-mirai-surface)] [--wave:#dfe4ea] -mx-3 rounded-lg px-3 py-3 font-bold text-xl md:text-2xl leading-relaxed">
+        {`${siteConfig.councilName}で、何が出されて、何が質されて`}
+        <br />
+        {"どう答えて、どう決まったか。"}
+        <br />
+        {"記録を、AI と一緒に読める形に並べました。"}
+      </p>
+      {siteConfig.features.showTeamMiraiSection && (
+        <p className="mt-2 font-lexend text-xs">powered by Team Mirai & AI</p>
+      )}
+
+      <div className="py-4 space-y-3 text-sm leading-relaxed">
+        <h2 className="font-bold">このサイトの使い方</h2>
+        <div className="space-y-1">
+          <p>
+            {
+              "・上の「一般質問」「議案」「委員会」を押すと、それぞれの一覧に移ります。"
+            }
+          </p>
+          <p>{"・会期ごとの議案は、その下に並んでいる会期名から選べます。"}</p>
+          <p>{"・言葉で探すときは、右上の虫めがねを押してください。"}</p>
+        </div>
+
+        <h2 className="font-bold">おすすめの読み方</h2>
+        <p>
+          {
+            "ご自身のパソコンやスマホに入っている AI にこのサイトを見せてください。そのあと、AIに"
+          }
+          <br />
+          {
+            "「この議案は自分の暮らしに関係ある？」「子育てについて、議会で何が話された？」"
+          }
+          <br />
+          {"「議会は、市が出した議案をどこまで質している？」など"}
+          <br />
+          {"知りたいことをそのまま聞いてみてください。"}
+          <br />
+          {"AI に読ませるときの注意は「"}
+          <Link
+            href={routes.forAiReaders() as Route}
+            className="underline underline-offset-2 hover:text-primary-accent"
+          >
+            AI で読む方へ
+          </Link>
+          {"」にまとめてあります。"}
+        </p>
+      </div>
+    </Container>
+  );
+}

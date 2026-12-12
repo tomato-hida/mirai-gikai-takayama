@@ -1,0 +1,49 @@
+{
+ "session": "reiwa8-03-teireikai",
+ "bill_numbers": [
+  "議第26号"
+ ],
+ "committee": "予算決算特別委員会",
+ "ronten": null,
+ "shinsa": {
+  "date": "2026-03-16",
+  "file": "2026-03-16_yosan-kessan_shinsa.txt",
+  "range": [
+   318,
+   340
+  ],
+  "explanation": {
+   "lines": [
+    320
+   ],
+   "role": "財務部長"
+  },
+  "exchanges": [],
+  "no_question": {
+   "line": 334,
+   "text": "御質疑はないようでありますので、以上をもちまして質疑を終結します。"
+  },
+  "unmatched": [],
+  "discussion": {
+   "held": false,
+   "quotes": [
+    {
+     "line": 335,
+     "text": "本案についての委員間討議についても省略をいたします。"
+    }
+   ],
+   "statements": [],
+   "closing": null
+  },
+  "results": [
+   {
+    "line": 339,
+    "text": "御異議なしと認めます。よって、本案は原案のとおり可決すべきものと決しました。"
+   }
+  ]
+ },
+ "doubts": [
+  "質疑は0問。委員長は申出を尋ねずに委員間討議を省略している（335行）。discussion.quotes には、その行の文をそのまま入れた。"
+ ],
+ "irregular": []
+}

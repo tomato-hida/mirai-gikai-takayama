@@ -1,0 +1,969 @@
+#!/usr/bin/env python3
+"""
+生成した seed（packages/seed/main/takayama-data.generated.ts）を、元の JSON（takayama/data/*.json）と照合する。
+
+使い方（リポジトリ直下で。Windows では python、Codespaces では python3）:
+    python takayama/scripts/verify_seed.py
+
+確かめること（takayama/data/ にある会期すべて）:
+1. 会期ごとの議案の件数が JSON と同じ。会期名・開始日・終了日・公式ページが JSON と同じ
+2. 議案番号・件名・区分・やさしい版の見出しと本文・くわしい版の本文が、JSON と一字も違わない
+3. 本文（content）が「出典のリンク一覧」だけで、summary の文章を含まない（文は上のカードに summary として1回だけ出る）
+4. 数字（算用数字・漢数字）の並びが、JSON の文章と生成後の文章で同じ
+5. 出典 URL が規則どおり（https:// で始まるものはそのまま、それ以外は _source_base と結合）。
+   リンクの文字は、ファイル名はそのまま、https:// のものは URL の最後の部分。
+   pdf_url は、概要 PDF 以外で https:// で始まらない最初の出典（無ければ概要 PDF 以外の最初の出典）
+6. status が対応表どおり（introduced→submitted、reported→reported、enacted→approved、rejected→rejected）
+7. status_note が、JSON の introduced_on・committee・result から作った「経過」の1行と一致する
+   （3つとも null なら空。上程が null なら上程を省く。付託が null なら「付託 なし」）
+8. published_at が、上程日（無ければ開会日）の 9:00（日本時間）
+9. タグが区分と一致し、前の4つ（条例・予算・事件・報告）の順番が変わっていない
+10. needs_check の内容を持ち込んでいない
+11. 一般質問（*.questions.json）：件数、議員名・会派・日・質問した日付・議席番号・順番・summary・source_url、
+    大項目の題名、小項目を「／」でつないだ question_summary・block_summary、答弁が空であること
+12. 答弁（takayama/answers/*.answers.json）：生成した exchanges が答弁の JSON と同じ。
+    出典の文字が会議録の行と一字も違わない。役職が発言の見出しと同じ。要約が2〜4文。
+    要約の「数字＋単位」が答弁の原文（答弁の JSON の出典＝会議録の行）にある。要約に人の名前が無い。質問が通告の文言と同じ。
+    （出典・数字の確かめは、元のファイル（答弁の JSON と会議録の文字版）の側で行う。生成データと DB には原文を入れない）
+    答弁の無い会期（12月など）には exchanges が無い。
+    答弁の原文 answer_raw_text は全件 null（2026-12-09 から DB に入れない）。
+    search_text が「議員名・大項目ごとの題名と通告の小項目の文・答弁の要約」を改行でつないだもの。
+    生成データの全体に、会議録で答弁した人（◎の見出し）の氏名が無い
+13. 委員会の審査（takayama/committee/*.committee.json → committeeReviews）：議案がある。
+    一括審査は、まとまりの議案ごとに1行で、joint_key と中身（review・数）がまとまりの中で同じ。
+    論点・missing・問い・答弁の要約・関わる発言・untouched の言葉・本会議の質疑・委員長のまとめの全文・
+    委員間討議（始め・発言の要約と発言した委員・終わり）・結果の文（複数）が、
+    まとめたファイルと一字も違わない。やり取りの数・答弁の数・論点ごとの数と尋ねた委員が、まとめたファイルから数えたものと同じ。
+    尋ねた人の肩書（questioner_title）が記録の見出し（委員・副委員長）と同じ。論点が無い議案は other を持たない。
+    論点整理の回が無い委員会（予算決算特別委員会。まとめたファイルの ronten が null）は、review に has_ronten: false を持ち、
+    論点・委員長のまとめ・本会議の質疑が空、ronten_date が null、論点の数が0（常任委員会は has_ronten を持たない）。
+    質疑が0問の議案（6月の議第45号）は、やり取りが空で、review の no_question が委員長の言葉と一字も違わない
+    （質疑がある議案は no_question を持たない）。質疑の途中の委員長の言葉（9月から。まとめたファイルの chair）は、
+    そのやり取りだけが chair を持ち、文が記録の委員長の発言と一字も違わず、position が最初の問いより前なら before、
+    問いと問いの間なら during（行番号は持たない。search_text には問いの前に入る）。
+    委員間討議の中の委員長の言葉（3月の予算決算 議第29・33号から。まとめたファイルの statements の {chair, line, text}）は、
+    討議の並びの同じ位置に {chair: true, text} だけで入り、文がまとめたファイルと一字も同じで、記録のその行（○委員長の発言）にある。
+    discussion_statement_count は委員の発言だけを数え、search_text には委員長の言葉の文だけが入る。untouched は下書きの dict でも1つだけの配列でも、「」の中だけが入る。
+    行番号・unmatched・doubts・irregular・point_clue が入っていない（持ってよい項目の名前を決めて比べる）。
+    理事者・事務局の氏名（委員会の記録の出席者の一覧）が入っていない。search_text が決まりどおり
+
+生成スクリプトの関数は使わず、期待する値をこのファイルで別に組み立てて比べる。
+1 つでも違えば終了コード 1 で終わる。
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+DATA_DIR = REPO_ROOT / "takayama" / "data"
+GENERATED = REPO_ROOT / "packages" / "seed" / "main" / "takayama-data.generated.ts"
+
+BEGIN_MARK = "/* BEGIN_JSON */"
+END_MARK = "/* END_JSON */"
+
+NUMBER_RE = re.compile(r"[0-9０-９]+(?:[.,．，][0-9０-９]+)*|[〇一二三四五六七八九十百千万億兆]+")
+
+EXPECTED_STATUS = {
+    "introduced": "submitted",
+    "reported": "reported",
+    "enacted": "approved",
+    "rejected": "rejected",
+}
+
+# 前の4つの順番（featured_priority 1〜4）は変えない
+FIRST_TAGS = ["条例", "予算", "事件", "報告"]
+
+ALLOWED_BILL_KEYS = {
+    "session_slug",
+    "bill_number",
+    "name",
+    "category",
+    "status",
+    "status_note",
+    "publish_status",
+    "published_at",
+    "pdf_url",
+    "contents",
+}
+
+errors: list[str] = []
+
+
+def check(cond: bool, message: str) -> None:
+    if not cond:
+        errors.append(message)
+
+
+def numbers(text: str) -> list[str]:
+    return NUMBER_RE.findall(text)
+
+
+def load_generated() -> dict:
+    text = GENERATED.read_text(encoding="utf-8")
+    start = text.index(BEGIN_MARK) + len(BEGIN_MARK)
+    end = text.index(END_MARK)
+    return json.loads(text[start:end])
+
+
+def url_of(base: str, source: str) -> str:
+    return source if source.startswith("https://") else base + source
+
+
+def label_of(source: str) -> str:
+    return source.rstrip("/").rsplit("/", 1)[-1] if source.startswith("https://") else source
+
+
+def expected_content(sources: list[str], base: str) -> str:
+    # 本文は出典のリンク一覧だけ（summary の文章は入れない）
+    links = "\n".join(f"- [{label_of(s)}]({url_of(base, s)})" for s in sources)
+    return f"## 出典\n\n{links}\n"
+
+
+def expected_pdf_url(sources: list[str], base: str) -> str | None:
+    # 概要 PDF（ファイル名に gaiyou を含む）と、令和7年5月より前の市長記者会見の資料
+    # （「提出議案について」の 0702gian.pdf など、追加提出議案の 070302_kisyakaiken_tuika.pdf）は pdf_url に使わない
+    def is_overall(s: str) -> bool:
+        name = s.split("#", 1)[0].rstrip("/").rsplit("/", 1)[-1]
+        return "gaiyou" in name or "kisyakaiken" in name or re.fullmatch(r"\d{4}gian\.pdf", name) is not None
+
+    rest = [s for s in sources if not is_overall(s)]
+    local = [s for s in rest if not s.startswith("https://")]
+    pick = local[0] if local else (rest[0] if rest else None)
+    return url_of(base, pick) if pick else None
+
+
+def expected_status_note(bill: dict) -> str | None:
+    on, committee, result = bill.get("introduced_on"), bill.get("committee"), bill.get("result")
+    if on is None and committee is None and result is None:
+        return None
+    parts = []
+    if on is not None:
+        y, m, d = (int(x) for x in on.split("-"))
+        parts.append(f"上程 {y}年{m}月{d}日")
+    parts.append("付託 " + (committee if committee is not None else "なし"))
+    if result is not None:
+        parts.append(f"結果 {result}")
+    return "／".join(parts)
+
+
+def main() -> None:
+    gen = load_generated()
+    # 議案番号は会期の中で一意（DB の一意インデックスと同じ組）
+    gen_bills = {(b["session_slug"], b["bill_number"]): b for b in gen["bills"]}
+    check(len(gen_bills) == len(gen["bills"]), "生成データに、同じ会期の中で議案番号の重複があります")
+
+    total_src = 0
+    total_contents = 0
+    compared_numbers = 0
+    used_categories: set[str] = set()
+    per_session: list[str] = []
+
+    for path in [p for p in sorted(DATA_DIR.glob("*.json")) if not p.name.endswith(".questions.json")]:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        session = raw["session"]
+        slug = session.get("slug") or path.stem
+        base = raw["_source_base"]
+        src_bills = raw["bills"]
+        total_src += len(src_bills)
+
+        sess = [s for s in gen["sessions"] if s["slug"] == slug]
+        check(len(sess) == 1, f"{slug}: 会期が生成データに 1 件ありません")
+        if sess:
+            s = sess[0]
+            check(s["name"] == session["name"], f"{slug}: 会期名が違います")
+            check(s["start_date"] == session["start_date"], f"{slug}: 開始日が違います")
+            check(s["end_date"] == session.get("end_date"), f"{slug}: 終了日が違います")
+            check(s["council_url"] == raw.get("_source_page"), f"{slug}: 会期の公式ページが _source_page と違います")
+
+        gen_in_session = [b for b in gen["bills"] if b["session_slug"] == slug]
+        check(
+            len(gen_in_session) == len(src_bills),
+            f"{slug}: 件数が違います（JSON {len(src_bills)} 件 / 生成 {len(gen_in_session)} 件）",
+        )
+        check(
+            [b["bill_number"] for b in gen_in_session] == [b["bill_number"] for b in src_bills],
+            f"{slug}: 議案の並び順が JSON と違います",
+        )
+
+        session_contents = 0
+        for sb in src_bills:
+            no = sb["bill_number"]
+            gb = gen_bills.get((slug, no))
+            if gb is None:
+                errors.append(f"{slug} {no}: 生成データにありません")
+                continue
+            label = f"{slug} {no}"
+            used_categories.add(sb["category"])
+
+            check(set(gb) <= ALLOWED_BILL_KEYS, f"{label}: 想定外の項目 {set(gb) - ALLOWED_BILL_KEYS}")
+            check(gb["session_slug"] == slug, f"{label}: 会期が違います")
+            check(gb["name"] == sb["name"], f"{label}: 件名が JSON と違います")
+            check(gb["category"] == sb["category"], f"{label}: 区分が JSON と違います")
+            check(
+                gb["status"] == EXPECTED_STATUS.get(sb["status"]),
+                f"{label}: 状態が対応表と違います（JSON {sb['status']} / 生成 {gb['status']}）",
+            )
+            check(
+                gb.get("status_note") == expected_status_note(sb),
+                f"{label}: status_note が違います（期待 {expected_status_note(sb)!r} / 生成 {gb.get('status_note')!r}）",
+            )
+            day = sb.get("introduced_on") or session["start_date"]
+            check(gb["published_at"] == f"{day}T09:00:00+09:00", f"{label}: published_at が違います")
+
+            n, h = gb["contents"]["normal"], gb["contents"]["hard"]
+            pairs = [
+                ("やさしい版の見出し", n["title"], sb["normal"]["title"]),
+                ("やさしい版の要約", n["summary"], sb["normal"]["summary"]),
+                ("くわしい版の見出し（件名）", h["title"], sb["name"]),
+                ("くわしい版の要約", h["summary"], sb["hard"]["summary"]),
+            ]
+            for what, got, want in pairs:
+                check(got == want, f"{label}: {what}が JSON と違います")
+
+            for level, c, summary in (
+                ("normal", n, sb["normal"]["summary"]),
+                ("hard", h, sb["hard"]["summary"]),
+            ):
+                session_contents += 1
+                # ① 本文は「## 出典」＋リンク一覧と一字も同じ（summary の文章が入っていれば、ここで違いになる）
+                want = expected_content(sb["sources"], base)
+                check(c["content"] == want, f"{label}: {level} の本文が「出典のリンク一覧だけ」になっていません")
+                # ② 要約の文章は JSON と一字も同じ（上の pairs で照らしている）
+                # ③ 要約の数字の並びが JSON と同じ
+                check(numbers(c["summary"]) == numbers(summary), f"{label}: {level} の要約の数字の並びが違います")
+                compared_numbers += len(numbers(summary))
+                # 念のため：本文に要約の文章が入っていない（同じ文が画面に2回出ないこと）
+                check(summary not in c["content"], f"{label}: {level} の本文に要約の文章が入っています")
+
+            for what, got, want in (
+                ("件名", gb["name"], sb["name"]),
+                ("やさしい版の見出し", n["title"], sb["normal"]["title"]),
+            ):
+                check(numbers(got) == numbers(want), f"{label}: {what}の数字の並びが違います")
+                compared_numbers += len(numbers(want))
+
+            check(gb["pdf_url"] == expected_pdf_url(sb["sources"], base), f"{label}: pdf_url が違います")
+
+            # 持ち込まないもの
+            text = json.dumps(gb, ensure_ascii=False)
+            for item in sb.get("needs_check") or []:
+                check(str(item) not in text, f"{label}: needs_check の内容が生成データに入っています")
+
+        total_contents += session_contents
+        per_session.append(f"  - {session['name']}（{slug}）: 議案 {len(src_bills)} 件 / 本文 {session_contents} 件")
+
+    check(len(gen["bills"]) == total_src, f"議案の総数が違います（JSON {total_src} 件 / 生成 {len(gen['bills'])} 件）")
+
+    # タグ
+    labels = [t["label"] for t in gen["tags"]]
+    check(set(labels) == used_categories, f"タグが区分と一致しません（タグ {labels} / 区分 {sorted(used_categories)}）")
+    for i, name in enumerate(FIRST_TAGS):
+        t = [x for x in gen["tags"] if x["label"] == name]
+        if t:
+            check(t[0]["featured_priority"] == i + 1, f"タグ「{name}」の並び順が変わっています")
+            check(t[0]["description"] == f"区分「{name}」の議案", f"タグ「{name}」の説明が変わっています")
+
+    q_summary = verify_general_questions(gen)
+    c_summary = verify_committee_reviews(gen)
+
+    if errors:
+        print(f"照合に失敗しました（{len(errors)} 件）", file=sys.stderr)
+        for e in errors:
+            print(f"  - {e}", file=sys.stderr)
+        sys.exit(1)
+
+    print("照合 OK")
+    print(f"  会期 {len(gen['sessions'])} 件 / 議案 {len(gen['bills'])} 件 / 本文 {total_contents} 件 / タグ {len(gen['tags'])} 件")
+    for line in per_session:
+        print(line)
+    print("  件名・見出し・要約は JSON と一字も違いません。本文は出典のリンク一覧だけで、JSON から組み立てた値と一字も同じです")
+    print("  status・status_note・published_at は JSON から組み立てた値と一致します")
+    print(f"  照合した数字の数: {compared_numbers}")
+    print(q_summary)
+    print(c_summary)
+
+
+def expected_items_text(items: list[dict]) -> str:
+    # 小項目は「／」でつなぐ。ア．イ．ウ．は親の小項目の文のあとに全角の空白を1つずつ入れてつなぐ
+    return "／".join("　".join([it["text"], *it["children"]]) for it in items)
+
+
+def verify_general_questions(gen: dict) -> str:
+    """一般質問（*.questions.json → generalQuestions）を照合する。期待する値はここで別に組み立てる。"""
+    gen_qs = gen.get("generalQuestions", [])
+    session_slugs = {s["slug"] for s in gen["sessions"]}
+    total = n_topics = n_items = n_children = 0
+    for path in sorted(DATA_DIR.glob("*.questions.json")):
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        slug = raw["session_slug"]
+        check(slug in session_slugs, f"{path.name}: 会期 {slug} が生成データにありません")
+        dates = raw["question_dates"]
+        mine = [g for g in gen_qs if g["session_slug"] == slug]
+        check(len(mine) == len(raw["questions"]), f"{path.name}: 件数が違います（JSON {len(raw['questions'])} / 生成 {len(mine)}）")
+        for q, g in zip(raw["questions"], mine):
+            label = f"{path.name} {q['name']}"
+            total += 1
+            day = sorted(set(dates)).index(q["date"]) + 1
+            y, m, d = (int(x) for x in q["date"].split("-"))
+            want = {
+                "session_slug": slug,
+                "question_type": "general",
+                "questioner_name": q["name"],
+                "questioner_party": q["party"],
+                "session_day": day,
+                "question_date": q["date"],
+                "questioner_number": q.get("seat"),
+                "question_order": q["order"],
+                "summary": f"{y}年{m}月{d}日・{q['order']}番目。" + "／".join(t["title"] for t in q["topics"]),
+                "source_url": f"{raw['source_url']}#page={q['pdf_page']}",
+                "publish_status": "published",
+            }
+            for k, v in want.items():
+                check(g.get(k) == v, f"{label}: {k} が違います（期待 {v!r} / 生成 {g.get(k)!r}）")
+            check(q["pdf_page"] == q["page"] + 1, f"{label}: pdf_page が page + 1 ではありません")
+            check(len(g["topics"]) == len(q["topics"]), f"{label}: 大項目の数が違います")
+            for i, (t, gt) in enumerate(zip(q["topics"], g["topics"]), 1):
+                n_topics += 1
+                n_items += len(t["items"])
+                n_children += sum(len(it["children"]) for it in t["items"])
+                joined = expected_items_text(t["items"])
+                check(gt["title"] == t["title"], f"{label} 大項目{i}: 題名が JSON と違います")
+                check(gt["question_summary"] == joined, f"{label} 大項目{i}: question_summary が小項目と違います")
+                check(gt["block_summary"] == joined, f"{label} 大項目{i}: block_summary が小項目と違います")
+                for k in ("answer_summary", "answerer_role", "answerer_name"):
+                    check(gt[k] == "", f"{label} 大項目{i}: {k} が空ではありません")
+                # 小項目・ア イ ウの文字が、つないだ文字の中にそのまま入っていること
+                for it in t["items"]:
+                    for piece in [it["text"], *it["children"]]:
+                        check(piece in gt["question_summary"], f"{label} 大項目{i}: 小項目の文字がそのまま入っていません")
+    # 日・順番の重なり（DB の一意制約と同じ）
+    keys = [(g["session_slug"], g["session_day"], g["question_order"]) for g in gen_qs]
+    check(len(keys) == len(set(keys)), "一般質問の 会期・日・順番 が重なっています")
+    check(len(gen_qs) == total, f"一般質問の総数が違います（JSON {total} / 生成 {len(gen_qs)}）")
+    a_summary = verify_answers(gen)
+    return (
+        f"  一般質問 {total} 件 / 大項目 {n_topics} / 小項目 {n_items} / ア・イ・ウ {n_children}（題名・小項目は JSON と一字も違いません）\n"
+        + a_summary
+    )
+
+
+# ---- 答弁（takayama/answers/*.answers.json）----
+
+ANSWERS_DIR = REPO_ROOT / "takayama" / "answers"
+CIRCLED = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳"
+# 数字＋そのあとの2字まで（単位）。要約の中のこの形が、もとの答弁の原文にそのままあること
+ANSWER_NUM_TOKEN = re.compile(
+    r"(?:令和|平成|昭和)?[0-9０-９]+(?:[.,．，][0-9０-９]+)*[^\s0-9０-９、。（）「」・,，]{0,2}"
+)
+SPEECH_HEAD_RE = re.compile(r"^([○◆◎])(.+?)（(.+?)君）　")
+EXPECTED_EMPTY_NOTE = "会議録に該当のやり取りが見当たりません。"
+
+_file_lines: dict[str, list[str]] = {}
+
+
+def file_lines(rel: str) -> list[str]:
+    """会議録の文字版を CRLF のまま行に分ける（行番号は1から）。"""
+    if rel not in _file_lines:
+        raw = (REPO_ROOT / rel).read_bytes().decode("utf-8")
+        _file_lines[rel] = raw.split("\r\n")
+    return _file_lines[rel]
+
+
+def people_names(files: set[str]) -> set[str]:
+    """会議録に出てくる人の名前（発言の見出しの「…君」と、出席者一覧の「…君」）。"""
+    names: set[str] = set()
+    for rel in files:
+        for line in file_lines(rel):
+            m = SPEECH_HEAD_RE.match(line)
+            if m:
+                names.add(m.group(3))
+                continue
+            m = re.search(r"([^　\s]+(?:　[^　\s]+)?)君$", line.strip())
+            if m:
+                names.add(m.group(1).replace("　", ""))
+    return {n for n in names if len(n) >= 2}
+
+
+def verify_answers(gen: dict) -> str:
+    """答弁の照合：生成した exchanges・answer_raw_text が答弁の JSON と一致し、
+    答弁の JSON の出典が会議録の行と一字も違わず、役職・文の数・数字・名前の決まりを守っていること。"""
+    gen_qs = gen.get("generalQuestions", [])
+    by_key = {(g["session_slug"], g["questioner_name"]): g for g in gen_qs}
+    answered_keys: set[tuple[str, str]] = set()
+    # (会期, 議員) → 大項目ごとの答弁の要約（search_text を組み立て直すのに使う）
+    answer_summaries: dict[tuple[str, str], list[list[str]]] = {}
+    n_people = n_answers = n_re = n_nums = n_sources = n_empty = 0
+    for path in sorted(ANSWERS_DIR.glob("*.answers.json")):
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        slug = raw["session_slug"]
+        files = {q["file"] for q in raw["questions"]}
+        names = people_names(files)
+        for aq in raw["questions"]:
+            label = f"{path.name} {aq['questioner']}"
+            g = by_key.get((slug, aq["questioner"]))
+            check(g is not None, f"{label}: 生成データに議員がいません")
+            if g is None:
+                continue
+            answered_keys.add((slug, aq["questioner"]))
+            n_people += 1
+            lines = file_lines(aq["file"])
+            check(len(aq["topics"]) == len(g["topics"]), f"{label}: 大項目の数が違います")
+            summaries_by_topic: list[list[str]] = []
+            for ti, (at, gt) in enumerate(zip(aq["topics"], g["topics"]), 1):
+                topic_summaries: list[str] = []
+                gex = gt.get("exchanges")
+                check(isinstance(gex, list), f"{label} 大項目{ti}: exchanges がありません")
+                if not isinstance(gex, list):
+                    summaries_by_topic.append(topic_summaries)
+                    continue
+                # 質問の文字は通告の文言。生成した question_summary は小項目を「／」でつないだもの。
+                # 通告の文に「／」を含むもの（3月 益田 2-②「移住／住宅支援」）があるので、分けずに、つないで比べる
+                check(len(at["items"]) == len(gex), f"{label} 大項目{ti}: 小項目の数が違います")
+                check(
+                    "／".join(it["question"] for it in at["items"]) == gt["question_summary"],
+                    f"{label} 大項目{ti}: 答弁の JSON の質問が通告と違います",
+                )
+                for ii, (it, ge) in enumerate(zip(at["items"], gex)):
+                    key = f"{ti}-{CIRCLED[ii]}"
+                    q_text = it["question"]
+                    check(it["item"] == key, f"{label} {key}: item の番号が違います（{it['item']}）")
+                    check(ge["question"] == q_text, f"{label} {key}: 生成した質問が通告と違います")
+                    check(ge["status"] == it["status"], f"{label} {key}: status が違います")
+                    if it["status"] == "empty":
+                        n_empty += 1
+                        check(not it["exchanges"], f"{label} {key}: 空なのにやり取りがあります")
+                        check(ge["note"] == EXPECTED_EMPTY_NOTE, f"{label} {key}: 空の注記が違います")
+                    elif it["status"] == "answered":
+                        check(bool(it["exchanges"]), f"{label} {key}: 答弁ありなのにやり取りがありません")
+                        check(ge["note"] is None, f"{label} {key}: 答弁ありなのに注記があります")
+                    if it["match"] == "inferred":
+                        check(bool(it.get("note")), f"{label} {key}: 中身と順番で当てはめたのに note がありません")
+                    want = []
+                    for ex in it["exchanges"]:
+                        check(ex["kind"] in ("main", "re"), f"{label} {key}: kind が main/re ではありません")
+                        if ex["kind"] == "re":
+                            n_re += 1
+                        for qs in ex["question_speeches"]:
+                            head = SPEECH_HEAD_RE.match(lines[qs["start_line"] - 1])
+                            check(
+                                head is not None and head.group(1) == "◆" and head.group(3) == aq["questioner"],
+                                f"{label} {key}: 質問の行 {qs['start_line']} がこの議員の発言ではありません",
+                            )
+                        for a in ex["answers"]:
+                            n_answers += 1
+                            want.append({"answerer_role": a["answerer_role"], "answer_summary": a["summary"], "kind": ex["kind"]})
+                            src_all = ""
+                            for s in a["sources"]:
+                                n_sources += 1
+                                check(s["file"] == aq["file"], f"{label} {key}: 出典のファイルが違います")
+                                body = "\r\n".join(lines[s["start_line"] - 1 : s["end_line"]])
+                                check(s["text"] == body, f"{label} {key}: 出典 {s['start_line']}〜{s['end_line']} 行が会議録と一字も同じではありません")
+                                head = SPEECH_HEAD_RE.match(lines[s["start_line"] - 1])
+                                check(
+                                    head is not None and head.group(1) == "◎" and head.group(2) == a["answerer_role"],
+                                    f"{label} {key}: {s['start_line']} 行の役職が {a['answerer_role']} ではありません",
+                                )
+                                src_all += body
+                            summ = a["summary"]
+                            n = summ.count("。")
+                            check(2 <= n <= 4 and summ.endswith("。"), f"{label} {key}: 要約が2〜4文ではありません（{n} 文）")
+                            for tok in ANSWER_NUM_TOKEN.findall(summ):
+                                n_nums += 1
+                                check(tok in src_all, f"{label} {key}: 数字「{tok}」が答弁の原文にありません")
+                            for nm in names:
+                                check(nm not in summ, f"{label} {key}: 要約に名前「{nm}」が入っています")
+                            topic_summaries.append(summ)
+                    check(ge["answers"] == want, f"{label} {key}: 生成した答弁が答弁の JSON と違います")
+                summaries_by_topic.append(topic_summaries)
+            answer_summaries[(slug, aq["questioner"])] = summaries_by_topic
+    # 答弁の無い議員（12月など）は、これまでどおり exchanges を持たない
+    for g in gen_qs:
+        if (g["session_slug"], g["questioner_name"]) in answered_keys:
+            continue
+        for t in g["topics"]:
+            check("exchanges" not in t, f"{g['session_slug']} {g['questioner_name']}: 答弁が無いのに exchanges があります")
+    n_search, n_staff = verify_question_search_text(gen, answer_summaries)
+    return (
+        f"  答弁 {n_people} 人 / 答弁の要約 {n_answers} 件（再質問への答弁 {n_re}）/ 出典 {n_sources} 件 / 空の小項目 {n_empty}\n"
+        f"  出典は会議録の行と一字も違わず、役職は発言の見出しと一致。照合した数字 {n_nums} 個\n"
+        f"  答弁の原文（answer_raw_text）は全 {len(gen_qs)} 件で null。search_text {n_search} 件は決まりどおり。"
+        f"生成データに答弁した職員の氏名 0（会議録の◎の見出しの {n_staff} 人で確かめた）"
+    )
+
+
+KAIGIROKU_DIR = REPO_ROOT / "takayama" / "sources" / "kaigiroku"
+STAFF_HEAD_RE = re.compile(r"^◎(.+?)（(.+?)君）")
+
+
+def verify_question_search_text(gen: dict, answer_summaries: dict[tuple[str, str], list[list[str]]]) -> tuple[int, int]:
+    """一般質問の answer_raw_text が null で、search_text が
+    「議員名／大項目ごとに題名・通告の小項目の文（ア イ ウは全角の空白でつなぐ）・答弁の要約」を改行でつないだものであること。
+    生成データの全体に、会議録で答弁した人（◎の見出し）の氏名が1つも無いこと。"""
+    gen_qs = gen.get("generalQuestions", [])
+    by_key = {(g["session_slug"], g["questioner_name"]): g for g in gen_qs}
+    n = 0
+    for path in sorted(DATA_DIR.glob("*.questions.json")):
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        slug = raw["session_slug"]
+        for q in raw["questions"]:
+            g = by_key.get((slug, q["name"]))
+            if g is None:
+                continue
+            label = f"{path.name} {q['name']}"
+            check("answer_raw_text" in g and g["answer_raw_text"] is None, f"{label}: answer_raw_text が null ではありません")
+            summaries = answer_summaries.get((slug, q["name"]))
+            parts = [q["name"]]
+            for ti, t in enumerate(q["topics"]):
+                parts.append(t["title"])
+                parts.extend("　".join([it["text"], *it["children"]]) for it in t["items"])
+                if summaries is not None:
+                    parts.extend(summaries[ti])
+            check(g.get("search_text") == "\n".join(parts), f"{label}: search_text が決まりどおりではありません")
+            n += 1
+    # 答弁した人の氏名（姓名の間の空白は有っても無くても）が、生成データのどこにも無いこと
+    staff: set[str] = set()
+    for p in sorted(KAIGIROKU_DIR.glob("*.txt")):
+        for line in p.read_bytes().decode("utf-8").split("\r\n"):
+            m = STAFF_HEAD_RE.match(line)
+            if m:
+                staff.add(m.group(2))
+    text = GENERATED.read_text(encoding="utf-8")
+    check("◎" not in text, "生成データに会議録の発言の見出し（◎）があります")
+    # 通告の文（議員が書いた大項目の題名・小項目の文）は、そのまま画面に出している公の文なので、比べる前に除く。
+    # 3月の通告の1つに、答弁した人（市長）の氏名がそのまま書かれている（題名・小項目は一字も変えない決まり）
+    for path in sorted(DATA_DIR.glob("*.questions.json")):
+        for q in json.loads(path.read_text(encoding="utf-8"))["questions"]:
+            for t in q["topics"]:
+                pieces = [t["title"]] + ["　".join([it["text"], *it["children"]]) for it in t["items"]]
+                pieces += [p for it in t["items"] for p in [it["text"], *it["children"]]]
+                for piece in sorted(pieces, key=len, reverse=True):
+                    text = text.replace(json.dumps(piece, ensure_ascii=False)[1:-1], "")
+    for nm in staff:
+        for form in {nm, nm.replace("　", "")}:
+            if len(form) >= 2:
+                check(form not in text, "生成データに、答弁した人の氏名があります（名前はここに出しません）")
+    return n, len(staff)
+
+
+COMMITTEE_DIR = REPO_ROOT / "takayama" / "committee"
+SPLIT_IINKAI_DIR = REPO_ROOT / "takayama" / "sources" / "iinkai" / "split"
+CR_TOP_KEYS = {
+    "session_slug", "bill_number", "committee_name", "ronten_date", "shinsa_dates", "review", "search_text",
+    "exchange_count", "point_count", "no_question_point_count", "untouched_count", "committee_order",
+    "joint_key", "discussion_statement_count", "part_count",
+}
+# 委員会の順（convert_sessions.py とは別にここで持ち、生成物と比べる）
+CR_COMMITTEE_ORDER = {
+    "総務環境委員会": 1, "福祉文教委員会": 2, "産業建設委員会": 3, "予算決算特別委員会": 4,
+    "高山駅西地区まちづくり構想に関する特別委員会": 5, "自治基本条例等及び総合計画に関する特別委員会": 6,
+}
+# after：採決のあとの理事者の発言（令和7年3月の産業建設 議第32〜34号から）。どの議案も持つ（無い議案は空）
+CR_REVIEW_KEYS = {"joint_bills", "honkaigi_shitsugi", "ronten_sources", "discussion", "results", "after", "points", "other", "exchanges"}
+CR_AFTER_KEYS = {"role", "summary"}
+CR_DISCUSSION_KEYS = {"held", "quotes", "statements", "closing"}
+CR_STATEMENT_KEYS = {"no", "speaker", "summary"}
+# 委員間討議の中の委員長の言葉（3月の予算決算 議第29・33号から）。行番号は持たない
+CR_CHAIR_STATEMENT_KEYS = {"chair", "text"}
+CR_POINT_KEYS = {"no", "text", "missing", "count", "questioners", "related"}
+CR_RELATED_KEYS = {"speaker", "speaker_is_member", "quote"}
+CR_EXCHANGE_KEYS = {"no", "questioner", "questioner_title", "points", "question", "question_is_quote", "answers", "untouched"}
+CR_ANSWER_KEYS = {"role", "summary"}
+CR_UNTOUCHED_KEYS = {"asked", "answered"}
+# 審査の区切り（3月の議第28号。区切りを持つ議案だけ）。open・close の文、range、行番号、seq_range、説明の中身は持たない
+CR_PART_REVIEW_KEYS = {"method", "parts"}
+CR_PART_KEYS = {"no", "label", "date", "explainers", "exchange_count", "questioners"}
+CR_PART_EXCHANGE_KEYS = {"part", "part_no"}
+STAFF_SUFFIX = r"(?:市長|副市長|部長|課長|室長|所長|局長|署長|消防長|教育長|参事|担当監|監|係長|職員|主幹|主査|さん|君|氏)"
+
+
+def all_strings(o) -> list[str]:
+    if isinstance(o, str):
+        return [o]
+    if isinstance(o, dict):
+        return [x for v in o.values() for x in all_strings(v)]
+    if isinstance(o, list):
+        return [x for v in o for x in all_strings(v)]
+    return []
+
+
+def verify_committee_reviews(gen: dict) -> str:
+    """委員会の審査の照合。期待する値は、まとめたファイル（*.committee.json）からここで別に組み立てる。"""
+    gen_rs = gen.get("committeeReviews", [])
+    bill_keys = {(b["session_slug"], b["bill_number"]) for b in gen["bills"]}
+    by_key = {}
+    for g in gen_rs:
+        k = (g.get("session_slug"), g.get("bill_number"), g.get("committee_name"))
+        check(k not in by_key, f"委員会の審査が重なっています: {k}")
+        by_key[k] = g
+    n_reviews = n_ex = n_ans = n_staff = 0
+    count_lines: list[str] = []
+    matched: set = set()
+    for path in sorted(COMMITTEE_DIR.glob("*.committee.json")):
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        slug = raw["session_slug"]
+        for r in raw["reviews"]:
+          nums = r["bill_numbers"]
+          check(bool(nums), f"委員会の審査 {slug} {r['committee']}: bill_numbers が空です")
+          want_joint = "・".join(nums) if len(nums) > 1 else None
+          group_rows = []
+          for bill_number in nums:
+            k = (slug, bill_number, r["committee"])
+            label = f"委員会の審査 {slug} {bill_number}"
+            g = by_key.get(k)
+            check(g is not None, f"{label}: 生成物にありません")
+            if g is None:
+                continue
+            matched.add(k)
+            n_reviews += 1
+            group_rows.append(g)
+            check(k[:2] in bill_keys, f"{label}: 議案がありません")
+            check(set(g) == CR_TOP_KEYS, f"{label}: 持ってよい項目と違います {sorted(set(g) ^ CR_TOP_KEYS)}")
+            check(g.get("joint_key") == want_joint, f"{label}: joint_key が違います（生成 {g.get('joint_key')} / まとめ {want_joint}）")
+            # 論点整理の回が無い委員会（予算決算特別委員会）は ronten が null。ronten_date も null
+            srt = r.get("ronten")
+            check(g.get("ronten_date") == (srt["date"] if srt else None), f"{label}: ronten_date が違います")
+            sparts = r["shinsa"].get("parts") or []
+            if sparts:
+                # 区切りを持つ議案：審査の日は区切りの日（記録の順に、重ねずに）
+                want_dates = sorted({x["date"] for x in sparts})
+            else:
+                want_dates = [r["shinsa"]["date"]]
+            check(g.get("shinsa_dates") == want_dates, f"{label}: shinsa_dates が違います")
+
+            # 出席者の一覧：委員と、理事者・事務局（区切りを持つ議案は、区切りの日の記録も合わせる）
+            members: set[str] = set()
+            staff: list[dict] = []
+            roster_files = ([srt["file"]] if srt else []) + [r["shinsa"]["file"]]
+            roster_files += [x["file"] for x in sparts if x["file"] not in roster_files]
+            for f in roster_files:
+                roster = json.loads((SPLIT_IINKAI_DIR / f.replace(".txt", ".speeches.json")).read_text(encoding="utf-8"))["roster"]
+                for x in roster:
+                    if x["group"] == "出席議員":
+                        members.add(x["name"].replace("　", ""))
+                    else:
+                        staff.append(x)
+            n_staff = max(n_staff, len(staff))
+
+            rv = g.get("review") or {}
+            want_rkeys = CR_REVIEW_KEYS if (srt and srt["points"]) else CR_REVIEW_KEYS - {"other"}
+            # 論点整理の回が無い委員会だけ、印 has_ronten: false を持つ（常任委員会は持たない）
+            if not srt:
+                want_rkeys = want_rkeys | {"has_ronten"}
+                check(rv.get("has_ronten") is False, f"{label}: 論点整理の回が無い委員会の印 has_ronten が false ではありません")
+                check(rv.get("points") == [] and rv.get("ronten_sources") == [] and rv.get("honkaigi_shitsugi") is None,
+                      f"{label}: 論点整理の回が無いのに、論点・委員長のまとめ・本会議の質疑が入っています")
+                check(g.get("point_count") == 0 and g.get("no_question_point_count") == 0, f"{label}: 論点整理の回が無いのに論点の数があります")
+                for se in r["shinsa"]["exchanges"]:
+                    check(not se.get("points") and se.get("point_clue") is None, f"{label} やり取り{se['no']}: 論点整理の回が無いのに論点の札があります")
+            # 質疑が0問の議案だけ、委員長の言葉（no_question）を持つ
+            snq = r["shinsa"].get("no_question")
+            if snq:
+                want_rkeys = want_rkeys | {"no_question"}
+            if sparts:
+                want_rkeys = want_rkeys | CR_PART_REVIEW_KEYS
+            check(set(rv) == want_rkeys, f"{label}: review の項目が違います {sorted(set(rv) ^ want_rkeys)}")
+            if r["shinsa"]["exchanges"]:
+                check(not snq, f"{label}: やり取りがあるのに、まとめたファイルに no_question があります")
+            else:
+                check(bool(snq), f"{label}: やり取りが無いのに、まとめたファイルに no_question（委員長の言葉）がありません")
+                if snq:
+                    check(rv.get("no_question") == snq["text"], f"{label}: 質疑が0問の委員長の言葉がまとめたファイルと違います")
+            check(rv.get("joint_bills") == list(nums), f"{label}: joint_bills が違います")
+            # 論点整理の回があって本会議の質疑の言葉が記録に無い議案（令和7年3月の議第12号）は null
+            check(rv.get("honkaigi_shitsugi") == (srt["honkaigi_shitsugi"]["text"] if srt and srt.get("honkaigi_shitsugi") else None), f"{label}: 本会議の質疑の文が違います")
+            # 採決のあとの理事者の発言：役職と要約がまとめたファイルと同じ。行は記録の理事者（◎）の発言の始めで、見出しの役職と同じ
+            safter = r["shinsa"].get("after") or []
+            gafter = rv.get("after")
+            check(isinstance(gafter, list) and len(gafter) == len(safter), f"{label}: 採決のあとの発言の数が違います")
+            if safter:
+                asegs = {x["start_line"]: x for x in json.loads((SPLIT_IINKAI_DIR / r["shinsa"]["file"].replace(".txt", ".speeches.json")).read_text(encoding="utf-8"))["segments"] if x["kind"] == "speech"}
+                last_result = max(x["line"] for x in r["shinsa"]["results"])
+                for sa, ga in zip(safter, gafter or []):
+                    check(set(ga) == CR_AFTER_KEYS, f"{label} 採決のあとの発言: 項目が違います {sorted(set(ga))}")
+                    check(ga.get("role") == sa["role"] and ga.get("summary") == sa["summary"], f"{label} 採決のあとの発言: 役職か要約がまとめたファイルと違います")
+                    for ln in sa["lines"]:
+                        sg = asegs.get(ln)
+                        check(bool(sg) and sg["marker"] == "◎" and sg["role"] == sa["role"], f"{label} 採決のあとの発言: {ln} 行が {sa['role']} の発言の始めではありません")
+                        check(ln > last_result, f"{label} 採決のあとの発言: {ln} 行が採決の結果より後ではありません")
+            check(rv.get("ronten_sources") == ([x["text"] for x in srt["sources"]] if srt else []), f"{label}: 委員長のまとめの全文が違います")
+            check(rv.get("results") == [x["text"] for x in r["shinsa"]["results"]], f"{label}: 結果の文が違います")
+            sdis = r["shinsa"]["discussion"]
+            gdis = rv.get("discussion") or {}
+            check(isinstance(gdis, dict) and set(gdis) == CR_DISCUSSION_KEYS, f"{label}: 委員間討議の項目が違います")
+            check(gdis.get("held") is bool(sdis["held"]), f"{label}: 委員間討議の held が違います")
+            check(gdis.get("quotes") == [x["text"] for x in sdis["quotes"]], f"{label}: 委員間討議の始めの文が違います")
+            check(gdis.get("closing") == (sdis["closing"]["text"] if sdis.get("closing") else None), f"{label}: 委員間討議の終わりの文が違います")
+            sst = sdis.get("statements") or []
+            gst = gdis.get("statements") or []
+            check(len(gst) == len(sst), f"{label}: 委員間討議の発言の数が違います")
+            all_lines = json.loads((SPLIT_IINKAI_DIR / r["shinsa"]["file"].replace(".txt", ".speeches.json")).read_text(encoding="utf-8"))
+            all_segs = [x for x in all_lines["segments"] if x["kind"] == "speech"]
+            for ss, gs in zip(sst, gst):
+                if ss.get("chair") is True:
+                    # 委員長の言葉：生成物は {chair: true, text} だけ。文はまとめたファイルと一字も同じで、
+                    # 記録のその行（委員長の ○ の発言の中の行）にそのままある（まとめたファイルを信じずに記録から確かめる）
+                    w = f"{label} 討議の委員長の言葉 {ss.get('line')}行"
+                    check(set(gs) == CR_CHAIR_STATEMENT_KEYS and gs.get("chair") is True, f"{w}: 項目が違います {sorted(set(gs))}")
+                    check(gs.get("text") == ss.get("text"), f"{w}: 文がまとめたファイルと違います")
+                    seg = next((x for x in all_segs if x["start_line"] <= ss["line"] <= x["end_line"]), None)
+                    check(bool(seg) and seg["marker"] == "○" and seg["role"] == "委員長", f"{w}: 委員長の発言の中の行ではありません")
+                    if seg:
+                        row = seg["text"].splitlines()[ss["line"] - seg["start_line"]]
+                        body = re.sub(r"^[○◆◎][^　]+　", "", row).strip("　")
+                        check(bool(gs.get("text")) and gs.get("text") in body, f"{w}: 文が記録のその行にありません")
+                    continue
+                check(set(gs) == CR_STATEMENT_KEYS, f"{label} 討議{ss['no']}: 項目が違います")
+                check(gs.get("no") == ss["no"] and gs.get("speaker") == ss["speaker"] and gs.get("summary") == ss["summary"],
+                      f"{label} 討議{ss['no']}: 発言の要約か発言した委員がまとめたファイルと違います")
+                check(gs.get("speaker") in members, f"{label} 討議{ss['no']}: 発言した委員が出席者の一覧にいません")
+            # 尋ねた人の肩書（記録の見出し）。区切りを持つ議案は、やり取りの区切りの日の記録で確かめる
+            def speech_segs(f: str) -> dict:
+                return {x["start_line"]: x for x in json.loads((SPLIT_IINKAI_DIR / f.replace(".txt", ".speeches.json")).read_text(encoding="utf-8"))["segments"] if x["kind"] == "speech"}
+
+            segs_of = {f: speech_segs(f) for f in {r["shinsa"]["file"]} | {x["file"] for x in sparts}}
+            part_file = {x["no"]: x["file"] for x in sparts}
+            segs = segs_of[r["shinsa"]["file"]]
+
+            def seg_body(seg: dict) -> str:
+                return "".join(re.sub(r"^[○◆◎][^　]+　", "", ln).strip("　") for ln in seg["text"].split("\r\n"))
+
+            def seg_row(f: str, line: int) -> tuple[dict | None, str | None]:
+                seg = next((x for x in segs_of[f].values() if x["start_line"] <= line <= x["end_line"]), None)
+                if not seg:
+                    return None, None
+                row = seg["text"].split("\r\n")[line - seg["start_line"]]
+                return seg, re.sub(r"^[○◆◎][^　]+　", "", row).strip("　")
+
+            src_ex = r["shinsa"]["exchanges"]
+            if sparts:
+                # 審査の方法（委員長の言葉）：まとめたファイルと一字も同じで、記録のその行（委員長の発言の中）にそのままある
+                sm = r["overall"]["method"]
+                check(rv.get("method") == sm["text"], f"{label}: 審査の方法の文がまとめたファイルと違います")
+                if sm["file"] not in segs_of:
+                    segs_of[sm["file"]] = speech_segs(sm["file"])
+                mseg, mrow = seg_row(sm["file"], sm["line"])
+                check(bool(mseg) and mseg["marker"] == "○" and mseg["role"] == "委員長" and mrow == rv.get("method"),
+                      f"{label}: 審査の方法の文が記録の {sm['line']} 行（委員長の発言）と一字も同じではありません")
+                # 区切り：記録の順、名前は区切りの始めの委員長の言葉（記録の行）にそのままある、
+                # 説明した人は記録の ◎ の見出しの役職、やり取りの数と尋ねた委員は数え直す
+                gparts = rv.get("parts") or []
+                check(len(gparts) == len(sparts), f"{label}: 区切りの数が違います")
+                check([x["no"] for x in sparts] == list(range(1, len(sparts) + 1)), f"{label}: 区切りの no が1から順ではありません")
+                seq = 0
+                for sp_, gp_ in zip(sparts, gparts):
+                    w = f"{label} 区切り{sp_['no']}"
+                    # 質疑が無い区切り（令和7年3月の議第40号の区切り7）だけ、委員長の言葉 no_question を持つ
+                    snq_p = sp_.get("no_question")
+                    want_pk = CR_PART_KEYS | ({"no_question"} if snq_p else set())
+                    check(set(gp_) == want_pk, f"{w}: 項目が違います {sorted(set(gp_) ^ want_pk)}")
+                    if snq_p:
+                        check(gp_.get("no_question") == snq_p["text"], f"{w}: 質疑が無い区切りの委員長の言葉がまとめたファイルと違います")
+                        qseg, qrow = seg_row(sp_["file"], snq_p["line"])
+                        check(bool(qseg) and qseg["marker"] == "○" and qseg["role"] == "委員長" and qrow == snq_p["text"],
+                              f"{w}: 質疑が無い区切りの委員長の言葉が、記録の {snq_p['line']} 行（委員長の発言）と一字も同じではありません")
+                        check(snq_p["line"] == sp_["close"]["line"], f"{w}: 質疑が無い区切りの委員長の言葉の行が、区切りの close と違います")
+                        check(not [e for e in src_ex if e["part"] == sp_["no"]], f"{w}: 質疑が無い区切りなのに、やり取りがあります")
+                    check(gp_.get("no") == sp_["no"] and gp_.get("label") == sp_["label"] and gp_.get("date") == sp_["date"],
+                          f"{w}: no・名前・日がまとめたファイルと違います")
+                    oseg, orow = seg_row(sp_["file"], sp_["open"]["line"])
+                    check(bool(oseg) and oseg["marker"] == "○" and oseg["role"] == "委員長" and bool(orow) and sp_["label"] in orow,
+                          f"{w}: 区切りの名前が、記録の {sp_['open']['line']} 行（区切りの始めの委員長の言葉）にありません")
+                    want_ex = []
+                    for x in sp_["explanation"]:
+                        for ln in x["lines"]:
+                            sg = segs_of[sp_["file"]].get(ln)
+                            check(bool(sg) and sg["marker"] == "◎" and sg["role"] == x["role"], f"{w}: 説明した人の役職が記録の {ln} 行の見出しと違います")
+                        want_ex.append(x["role"])
+                    check(gp_.get("explainers") == want_ex, f"{w}: 説明した人が違います")
+                    es = [e for e in src_ex if e["part"] == sp_["no"]]
+                    check([e["seq"] for e in es] == list(range(seq + 1, seq + len(es) + 1)) and [e["no"] for e in es] == list(range(1, len(es) + 1)),
+                          f"{w}: やり取りの番号（議案を通した番号・区切りの中の番号）が順ではありません")
+                    seq += len(es)
+                    check(gp_.get("exchange_count") == len(es), f"{w}: やり取りの数が違います")
+                    who_p = []
+                    for e in es:
+                        if e["questioner"] not in who_p:
+                            who_p.append(e["questioner"])
+                    check(gp_.get("questioners") == who_p, f"{w}: 尋ねた委員が違います")
+                check(seq == len(src_ex), f"{label}: 区切りのやり取りの合計がやり取りの数と違います")
+            gex = rv.get("exchanges") or []
+            check(len(gex) == len(src_ex), f"{label}: やり取りの数が違います（生成 {len(gex)} / まとめ {len(src_ex)}）")
+            n_src_ans = sum(len(e["answers"]) for e in src_ex)
+            check(sum(len(e.get("answers") or []) for e in gex) == n_src_ans, f"{label}: 答弁の数が違います")
+            n_ex += len(src_ex)
+            n_ans += n_src_ans
+            for i_ex, (se, ge) in enumerate(zip(src_ex, gex)):
+                w = f"{label} {'区切り' + str(se['part']) + ' ' if sparts else ''}やり取り{se['no']}"
+                if sparts:
+                    segs = segs_of[part_file[se["part"]]]
+                # 質疑の途中の委員長の言葉（9月から）：まとめたファイルに chair があるやり取りだけ、chair を持つ
+                sch = se.get("chair") or []
+                want_keys = CR_EXCHANGE_KEYS | ({"chair"} if sch else set()) | (CR_PART_EXCHANGE_KEYS if sparts else set())
+                check(set(ge) == want_keys, f"{w}: 項目が違います {sorted(set(ge) ^ want_keys)}")
+                if sparts:
+                    # review の no は議案を通した番号、part_no は区切りの中の番号
+                    check(ge.get("part") == se["part"] and ge.get("part_no") == se["no"], f"{w}: part・part_no が違います")
+                if sch:
+                    qmin, qmax = min(se["question_lines"]), max(se["question_lines"])
+                    want_ch = []
+                    for c in sch:
+                        seg = segs.get(c["line"])
+                        # 記録の発言（委員長の ○）の本文と一字も違わないこと（まとめたファイルの文を信じずに、記録から組み立てる）
+                        check(bool(seg) and seg["marker"] == "○" and seg["role"] == "委員長", f"{w}: 委員長の言葉の行 {c['line']} が委員長の発言ではありません")
+                        body = "".join(re.sub(r"^[○◆◎][^　]+　", "", ln).strip("　") for ln in seg["text"].split("\r\n")) if seg else None
+                        check(c["text"] == body, f"{w}: 委員長の言葉が記録の発言と違います")
+                        pos = "before" if c["line"] < qmin else "during" if qmin < c["line"] < qmax else None
+                        if c.get("position") == "after":
+                            # 答弁のあとの委員長の言葉（3月の議第28号から）：最後の答弁より後で、次のやり取りの問いより前（同じ記録の中）
+                            alast = max([ln for a in se["answers"] for ln in a["lines"]] + [qmax])
+                            nxt = src_ex[i_ex + 1] if i_ex + 1 < len(src_ex) else None
+                            same_file = nxt is not None and (not sparts or part_file[nxt["part"]] == part_file[se["part"]])
+                            ok = c["line"] > alast and (not same_file or c["line"] < min(nxt["question_lines"]))
+                            check(ok, f"{w}: 答弁のあとの委員長の言葉（{c['line']} 行）が、答弁のあと・次の問いの前にありません")
+                            pos = "after"
+                        else:
+                            check("position" not in c, f"{w}: 委員長の言葉の position が after ではありません")
+                        check(pos is not None, f"{w}: 委員長の言葉（{c['line']} 行）の位置が、問いの前でも途中でもありません")
+                        want_ch.append({"position": pos, "text": body})
+                    check(ge.get("chair") == want_ch, f"{w}: chair（委員長の言葉と問いとの前後）が違います")
+                check(ge.get("no") == (se["seq"] if sparts else se["no"]) and ge.get("questioner") == se["questioner"], f"{w}: 番号か尋ねた委員が違います")
+                check(ge.get("questioner") in members, f"{w}: 尋ねた委員が出席者の一覧にいません")
+                titles = {segs[ln]["role"] for ln in se["question_lines"] if ln in segs}
+                check(len(titles) == 1 and ge.get("questioner_title") in ("委員", "副委員長") and {ge.get("questioner_title")} == titles,
+                      f"{w}: questioner_title「{ge.get('questioner_title')}」が記録の見出し {sorted(titles)} と違います")
+                check(ge.get("points") == (se.get("points") or []), f"{w}: 論点の札が違います")
+                want_q = se["question_quote"] or se["question_summary"]
+                check(ge.get("question") == want_q, f"{w}: 問いの文がまとめたファイルと違います")
+                check(ge.get("question_is_quote") is bool(se["question_quote"]), f"{w}: question_is_quote が違います")
+                ans = ge.get("answers") or []
+                check(len(ans) == len(se["answers"]), f"{w}: 答弁の数が違います")
+                for sa, ga in zip(se["answers"], ans):
+                    check(set(ga) == CR_ANSWER_KEYS, f"{w}: 答弁の項目が違います")
+                    check(ga.get("role") == sa["role"] and ga.get("summary") == sa["summary"], f"{w}: 答弁の役職か要約がまとめたファイルと違います")
+                su = se.get("untouched")
+                if isinstance(su, list):
+                    check(len(su) <= 1, f"{w}: untouched が2つ以上あります")
+                    su = su[0] if su else None
+                gu = ge.get("untouched")
+                if su:
+                    check(isinstance(gu, dict) and set(gu) == CR_UNTOUCHED_KEYS, f"{w}: untouched の項目が違います")
+                    if isinstance(gu, dict):
+                        check(gu.get("asked") == re.findall(r"「([^「」]+)」", su["asked"]), f"{w}: untouched の問いの言葉が違います")
+                        check(gu.get("answered") == re.findall(r"「([^「」]+)」", su["answered"]), f"{w}: untouched の答弁の言葉が違います")
+                else:
+                    check(gu is None, f"{w}: まとめたファイルに無い untouched があります")
+
+            gpts = rv.get("points") or []
+            spts = srt["points"] if srt else []
+            check(len(gpts) == len(spts), f"{label}: 論点の数が違います")
+            for sp, gp in zip(spts, gpts):
+                w = f"{label} 論点{sp['no']}"
+                check(set(gp) == CR_POINT_KEYS, f"{w}: 項目が違います {sorted(set(gp) ^ CR_POINT_KEYS)}")
+                check(gp.get("no") == sp["no"] and gp.get("text") == sp["text"], f"{w}: 論点の文がまとめたファイルと違います")
+                check(gp.get("missing") == sp.get("missing"), f"{w}: missing がまとめたファイルと違います")
+                es = [e for e in src_ex if sp["no"] in (e.get("points") or [])]
+                check(gp.get("count") == len(es), f"{w}: 質疑の数が違います（生成 {gp.get('count')} / 数えた {len(es)}）")
+                who = []
+                for e in es:
+                    if e["questioner"] not in who:
+                        who.append(e["questioner"])
+                check(gp.get("questioners") == who, f"{w}: 尋ねた委員が違います")
+                srel = sp.get("related") or []
+                grel = gp.get("related") or []
+                check(len(grel) == len(srel), f"{w}: 関わる発言の数が違います")
+                for sx, gx in zip(srel, grel):
+                    check(set(gx) == CR_RELATED_KEYS, f"{w}: 関わる発言の項目が違います")
+                    check(gx.get("speaker") == sx["speaker"] and gx.get("quote") == sx["quote"], f"{w}: 関わる発言がまとめたファイルと違います")
+                    check(gx.get("speaker_is_member") is (sx["speaker"] in members), f"{w}: speaker_is_member が違います")
+            if spts:
+                others = [e for e in src_ex if not e.get("points")]
+                who = []
+                for e in others:
+                    if e["questioner"] not in who:
+                        who.append(e["questioner"])
+                check(rv.get("other") == {"count": len(others), "questioners": who}, f"{label}: 論点のほかの質疑の数か尋ねた委員が違います")
+
+            # 一覧と札に使う数（まとめたファイルから数え直す）と、委員会の順
+            want_counts = {
+                "exchange_count": len(src_ex),
+                "point_count": len(spts),
+                "no_question_point_count": sum(1 for sp in spts if not any(sp["no"] in (e.get("points") or []) for e in src_ex)),
+                "untouched_count": sum(1 for e in src_ex if e.get("untouched")),
+                # 委員の発言だけ（委員長の言葉は数えない）
+                "discussion_statement_count": sum(1 for ss in sst if not ss.get("chair")),
+                # 審査の区切りの数（区切りを持たない議案は 0）
+                "part_count": len(sparts),
+            }
+            for ck, cv in want_counts.items():
+                check(g.get(ck) == cv, f"{label}: {ck} が違います（生成 {g.get(ck)} / 数えた {cv}）")
+            check(g.get("committee_order") == CR_COMMITTEE_ORDER.get(r["committee"], 9), f"{label}: committee_order が違います")
+            count_lines.append(
+                f"    {bill_number}: やり取り {want_counts['exchange_count']} / 論点 {want_counts['point_count']}"
+                f" / 質疑0の論点 {want_counts['no_question_point_count']} / はい・いいえ {want_counts['untouched_count']}"
+                f" / 討議の発言 {want_counts['discussion_statement_count']}"
+                + (f" / 区切り {want_counts['part_count']}" if sparts else "")
+                + f" / 委員会の順 {g.get('committee_order')}"
+            )
+
+            # search_text：論点の文・missing・関わる発言の言葉、やり取りごとに委員の氏名・問い・役職・要約を改行でつなぐ
+            # 区切りを持つ議案は、頭に審査の方法の文、区切りの名前をその区切りの最初のやり取りの前に
+            parts: list[str] = [r["overall"]["method"]["text"]] if sparts else []
+            parts += [x["text"] for x in srt["sources"]] if srt else []
+            plabel = {x["no"]: x["label"] for x in sparts}
+            for ss in sst:
+                if ss.get("chair"):
+                    parts.append(ss["text"])
+                    continue
+                parts.extend([ss["speaker"], ss["summary"]])
+            for sp in spts:
+                parts.append(sp["text"])
+                if sp.get("missing"):
+                    parts.append(sp["missing"])
+                parts.extend(x["quote"] for x in sp.get("related") or [])
+            for se in src_ex:
+                if sparts and se["no"] == 1:
+                    parts.append(plabel[se["part"]])
+                parts.append(se["questioner"])
+                parts.extend(c["text"] for c in se.get("chair") or [])
+                parts.append(se["question_quote"] or se["question_summary"])
+                for sa in se["answers"]:
+                    parts.extend([sa["role"], sa["summary"]])
+            check(g.get("search_text") == "\n".join(parts), f"{label}: search_text が決まりどおりではありません")
+
+            # 行番号や、画面に出さない項目の名残が無い
+            texts = all_strings(g)
+            for t in texts:
+                check(not re.search(r"（\d+(?:[・、]\d+)*行）", t), f"{label}: 行番号の書き方「（…行）」が入っています: {t[:30]}")
+            # 理事者・事務局の氏名（氏名そのもの、空白なし、「氏＋役職」）
+            for x in staff:
+                full = x["name"].replace("　", "")
+                sur = x["name"].split("　")[0] if "　" in x["name"] else None
+                for t in texts:
+                    hit = full in t or (x["name"] in t)
+                    if sur is not None:
+                        hit = hit or re.search(re.escape(sur) + STAFF_SUFFIX, t) is not None
+                    else:
+                        hit = hit or re.search(re.escape(full[:2]) + STAFF_SUFFIX, t) is not None or re.search(re.escape(full[:3]) + STAFF_SUFFIX, t) is not None
+                    check(not hit, f"{label}: 理事者・事務局の氏名が入っています（{x['role']}）")
+          # 一括審査：まとまりの行は、議案番号のほかは全部同じ（review・数・日付・委員会の順）
+          if len(group_rows) > 1:
+              def same_part(x: dict) -> dict:
+                  return {kk: vv for kk, vv in x.items() if kk != "bill_number"}
+              for gx in group_rows[1:]:
+                  check(same_part(gx) == same_part(group_rows[0]),
+                        f"委員会の審査 {slug} {want_joint}: 一括審査の行のあいだで中身が違います（{gx.get('bill_number')}）")
+    for k in by_key:
+        check(k in matched, f"委員会の審査 {k}: まとめたファイルにありません")
+    return (
+        f"  委員会の審査 {n_reviews} 件 / やり取り {n_ex} / 答弁の要約 {n_ans}。"
+        f"文はまとめたファイルと一字も違わず、数と尋ねた委員は数えたものと同じ。理事者・事務局の氏名 0（一覧 {n_staff} 人で確かめた）\n"
+        + "\n".join(count_lines)
+    )
+
+
+if __name__ == "__main__":
+    main()

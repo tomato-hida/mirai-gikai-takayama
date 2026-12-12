@@ -1,0 +1,8 @@
+# 公開用の写しに入れないもの。takayama/scripts/export_public.py が読む。
+# 市の資料の PDF の写し（高山市議会事務局の回答 2026-12-11）
+takayama/sources/**/*.pdf
+# 通告書の PDF から取り出した文字
+takayama/sources/ippan*.txt
+# AGENTS.md へのシンボリックリンク
+CLAUDE.md
+GEMINI.md

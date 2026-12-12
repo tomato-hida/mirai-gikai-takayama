@@ -1,0 +1,545 @@
+#!/usr/bin/env python3
+"""
+一般質問の通告（PDF）から取り出した文字から、一般質問の元データ（JSON）を作る。
+
+使い方（リポジトリ直下で。Windows の Git Bash には pdftotext が付いている）:
+    pdftotext -raw -enc UTF-8 takayama/sources/ippann2609.pdf takayama/sources/ippann2609.raw.txt
+    python takayama/scripts/extract_questions_pdf.py          # すべての会期
+    python takayama/scripts/extract_questions_pdf.py 12       # 令和8年12月だけ（03・06・09・12・r7-03 のどれか）
+
+会期ごとの入力・出力は SESSIONS にある。キーは令和8年が月（03・06・09・12）、令和7年は「r7-」＋月。
+- r7-03：takayama/sources/ippan2503.raw.txt → takayama/data/reiwa7-03-teireikai.questions.json
+- 03：takayama/sources/ippan2603-03.raw.txt → takayama/data/reiwa8-03-teireikai.questions.json
+- 06：takayama/sources/ippan2606-02.raw.txt → takayama/data/reiwa8-06-teireikai.questions.json
+- 09：takayama/sources/ippann2609.raw.txt → takayama/data/reiwa8-09-teireikai.questions.json
+- 12：takayama/sources/ippan2612-2.raw.txt → takayama/data/reiwa8-12-teireikai.questions.json
+
+決まり（文言は一字も変えない。変えるのは次の点だけ）:
+- 行の折り返しはつなぐ（改行を取るだけで、文字は足さない）
+- ページの先頭の番号（3月・9月は「- 1 -」、6月・12月は「1」）は外す。1 から続く番号であることを確かめる
+- 大項目の番号（「１．」）と小項目の番号（「①」）は外す（並び順は配列の順で持つ）。
+  大項目は、その議員の次の番号の行だけ（折り返しの行頭の「６６．１％」を大項目と取り違えないため）
+- 小項目の下の「ア．」「イ．」「ウ．」は、親の小項目とは分けて children に持つ（番号は残す）
+- 本文に入り込んだふりがな（会期ごとの ruby_fixes）と、そのあとの空白を外す。外したことは JSON の _ruby_removed に残す
+- 議員名は、順序表の「山腰 恵一」のような姓と名のあいだの空白を外す。会派名の中の空白（「無 会 派」「未 来」）も外す
+- 日付は西暦（2026-09-14）、ページは数字にする。年は会期の設定（year）から取る
+- 議席番号（seat）は、会議録 第1号がある会期（3月・6月）は出席議員の一覧から取り、通告の文字版と
+  会議録の発言の見出し（◆１５番（山腰恵一君））の両方と一致することを確かめる。
+  文字版の名前の字が欠けている所は、会期ごとの tsuukoku_name_aliases で読み替える（3月の「車　明良」）。
+  第1号が無く通告の文字版がある会期（9月）は文字版から取る。どちらも無い会期は null
+
+最後に、外した番号・ふりがなを戻して組み立て直した文字が、PDF から取り出した文字と
+一字も違わないことを確かめる（違えば終了コード 1）。
+
+標準ライブラリだけで動く。
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+SOURCES_DIR = REPO_ROOT / "takayama" / "sources"
+DATA_DIR = REPO_ROOT / "takayama" / "data"
+SEAT_RE = re.compile(r"^[◯○]([０-９]+)番　(.+?)議員\s*$")
+
+# 会期ごとの設定
+# - ruby_fixes：本文に入り込んだふりがな。PDF の漢字の上にふりがなが付いていて、取り出すと本文の中に入る。
+#   extracted（取り出した文字のまま）を fixed（本文の漢字だけ）に置き換える。
+#   どちらも前後の1字を含めて、その小項目の中で1か所だけになるようにしてある（戻すときも1か所に決まる）。
+# - tsuukoku_txt：通告の文字版（議席番号を取る）。無い会期は None（seat は null）
+# - attendance_txt：会議録 第1号（出席議員の一覧から議席番号を取る）。無い会期は書かない
+# - speech_txts：一般質問の日の会議録（発言の見出しの議席番号と照らす）
+# - notice_text_differences：通告の PDF と文字版の違い（文言は PDF のとおりにしている）
+SESSIONS: dict[str, dict] = {
+    "03": {
+        "year": 2026,  # 令和8年
+        "raw_txt": "ippan2603-03.raw.txt",
+        "pdf": "ippan2603-03.pdf",
+        "out_json": "reiwa8-03-teireikai.questions.json",
+        "source_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/062/ippan2603-03.pdf",
+        "session_slug": "reiwa8-03-teireikai",
+        "title": "令和８年第２回高山市議会定例会 一般質問",
+        "footer_re": re.compile(r"^-\s*(\d+)\s*-$"),
+        "tsuukoku_txt": "kaigiroku/tsuukoku_032300sr.txt",
+        # 文字版は「車戸明良」の「戸」が全角の空白になっている（「◯２２番　車　明良議員」）。その名前を読み替える
+        "tsuukoku_name_aliases": {"車　明良": "車戸明良"},
+        "attendance_txt": "kaigiroku/2026-02-26_dai1gou.txt",
+        "speech_txts": [
+            "kaigiroku/2026-03-05_dai2gou.txt",
+            "kaigiroku/2026-03-06_dai3gou.txt",
+            "kaigiroku/2026-03-09_dai4gou.txt",
+        ],
+        "drafted_on": "2026-12-04",
+        "ruby_fixes": [],
+        # 文字版の段落の改行（倉田博之 13か所）は、6月・9月と同じく記さない
+        "notice_text_differences": [
+            {"questioner": "西田稔", "location": "1-②", "kind": "文の有無", "detail": "文字版は②と③のあいだに「以上、二つの事案についてお話をいただきたい」の1行がある。PDF には無い"},
+            {"questioner": "山腰恵一", "location": "1-④", "kind": "空白", "detail": "文字版は「救命サポーター　ｔｅａｍ　ＡＳＵＫＡ」と全角の空白、PDF から取り出した文字は半角の空白（2か所）"},
+            {"questioner": "中筬博之", "location": "3（大項目の題）", "kind": "文の有無", "detail": "文字版は「リフィル処方箋について統的酒造り」の振興について」と、題のあとに「統的酒造り」の振興について」が続く。PDF は「リフィル処方箋について」だけ"},
+            {"questioner": "片野晶子", "location": "2（大項目の題）", "kind": "字の有無", "detail": "文字版は「ＩＣＴ教育の検証と方針につい」で「て」が無い。PDF は「…方針について」"},
+            {"questioner": "片野晶子", "location": "4-⑤", "kind": "空白", "detail": "文字版は「９, ４５１件」と桁区切りのあとに半角の空白がある。PDF は「９,４５１件」（行の変わり目）"},
+            {"questioner": "倉田博之", "location": "1-②", "kind": "字の違い・読点", "detail": "文字版は「飛騨市」、PDF は「飛驒市」（2か所）。文字版は「決算状況を踏まえ可能な範囲での積立て」、PDF は「踏まえ、可能な範囲」と読点がある"},
+            {"questioner": "倉田博之", "location": "1-③", "kind": "字の違い", "detail": "文字版は「飛騨市」、PDF は「飛驒市」（1か所）"},
+            {"questioner": "車戸明良", "location": "議員名", "kind": "字の有無", "detail": "文字版は「◯２２番　車　明良議員」と「戸」が全角の空白になっている。PDF・会議録は「車戸」"},
+            {"questioner": "車戸明良", "location": "1-②", "kind": "字の有無", "detail": "文字版は「産品を創出しす」と「ま」が無い。PDF は「産品を創出します」"},
+        ],
+    },
+    "06": {
+        "year": 2026,  # 令和8年
+        "raw_txt": "ippan2606-02.raw.txt",
+        "pdf": "ippan2606-02.pdf",
+        "out_json": "reiwa8-06-teireikai.questions.json",
+        "source_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/277/ippan2606-02.pdf",
+        "session_slug": "reiwa8-06-teireikai",
+        "title": "令和８年第４回高山市議会定例会 一般質問",
+        "footer_re": re.compile(r"^(\d+)$"),
+        "tsuukoku_txt": "kaigiroku/tsuukoku_062300sr.txt",
+        "attendance_txt": "kaigiroku/2026-06-01_dai1gou.txt",
+        "speech_txts": [
+            "kaigiroku/2026-06-08_dai2gou.txt",
+            "kaigiroku/2026-06-11_dai3gou.txt",
+            "kaigiroku/2026-06-12_dai4gou.txt",
+        ],
+        "drafted_on": "2026-12-03",
+        "ruby_fixes": [],
+        # 文字版の段落の改行（PDF も段落の頭を下げているが、JSON は行の折り返しをつなぐので持たない）は、9月と同じく記さない
+        "notice_text_differences": [
+            {"questioner": "丸山純平", "location": "3-①", "kind": "字の違い", "detail": "文字版は「生かした」、PDF は「活かした」"},
+            {"questioner": "山腰恵一", "location": "2-③", "kind": "字の違い", "detail": "文字版は「合わせた」、PDF は「あわせた」"},
+            {"questioner": "西本泰輝", "location": "1-④", "kind": "桁区切り", "detail": "文字版は桁区切りが半角の「,」、PDF は全角の「，」（1か所）"},
+            {"questioner": "西本泰輝", "location": "2-②", "kind": "桁区切り", "detail": "文字版は桁区切りが半角の「,」、PDF は全角の「，」（6か所）"},
+            {"questioner": "片野晶子", "location": "3-②", "kind": "字の違い", "detail": "文字版は「位置づけ」、PDF は「位置付け」"},
+            {"questioner": "倉田博之", "location": "1-①", "kind": "字の違い・英字・桁区切り", "detail": "文字版は「人生の中で」、PDF は「人生のなかで」。文字版は「リチェ.ｎｅｔ」と英字が全角、PDF は「リチェ.net」と半角。文字版は桁区切りが半角の「,」（1か所）"},
+            {"questioner": "倉田博之", "location": "1-②", "kind": "字の違い", "detail": "文字版は「その上で」「今さら」、PDF は「そのうえで」「今更」"},
+            {"questioner": "車戸明良", "location": "1-③", "kind": "字の違い", "detail": "文字版は「必要なとき」、PDF は「必要な時」"},
+            {"questioner": "車戸明良", "location": "2-④", "kind": "字の違い", "detail": "文字版は「１つの」、PDF は「一つの」"},
+            {"questioner": "車戸明良", "location": "3-③", "kind": "字の違い", "detail": "文字版は「根差した」、PDF は「根ざした」"},
+            {"questioner": "車戸明良", "location": "3-④", "kind": "単位・桁区切り", "detail": "文字版は「メートル」、PDF は「ｍ」（2か所）。文字版は桁区切りが半角の「,」（2か所）"},
+        ],
+    },
+    "09": {
+        "year": 2026,  # 令和8年
+        "raw_txt": "ippann2609.raw.txt",
+        "pdf": "ippann2609.pdf",
+        "out_json": "reiwa8-09-teireikai.questions.json",
+        "source_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/764/ippann2609.pdf",
+        "session_slug": "reiwa8-09-teireikai",
+        "title": "令和８年第５回高山市議会定例会 一般質問",
+        "footer_re": re.compile(r"^-\s*(\d+)\s*-$"),
+        "tsuukoku_txt": "kaigiroku/tsuukoku_100200sr.txt",
+        "drafted_on": "2026-12-02",
+        "ruby_fixes": [
+            {"questioner": "中村匠郎", "location": "2-②", "base": "錺", "reading": "かざり", "extracted": "かざり錺 、", "fixed": "錺、"},
+            {"questioner": "松山篤夫", "location": "4-②", "base": "虎斑", "reading": "とらふ", "extracted": "とら虎ふ斑の", "fixed": "虎斑の"},
+            {"questioner": "松山篤夫", "location": "4-②", "base": "斑", "reading": "まだら", "extracted": "まだら斑 が", "fixed": "斑が"},
+            {"questioner": "伊東寿充", "location": "1-④", "base": "稠密", "reading": "ちゅうみつ", "extracted": "ちゅうみつ稠密 度", "fixed": "稠密度"},
+        ],
+        "notice_text_differences": [
+            {"questioner": "中村匠郎", "location": "2-②", "kind": "ふりがな", "detail": "文字版は「錺(かざり)」と読みを括弧で入れている"},
+            {"questioner": "松山篤夫", "location": "4-②", "kind": "ふりがな", "detail": "文字版は「虎(とら)斑(ふ)」「斑(まだら)」と読みを括弧で入れている"},
+            {"questioner": "伊東寿充", "location": "1-④", "kind": "ふりがな", "detail": "文字版は「稠密(ちゅうみつ)」と読みを括弧で入れている"},
+            {"questioner": "片野晶子", "location": "2-①", "kind": "小数点", "detail": "文字版は小数点が半角の「.」（3か所）"},
+            {"questioner": "松山篤夫", "location": "4-②", "kind": "小数点", "detail": "文字版は「０.７２」と小数点が半角の「.」"},
+            {"questioner": "倉田博之", "location": "1-②", "kind": "字の違い", "detail": "文字版は「夏季」、PDF は「夏期」（2か所）"},
+            {"questioner": "倉田博之", "location": "3-①", "kind": "字の違い・空白", "detail": "文字版は「取組」、PDF は「取組み」。PDF は「中部広域圏 空港要覧」と空白があり、文字版には無い"},
+            {"questioner": "松山篤夫", "location": "3-①", "kind": "空白", "detail": "PDF は「持つ 「義景竜」」と空白があり、文字版には無い"},
+        ],
+    },
+    "12": {
+        "year": 2026,  # 令和8年
+        "raw_txt": "ippan2612-2.raw.txt",
+        "pdf": "ippan2612-2.pdf",
+        "out_json": "reiwa8-12-teireikai.questions.json",
+        "source_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/944/ippan2612-2.pdf",
+        "session_slug": "reiwa8-12-teireikai",
+        "title": "令和８年第６回高山市議会定例会 一般質問",
+        "footer_re": re.compile(r"^(\d+)$"),
+        "tsuukoku_txt": None,
+        "drafted_on": "2026-12-03",
+        "ruby_fixes": [
+            {"questioner": "倉田博之", "location": "1-②", "base": "一尋", "reading": "ひとひろ", "extracted": "にひと一ひろ尋深", "fixed": "に一尋深"},
+            {"questioner": "倉田博之", "location": "2-①", "base": "逗留", "reading": "とうりゅう", "extracted": "にとうりゅう逗留 し", "fixed": "に逗留し"},
+            {"questioner": "倉田博之", "location": "2-①", "base": "生", "reading": "なま", "extracted": "るなま生学", "fixed": "る生学"},
+        ],
+        "notice_text_differences": None,
+    },
+    "r7-03": {
+        "year": 2025,  # 令和7年
+        "raw_txt": "ippan2503.raw.txt",
+        "pdf": "ippan2503.pdf",
+        "out_json": "reiwa7-03-teireikai.questions.json",
+        "source_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/439/ippan2503.pdf",
+        "session_slug": "reiwa7-03-teireikai",
+        "title": "令和７年第２回高山市議会定例会 一般質問",
+        "footer_re": re.compile(r"^(\d+)$"),
+        "tsuukoku_txt": "kaigiroku/tsuukoku_032100sr.txt",
+        "attendance_txt": "kaigiroku/2025-02-26_dai1gou.txt",
+        "speech_txts": [
+            "kaigiroku/2025-03-05_dai2gou.txt",
+            "kaigiroku/2025-03-06_dai3gou.txt",
+            "kaigiroku/2025-03-07_dai4gou.txt",
+        ],
+        "drafted_on": "2026-12-10",
+        "ruby_fixes": [
+            {"questioner": "西田稔", "location": "2-⑤", "base": "橘曙覧", "reading": "たちばなあけみ", "extracted": "であるたちばな橘あけ曙み覧の", "fixed": "である橘曙覧の"},
+        ],
+        # 文字版の段落の改行（倉田博之ほか）は、令和8年と同じく記さない
+        "notice_text_differences": [
+            {"questioner": "西田稔", "location": "2-⑤", "kind": "ふりがな", "detail": "文字版は「橘曙覧(たちばなあけみ)」と読みを括弧で入れている"},
+        ],
+    },
+}
+
+# PDF の1ページ目は順序表で、ページ先頭の番号は2ページ目から始まる。
+# 順序表の「ページ」は印刷された番号なので、PDF のページ（#page=N）はそれに 1 を足したもの
+PDF_PAGE_OFFSET = 1
+
+FW = str.maketrans("０１２３４５６７８９", "0123456789")
+FW_DIGITS = "０１２３４５６７８９"
+CIRCLED = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳"
+
+DATE_RE = re.compile(r"^([０-９]+)月([０-９]+)日（.）\s+")
+# 会派名は空白を含むことがある（令和5年の「無 会 派」「未 来」）。ページの数字の前の空白までを会派名とする
+ROW_RE = re.compile(r"^([０-９]+)．(.+?)\s*議員\s+(.+?)\s+([０-９]+)$")
+HEADER_RE = re.compile(r"^【(.+?)議員】$")
+TOPIC_RE = re.compile(r"^([０-９]+)．(.*)$")
+ITEM_RE = re.compile(r"^[①-⑳](.*)$")
+SUB_RE = re.compile(r"^[ア-ン]．")
+DECIMAL_RE = re.compile(r"^[０-９0-9]+[％%]")
+
+
+def fail(msg: str) -> None:
+    print(f"エラー: {msg}", file=sys.stderr)
+    sys.exit(1)
+
+
+def nospace(s: str) -> str:
+    return re.sub(r"[ 　]", "", s)
+
+
+def fw_number(n: int) -> str:
+    return "".join(FW_DIGITS[int(c)] for c in str(n))
+
+
+def read_seats(path: Path) -> dict[str, int]:
+    """通告の文字版から、議員名 → 議席番号（全角数字を整数に）を読む。"""
+    seats: dict[str, int] = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        m = SEAT_RE.match(line)
+        if m:
+            seats[m.group(2)] = int(m.group(1).translate(FW))
+    return seats
+
+
+ATTEND_RE = re.compile(r"^　+([０-９]+)番　+(.+?)君$")
+SPEECH_SEAT_RE = re.compile(r"^◆([０-９]+)番（(.+?)君）")
+
+
+def read_member_list(lines: list[str], head: str) -> dict[str, int]:
+    """会議録の「◯出席議員」「◯欠席議員」の一覧から、議員名 → 議席番号を読む（名前の空白は外す）。"""
+    seats: dict[str, int] = {}
+    starts = [i for i, l in enumerate(lines) if l.startswith(head)]
+    if not starts:
+        return seats
+    for line in lines[starts[0] + 1 :]:
+        m = ATTEND_RE.match(line)
+        if not m:
+            break
+        seats[nospace(m.group(2))] = int(m.group(1).translate(FW))
+    return seats
+
+
+def read_attendance(path: Path) -> tuple[dict[str, int], set[str]]:
+    """会議録 第1号の「◯出席議員」と「◯欠席議員」の一覧から、議員名 → 議席番号を読む。
+    欠席した議員（令和7年3月の中村匠郎議員。2月26日は欠席で、一般質問の日は出席）も議席番号は一覧にある。
+    返すのは（議員名 → 議席番号、欠席の議員名の集まり）。"""
+    lines = path.read_bytes().decode("utf-8").split("\r\n")
+    present = read_member_list(lines, "◯出席議員")
+    if not present:
+        fail(f"{path.name}: 出席議員の一覧から議席番号を読めません")
+    absent = read_member_list(lines, "◯欠席議員")
+    if set(present) & set(absent):
+        fail(f"{path.name}: 出席と欠席の両方にいる議員: {sorted(set(present) & set(absent))}")
+    return present | absent, set(absent)
+
+
+def read_speech_seats(path: Path) -> dict[str, set[int]]:
+    """会議録の発言の見出し（◆１５番（山腰恵一君））から、議員名 → 議席番号の集まりを読む。"""
+    found: dict[str, set[int]] = {}
+    for line in path.read_bytes().decode("utf-8").split("\r\n"):
+        m = SPEECH_SEAT_RE.match(line)
+        if m:
+            found.setdefault(nospace(m.group(2)), set()).add(int(m.group(1).translate(FW)))
+    return found
+
+
+def read_lines(raw_txt: Path, footer_re: re.Pattern) -> list[str]:
+    """取り出した文字を行に分け、空の行とページ先頭の番号を外す。
+
+    ページ先頭の番号は、改ページ（\\f）の直後の行だけを見て外し、1 から続く番号であることを確かめる。
+    それ以外の場所に番号だけの行があれば止める（本文を番号と取り違えないため）。
+    """
+    pages = raw_txt.read_text(encoding="utf-8").split("\f")
+    lines: list[str] = []
+    numbers: list[int] = []
+    for pi, page in enumerate(pages):
+        page_lines = [l.rstrip() for l in page.splitlines()]
+        if pi > 0 and page_lines:
+            m = footer_re.match(page_lines[0].strip())
+            if m:
+                numbers.append(int(m.group(1)))
+                page_lines = page_lines[1:]
+        for l in page_lines:
+            if not l.strip():
+                continue
+            if footer_re.match(l.strip()):
+                fail(f"ページ先頭でない所に番号だけの行があります: {l!r}")
+            lines.append(l)
+    if numbers != list(range(1, len(numbers) + 1)):
+        fail(f"ページの番号が 1 から続いていません: {numbers}")
+    return lines
+
+
+def body_text(lines: list[str]) -> str:
+    """本文（最初の議員の見出しから最後まで）を、見出しの行を除き、空白と改行を取ってつないだもの。"""
+    start = next(i for i, l in enumerate(lines) if HEADER_RE.match(l.strip()))
+    return re.sub(r"\s", "", "".join(l.strip() for l in lines[start:] if not HEADER_RE.match(l.strip())))
+
+
+def parse_order(lines: list[str], year: int) -> list[dict]:
+    """順序表（日付・順番・議員名・会派・ページ）を読む。年は会期の設定から。"""
+    order_rows: list[dict] = []
+    current_date: str | None = None
+    for line in lines:
+        s = line.strip()
+        if HEADER_RE.match(s):
+            break  # 本文に入った
+        m = DATE_RE.match(s)
+        if m:
+            current_date = f"{year}-{int(m.group(1).translate(FW)):02d}-{int(m.group(2).translate(FW)):02d}"
+            s = s[m.end():]
+        r = ROW_RE.match(s)
+        if r:
+            if current_date is None:
+                fail(f"日付の前に順序の行があります: {s}")
+            page = int(r.group(4).translate(FW))
+            order_rows.append(
+                {
+                    "date": current_date,
+                    "order": int(r.group(1).translate(FW)),
+                    "name": nospace(r.group(2)),
+                    "party": nospace(r.group(3)),
+                    "page": page,
+                    "pdf_page": page + PDF_PAGE_OFFSET,
+                }
+            )
+    return order_rows
+
+
+def parse_bodies(lines: list[str]) -> dict[str, list[dict]]:
+    """本文（議員ごとの大項目・小項目・ア イ ウ）を読む。"""
+    bodies: dict[str, list[dict]] = {}
+    name: str | None = None
+    topic: dict | None = None
+    last: str | None = None  # 続きの行をつなぐ先: "title" / "item" / "child"
+    started = False
+    for line in lines:
+        s = line.strip()
+        h = HEADER_RE.match(s)
+        if h:
+            started = True
+            name = nospace(h.group(1))
+            if name in bodies:
+                fail(f"議員の見出しが重なっています: {name}")
+            bodies[name] = []
+            topic, last = None, None
+            continue
+        if not started:
+            continue
+        t = TOPIC_RE.match(s)
+        # 大項目は、その議員の次の番号（１．２．…）のときだけ。折り返しの行頭が「６６．１％」のような数字のこともある（3月）。
+        # 次の番号と同じ「３．２％」（令和6年9月）もあるので、「．」のあとが「数字＋％」の行は大項目にしない（小数として折り返しの続き）。
+        # 題が数字で始まることはある（令和7年3月「１．１５歳以上の…」）ので、数字だけでは決めない
+        if t and int(t.group(1).translate(FW)) == len(bodies[name]) + 1 and not DECIMAL_RE.match(t.group(2)):
+            topic = {"title": t.group(2), "items": []}
+            bodies[name].append(topic)
+            last = "title"
+            continue
+        i = ITEM_RE.match(s)
+        if i:
+            if topic is None:
+                fail(f"{name}: 大項目の前に小項目があります: {s}")
+            topic["items"].append({"text": i.group(1), "children": []})
+            last = "item"
+            continue
+        if SUB_RE.match(s):
+            if topic is None or not topic["items"]:
+                fail(f"{name}: 小項目の前にア・イ・ウがあります: {s}")
+            topic["items"][-1]["children"].append(s)  # 番号（ア．）ごと持つ
+            last = "child"
+            continue
+        # 折り返しの続き
+        if topic is None or last is None:
+            fail(f"{name}: つなぐ先の無い行があります: {s}")
+        if last == "title":
+            topic["title"] += s
+        elif last == "item":
+            topic["items"][-1]["text"] += s
+        else:
+            topic["items"][-1]["children"][-1] += s
+    return bodies
+
+
+def build(key: str) -> None:
+    cfg = SESSIONS[key]
+    raw_txt = SOURCES_DIR / cfg["raw_txt"]
+    out_json = DATA_DIR / cfg["out_json"]
+    ruby_fixes = cfg["ruby_fixes"]
+    lines = read_lines(raw_txt, cfg["footer_re"])
+
+    order_rows = parse_order(lines, cfg["year"])
+    bodies = parse_bodies(lines)
+
+    # ふりがなを外す
+    for fix in ruby_fixes:
+        topics = bodies.get(fix["questioner"])
+        if topics is None:
+            fail(f"ふりがな: 議員が見つかりません: {fix['questioner']}")
+        ti, ii = fix["location"].split("-")
+        item = topics[int(ti) - 1]["items"][CIRCLED.index(ii)]
+        if item["text"].count(fix["extracted"]) != 1:
+            fail(f"ふりがな: {fix['questioner']} {fix['location']} に「{fix['extracted']}」が1つだけありません")
+        item["text"] = item["text"].replace(fix["extracted"], fix["fixed"])
+
+    # 順序表と本文を突き合わせる
+    if [r["name"] for r in order_rows] != list(bodies):
+        fail(f"順序表と本文の議員の並びが違います: {[r['name'] for r in order_rows]} / {list(bodies)}")
+
+    if cfg.get("attendance_txt"):
+        # 議席番号は、会議録 第1号の出席議員の一覧から取る
+        attendance, absent = read_attendance(SOURCES_DIR / cfg["attendance_txt"])
+        names = [r["name"] for r in order_rows]
+        missing = [n for n in names if n not in attendance]
+        if missing:
+            fail(f"出席議員の一覧にいない議員: {missing}")
+        seats = {n: attendance[n] for n in names}
+        # 通告の文字版（◯１５番　山腰恵一議員）と同じか
+        tsuukoku_seats = read_seats(SOURCES_DIR / cfg["tsuukoku_txt"])
+        for alias, real in cfg.get("tsuukoku_name_aliases", {}).items():
+            if alias not in tsuukoku_seats or real in tsuukoku_seats:
+                fail(f"文字版の名前の読み替え「{alias}」→「{real}」が当てはまりません")
+            tsuukoku_seats[real] = tsuukoku_seats.pop(alias)
+        if tsuukoku_seats != seats:
+            fail(f"出席議員の一覧と通告の文字版で議席番号が違います: {seats} / {tsuukoku_seats}")
+        # 会議録の発言の見出し（◆１５番（山腰恵一君））と同じか。質問した議員はどれかの日に見出しがあること
+        speech_seats: dict[str, set[int]] = {}
+        for rel in cfg["speech_txts"]:
+            for who, nums in read_speech_seats(SOURCES_DIR / rel).items():
+                speech_seats.setdefault(who, set()).update(nums)
+        for who, nums in speech_seats.items():
+            if who in attendance and nums != {attendance[who]}:
+                fail(f"発言の見出しの議席番号が出席議員の一覧と違います: {who} {sorted(nums)} / {attendance[who]}")
+            if who not in attendance:
+                fail(f"発言の見出しの議員が出席議員の一覧にいません: {who}")
+        no_speech = [n for n in names if n not in speech_seats]
+        if no_speech:
+            fail(f"発言の見出しが見つからない議員: {no_speech}")
+        questions = [{**r, "seat": seats[r["name"]], "topics": bodies[r["name"]]} for r in order_rows]
+    elif cfg["tsuukoku_txt"]:
+        # 議席番号は、通告の文字版（◯１５番　山腰恵一議員）から取る
+        tsuukoku_txt = SOURCES_DIR / cfg["tsuukoku_txt"]
+        seats = read_seats(tsuukoku_txt)
+        if sorted(seats) != sorted(r["name"] for r in order_rows):
+            fail(f"文字版の議席番号と順序表の議員が合いません: {sorted(seats)}")
+        questions = [{**r, "seat": seats[r["name"]], "topics": bodies[r["name"]]} for r in order_rows]
+    else:
+        questions = [{**r, "seat": None, "topics": bodies[r["name"]]} for r in order_rows]
+
+    # 文字の一致の確認：外した番号とふりがなを戻して組み立て直し、PDF の文字と比べる
+    rebuilt_parts = []
+    for q in questions:
+        for ti, t in enumerate(q["topics"], 1):
+            rebuilt_parts.append(f"{fw_number(ti)}．{t['title']}")
+            for ii, item in enumerate(t["items"]):
+                text = item["text"]
+                for fix in reversed(ruby_fixes):
+                    if fix["questioner"] == q["name"] and fix["location"] == f"{ti}-{CIRCLED[ii]}":
+                        if text.count(fix["fixed"]) != 1:
+                            fail(f"ふりがなを戻せません: {fix['questioner']} {fix['location']}")
+                        text = text.replace(fix["fixed"], fix["extracted"])
+                rebuilt_parts.append(CIRCLED[ii] + text + "".join(item["children"]))
+    rebuilt = re.sub(r"\s", "", "".join(rebuilt_parts))
+    source = body_text(lines)
+    if rebuilt != source:
+        k = next((i for i in range(min(len(rebuilt), len(source))) if rebuilt[i] != source[i]), min(len(rebuilt), len(source)))
+        fail(f"PDF の文字と一致しません（{k} 字目）: JSON側 {rebuilt[k-15:k+15]!r} / PDF側 {source[k-15:k+15]!r}")
+
+    note = (
+        f"高山市が公開している「{cfg['title']}」の通告（PDF）から、pdftotext（-raw）で取り出した文字をもとに作った。"
+        "文言は一字も変えず、行の折り返し・ページ下の番号・大項目と小項目の番号（１．①）を外し、"
+        "議員名の姓と名のあいだの空白を外しただけ。小項目の下の「ア．イ．ウ．」は番号ごと children に分けて持つ。"
+        "本文に入り込んだふりがなを外した（_ruby_removed）。答弁・質問の方式・動画は含まない。"
+        "page は順序表の印刷されたページ、pdf_page は PDF のページ（page + 1）。"
+    )
+    if not cfg["tsuukoku_txt"]:
+        note += "議席番号（seat）は通告に無く、会議録もまだ無いため null。"
+
+    data: dict = {
+        "_note": note,
+        "_ruby_removed": [
+            {k: fix[k] for k in ("questioner", "location", "base", "reading")}
+            | {
+                "note": f"ふりがな「{fix['reading']}」"
+                + ("と、そのあとの空白" if " " in fix["extracted"] else "")
+                + f"を外した（取り出した文字は「{fix['extracted']}」）"
+            }
+            for fix in ruby_fixes
+        ],
+    }
+    if cfg["tsuukoku_txt"]:
+        data["_notice_text_differences"] = {
+            "note": f"通告には PDF と文字版（takayama/sources/{cfg['tsuukoku_txt']}）がある。文言は PDF のとおりとし、文字版と違うところを次に記す。"
+            + (
+                f"議席番号（seat）は会議録 第1号（takayama/sources/{cfg['attendance_txt']}）の出席議員の一覧から取り、文字版の議席番号と、会議録の発言の見出し（◆○番）とも一致することを確かめた。"
+                + "".join(f"{n}議員はこの日欠席で、欠席議員の一覧から取った。" for n in (r["name"] for r in order_rows) if n in absent)
+                if cfg.get("attendance_txt")
+                else "議席番号（seat）は文字版から取った。"
+            ),
+            "differences": cfg["notice_text_differences"],
+        }
+    data["_source_pdf"] = f"takayama/sources/{cfg['pdf']}"
+    if cfg["tsuukoku_txt"]:
+        data["_source_text"] = f"takayama/sources/{cfg['tsuukoku_txt']}"
+    data |= {
+        "_extracted_with": "pdftotext 4.06 -raw -enc UTF-8 / takayama/scripts/extract_questions_pdf.py",
+        "_drafted_on": cfg["drafted_on"],
+        "session_slug": cfg["session_slug"],
+        "source_url": cfg["source_url"],
+        "question_dates": sorted({r["date"] for r in order_rows}),
+        "questions": questions,
+    }
+    out_json.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+
+    n_topics = sum(len(q["topics"]) for q in questions)
+    n_items = sum(len(t["items"]) for q in questions for t in q["topics"])
+    n_children = sum(len(i["children"]) for q in questions for t in q["topics"] for i in t["items"])
+    print(f"作りました: {out_json.relative_to(REPO_ROOT).as_posix()}")
+    print(f"  議員 {len(questions)} 人 / 大項目 {n_topics} / 小項目 {n_items} / ア・イ・ウ {n_children}")
+    print(f"  ふりがなを外した: {len(ruby_fixes)} 件")
+    print(f"  PDF の文字と一致（番号とふりがなを戻して比較、{len(source)} 字）")
+
+
+def main() -> None:
+    keys = sys.argv[1:] or list(SESSIONS)
+    for key in keys:
+        if key not in SESSIONS:
+            fail(f"会期の指定は {', '.join(SESSIONS)} のどれか: {key}")
+        build(key)
+
+
+if __name__ == "__main__":
+    main()

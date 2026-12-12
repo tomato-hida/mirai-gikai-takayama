@@ -1,0 +1,265 @@
+import type {
+  CommitteeExchangeGroup,
+  CommitteePartRow,
+  CommitteeReviewRecord,
+  CommitteeReviewView,
+} from "../types";
+
+/** 欄の注記（4文）。文言は指示書のとおり */
+export const COMMITTEE_REVIEW_NOTES = [
+  "問いと答弁は、委員会記録をもとにした要約です。",
+  "論点は、論点整理での委員長のまとめから、このサイトが切り出したものです。",
+  "どの問いをどの論点に当てたかは、このサイトの読み方です。",
+  "「質疑は記録に見当たらない」は、その論点を直接尋ねた問いが記録に無いということで、審査をしていないという意味ではありません。",
+] as const;
+
+/** 論点整理の回が無い委員会（予算決算特別委員会）の注記（2文）。文言は指示書のとおり */
+export const NO_RONTEN_NOTE =
+  "この委員会は、論点整理の回の記録が見当たらないので、論点は載せていません。質疑を記録の順に並べています。";
+export const COMMITTEE_REVIEW_NOTES_NO_RONTEN = [
+  COMMITTEE_REVIEW_NOTES[0],
+  NO_RONTEN_NOTE,
+] as const;
+
+/** 区切りを持つ議案（3月の議第28号）の注記の3文目。文言は指示書のとおり */
+export const PARTS_NOTE =
+  "この議案は、委員長が述べた審査の方法のとおり、款ごとに区切って質疑が行われました。区切りの名前は委員長の言葉のままです。";
+export const COMMITTEE_REVIEW_NOTES_PARTS = [
+  ...COMMITTEE_REVIEW_NOTES_NO_RONTEN,
+  PARTS_NOTE,
+] as const;
+
+/** 区切りの表の下の1行 */
+export const PARTS_EXPLANATION_NOTE = "理事者の説明は要約していません。";
+
+/** 区切りの表で、説明が無い区切り（区切り9）の「説明した人」 */
+export const NO_EXPLAINER = "説明なし";
+
+/** 区切りの見出しの id（表の区切りの名前から飛ぶ先） */
+export function committeePartAnchorId(no: number): string {
+  return `committee-review-part-${no}`;
+}
+
+const CIRCLED = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳";
+
+/** 質疑が0問の議案の、質疑の所の1行目。文言は指示書のとおり */
+export const NO_QUESTION_NOTE = "委員の質疑は、記録にありません。";
+
+/** 論点整理の回があって、本会議の質疑についての言葉が記録に無い議案（令和7年3月の議第12号）の行。文言は指示書のとおり */
+export const NO_HONKAIGI_SHITSUGI_LINE =
+  "本会議の質疑：論点整理の回の記録に、本会議の質疑についての言葉はありません。";
+
+/** 採決のあとの理事者の発言の塊の見出しと注記。文言は指示書のとおり */
+export const AFTER_HEADING = "採決のあとの発言";
+export const AFTER_NOTE =
+  "議案の審査を終えたあとの発言です。採決には関わりません。";
+
+/** 区切りの表で、質疑が無い区切りの「尋ねた委員」 */
+export const NO_QUESTIONER = "―";
+
+/** 委員長のまとめの見出し */
+export const RONTEN_SOURCES_HEADING = "論点整理での委員長のまとめ";
+
+/** 1〜20 を丸数字に（それより大きいものは数字のまま） */
+export function circledNumber(n: number): string {
+  return n >= 1 && n <= CIRCLED.length ? CIRCLED[n - 1] : String(n);
+}
+
+/** "2026-03-11" → "令和8年3月11日"（令和だけ。2019-05-01 以後） */
+export function formatReiwaDate(iso: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!m) return iso;
+  const year = Number(m[1]) - 2018;
+  return `令和${year}年${Number(m[2])}月${Number(m[3])}日`;
+}
+
+function countLabel(count: number): string {
+  return count === 0 ? "質疑は記録に見当たらない" : `${count}問`;
+}
+
+function quoted(list: string[]): string {
+  return list.map((q) => `「${q}」`).join("、");
+}
+
+/** 「…」「…」（あいだに読点を入れない） */
+function quotedJoin(list: string[]): string {
+  return list.map((q) => `「${q}」`).join("");
+}
+
+/** DB の review を、欄の部品に渡す形にする */
+export function buildCommitteeReviewView(
+  record: CommitteeReviewRecord
+): CommitteeReviewView {
+  const r = record.review;
+  const summaryLines: string[] = [record.committee_name];
+  if (record.ronten_date) {
+    summaryLines.push(`論点整理：${formatReiwaDate(record.ronten_date)}`);
+  }
+  if (record.shinsa_dates.length > 0) {
+    summaryLines.push(
+      `審査：${record.shinsa_dates.map(formatReiwaDate).join("、")}`
+    );
+  }
+  if (r.joint_bills.length > 1) {
+    const n = r.joint_bills.length;
+    summaryLines.push(
+      `一括審査：${r.joint_bills.join("、")}（この${n}件は一括して審査されました。論点と質疑は${n}件に共通です）`
+    );
+  }
+  if (r.honkaigi_shitsugi) {
+    summaryLines.push(`本会議の質疑：「${r.honkaigi_shitsugi}」`);
+  } else if (r.has_ronten !== false) {
+    // 論点整理の回があって、本会議の質疑についての言葉が無いときだけ（論点整理の回が無い委員会は出さない）
+    summaryLines.push(NO_HONKAIGI_SHITSUGI_LINE);
+  }
+  if (r.discussion.quotes.length > 0) {
+    summaryLines.push(`委員間討議：${quotedJoin(r.discussion.quotes)}`);
+  }
+  if (r.results.length > 0) {
+    summaryLines.push(`結果：${quotedJoin(r.results)}`);
+  }
+
+  const points = r.points.map((p) => ({
+    label: `${circledNumber(p.no)} ${p.text}`,
+    missing: p.missing,
+    count: p.count,
+    countLabel: countLabel(p.count),
+    questioners: p.questioners.join("、"),
+    related: p.related.map((x) => ({
+      speaker: x.speaker_is_member ? `${x.speaker}委員` : x.speaker,
+      quote: x.quote,
+    })),
+  }));
+
+  const other =
+    r.other && r.other.count > 0
+      ? {
+          countLabel: countLabel(r.other.count),
+          questioners: r.other.questioners.join("、"),
+        }
+      : null;
+
+  const exchanges = r.exchanges.map((e) => ({
+    key: e.no,
+    // 区切りを持つ議案は、区切りの中の番号を出す
+    no: e.part_no ?? e.no,
+    questioner: `${e.questioner}${e.questioner_title}`,
+    // 論点が無い議案は「論点のほか」も無いので、札を付けない。論点整理の回が無い委員会も付けない
+    pointLabels:
+      r.has_ronten === false
+        ? []
+        : e.points.length > 0
+          ? e.points.map((n) => `論点${circledNumber(n)}`)
+          : r.points.length > 0
+            ? ["論点のほか"]
+            : [],
+    question: e.question_is_quote ? `「${e.question}」` : e.question,
+    answers: e.answers.map((a) => ({ role: a.role, summary: a.summary })),
+    untouched: e.untouched
+      ? {
+          asked: `問い：${quoted(e.untouched.asked)}`,
+          answered: `答弁：${quoted(e.untouched.answered)}`,
+        }
+      : null,
+    chairBefore: (e.chair ?? [])
+      .filter((c) => c.position === "before")
+      .map((c) => `委員長（問いの前に）：「${c.text}」`),
+    chairDuring: (e.chair ?? [])
+      .filter((c) => c.position === "during")
+      .map((c) => `委員長（問いの途中で）：「${c.text}」`),
+    chairAfter: (e.chair ?? [])
+      .filter((c) => c.position === "after")
+      .map((c) => `委員長（答弁のあとに）：「${c.text}」`),
+  }));
+
+  // 区切りを持つ議案（3月の議第28号）だけ：区切りの表と、区切りごとの質疑
+  const parts = r.parts && r.parts.length > 0 ? r.parts : null;
+  const partRows: CommitteePartRow[] | null = parts
+    ? parts.map((p) => ({
+        no: p.no,
+        anchorId: committeePartAnchorId(p.no),
+        label: p.label,
+        dateLabel: formatReiwaDate(p.date),
+        explainers:
+          p.explainers.length > 0 ? p.explainers.join("、") : NO_EXPLAINER,
+        countLabel: `${p.exchange_count}問`,
+        questioners:
+          p.exchange_count === 0 ? NO_QUESTIONER : p.questioners.join("、"),
+      }))
+    : null;
+  const exchangeGroups: CommitteeExchangeGroup[] | null = parts
+    ? parts.map((p) => {
+        const list = exchanges.filter((_, i) => r.exchanges[i].part === p.no);
+        return {
+          no: p.no,
+          anchorId: committeePartAnchorId(p.no),
+          heading: `区切り${p.no}　${p.label}（${formatReiwaDate(p.date)}）　${list.length}問`,
+          exchanges: list,
+          // 質疑が無い区切りだけ、質疑が0問の議案と同じ2行
+          noQuestionLines:
+            list.length === 0 && p.no_question
+              ? [NO_QUESTION_NOTE, `委員長：「${p.no_question}」`]
+              : null,
+        };
+      })
+    : null;
+
+  const dates = [
+    ...(record.ronten_date ? [record.ronten_date] : []),
+    ...record.shinsa_dates,
+  ].map(formatReiwaDate);
+
+  // 見出しの数は委員の発言だけ。委員長の言葉は数に入れず、番号も付けない
+  const memberStatementCount = r.discussion.statements.filter(
+    (x) => !("chair" in x)
+  ).length;
+  const discussion = r.discussion.held
+    ? {
+        label: `委員間討議の発言の要約（記録の順）　${memberStatementCount}`,
+        statements: r.discussion.statements.map((x) =>
+          "chair" in x
+            ? { chair: true as const, text: `委員長：「${x.text}」` }
+            : {
+                no: x.no,
+                speaker: `${x.speaker}委員`,
+                summary: x.summary,
+              }
+        ),
+        closing: r.discussion.closing ? `「${r.discussion.closing}」` : null,
+      }
+    : null;
+
+  return {
+    committeeName: record.committee_name,
+    summaryLines,
+    notes: parts
+      ? COMMITTEE_REVIEW_NOTES_PARTS
+      : r.has_ronten === false
+        ? COMMITTEE_REVIEW_NOTES_NO_RONTEN
+        : COMMITTEE_REVIEW_NOTES,
+    rontenSources: r.ronten_sources.map((x) => `「${x}」`),
+    hasPoints: r.points.length > 0,
+    points,
+    other,
+    exchangesLabel: `質疑と答弁の要約（記録の順）　${r.exchanges.length}問`,
+    exchanges,
+    methodLine:
+      parts && r.method ? `委員長が述べた審査の方法：「${r.method}」` : null,
+    partRows,
+    exchangeGroups,
+    noQuestionLines:
+      r.exchanges.length === 0 && r.no_question
+        ? [NO_QUESTION_NOTE, `委員長：「${r.no_question}」`]
+        : null,
+    after:
+      r.after && r.after.length > 0
+        ? {
+            heading: AFTER_HEADING,
+            note: AFTER_NOTE,
+            lines: r.after.map((x) => `${x.role}：${x.summary}`),
+          }
+        : null,
+    discussion,
+    sourceText: `出典：高山市議会 ${record.committee_name}記録（${dates.join("、")}）。高山市議会の会議録検索システムで読めます。`,
+  };
+}

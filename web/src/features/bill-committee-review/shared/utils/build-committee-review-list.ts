@@ -1,0 +1,149 @@
+import type {
+  CommitteeReviewListGroup,
+  CommitteeReviewListRecord,
+} from "../types";
+import { formatReiwaDate } from "./build-committee-review-view";
+
+/** 一覧のページの説明（3文。1文1行）。文言は指示書のとおり */
+export const COMMITTEE_REVIEW_LIST_NOTES = [
+  "委員会で審査した議案の一覧です。議案を押すと、その議案のページの「委員会の審査」に移ります。",
+  "質疑の数は、委員の問いと、それへの答弁の組を1問と数えています。",
+  "この一覧に無い議案は、まだ入れていないだけです。委員会の審査が無かったという意味ではありません。",
+] as const;
+
+/** 委員会の見出しの下の1行で、ひとかたまりどうしを分ける文字 */
+export const SUMMARY_SEPARATOR = "　";
+
+/**
+ * 議案番号を並べるための鍵。「議第3号」「請願第1号」「9月請願第1号」のように
+ * 「（前の言葉）第（数字）号」の形を、前の言葉と数字に分ける。
+ * 議第を先に、そのほかは前の言葉の順。数字は数として比べる（議第3号 < 議第19号）。
+ */
+function billNumberKey(billNumber: string): [number, string, number] {
+  const m = /^(.*?)第(\d+)号/.exec(billNumber);
+  if (!m) return [2, billNumber, Number.MAX_SAFE_INTEGER];
+  const prefix = m[1];
+  return [prefix === "議" ? 0 : 1, prefix, Number(m[2])];
+}
+
+/** 議案番号の順に比べる */
+export function compareBillNumber(a: string, b: string): number {
+  const ka = billNumberKey(a);
+  const kb = billNumberKey(b);
+  if (ka[0] !== kb[0]) return ka[0] - kb[0];
+  if (ka[1] !== kb[1]) return ka[1] < kb[1] ? -1 : 1;
+  if (ka[2] !== kb[2]) return ka[2] - kb[2];
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
+function uniqueSorted(dates: string[]): string[] {
+  return [...new Set(dates)].sort();
+}
+
+/** 論点整理の回があって論点が0の議案の論点の欄（委員長が「論点はなし」と言った議案も、まとめに論点の言葉が無い議案も同じ言葉） */
+export const NO_POINTS_LABEL = "論点の表なし";
+/** 論点整理の回が無い委員会（予算決算特別委員会。論点整理の日が null で論点が0）の論点の欄 */
+export const NO_RONTEN_LABEL = "論点整理の記録なし";
+/** 一括審査のまとまりの行で、議案の下に出す言葉 */
+export const JOINT_LABEL = "一括審査";
+/** 委員間討議があった議案の、見出しの下に出す言葉 */
+export const DISCUSSION_LABEL = "委員間討議あり";
+
+/** 審査の区切りを持つ議案（3月の議第28号）の論点の欄：「論点整理の記録なし（審査の区切り 9つ）」 */
+export function partsPointLabel(partCount: number): string {
+  return `${NO_RONTEN_LABEL}（審査の区切り ${partCount}つ）`;
+}
+
+function pointLabel(r: CommitteeReviewListRecord): string {
+  if (r.rontenDate === null && r.pointCount === 0) {
+    return r.partCount > 0 ? partsPointLabel(r.partCount) : NO_RONTEN_LABEL;
+  }
+  if (r.pointCount === 0) return NO_POINTS_LABEL;
+  // 10以上は「○つ」と読めないので「○個」（9以下は「○つ」のまま）
+  const base = r.pointCount >= 10 ? `${r.pointCount}個` : `${r.pointCount}つ`;
+  return r.noQuestionPointCount > 0
+    ? `${base}（質疑が記録に見当たらないもの ${r.noQuestionPointCount}つ）`
+    : base;
+}
+
+/**
+ * 一覧の行を、委員会ごと（committee_order の順、同じ順なら名前の順）にまとめ、
+ * その中を議案番号の順に並べる。一括審査のまとまり（joint_key が同じ）は1行にし、
+ * 行の順はまとまりの中でいちばん若い議案番号で決める。数はまとまりで1回だけ数える。
+ */
+export function buildCommitteeReviewList(
+  records: readonly CommitteeReviewListRecord[]
+): CommitteeReviewListGroup[] {
+  const byCommittee = new Map<string, CommitteeReviewListRecord[]>();
+  for (const r of records) {
+    const list = byCommittee.get(r.committeeName) ?? [];
+    list.push(r);
+    byCommittee.set(r.committeeName, list);
+  }
+
+  const groups = [...byCommittee.entries()].map(([committeeName, list]) => ({
+    committeeName,
+    order: Math.min(...list.map((r) => r.committeeOrder)),
+    list: [...list].sort((a, b) =>
+      compareBillNumber(a.billNumber, b.billNumber)
+    ),
+  }));
+  groups.sort((a, b) =>
+    a.order !== b.order
+      ? a.order - b.order
+      : a.committeeName < b.committeeName
+        ? -1
+        : a.committeeName > b.committeeName
+          ? 1
+          : 0
+  );
+
+  return groups.map(({ committeeName, list }) => {
+    const ronten = uniqueSorted(
+      list.flatMap((r) => (r.rontenDate ? [r.rontenDate] : []))
+    );
+    const shinsa = uniqueSorted(list.flatMap((r) => r.shinsaDates));
+    // 一括審査のまとまりは1行に（list は議案番号の順なので、まとまりの最初の議案の位置に入る）
+    const rowGroups = new Map<string, CommitteeReviewListRecord[]>();
+    for (const r of list) {
+      const key = r.jointKey ?? `bill:${r.billId}:${r.billNumber}`;
+      const g = rowGroups.get(key) ?? [];
+      g.push(r);
+      rowGroups.set(key, g);
+    }
+    const total = [...rowGroups.values()].reduce(
+      (n, g) => n + g[0].exchangeCount,
+      0
+    );
+    const parts: string[] = [];
+    if (ronten.length > 0) {
+      parts.push(`論点整理：${ronten.map(formatReiwaDate).join("、")}`);
+    }
+    if (shinsa.length > 0) {
+      parts.push(`審査：${shinsa.map(formatReiwaDate).join("、")}`);
+    }
+    parts.push(`${list.length}件・${total}問`);
+    return {
+      committeeName,
+      summaryLine: parts.join(SUMMARY_SEPARATOR),
+      summaryParts: parts,
+      rows: [...rowGroups.entries()].map(([key, g]) => {
+        const r = g[0];
+        return {
+          key,
+          bills: g.map((x) => ({
+            billId: x.billId,
+            billNumber: x.billNumber,
+            title: x.title,
+          })),
+          joint: r.jointKey !== null,
+          discussion: r.discussionStatementCount > 0,
+          exchangeLabel: `${r.exchangeCount}問`,
+          pointLabel: pointLabel(r),
+          untouchedLabel:
+            r.untouchedCount > 0 ? `${r.untouchedCount}問` : "なし",
+        };
+      }),
+    };
+  });
+}

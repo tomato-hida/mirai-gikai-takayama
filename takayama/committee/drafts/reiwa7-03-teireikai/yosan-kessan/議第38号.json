@@ -1,0 +1,52 @@
+{
+ "session": "reiwa7-03-teireikai",
+ "bill_numbers": [
+  "議第38号"
+ ],
+ "committee": "予算決算特別委員会",
+ "ronten": null,
+ "shinsa": {
+  "date": "2025-03-14",
+  "file": "2025-03-14_yosan-kessan_shinsa.txt",
+  "range": [
+   173,
+   250
+  ],
+  "explanation": {
+   "lines": [
+    175
+   ],
+   "role": "財務部長"
+  },
+  "no_question": {
+   "line": 244,
+   "text": "御質疑はないようでありますので、以上をもって、質疑を終結します。"
+  },
+  "exchanges": [],
+  "unmatched": [],
+  "discussion": {
+   "held": false,
+   "quotes": [
+    {
+     "line": 245,
+     "text": "委員間討議も省略します。"
+    }
+   ],
+   "statements": [],
+   "closing": null
+  },
+  "results": [
+   {
+    "line": 249,
+    "text": "御異議なしと認めます。よって、本案は原案どおり可決すべきものと決しました。"
+   }
+  ]
+ },
+ "doubts": [
+  "質疑は0問（244行で質疑を終結）。exchanges は空、shinsa.no_question に244行の言葉を入れた。",
+  "委員長は、委員間討議の申出を尋ねずに「委員間討議も省略します。」（245行）と言っている。discussion.quotes には、その行の文をそのまま入れた（令和8年3月の議第25号と同じ形）。",
+  "242〜245行は委員長の1つの発言で、244行（質疑の終結）と245行（委員間討議の省略）は、その中の行。",
+  "158〜172行（委員長と副委員長の互選）は、議案の範囲に入れていない。"
+ ],
+ "irregular": []
+}

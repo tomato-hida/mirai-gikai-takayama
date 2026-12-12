@@ -1,0 +1,919 @@
+#!/usr/bin/env python3
+"""
+定例会の議案 JSON（takayama/data/*.json）から、開発用 seed の TypeScript を生成する。
+
+使い方（リポジトリ直下で。Windows では python、Codespaces では python3）:
+    python takayama/scripts/convert_sessions.py
+    python takayama/scripts/verify_seed.py      # 生成結果を JSON と照合する
+
+生成先: packages/seed/main/takayama-data.generated.ts（手で編集しない）
+
+方針:
+- takayama/data/ にある会期の JSON をすべて読む。会期ごとに違う値は JSON（とファイル名）から取る。
+- 文章・数字・固有名詞は JSON の値をそのまま使う。言い換え・追記はしない。
+- 本文（content）は出典のリンク一覧だけ（summary の文章は入れない。文は上のカードに summary として1回だけ出る）。
+- 区分（category）はタグにする。DB は変えない。
+- 上程日・付託委員会・議決結果は、本文ではなく bills.status_note に「経過」の1行として入れる
+  （例：「上程 2026年9月7日／付託 総務環境／結果 原案可決」）。3つとも無ければ空（null）。
+- committee_id は使わない（委員会の行は作らない）。会派・賛否（vote_reading）・facts は入れない。
+- 開発用データなので publish_status は published（外部に置く場合は draft に戻すこと）。
+- 一般質問は `*.questions.json`（会期の JSON とは別。会期のデータとしては読まない）から general_questions を作る。
+  答弁・答えた人・議席番号・原文は空。詳しくは convert_questions を見る。
+- 委員会の審査は `takayama/committee/*.committee.json`（committee_tool.py merge でまとめたもの）から
+  bill_committee_reviews を作る（議案ごとに1行。一括審査はまとまりの議案それぞれに同じ review と数の行、joint_key で束ねる）。
+  行番号・unmatched・doubts・irregular・point_clue・答弁の late の印は落とす。詳しくは convert_committee_reviews を見る。
+
+標準ライブラリだけで動く（Python 3.8 以上）。
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+DATA_DIR = REPO_ROOT / "takayama" / "data"
+OUT_FILE = REPO_ROOT / "packages" / "seed" / "main" / "takayama-data.generated.ts"
+
+# 総括資料（全議案の概要）のファイル名に含まれる語。議案ごとの議案書ではないので pdf_url には使わない
+# （12月分は 0812_00_gaiyou.pdf、9月分は 0809_gaiyou.pdf、5月臨時会は r8_3_gaiyourev.pdf、
+#   令和7年度の当初予算の概要は 0702yosangaiyou2.pdf）
+SUMMARY_PDF_MARK = "gaiyou"
+# 令和7年5月より前は、概要の代わりに市長記者会見の資料を使っている。これも議案ごとの PDF ではない
+# （「提出議案について」は 0108gian.pdf・0702gian.pdf、追加提出議案の資料は 070302_kisyakaiken_tuika.pdf）
+PRESS_PDF_MARK = "kisyakaiken"
+PRESS_PDF_NAME = re.compile(r"^\d{4}gian\.pdf$")
+
+# JSON の status → DB の bill_status_enum（DB の値は増やさない）
+#   reported（報告終了）       → reported
+#   enacted（可決・認定・同意） → approved。認定・同意・原案可決の区別は status_note の「結果」で示す
+#   rejected（請願の不採択）    → rejected。「不採択」は status_note の「結果」で示す
+STATUS_MAP = {
+    "introduced": "submitted",
+    "reported": "reported",
+    "enacted": "approved",
+    "rejected": "rejected",
+}
+
+# 区分 → タグ。並び順は featured_priority（小さいほど先）。前の4つの順番は変えない
+CATEGORY_ORDER = ["条例", "予算", "事件", "報告", "認定", "人事", "発議", "請願"]
+
+PUBLISH_STATUS = "published"
+
+BEGIN_MARK = "/* BEGIN_JSON */"
+END_MARK = "/* END_JSON */"
+
+
+def fail(message: str) -> None:
+    print(f"エラー: {message}", file=sys.stderr)
+    sys.exit(1)
+
+
+def source_url(base: str, source: str) -> str:
+    """https:// で始まるものはそのまま、それ以外（ファイル名）は _source_base と結合する。"""
+    if source.startswith("https://"):
+        return source
+    if not base.endswith("/"):
+        fail(f"_source_base が / で終わっていません: {base}")
+    return base + source
+
+
+def source_urls(base: str, sources: list[str]) -> list[str]:
+    return [source_url(base, s) for s in sources]
+
+
+def is_summary_pdf(source: str) -> bool:
+    """概要・記者会見の資料など、議案ごとの PDF ではない総括の資料か（ファイル名で見分ける。#page= は外して見る）。"""
+    name = source.split("#", 1)[0].rstrip("/").rsplit("/", 1)[-1]
+    return SUMMARY_PDF_MARK in name or PRESS_PDF_MARK in name or PRESS_PDF_NAME.match(name) is not None
+
+
+def format_date_ja(iso: str) -> str:
+    """2026-09-07 → 2026年9月7日"""
+    y, m, d = iso.split("-")
+    return f"{int(y)}年{int(m)}月{int(d)}日"
+
+
+def build_status_note(introduced_on: str | None, committee: str | None, result: str | None) -> str | None:
+    """経過の1行。上程が null なら上程を省き、付託が null なら「付託 なし」。
+
+    3つとも null（12月分）なら None（空のまま）。
+    """
+    if introduced_on is None and committee is None and result is None:
+        return None
+    parts = []
+    if introduced_on is not None:
+        parts.append(f"上程 {format_date_ja(introduced_on)}")
+    parts.append(f"付託 {committee if committee is not None else 'なし'}")
+    if result is not None:
+        parts.append(f"結果 {result}")
+    return "／".join(parts)
+
+
+def source_label(source: str) -> str:
+    """出典リンクの表示の文字。ファイル名はそのまま、https:// で始まるものは URL の最後の部分。"""
+    if source.startswith("https://"):
+        return source.rstrip("/").rsplit("/", 1)[-1]
+    return source
+
+
+def pick_pdf_url(sources: list[str], urls: list[str]) -> str | None:
+    """議案の PDF を選ぶ。
+    ① 概要 PDF 以外で https:// で始まらない（議案ごとのファイル名の）最初の出典
+    ② それがなければ、概要 PDF 以外の最初の出典
+    （上程議案一覧のような、全議案に共通の https:// の資料を避けるため）
+    """
+    candidates = [(s, u) for s, u in zip(sources, urls) if not is_summary_pdf(s)]
+    for s, u in candidates:
+        if not s.startswith("https://"):
+            return u
+    return candidates[0][1] if candidates else None
+
+
+def build_content(sources: list[str], urls: list[str]) -> str:
+    """出典のリンク一覧だけを Markdown で作る。
+    summary の文章は入れない（詳細ページの上のカードに summary が出るので、入れると同じ文が2回出る）。"""
+    links = "\n".join(f"- [{source_label(name)}]({url})" for name, url in zip(sources, urls))
+    return f"## 出典\n\n{links}\n"
+
+
+def convert_file(path: Path) -> tuple[dict, list[dict]]:
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    session = raw["session"]
+    # slug が JSON に無いとき（9月分）はファイル名を使う（12月分の slug もファイル名と同じ）
+    slug = session.get("slug") or path.stem
+    base = raw["_source_base"]
+
+    # 会期の公式ページ：その会期の「提出議案」のページ（_source_page）
+    council_url = raw.get("_source_page")
+
+    session_out = {
+        "name": session["name"],
+        "slug": slug,
+        "start_date": session["start_date"],
+        "end_date": session.get("end_date"),
+        "council_url": council_url,
+        "is_active": False,  # あとで最新の会期だけ true にする
+    }
+
+    bills_out = []
+    for bill in raw["bills"]:
+        number = bill["bill_number"]
+        status = STATUS_MAP.get(bill["status"])
+        if status is None:
+            fail(f"{path.name} {number}: 未対応の status「{bill['status']}」。STATUS_MAP に追加してください")
+        if bill["category"] not in CATEGORY_ORDER:
+            fail(f"{path.name} {number}: 未対応の category「{bill['category']}」。CATEGORY_ORDER に追加してください")
+
+        introduced_on = bill.get("introduced_on")
+        # 上程日があればその日、なければ開会日。9:00（日本時間）= 0:00（UTC）にして、
+        # サーバーが UTC でも日本時間でも日付がずれないようにする
+        published_at = f"{introduced_on or session['start_date']}T09:00:00+09:00"
+        status_note = build_status_note(introduced_on, bill.get("committee"), bill.get("result"))
+
+        sources = list(bill["sources"])
+        urls = source_urls(base, sources)
+
+        bills_out.append(
+            {
+                "session_slug": slug,
+                "bill_number": number,
+                "name": bill["name"],
+                "category": bill["category"],
+                "status": status,
+                "status_note": status_note,
+                "publish_status": PUBLISH_STATUS,
+                "published_at": published_at,
+                "pdf_url": pick_pdf_url(sources, urls),
+                "contents": {
+                    "normal": {
+                        "title": bill["normal"]["title"],
+                        "summary": bill["normal"]["summary"],
+                        "content": build_content(sources, urls),
+                    },
+                    "hard": {
+                        # くわしい版の見出しは正式な件名
+                        "title": bill["name"],
+                        "summary": bill["hard"]["summary"],
+                        "content": build_content(sources, urls),
+                    },
+                },
+            }
+        )
+    return session_out, bills_out
+
+
+# 一般質問の元データ（会期の JSON とは別のファイル。会期のデータとしては読まない）
+QUESTIONS_SUFFIX = ".questions.json"
+
+# 小項目をつなぐ文字、ア．イ．ウ．を親の小項目のあとにつなぐ文字
+ITEM_JOINER = "／"
+CHILD_JOINER = "　"
+
+
+def join_items(items: list[dict]) -> str:
+    """小項目を「／」でつなぐ。ア．イ．ウ．は親の小項目の文のあとに全角の空白を1つずつ入れてつなぐ。"""
+    return ITEM_JOINER.join(
+        CHILD_JOINER.join([item["text"], *item["children"]]) for item in items
+    )
+
+
+ANSWERS_DIR = REPO_ROOT / "takayama" / "answers"
+EMPTY_NOTE = "会議録に該当のやり取りが見当たりません。"
+
+
+def load_answers(slug: str) -> dict[str, dict]:
+    """takayama/answers/*.answers.json から、その会期の答弁を議員名で引けるようにする（無ければ空）。"""
+    out: dict[str, dict] = {}
+    for p in sorted(ANSWERS_DIR.glob("*.answers.json")):
+        raw = json.loads(p.read_text(encoding="utf-8"))
+        if raw.get("session_slug") != slug:
+            continue
+        for q in raw["questions"]:
+            if q["questioner"] in out:
+                fail(f"{p.name}: {q['questioner']} の答弁が重なっています")
+            out[q["questioner"]] = q
+    return out
+
+
+def build_exchanges(t: dict, answer_topic: dict) -> list[dict]:
+    """大項目の中の、小項目ごとの「質問→答弁」。答弁は答えた人ごと、再質問への答弁は kind: re。"""
+    items = answer_topic["items"]
+    if len(items) != len(t["items"]):
+        fail(f"答弁の小項目の数が通告と違います: {t['title']}")
+    by_key = {it["item"]: it for it in items}
+    out = []
+    for it, src in zip(t["items"], items):
+        question = CHILD_JOINER.join([src_text for src_text in [it["text"], *it["children"]]])
+        if src["question"] != question:
+            fail(f"答弁の question が通告と違います: {src['item']}")
+        note = None
+        if src["status"] == "empty":
+            note = EMPTY_NOTE
+        elif src["status"] == "combined":
+            target = by_key[src["combined_with"]]["question"]
+            head = target[:20] + ("…" if len(target) > 20 else "")
+            note = f"「{head}」への答弁で、まとめて答えています。"
+        answers = [
+            {"answerer_role": a["answerer_role"], "answer_summary": a["summary"], "kind": ex["kind"]}
+            for ex in src["exchanges"]
+            for a in ex["answers"]
+        ]
+        out.append({"question": question, "status": src["status"], "note": note, "answers": answers})
+    return out
+
+
+def build_question_search_text(q: dict, answer_q: dict | None) -> str:
+    """検索だけに使う文（画面には出さない）。議員名、大項目ごとに題名と通告の小項目の文、
+    答弁があれば小項目ごとに答弁の要約を、改行でつなぐ。
+    会議録の原文と、答弁した人の氏名は入れない（2026-12-09。答弁の原文は DB に入れない）。"""
+    parts = [q["name"]]
+    for ti, t in enumerate(q["topics"]):
+        parts.append(t["title"])
+        for it in t["items"]:
+            parts.append(CHILD_JOINER.join([it["text"], *it["children"]]))
+        if answer_q is not None:
+            for ait in answer_q["topics"][ti]["items"]:
+                for ex in ait["exchanges"]:
+                    for a in ex["answers"]:
+                        parts.append(a["summary"])
+    return "\n".join(parts)
+
+
+def convert_questions(path: Path, session_slugs: set[str]) -> list[dict]:
+    """一般質問の JSON を general_questions の行に変換する。
+
+    - session_day：質問の日を日付の順に 1・2・3…（一般質問の何日目か）
+    - summary：「2026年9月14日・1番目。」＋大項目の題名を「／」でつないだもの
+    - question_summary・block_summary：小項目を「／」でつないだもの（答弁は空）
+    - source_url：通告の PDF の URL に #page=（PDF のページ）
+    """
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    slug = raw["session_slug"]
+    if slug not in session_slugs:
+        fail(f"{path.name}: 会期 {slug} がありません")
+    dates = raw["question_dates"]
+    if dates != sorted(dates) or len(set(dates)) != len(dates):
+        fail(f"{path.name}: question_dates が日付の順になっていません")
+    base_url = raw["source_url"]
+    answers = load_answers(slug)
+
+    out = []
+    seen: set[tuple[int, int]] = set()
+    for q in raw["questions"]:
+        if q["date"] not in dates:
+            fail(f"{path.name} {q['name']}: 日付 {q['date']} が question_dates にありません")
+        day = dates.index(q["date"]) + 1
+        key = (day, q["order"])
+        if key in seen:
+            fail(f"{path.name}: {day}日目の{q['order']}番目が重なっています")
+        seen.add(key)
+        y, m, d = (int(x) for x in q["date"].split("-"))
+        titles = ITEM_JOINER.join(t["title"] for t in q["topics"])
+        aq = answers.get(q["name"])
+        if aq is not None and len(aq["topics"]) != len(q["topics"]):
+            fail(f"{q['name']}: 答弁の大項目の数が通告と違います")
+        out.append(
+            {
+                "session_slug": slug,
+                "question_type": "general",
+                "questioner_name": q["name"],
+                "questioner_party": q["party"],
+                # 議席番号（通告書の文字版から。無ければ null）
+                "questioner_number": q.get("seat"),
+                "session_day": day,
+                # 質問した日（通告の date。画面に日付として出す）
+                "question_date": q["date"],
+                "question_order": q["order"],
+                "summary": f"{y}年{m}月{d}日・{q['order']}番目。{titles}",
+                "topics": [
+                    {
+                        "title": t["title"],
+                        "question_summary": join_items(t["items"]),
+                        "answer_summary": "",
+                        "answerer_role": "",
+                        "answerer_name": "",
+                        "block_summary": join_items(t["items"]),
+                        **(
+                            {"exchanges": build_exchanges(t, aq["topics"][ti])}
+                            if aq is not None
+                            else {}
+                        ),
+                    }
+                    for ti, t in enumerate(q["topics"])
+                ],
+                # 答弁の原文は DB に入れない（列は残し、中身は null）。検索は search_text で
+                "answer_raw_text": None,
+                "search_text": build_question_search_text(q, aq),
+                "source_url": f"{base_url}#page={q['pdf_page']}",
+                "publish_status": PUBLISH_STATUS,
+            }
+        )
+    return out
+
+
+COMMITTEE_DIR = REPO_ROOT / "takayama" / "committee"
+COMMITTEE_SUFFIX = ".committee.json"
+# 委員会の順（委員会の一覧で、この順に並べる）。表に無い委員会は 9
+COMMITTEE_ORDER = {
+    "総務環境委員会": 1,
+    "福祉文教委員会": 2,
+    "産業建設委員会": 3,
+    "予算決算特別委員会": 4,
+    "高山駅西地区まちづくり構想に関する特別委員会": 5,
+    "自治基本条例等及び総合計画に関する特別委員会": 6,
+}
+COMMITTEE_ORDER_OTHER = 9
+
+
+def committee_counts(review: dict) -> dict:
+    """review から一覧とカードの札に使う数を数える（verify_seed.py も同じ数え方で確かめる）。"""
+    return {
+        "exchange_count": len(review["exchanges"]),
+        "point_count": len(review["points"]),
+        "no_question_point_count": sum(1 for p in review["points"] if p["count"] == 0),
+        "untouched_count": sum(1 for e in review["exchanges"] if e["untouched"] is not None),
+        # 委員の発言だけを数える（討議の中の委員長の言葉 {chair: true, text} は数に入れない）
+        "discussion_statement_count": sum(1 for x in review["discussion"]["statements"] if not x.get("chair")),
+        # 審査の区切り（3月の議第28号）。区切りを持たない議案は 0
+        "part_count": len(review.get("parts") or []),
+    }
+SPLIT_IINKAI_DIR = REPO_ROOT / "takayama" / "sources" / "iinkai" / "split"
+QUOTE_IN = re.compile(r"「([^「」]+)」")
+
+
+def quotes_of(text: str, where: str) -> list[str]:
+    """「…」（70行）、「…」（71行）の形の文字列から、「」の中だけを並びのまま取り出す。"""
+    found = QUOTE_IN.findall(text or "")
+    if not found:
+        fail(f"{where}: 「」の引用がありません")
+    return found
+
+
+def load_iinkai_split(f: str) -> dict:
+    split = SPLIT_IINKAI_DIR / f.replace(".txt", ".speeches.json")
+    if not split.exists():
+        fail(f"委員会の記録の切り分け結果がありません: {split.relative_to(REPO_ROOT)}")
+    return json.loads(split.read_text(encoding="utf-8"))
+
+
+QUESTIONER_TITLES = ("委員", "副委員長")
+
+
+def exchange_file(review: dict, e: dict) -> str:
+    """やり取りの記録のファイル。区切りを持つ議案（3月の議第28号）は、そのやり取りの区切りの日の記録。"""
+    for p in review["shinsa"].get("parts") or []:
+        if p["no"] == e.get("part"):
+            return p["file"]
+    if review["shinsa"].get("parts"):
+        fail(f"やり取り（区切り {e.get('part')}）の区切りがありません")
+    return review["shinsa"]["file"]
+
+
+def questioner_title(review: dict, e: dict, where: str) -> str:
+    """やり取りの問いの発言の見出しから、尋ねた人の肩書（委員・副委員長）を決める（その区切りの日の記録で）。"""
+    segs = {s["start_line"]: s for s in load_iinkai_split(exchange_file(review, e))["segments"] if s["kind"] == "speech"}
+    titles = set()
+    for ln in e["question_lines"]:
+        sg = segs.get(ln)
+        if not sg:
+            fail(f"{where}: question_lines {ln} が発言の開始行ではありません")
+        if sg["speaker"] != e["questioner"]:
+            fail(f"{where}: {ln} 行の発言の人が尋ねた人「{e['questioner']}」と違います")
+        titles.add(sg["role"])
+    if len(titles) != 1 or next(iter(titles)) not in QUESTIONER_TITLES:
+        fail(f"{where}: 尋ねた人の肩書が {sorted(titles)}（委員・副委員長のどちらか1つのはず）")
+    return titles.pop()
+
+
+def committee_members(review: dict) -> set[str]:
+    """委員会の記録の冒頭の出席者の一覧から、議員（委員）の氏名（空白なし）を集める。"""
+    names: set[str] = set()
+    # 論点整理の回が無い委員会（予算決算特別委員会）は ronten が null なので、審査の記録だけ
+    files = [review["ronten"]["file"]] if review.get("ronten") else []
+    # 区切りを持つ議案（3月の議第28号）は、区切りの日の記録（2日分）も合わせる
+    files += [p["file"] for p in review["shinsa"].get("parts") or [] if p["file"] not in files]
+    if review["shinsa"]["file"] not in files:
+        files.append(review["shinsa"]["file"])
+    for f in files:
+        split = SPLIT_IINKAI_DIR / f.replace(".txt", ".speeches.json")
+        if not split.exists():
+            fail(f"委員会の記録の切り分け結果がありません: {split.relative_to(REPO_ROOT)}")
+        for r in json.loads(split.read_text(encoding="utf-8"))["roster"]:
+            if r["group"] == "出席議員":
+                names.add(r["name"].replace("　", ""))
+    return names
+
+
+def chair_of(e: dict, w: str) -> list[dict]:
+    """やり取りの chair（[{line, text}]）→ [{position, text}]。行番号は落とし、問いとの前後だけを持つ。
+    最初の問いの行より前は before、問いの行と問いの行の間は during。下書きに position: "after" があるもの
+    （答弁のあとの委員長の言葉。3月の議第28号 812行）は after（答弁の最後の行より後）。それ以外は変換が対応していない形。"""
+    out = []
+    qs = e["question_lines"]
+    for c in e.get("chair") or []:
+        if c.get("position") == "after":
+            last = max([ln for a in e["answers"] for ln in a["lines"]] + list(qs))
+            if not c["line"] > last:
+                fail(f"{w}: 答弁のあとの委員長の言葉（{c['line']} 行）が、最後の答弁より後ではありません")
+            pos = "after"
+        elif "position" in c:
+            fail(f"{w}: 委員長の言葉の position が {c['position']}（下書きに書くのは after だけ）")
+        elif c["line"] < min(qs):
+            pos = "before"
+        elif min(qs) < c["line"] < max(qs):
+            pos = "during"
+        else:
+            fail(f"{w}: 委員長の言葉（{c['line']} 行）が、最初の問いの前でも、問いと問いの間でもありません")
+        out.append({"position": pos, "text": c["text"]})
+    return out
+
+
+def build_committee_review(r: dict, where: str) -> tuple[dict, str]:
+    """下書き1件 → 画面に出す形（review）と、検索だけに使う文（search_text）。"""
+    sh = r["shinsa"]
+    exchanges_src = sh["exchanges"]
+    members = committee_members(r)
+
+    def questioners_of(es: list[dict]) -> list[str]:
+        return list(dict.fromkeys(e["questioner"] for e in es))
+
+    points = []
+    rt = r.get("ronten")
+    for p in (rt["points"] if rt else []):
+        es = [e for e in exchanges_src if p["no"] in (e.get("points") or [])]
+        related = []
+        for x in p.get("related") or []:
+            related.append(
+                {"speaker": x["speaker"], "speaker_is_member": x["speaker"] in members, "quote": x["quote"]}
+            )
+        points.append(
+            {
+                "no": p["no"],
+                "text": p["text"],
+                "missing": p.get("missing"),
+                "count": len(es),
+                "questioners": questioners_of(es),
+                "related": related,
+            }
+        )
+    others = [e for e in exchanges_src if not e.get("points")]
+
+    exchanges = []
+    for e in exchanges_src:
+        w = f"{where} {'区切り' + str(e['part']) + ' ' if 'part' in e else ''}やり取り{e['no']}"
+        if e.get("question_quote"):
+            question, is_quote = e["question_quote"], True
+        else:
+            question, is_quote = e["question_summary"], False
+        if not question:
+            fail(f"{w}: 問いがありません")
+        if e["questioner"] not in members:
+            fail(f"{w}: 尋ねた人「{e['questioner']}」が出席者の一覧の委員にいません")
+        u = e.get("untouched")
+        untouched = None
+        if isinstance(u, list):
+            # 6月の下書きは1つだけの配列で持つ（3月は dict）。2つ以上は変換が対応していない形
+            if len(u) > 1:
+                fail(f"{w}: untouched が2つ以上あります（変換が対応していない形）")
+            u = u[0] if u else None
+        if u:
+            # later（あとのやり取りで答えた行。6月の議第46号 やり取り10）は行番号なので、画面には出さず落とす
+            if u.get("kind") != "はい・いいえ":
+                fail(f"{w}: untouched の kind が「はい・いいえ」ではありません")
+            untouched = {"asked": quotes_of(u["asked"], w), "answered": quotes_of(u["answered"], w)}
+        ex = {
+            # 区切りを持つ議案は、no を議案を通した番号（seq）、part_no を区切りの中の番号にする
+            "no": e["seq"] if "part" in e else e["no"],
+            "questioner": e["questioner"],
+            "questioner_title": questioner_title(r, e, w),
+            "points": list(e.get("points") or []),
+            "question": question,
+            "question_is_quote": is_quote,
+            "answers": [{"role": a["role"], "summary": a["summary"]} for a in e["answers"]],
+            "untouched": untouched,
+        }
+        if "part" in e:
+            ex["part"] = e["part"]
+            ex["part_no"] = e["no"]
+        chair = chair_of(e, w)
+        if chair:
+            # 質疑の途中の委員長の言葉（9月から）。無いやり取りは項目を持たない（3月・6月の review は変えない）
+            ex["chair"] = chair
+        exchanges.append(ex)
+
+    dis = sh["discussion"]
+    statements = []
+    for x in dis.get("statements") or []:
+        if x.get("chair") is True:
+            # 委員間討議の中の委員長の言葉（3月の予算決算 議第29・33号から）。行番号は落とし、委員の発言と記録の順に並べる。
+            # 委員の発言と見分けるため chair: true を持つ（no・speaker は持たない）
+            if set(x) != {"chair", "line", "text"}:
+                fail(f"{where} 委員間討議の委員長の言葉: 項目が chair・line・text ではありません")
+            statements.append({"chair": True, "text": x["text"]})
+            continue
+        if x["speaker"] not in members:
+            fail(f"{where} 委員間討議{x['no']}: 発言した人「{x['speaker']}」が出席者の一覧の委員にいません")
+        statements.append({"no": x["no"], "speaker": x["speaker"], "summary": x["summary"]})
+    review = {
+        "joint_bills": list(r["bill_numbers"]),
+        # 論点整理の回があって、本会議の質疑の言葉が記録に無い議案（令和7年3月の福祉文教 議第12号）は null のまま
+        "honkaigi_shitsugi": rt["honkaigi_shitsugi"]["text"] if rt and rt.get("honkaigi_shitsugi") else None,
+        "ronten_sources": [x["text"] for x in rt["sources"]] if rt else [],
+        "discussion": {
+            "held": bool(dis["held"]),
+            "quotes": [x["text"] for x in dis["quotes"]],
+            "statements": statements,
+            "closing": dis["closing"]["text"] if dis.get("closing") else None,
+        },
+        "results": [x["text"] for x in sh["results"]],
+        # 採決のあとの理事者の発言（令和7年3月の産業建設 議第32〜34号の shinsa.after）。役職と要約だけ（行番号は落とす）。無い議案は空
+        "after": [{"role": x["role"], "summary": x["summary"]} for x in sh.get("after") or []],
+        "points": points,
+    }
+    if points:
+        # 論点が無い議案は「論点のほか」も無いので other を持たない
+        review["other"] = {"count": len(others), "questioners": questioners_of(others)}
+    review["exchanges"] = exchanges
+    nq = sh.get("no_question")
+    if nq:
+        # 質疑が0問の議案だけ、委員長の言葉（「質疑はないようですので」）を持つ（行番号は落とす）。3月の分は持たない
+        if exchanges:
+            fail(f"{where}: やり取りがあるのに no_question があります")
+        review["no_question"] = nq["text"]
+    elif not exchanges:
+        fail(f"{where}: やり取りが無いのに no_question（委員長の言葉）がありません")
+    if not rt:
+        # 論点整理の回が無い委員会だけ、印を持つ（論点・委員長のまとめ・本会議の質疑は空）。常任委員会の review は変えない
+        review["has_ronten"] = False
+    if sh.get("parts"):
+        # 区切りを持つ議案（3月の議第28号）だけ：審査の方法（委員長の言葉の全文）と、区切りの一覧。
+        # 区切りの open・close の文、range、行番号、seq_range、doubts・irregular・unmatched、説明の中身は入れない
+        review["method"] = r["overall"]["method"]["text"]
+        review["parts"] = []
+        for p in sh["parts"]:
+            es = [x for x in exchanges if x["part"] == p["no"]]
+            pnq = p.get("no_question")
+            if es and pnq:
+                fail(f"{where} 区切り{p['no']}: やり取りがあるのに no_question があります")
+            if not es and not pnq:
+                fail(f"{where} 区切り{p['no']}: やり取りが無いのに no_question（委員長の言葉）がありません")
+            rp = {
+                "no": p["no"],
+                "label": p["label"],
+                "date": p["date"],
+                "explainers": [x["role"] for x in p["explanation"]],
+                "exchange_count": len(es),
+                "questioners": questioners_of(es),
+            }
+            if pnq:
+                # 質疑が無い区切り（令和7年3月の議第40号の区切り7）だけ、委員長の言葉を持つ（行番号は落とす）
+                rp["no_question"] = pnq["text"]
+            review["parts"].append(rp)
+
+    search: list[str] = [review["method"]] if review.get("method") else []
+    search.extend(review["ronten_sources"])
+    parts = search
+    for x in statements:
+        if x.get("chair"):
+            parts.append(x["text"])
+            continue
+        parts.append(x["speaker"])
+        parts.append(x["summary"])
+    for p in points:
+        parts.append(p["text"])
+        if p["missing"]:
+            parts.append(p["missing"])
+        parts.extend(x["quote"] for x in p["related"])
+    labels = {p["no"]: p["label"] for p in review.get("parts") or []}
+    for e in exchanges:
+        if e.get("part") in labels and e.get("part_no") == 1:
+            # 区切りの名前は、その区切りの最初のやり取りの前に
+            parts.append(labels[e["part"]])
+        parts.append(e["questioner"])
+        parts.extend(c["text"] for c in e.get("chair") or [])
+        parts.append(e["question"])
+        for a in e["answers"]:
+            parts.append(a["role"])
+            parts.append(a["summary"])
+    return review, "\n".join(parts)
+
+
+def convert_committee_reviews(bill_keys: set[tuple[str, str]]) -> list[dict]:
+    """takayama/committee/*.committee.json → bill_committee_reviews の行（会期の slug と議案番号が鍵）。"""
+    out: list[dict] = []
+    seen: set[tuple[str, str, str]] = set()
+    for path in sorted(COMMITTEE_DIR.glob(f"*{COMMITTEE_SUFFIX}")):
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        slug = raw["session_slug"]
+        for r in raw["reviews"]:
+            nums = r.get("bill_numbers") or []
+            where = f"{path.name} {r['committee']} {'・'.join(nums)}"
+            if not nums:
+                fail(f"{where}: bill_numbers が空です")
+            if r.get("session") != slug:
+                fail(f"{where}: session が {slug} ではありません")
+            review, search_text = build_committee_review(r, where)
+            # 一括審査は、まとまりの議案それぞれに同じ review と同じ数の行を作る。1件だけの議案は joint_key が null
+            joint_key = "・".join(nums) if len(nums) > 1 else None
+            for n in nums:
+                if (slug, n) not in bill_keys:
+                    fail(f"{where}: 会期と議案番号の組の議案がありません（{n}）")
+                key = (slug, n, r["committee"])
+                if key in seen:
+                    fail(f"{where}: 同じ議案・委員会の審査が重なっています（{n}）")
+                seen.add(key)
+                out.append(
+                    {
+                        "session_slug": slug,
+                        "bill_number": n,
+                        "committee_name": r["committee"],
+                        "joint_key": joint_key,
+                        "ronten_date": r["ronten"].get("date") if r.get("ronten") else None,
+                        # 区切りを持つ議案は区切りの日（2日）
+                        "shinsa_dates": list(r["shinsa"].get("dates") or [r["shinsa"]["date"]]),
+                        "review": review,
+                        "search_text": search_text,
+                        **committee_counts(review),
+                        "committee_order": COMMITTEE_ORDER.get(r["committee"], COMMITTEE_ORDER_OTHER),
+                    }
+                )
+    return out
+
+
+def main() -> None:
+    files = [p for p in sorted(DATA_DIR.glob("*.json")) if not p.name.endswith(QUESTIONS_SUFFIX)]
+    if not files:
+        fail(f"{DATA_DIR} に JSON がありません")
+
+    sessions: list[dict] = []
+    bills: list[dict] = []
+    for path in files:
+        s, b = convert_file(path)
+        if any(x["slug"] == s["slug"] for x in sessions):
+            fail(f"会期の slug が重複しています: {s['slug']}")
+        sessions.append(s)
+        bills.extend(b)
+
+    # 議案番号は DB で「会期と番号の組」で一意（空文字以外）。
+    # 高山市は暦年ごとに番号を1から振り直すので、会期が違えば同じ番号でもよい。
+    # 同じ会期の中で番号が重なったら止める
+    seen: set[tuple[str, str]] = set()
+    for b in bills:
+        key = (b["session_slug"], b["bill_number"])
+        if key in seen:
+            fail(f"議案番号が同じ会期の中で重複しています: {b['bill_number']}（{b['session_slug']}）")
+        seen.add(key)
+
+    # 最新（開会日が最も新しい）会期だけを is_active にする
+    latest = max(sessions, key=lambda s: s["start_date"])
+    for s in sessions:
+        s["is_active"] = s is latest
+
+    used = {b["category"] for b in bills}
+    tags = [
+        {
+            "label": c,
+            "description": f"区分「{c}」の議案",
+            "featured_priority": i + 1,
+        }
+        for i, c in enumerate(CATEGORY_ORDER)
+        if c in used
+    ]
+
+    general_questions: list[dict] = []
+    for path in sorted(DATA_DIR.glob(f"*{QUESTIONS_SUFFIX}")):
+        general_questions.extend(convert_questions(path, {s["slug"] for s in sessions}))
+
+    committee_reviews = convert_committee_reviews({(b["session_slug"], b["bill_number"]) for b in bills})
+
+    data = {
+        "sessions": sessions,
+        "tags": tags,
+        "bills": bills,
+        "generalQuestions": general_questions,
+        "committeeReviews": committee_reviews,
+    }
+    body = json.dumps(data, ensure_ascii=False, indent=2)
+
+    ts = f"""// このファイルは自動生成です。手で編集しないでください。
+// 生成元: takayama/data/*.json（*.questions.json は一般質問）、takayama/committee/*.committee.json（委員会の審査）
+// 生成方法: python takayama/scripts/convert_sessions.py（Codespaces では python3）
+// 照合方法: python takayama/scripts/verify_seed.py
+
+import type {{ Database }} from "@mirai-gikai/supabase";
+
+type Enums = Database["public"]["Enums"];
+
+export interface TakayamaSeedSession {{
+  name: string;
+  slug: string;
+  start_date: string;
+  end_date: string | null;
+  council_url: string | null;
+  is_active: boolean;
+}}
+
+export interface TakayamaSeedTag {{
+  label: string;
+  description: string;
+  featured_priority: number;
+}}
+
+export interface TakayamaSeedBillContent {{
+  title: string;
+  summary: string;
+  content: string;
+}}
+
+export interface TakayamaSeedBill {{
+  session_slug: string;
+  bill_number: string;
+  name: string;
+  category: string;
+  status: Enums["bill_status_enum"];
+  status_note: string | null;
+  publish_status: Enums["bill_publish_status"];
+  published_at: string;
+  pdf_url: string | null;
+  contents: Record<Enums["difficulty_level_enum"], TakayamaSeedBillContent>;
+}}
+
+export interface TakayamaSeedGeneralQuestionAnswer {{
+  answerer_role: string;
+  answer_summary: string;
+  kind: "main" | "re";
+}}
+
+export interface TakayamaSeedGeneralQuestionExchange {{
+  question: string;
+  status: "answered" | "empty" | "combined";
+  note: string | null;
+  answers: TakayamaSeedGeneralQuestionAnswer[];
+}}
+
+export interface TakayamaSeedGeneralQuestionTopic {{
+  title: string;
+  question_summary: string;
+  answer_summary: string;
+  answerer_role: string;
+  answerer_name: string;
+  block_summary: string;
+  exchanges?: TakayamaSeedGeneralQuestionExchange[];
+}}
+
+export interface TakayamaSeedGeneralQuestion {{
+  session_slug: string;
+  question_type: "general" | "representative";
+  questioner_name: string;
+  questioner_party: string | null;
+  questioner_number: number | null;
+  session_day: number;
+  question_date: string;
+  question_order: number;
+  summary: string;
+  topics: TakayamaSeedGeneralQuestionTopic[];
+  source_url: string;
+  answer_raw_text: null;
+  search_text: string;
+  publish_status: "draft" | "published";
+}}
+
+export interface TakayamaSeedCommitteeRelated {{
+  speaker: string;
+  speaker_is_member: boolean;
+  quote: string;
+}}
+
+export interface TakayamaSeedCommitteePoint {{
+  no: number;
+  text: string;
+  missing: string | null;
+  count: number;
+  questioners: string[];
+  related: TakayamaSeedCommitteeRelated[];
+}}
+
+export interface TakayamaSeedCommitteeExchange {{
+  no: number;
+  questioner: string;
+  questioner_title: "委員" | "副委員長";
+  points: number[];
+  question: string;
+  question_is_quote: boolean;
+  answers: {{ role: string; summary: string }}[];
+  untouched: {{ asked: string[]; answered: string[] }} | null;
+  chair?: {{ position: "before" | "during" | "after"; text: string }}[];
+  part?: number;
+  part_no?: number;
+}}
+
+export interface TakayamaSeedCommitteePart {{
+  no: number;
+  label: string;
+  date: string;
+  explainers: string[];
+  exchange_count: number;
+  questioners: string[];
+  no_question?: string;
+}}
+
+export interface TakayamaSeedCommitteeReview {{
+  session_slug: string;
+  bill_number: string;
+  committee_name: string;
+  joint_key: string | null;
+  ronten_date: string | null;
+  shinsa_dates: string[];
+  review: {{
+    joint_bills: string[];
+    honkaigi_shitsugi: string | null;
+    ronten_sources: string[];
+    discussion: {{
+      held: boolean;
+      quotes: string[];
+      statements: ({{ no: number; speaker: string; summary: string }} | {{ chair: true; text: string }})[];
+      closing: string | null;
+    }};
+    results: string[];
+    after: {{ role: string; summary: string }}[];
+    points: TakayamaSeedCommitteePoint[];
+    other?: {{ count: number; questioners: string[] }};
+    exchanges: TakayamaSeedCommitteeExchange[];
+    no_question?: string;
+    has_ronten?: false;
+    method?: string;
+    parts?: TakayamaSeedCommitteePart[];
+  }};
+  search_text: string;
+  exchange_count: number;
+  point_count: number;
+  no_question_point_count: number;
+  untouched_count: number;
+  discussion_statement_count: number;
+  part_count: number;
+  committee_order: number;
+}}
+
+export interface TakayamaSeedData {{
+  sessions: TakayamaSeedSession[];
+  tags: TakayamaSeedTag[];
+  bills: TakayamaSeedBill[];
+  generalQuestions: TakayamaSeedGeneralQuestion[];
+  committeeReviews: TakayamaSeedCommitteeReview[];
+}}
+
+export const takayamaSeed: TakayamaSeedData = {BEGIN_MARK} {body} {END_MARK};
+"""
+    OUT_FILE.write_text(ts, encoding="utf-8", newline="\n")
+    print(f"生成しました: {OUT_FILE.relative_to(REPO_ROOT)}")
+    print(f"  会期 {len(sessions)} 件 / 議案 {len(bills)} 件 / タグ {len(tags)} 件 / 一般質問 {len(general_questions)} 件 / 委員会の審査 {len(committee_reviews)} 件")
+    for s in sessions:
+        n = sum(1 for b in bills if b["session_slug"] == s["slug"])
+        print(f"  - {s['name']}（{s['slug']}）: {n} 件{' ← is_active' if s['is_active'] else ''}")
+
+
+if __name__ == "__main__":
+    main()
