@@ -426,6 +426,31 @@ describe("CommitteeReviewSection の令和7年9月の形（答弁の前・答弁
   });
 });
 
+describe("CommitteeReviewSection の令和7年12月の形（別の日の委員会での答弁）", () => {
+  it("date のある答弁だけ、答弁の上に「令和…の委員会での答弁」を出す", () => {
+    const r = record(1);
+    r.review.exchanges = [
+      {
+        ...exchange(1),
+        answers: [
+          { role: "総務課長", summary: "答弁A" },
+          { role: "総務課長", summary: "訂正B", date: "2025-12-17" },
+        ],
+      },
+    ];
+    render(<CommitteeReviewSection reviews={[r]} />);
+    const note = screen.getByText("令和7年12月17日の委員会での答弁");
+    expect(screen.getAllByText(/の委員会での答弁$/)).toHaveLength(1);
+    const order = [screen.getByText("答弁A"), note, screen.getByText("訂正B")];
+    for (let i = 0; i + 1 < order.length; i++) {
+      expect(
+        order[i].compareDocumentPosition(order[i + 1]) &
+          Node.DOCUMENT_POSITION_FOLLOWING
+      ).toBeTruthy();
+    }
+  });
+});
+
 describe("CommitteeReviewSection の令和7年3月の形", () => {
   it("採決のあとの発言は、見出し・注記・「役職：要約」を出す。無い議案は出さない", () => {
     const r = record(1);

@@ -38,7 +38,11 @@ export type CommitteeExchange = {
   points: number[];
   question: string;
   question_is_quote: boolean;
-  answers: { role: string; summary: string }[];
+  /**
+   * date は、審査の日と別の日の委員会での答弁だけが持つ（"2025-12-17"。令和7年12月の議第111号：
+   * 審査のあとの委員会で答弁を訂正した）。ほかの答弁は項目が無い
+   */
+  answers: { role: string; summary: string; date?: string }[];
   untouched: { asked: string[]; answered: string[] } | null;
   /**
    * 質疑の途中の委員長の言葉（9月から。記録の文字のまま）。無いやり取りは項目が無い。
@@ -150,7 +154,8 @@ export type CommitteeExchangeView = {
   questioner: string;
   pointLabels: string[];
   question: string;
-  answers: { role: string; summary: string }[];
+  /** dateNote は、別の日の委員会での答弁だけ（「令和7年12月17日の委員会での答弁」）。ほかは null */
+  answers: { role: string; summary: string; dateNote: string | null }[];
   untouched: { asked: string; answered: string } | null;
   /** 問いの要約の上に出す委員長の言葉（「委員長（問いの前に）：「…」」） */
   chairBefore: string[];

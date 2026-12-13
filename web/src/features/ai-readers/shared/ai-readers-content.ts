@@ -26,8 +26,11 @@ export type AiReadersDocument = {
 
 export const AI_READERS_TITLE = "AI で読む方へ";
 
-function formatSessionNames(names: string[]): string {
-  return names.length > 0 ? names.join("、") : "（まだ会期がありません）";
+/** 入っている会期の一覧。1行に1つの会期を、字下げした「・」で並べる（2026-12-13、令和7年がそろったので1文から箇条書きに） */
+function sessionNameLines(names: string[]): string[] {
+  return names.length > 0
+    ? names.map((name) => `　・${name}`)
+    : ["　（まだ会期がありません）"];
 }
 
 function formatLastUpdated(date: AiReadersDynamic["lastUpdated"]): string {
@@ -79,7 +82,8 @@ export function buildAiReadersDocument(
         heading: "このサイトについて",
         lines: [
           "・高山市や高山市議会の公式サイトではありません。政党が運営するものでもありません。個人が、市議会の公表資料をもとに作ったまとめです。",
-          `・入っているのは、${formatSessionNames(dynamic.sessionNames)}です。最終更新は${formatLastUpdated(dynamic.lastUpdated)}です。`,
+          `・入っているのは、次の会期です。最終更新は${formatLastUpdated(dynamic.lastUpdated)}です。`,
+          ...sessionNameLines(dynamic.sessionNames),
           "・要約は AI が作り、別の AI が会議録や委員会記録と並べてすべて読んで直しています。数字は機械で照らしています。運営者がすべてを原本と照らしたわけではありません。",
         ],
       },

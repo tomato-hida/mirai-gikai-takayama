@@ -5,6 +5,8 @@ takayama/sources/**/*.pdf
 takayama/sources/ippan*.txt
 # 令和7年6月の通告書の PDF（isshitu2506.pdf）から取り出した文字
 takayama/sources/isshitu*.txt
+# 令和7年12月の通告書の PDF（isshitsu2512.pdf）から取り出した文字
+takayama/sources/isshitsu*.txt
 # AGENTS.md へのシンボリックリンク
 CLAUDE.md
 GEMINI.md

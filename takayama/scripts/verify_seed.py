@@ -897,8 +897,19 @@ def verify_committee_reviews(gen: dict) -> str:
                 ans = ge.get("answers") or []
                 check(len(ans) == len(se["answers"]), f"{w}: 答弁の数が違います")
                 for sa, ga in zip(se["answers"], ans):
-                    check(set(ga) == CR_ANSWER_KEYS, f"{w}: 答弁の項目が違います")
+                    # 審査の日と別の日の委員会での答弁（source_date・source_file。令和7年12月の議第111号の12月17日の訂正）だけ date を持つ
+                    sdate = sa.get("source_date")
+                    check(set(ga) == CR_ANSWER_KEYS | ({"date"} if sdate else set()), f"{w}: 答弁の項目が違います")
                     check(ga.get("role") == sa["role"] and ga.get("summary") == sa["summary"], f"{w}: 答弁の役職か要約がまとめたファイルと違います")
+                    if sdate:
+                        sfile = sa.get("source_file") or ""
+                        check(ga.get("date") == sdate and sa.get("late") is True and sfile.startswith(sdate + "_"),
+                              f"{w}: 別の日の答弁の日（{ga.get('date')}）が、まとめたファイルの source_date・source_file と合わないか、late ではありません")
+                        check(sfile != r["shinsa"]["file"], f"{w}: 別の日の答弁の source_file が、審査の日の記録と同じです")
+                        osegs = {x["start_line"]: x for x in json.loads((SPLIT_IINKAI_DIR / sfile.replace(".txt", ".speeches.json")).read_text(encoding="utf-8"))["segments"] if x["kind"] == "speech"}
+                        for ln in sa["lines"]:
+                            sg = osegs.get(ln)
+                            check(bool(sg) and sg["marker"] == "◎" and sg["role"] == sa["role"], f"{w}: 別の日の記録の {ln} 行が {sa['role']} の発言の始めではありません")
                 su = se.get("untouched")
                 if isinstance(su, list):
                     check(len(su) <= 1, f"{w}: untouched が2つ以上あります")

@@ -172,7 +172,11 @@ export function buildCommitteeReviewView(
             ? ["論点のほか"]
             : [],
     question: e.question_is_quote ? `「${e.question}」` : e.question,
-    answers: e.answers.map((a) => ({ role: a.role, summary: a.summary })),
+    answers: e.answers.map((a) => ({
+      role: a.role,
+      summary: a.summary,
+      dateNote: a.date ? `${formatReiwaDate(a.date)}の委員会での答弁` : null,
+    })),
     untouched: e.untouched
       ? {
           asked: `問い：${quoted(e.untouched.asked)}`,

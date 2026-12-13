@@ -594,7 +594,11 @@ def build_committee_review(r: dict, where: str) -> tuple[dict, str]:
             "points": list(e.get("points") or []),
             "question": question,
             "question_is_quote": is_quote,
-            "answers": [{"role": a["role"], "summary": a["summary"]} for a in e["answers"]],
+            # 審査の日と別の日の委員会での答弁（下書きの source_date。令和7年12月の議第111号の12月17日の訂正）だけ、date を持つ
+            "answers": [
+                {"role": a["role"], "summary": a["summary"], **({"date": a["source_date"]} if a.get("source_date") else {})}
+                for a in e["answers"]
+            ],
             "untouched": untouched,
         }
         if "part" in e:
@@ -909,7 +913,7 @@ export interface TakayamaSeedCommitteeExchange {{
   points: number[];
   question: string;
   question_is_quote: boolean;
-  answers: {{ role: string; summary: string }}[];
+  answers: {{ role: string; summary: string; date?: string }}[];
   untouched: {{ asked: string[]; answered: string[] }} | null;
   chair?: {{ position: "before" | "during" | "after" | "before_answer" | "between"; after_answer?: number; text: string }}[];
   part?: number;

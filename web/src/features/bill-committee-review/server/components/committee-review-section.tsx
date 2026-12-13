@@ -420,6 +420,12 @@ function ExchangeItem({ e }: { e: CommitteeExchangeView }) {
       ))}
       {e.answers.map((a, k) => (
         <Fragment key={`${a.role}-${k}`}>
+          {/* 審査の日と別の日の委員会での答弁（令和7年12月の議第111号：審査のあとの委員会で答弁を訂正した） */}
+          {a.dateNote && (
+            <p className="text-xs leading-relaxed text-mirai-text-secondary">
+              {a.dateNote}
+            </p>
+          )}
           <ChatBubbleAnswer text={a.summary} role={a.role} name="" />
           {/* 2つの答弁のあいだの委員長の言葉（令和7年9月の認第1号から。記録の文字のまま、強めない） */}
           {e.chairBetween

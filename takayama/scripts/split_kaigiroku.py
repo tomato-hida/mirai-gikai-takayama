@@ -13,7 +13,8 @@
       takayama/sources/kaigiroku/2025-02-26_dai1gou.txt ほか（令和7年3月定例会の第1〜5号）、
       takayama/sources/kaigiroku/2025-05-12_dai1gou.txt（令和7年5月臨時会の第1号）、
       takayama/sources/kaigiroku/2025-06-02_dai1gou.txt ほか（令和7年6月定例会の第1〜5号）、
-      takayama/sources/kaigiroku/2025-09-01_dai1gou.txt ほか（令和7年9月定例会の第1〜5号）
+      takayama/sources/kaigiroku/2025-09-01_dai1gou.txt ほか（令和7年9月定例会の第1〜5号）、
+      takayama/sources/kaigiroku/2025-12-01_dai1gou.txt ほか（令和7年12月定例会の第1〜5号）
 出力: takayama/sources/kaigiroku/split/<同じ名前>.speeches.json
 
 切り分けの決まり:
@@ -85,6 +86,12 @@ FILES = [
     "2025-09-09_dai3gou.txt",
     "2025-09-10_dai4gou.txt",
     "2025-09-25_dai5gou.txt",
+    # 令和7年第6回定例会（12月）
+    "2025-12-01_dai1gou.txt",
+    "2025-12-08_dai2gou.txt",
+    "2025-12-09_dai3gou.txt",
+    "2025-12-10_dai4gou.txt",
+    "2025-12-19_dai5gou.txt",
 ]
 
 SPEECH_RE = re.compile(r"^([○◆◎])(.+?)（(.+?)君）　")

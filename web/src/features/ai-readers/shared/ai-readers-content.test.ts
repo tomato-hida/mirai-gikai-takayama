@@ -6,15 +6,30 @@ import {
 import { latestJapanDate } from "./latest-japan-date";
 
 describe("buildAiReadersDocument", () => {
-  it("会期名を「、」でつなぎ、最終更新日を ○年○月○日 で差し込む", () => {
+  it("会期名を1行に1つ、字下げした「・」で並べ、最終更新日を ○年○月○日 で差し込む", () => {
     const doc = buildAiReadersDocument({
       sessionNames: ["会期A", "会期B"],
       lastUpdated: { year: 2026, month: 12, day: 2 },
       committeeReviewCount: 0,
     });
-    expect(doc.sections[0].lines[1]).toBe(
-      "・入っているのは、会期A、会期Bです。最終更新は2026年12月2日です。"
-    );
+    expect(doc.sections[0].lines.slice(1, 4)).toEqual([
+      "・入っているのは、次の会期です。最終更新は2026年12月2日です。",
+      "　・会期A",
+      "　・会期B",
+    ]);
+    expect(doc.sections[0].lines[4]).toMatch(/^・要約は AI が作り/);
+  });
+
+  it("会期が無いときは、一覧の所に「（まだ会期がありません）」と出す", () => {
+    const doc = buildAiReadersDocument({
+      sessionNames: [],
+      lastUpdated: null,
+      committeeReviewCount: 0,
+    });
+    expect(doc.sections[0].lines.slice(1, 3)).toEqual([
+      "・入っているのは、次の会期です。最終更新は（不明）です。",
+      "　（まだ会期がありません）",
+    ]);
   });
 
   it("「このサイトについて」と「人に伝えるとき」の1行目（2026-12-12 の文）", () => {
@@ -33,14 +48,14 @@ describe("buildAiReadersDocument", () => {
     );
   });
 
-  it("どの行も「・」で始まる", () => {
+  it("どの行も「・」で始まる（会期の一覧の行は、字下げの「　・」）", () => {
     const doc = buildAiReadersDocument({
-      sessionNames: [],
+      sessionNames: ["会期A"],
       lastUpdated: null,
       committeeReviewCount: 4,
     });
     for (const line of doc.sections.flatMap((s) => s.lines)) {
-      expect(line.startsWith("・")).toBe(true);
+      expect(line.startsWith("・") || line.startsWith("　・")).toBe(true);
     }
   });
 });

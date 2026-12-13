@@ -23,6 +23,7 @@
 令和7年第1回定例会（3月、reiwa7-03-teireikai。総務環境・福祉文教・産業建設委員会と、特別委員会2つ（駅西 ekinishi・自総 jichi-sougou））、
 令和7年第4回定例会（6月、reiwa7-06-teireikai。総務環境・産業建設・予算決算特別委員会。表と論点は Claude Code が記録から作った）。
 令和7年第5回定例会（9月、reiwa7-09-teireikai。総務環境・福祉文教・産業建設・予算決算特別委員会の9月22日。表と論点は Claude Code が記録から作った）。
+令和7年第6回定例会（12月、reiwa7-12-teireikai。総務環境・福祉文教・産業建設・予算決算特別委員会。表と論点は Claude Code が記録から作った）。
 check は、下書きの置き場所 takayama/committee/drafts/<会期>/<委員会>/ から会期と委員会を決める。
 下書きは、まとまりごとに1つ。ファイル名は議案番号を「・」でつないだもの（「議第17号・議第18号.json」）。
 論点は、論点整理の日の委員長のまとめを「、」の切れ目で分けたもの（チャットの側で決めた分け方。文字は変えない）。
@@ -91,6 +92,11 @@ check が確かめること:
   区切りでなければ委員間討議と採決の行より前。同じ行をほかのやり取り・unmatched に使わない（◎ がちょうど1回の確かめ）。
   late は true だけ（項目が無ければ false）。late の答弁は、
   答弁のあとの委員長の言葉（chair の after）や次のやり取りとの前後の確かめでは数えない
+- 別の日の記録の答弁（answers の1つに source_date・source_file。2026-12-13 追加。令和7年12月の総務環境 議第111号：審査（12月12日）の
+  あと、12月17日の委員会で答弁が訂正された）：late であること。source_date・source_file が表の議案の late_sources
+  （[{shinsa: {date, file}, lines, uses}]）の1つと同じで、lines がその行、その行がその日の記録の ◎ の開始行、role が見出しの役職、
+  要約は「１２月１７日の委員会で、」のようにその日で始め（この日の数字だけは原文に無くてよい）、要約の数字がその発言の原文にある。行の位置（次のやり取りより後など）は、別の日なので見ない。表の行は、uses（無ければ1）の数の
+  答弁にちょうど入る（1つの発言で2つのやり取りの答弁を訂正したときは uses 2）。審査の日の ◎ の数え（ちょうど1回）には入らない
 - late でない答弁の行は、次のやり取りの最初の行（問いと、late でない答弁）より前（2026-12-11 追加。足す前に、
   これまでの下書きに当たる所が無いことを見た）。後ろにある答弁は late にする
 - 議案ごとの shinsa（表の議案に shinsa があれば、委員会の shinsa より先に使う。3月の予算決算の18日の7件）
@@ -1612,6 +1618,232 @@ COMMITTEES_R7_0909 = {
     },
 }
 
+# 令和7年第6回定例会（12月、reiwa7-12-teireikai。2026-12-13、第40段階）。表と論点は Claude Code が記録から作った。
+# 論点整理は12月4日（3つの常任委員会）。論点は進行した人（産業建設は副委員長）のまとめの文から「、」と「。」の切れ目で切り出す。
+# 「〜については」「〜に関しては」の見出しの言葉は、続く言葉と切ると何についてか分からなくなる所だけ、続く言葉とつないだ
+SOUMU7_1217 = {"date": "2025-12-17", "file": "2025-12-17_soumu-kankyou_teisei.txt"}
+COMMITTEES_R7_1212 = {
+    # 総務環境：審査は12月12日（記録の順は 110、103〜105 一括、111、113）。12月17日は議第111号の答弁の訂正だけの回（下書きの late の答弁が source_date で指す）。
+    # 議第103〜105号は、委員長が申出を尋ねた（347行）あと、委員が「委員間討論をしようとかということじゃない」と始めて意見を述べ（348行）、
+    # 委員長がそれを申出として受けて（354行）、委員の意見を聞き（355〜357行）、「委員間討議を終結します」（362行）で終えた（9月の議第73号に近い形）
+    "soumu-kankyou": {
+        "name": "総務環境委員会",
+        "ronten": {"date": "2025-12-04", "file": "2025-12-04_soumu-kankyou_ronten.txt"},
+        "shinsa": {"date": "2025-12-12", "file": "2025-12-12_soumu-kankyou_shinsa.txt"},
+        "bills": [
+            {
+                "bill_numbers": ["議第110号"],
+                "range": [61, 210],
+                "honkaigi_line": 44,
+                "source_lines": [50],
+                # 「サウナ設備に関しては」「火災警報につきましては」は見出しとして論点にしない。「耐震ブレーカー」は記録の字のまま（説明は「感震ブレーカー」）
+                "points": [
+                    "一般サウナと簡易サウナの違い",
+                    "市内の施設とか設備数",
+                    "市内での火災事例の有無",
+                    "耐震ブレーカーについては条例化に伴い期待される効果と普及に向けた市の考え方",
+                    "条例改正に伴う市の対応方針",
+                    "基準ですとか範囲",
+                    "地域の見直しの有無",
+                    "市民関係者への周知",
+                ],
+                "discussion": {"held": False, "line": 205},
+                "result_lines": [209],
+            },
+            {
+                "bill_numbers": ["議第103号", "議第104号", "議第105号"],
+                "range": [215, 367],
+                "honkaigi_line": 26,
+                "source_lines": [32],
+                # 3つ目は「これは駐車場利用料も含めますが、と対象駐車場、この関係」までを1つにした
+                "points": [
+                    "報酬給与改定に伴う影響額",
+                    "民間との差の算定の根拠",
+                    "通勤手当の対象者数、これは駐車場利用料も含めますが、と対象駐車場、この関係",
+                    "人事院が掲げたこれからの公務の在り方の４つの視点に対する市の考え",
+                ],
+                "discussion": {"held": True, "quote_lines": [354], "range": [348, 362], "closing_line": 362},
+                "result_lines": [366],
+            },
+            {
+                "bill_numbers": ["議第111号"],
+                "range": [372, 459],
+                "honkaigi_line": 60,
+                "source_lines": [66],
+                # 「契約金額の変更、これについては」は見出しとして論点にしない。「余剰電力の…については、その経緯や期待される効果」は、切ると何の経緯か分からないので1つに
+                "points": [
+                    "インフレスライドと追加機器の契約金額と内訳",
+                    "インフレスライドの根拠",
+                    "見直しの経緯",
+                    "余剰電力の系統連携に伴う追加設備導入については、その経緯や期待される効果",
+                    "故障時の影響",
+                    "追加設備の詳細ということで、機能ですとか耐用年数とか",
+                    "採算性はどうなのか",
+                ],
+                "discussion": {"held": False, "line": 454},
+                "result_lines": [458],
+                # 12月17日の委員会で、森林・環境政策部長が12日の答弁を訂正した（39行）。1つの発言で2つの答弁（売り電・買い電の額と、回収の年数）を
+                # 訂正しているので、訂正したやり取りのそれぞれに late の答弁として足し（uses 2）、source_date・source_file でその日の記録を指す。
+                # 51〜75行（訂正についての質疑）は入れない
+                "late_sources": [{"shinsa": SOUMU7_1217, "lines": [39], "uses": 2}],
+            },
+            {
+                # 論点整理の74行は「第１１３号」と「議」が抜けている（記録の字のまま）
+                "bill_numbers": ["議第113号"],
+                "range": [464, 541],
+                "honkaigi_line": 76,
+                "source_lines": [82],
+                "points": [
+                    "パブリックコメントや県とのヒアリングで出された意見",
+                    "過疎地域の計画における人への投資の考え方",
+                    "計画に基づく有利な財政支援の内容",
+                    "過疎計画に関する周知とか支援の在り方",
+                ],
+                "discussion": {"held": False, "line": 536},
+                "result_lines": [540],
+            },
+        ],
+    },
+    # 福祉文教：審査は12月15日。委員間討議は、申出を求めた（120・263行）あと「申出がないようですので、それでは、採決を行います。」（122・265行）と言い、
+    # 「省略します」の言葉は無い。議第114・115号は、申出を尋ねた（308行）あと、討議に触れずに「それでは、採決を行います。」（310行）と言っている。
+    # 239行「（「２４０人」と呼ぶ者あり）」は発言でない行のまま
+    "fukushi-bunkyou": {
+        "name": "福祉文教委員会",
+        "ronten": {"date": "2025-12-04", "file": "2025-12-04_fukushi-bunkyou_ronten.txt"},
+        "shinsa": {"date": "2025-12-15", "file": "2025-12-15_fukushi-bunkyou_shinsa.txt"},
+        "bills": [
+            {
+                "bill_numbers": ["議第106号"],
+                "range": [57, 126],
+                "honkaigi_line": 27,
+                "source_lines": [33],
+                # 「今の虐待の事例ですけど、高山市内での不適切事案の実態はどうなのか」は1つにした
+                "points": [
+                    "現場にどんな影響があるのか",
+                    "職員の配置基準が満たされているか",
+                    "適正配置となっているか",
+                    "目的という点で説明が不十分なのではないか",
+                    "特に今後事業者向けに説明をしていくに当たりもっと分かりやすい説明が必要なのではないか",
+                    "特例の一般制度化",
+                    "今の虐待の事例ですけど、高山市内での不適切事案の実態はどうなのか",
+                    "内部通報に頼るだけで果たしてそれでしっかりと虐待の防止ができるのか",
+                ],
+                "discussion": {"held": False, "line": 122},
+                "result_lines": [125],
+            },
+            {
+                "bill_numbers": ["議第107号", "議第108号"],
+                "range": [127, 269],
+                "honkaigi_line": 44,
+                "source_lines": [50],
+                # 「職員配置、乳幼児６人に…それで大丈夫なのか」「行政側、事業者側の…について」「法改正によるものだが、…なのか」は1つにした
+                "points": [
+                    "利用者が混乱しないように周知はしっかりされるのか",
+                    "職員の配置の現状は",
+                    "使い勝手や利用料金に変化はあるのか",
+                    "ファミリーサポートとの違い",
+                    "一時保育との違いも",
+                    "どのような基準で適用が決定されるのか",
+                    "職員配置、乳幼児６人に１人以上、無資格者が入ってもいいということではあるが、それで大丈夫なのか",
+                    "事業者負担が増えることが考えられる手当は見合うものになるのか",
+                    "行政側、事業者側の事務負担との費用対効果について",
+                    "法改正によるものだが、現行の本市の制度と照らし合わせたとき本当に意義あるものなのか",
+                ],
+                "discussion": {"held": False, "line": 265},
+                "result_lines": [268],
+            },
+            {
+                "bill_numbers": ["議第114号", "議第115号"],
+                "range": [274, 314],
+                "honkaigi_line": 61,
+                "source_lines": [68],
+                "points": [
+                    "なぜ公募なのか",
+                    "直近評価や状況について",
+                    "指定管理料の増額の理由や中身について",
+                    "地元の要望をどの程度聞けているのか",
+                    "駐車場について",
+                    "庁内でその後どのような協議がなされたのか",
+                ],
+                "discussion": {"held": False, "line": 308},
+                "result_lines": [313],
+            },
+        ],
+    },
+    # 産業建設：論点整理（12月4日）は副委員長（益田大輔）が進行した。論点は進行した副委員長のまとめの文から切り出す。審査は12月16日（委員長 小井戸真人）。
+    # 議第112号は委員間討議（214〜251行。副委員長の ○ 221・224・245行も statements）と起立採決（255・258行）
+    "sangyou-kensetsu": {
+        "name": "産業建設委員会",
+        "ronten": {"date": "2025-12-04", "file": "2025-12-04_sangyou-kensetsu_ronten.txt"},
+        "shinsa": {"date": "2025-12-16", "file": "2025-12-16_sangyou-kensetsu_shinsa.txt"},
+        "bills": [
+            {
+                "bill_numbers": ["議第109号"],
+                "range": [52, 139],
+                "honkaigi_line": 26,
+                "source_lines": [32],
+                "points": [
+                    "改正内容の国が指定した食品のリストについて",
+                    "事業者の努力義務のところも含めたコスト指標について",
+                    "同じ食品でも付加価値がある場合どういう対応なのかであるとか",
+                    "合理的な価格決定というのは生産者目線なのか消費者目線なのか",
+                    "条例ができて変わるところはどこなのか",
+                    "市の権限はどこまでなのか",
+                ],
+                "discussion": {"held": False, "line": 134},
+                "result_lines": [138],
+            },
+            {
+                "bill_numbers": ["議第112号"],
+                "range": [144, 259],
+                "honkaigi_line": 38,
+                "source_lines": [44],
+                "points": [
+                    "予定価格の妥当性",
+                    "土地所有者との話合いや工事の進捗",
+                    "予定どおりいくのかどうか",
+                    "残りの土地取得の進捗状況",
+                    "全体の工程の中で、さらに土地の取得が必要かどうか",
+                ],
+                "discussion": {"held": True, "quote_lines": [214], "range": [214, 251], "closing_line": 251},
+                "result_lines": [255, 258],
+            },
+            {
+                "bill_numbers": ["議第116号"],
+                "range": [264, 332],
+                "honkaigi_line": 50,
+                "source_lines": [56],
+                # 1つ目と2つ目は、切ると言葉が途中で切れるので、「、」でつながる所を1つにした
+                "points": [
+                    "この施設の活用の方向性、これからの方向性、考え方であるとか",
+                    "事業企画も含めて新規就農者のきっかけ、広がり、体験につながっているのかどうか",
+                    "倉庫の耐震未調査の問題はどうなっているのか",
+                    "農家先生が減っていることに関しての現状",
+                    "採算ベースの中の指定管理料との関係",
+                ],
+                "discussion": {"held": False, "line": 327},
+                "result_lines": [331],
+            },
+        ],
+    },
+    # 予算決算特別委員会（12月17日）。論点整理の回が無い。記録の順に持つ（117・118・120・122・119・121・123）。
+    # 95〜110行（開会、委員長・副委員長の互選）は範囲の外。議第122・119・121号は質疑0問で、委員間討議は申出を尋ねずに省略（422・450・476行）
+    "yosan-kessan": {
+        "name": "予算決算特別委員会",
+        "ronten": None,
+        "shinsa": {"date": "2025-12-17", "file": "2025-12-17_yosan-kessan_shinsa.txt"},
+        "bills": [
+            {"bill_numbers": ["議第117号"], "range": [111, 318], "points": [], "discussion": {"held": False, "line": 312}, "result_lines": [317]},
+            {"bill_numbers": ["議第118号"], "range": [323, 362], "points": [], "discussion": {"held": False, "line": 356}, "result_lines": [361]},
+            {"bill_numbers": ["議第120号"], "range": [363, 403], "points": [], "discussion": {"held": False, "line": 397}, "result_lines": [402]},
+            {"bill_numbers": ["議第122号"], "range": [404, 428], "points": [], "discussion": {"held": False, "line": 422}, "result_lines": [427], "no_question_line": 421},
+            {"bill_numbers": ["議第119号"], "range": [433, 456], "points": [], "discussion": {"held": False, "line": 450}, "result_lines": [455], "no_question_line": 449},
+            {"bill_numbers": ["議第121号"], "range": [457, 482], "points": [], "discussion": {"held": False, "line": 476}, "result_lines": [481], "no_question_line": 475},
+            {"bill_numbers": ["議第123号"], "range": [487, 531], "points": [], "discussion": {"held": False, "line": 525}, "result_lines": [530]},
+        ],
+    },
+}
+
 SESSIONS = {
     "reiwa8-03-teireikai": COMMITTEES_0303,
     "reiwa8-06-teireikai": COMMITTEES_0306,
@@ -1619,6 +1851,7 @@ SESSIONS = {
     "reiwa7-03-teireikai": COMMITTEES_R7_0303,
     "reiwa7-06-teireikai": COMMITTEES_R7_0606,
     "reiwa7-09-teireikai": COMMITTEES_R7_0909,
+    "reiwa7-12-teireikai": COMMITTEES_R7_1212,
 }
 
 # 数字の直後の2文字には「。」も含める（「１件。」が「１件でございます」で通らないように）。
@@ -2197,6 +2430,7 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
         errs.append("exchanges の no は 1 から順に")
     used_chair: list[int] = []
     late_answers: list[tuple[str, list[int], int]] = []
+    used_other: list[tuple[str, int]] = []
     # 答弁のあとの委員長の言葉（chair の position: "after"）の上の端：次のやり取りの最初の問いの行。
     # 区切りの最後のやり取りなら質疑を終える行、区切りでなければ範囲の終わり
     # 区切りに after_close（質疑を終えたあとの行の範囲。2026-12-13 追加。令和7年9月の認第1号の区切り5）があれば、その終わりの次の行
@@ -2253,12 +2487,30 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
             # 行の位置は、すべてのやり取りを見てから下で確かめる。項目が無ければ false
             if "late" in an and an["late"] is not True:
                 errs.append(f"{wa}: late は true だけ（無ければ false と読む。今 {an['late']!r}）")
-            if an.get("late") is True:
+            # 別の日の記録の答弁（source_date・source_file。2026-12-13 追加。令和7年12月の総務環境 議第111号：12月17日の委員会での答弁の訂正）。
+            # late であること、表の議案の late_sources にある日・ファイル・行であること。行の位置（次のやり取りより後など）は、別の日なので見ない
+            o_sp = None
+            if "source_date" in an or "source_file" in an:
+                srcs = b.get("late_sources") or []
+                ls = next((x for x in srcs if x["shinsa"]["date"] == an.get("source_date") and x["shinsa"]["file"] == an.get("source_file")), None)
+                if ls is None:
+                    errs.append(f"{wa}: source_date・source_file（{an.get('source_date')}・{an.get('source_file')}）が表の late_sources にありません")
+                elif an.get("late") is not True:
+                    errs.append(f"{wa}: 別の日の記録の答弁（source_date）は late にする")
+                else:
+                    o_sp = {x["start_line"]: x for x in speeches(load_split(ls["shinsa"]["file"]))}
+                    for ln in an.get("lines") or []:
+                        if ln not in ls["lines"]:
+                            errs.append(f"{wa}: {ln} 行は表の late_sources の行 {ls['lines']} にありません")
+                        used_other.append((ls["shinsa"]["file"], ln))
+                if o_sp is None:
+                    continue
+            elif an.get("late") is True:
                 late_answers.append((wa, list(an.get("lines") or []), ei))
             a_src = ""
             a_roles = set()
             for ln in an.get("lines") or []:
-                s = sp.get(ln)
+                s = sp.get(ln) if o_sp is None else o_sp.get(ln)
                 if not s or s["marker"] != "◎":
                     errs.append(f"{wa}: lines {ln} は範囲の中の ◎ の開始行ではありません")
                     continue
@@ -2266,12 +2518,20 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
                     errs.append(f"{wa}: {ln} 行は質疑を始める行（{part['open_line']}）より前。answers に入れてよいのは後の ◎ だけ")
                 a_roles.add(s["role"])
                 a_src += speech_body(s)
-                used_a.append(ln)
+                if o_sp is None:
+                    used_a.append(ln)
             if len(a_roles) > 1:
                 errs.append(f"{wa}: 1つの answers に複数の役職 {a_roles}。人ごとに分ける")
             if a_roles and a_roles != {an.get("role")}:
                 errs.append(f"{wa}: role「{an.get('role')}」が見出しの役職 {sorted(a_roles)} と違います")
             summ = an.get("summary") or ""
+            if o_sp is not None:
+                # 別の日の記録の答弁は、要約を「１２月１７日の委員会で、」のようにその日で始める。この日の数字だけは原文に無くてよい
+                _, mo, dy = (an.get("source_date") or "--").split("-")
+                head = f"{int(mo)}月{int(dy)}日の委員会で、".translate(str.maketrans("0123456789", "０１２３４５６７８９"))
+                if not summ.startswith(head):
+                    errs.append(f"{wa}: 別の日の記録の答弁の要約は「{head}」で始める")
+                a_src += head
             n = count_sentences(summ)
             if not (1 <= n <= 4) or not ends_ok(summ):
                 errs.append(f"{wa}: 答弁の要約は1〜4文（今 {n} 文）で「。」で終わる")
@@ -2603,6 +2863,12 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
         miss = sorted(set(alls) - set(used))
         if miss:
             errs.append(f"どこにも入っていない {kind}: {miss}")
+    # 別の日の記録の答弁（表の議案の late_sources）：表の行が、どれもちょうど1回 source_date の答弁に入っている
+    # 1つの発言で2つのやり取りの答弁を訂正したとき（12月17日の39行）は、表の uses（その行を使う答弁の数）だけ使う
+    want_other = collections.Counter((x["shinsa"]["file"], ln) for x in b.get("late_sources") or [] for ln in x["lines"] for _ in range(x.get("uses", 1)))
+    got_other = collections.Counter(used_other)
+    if got_other != want_other:
+        errs.append(f"別の日の記録の答弁（source_date）の行の使われ方 {sorted(got_other.items())} が、表の late_sources {sorted(want_other.items())} と違います")
 
     for i in d.get("irregular") or []:
         if not i.get("what") or not i.get("lines"):

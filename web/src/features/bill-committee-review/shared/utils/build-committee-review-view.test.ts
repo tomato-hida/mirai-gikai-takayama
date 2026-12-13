@@ -172,7 +172,7 @@ describe("buildCommitteeReviewView", () => {
       questioner: "水野千惠子委員",
       pointLabels: ["論点③"],
       question: "どう算出したか。",
-      answers: [{ role: "指令課長", summary: "答えた。" }],
+      answers: [{ role: "指令課長", summary: "答えた。", dateNote: null }],
       untouched: null,
       chairBefore: [],
       chairDuring: [],
@@ -188,6 +188,38 @@ describe("buildCommitteeReviewView", () => {
       asked: "問い：「問いの言葉」",
       answered: "答弁：「答弁1」、「答弁2」",
     });
+  });
+
+  it("別の日の委員会での答弁（date）：dateNote に「令和…の委員会での答弁」。date の無い答弁は null", () => {
+    const base = record();
+    const v = buildCommitteeReviewView(
+      record(
+        {},
+        {
+          exchanges: [
+            {
+              ...base.review.exchanges[0],
+              answers: [
+                { role: "森林・環境政策部長", summary: "答えた。" },
+                {
+                  role: "森林・環境政策部長",
+                  summary: "訂正した。",
+                  date: "2025-12-17",
+                },
+              ],
+            },
+          ],
+        }
+      )
+    );
+    expect(v.exchanges[0].answers).toEqual([
+      { role: "森林・環境政策部長", summary: "答えた。", dateNote: null },
+      {
+        role: "森林・環境政策部長",
+        summary: "訂正した。",
+        dateNote: "令和7年12月17日の委員会での答弁",
+      },
+    ]);
   });
 
   it("質疑の途中の委員長の言葉（chair）：前は chairBefore、途中は chairDuring に、記録の文字のまま「」で", () => {

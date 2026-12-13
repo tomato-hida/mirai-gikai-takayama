@@ -128,6 +128,19 @@ FILES = [
     "2025-09-18_yosan-kessan_shinsa.txt",
     "2025-09-19_yosan-kessan_shinsa.txt",
     "2025-09-22_yosan-kessan_shinsa.txt",
+    # 令和7年第6回定例会（12月）総務環境委員会
+    "2025-12-04_soumu-kankyou_ronten.txt",
+    "2025-12-12_soumu-kankyou_shinsa.txt",
+    # 12月17日は、審査を終えた議第111号の答弁の訂正だけの回（2026-12-13、第40段階。委員会の下書きの late の答弁が source_date で指す）
+    "2025-12-17_soumu-kankyou_teisei.txt",
+    # 令和7年第6回定例会（12月）福祉文教委員会
+    "2025-12-04_fukushi-bunkyou_ronten.txt",
+    "2025-12-15_fukushi-bunkyou_shinsa.txt",
+    # 令和7年第6回定例会（12月）産業建設委員会
+    "2025-12-04_sangyou-kensetsu_ronten.txt",
+    "2025-12-16_sangyou-kensetsu_shinsa.txt",
+    # 令和7年第6回定例会（12月）予算決算特別委員会（議第117〜123号）
+    "2025-12-17_yosan-kessan_shinsa.txt",
 ]
 
 # 行の頭に全角の空白が無いが、前の発言の続きとして扱う行（記録のファイル → 行番号。1 から数える）
