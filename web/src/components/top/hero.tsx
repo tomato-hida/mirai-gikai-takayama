@@ -2,13 +2,17 @@ import type { Route } from "next";
 import Link from "next/link";
 import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
+import { env } from "@/lib/env";
 import { routes } from "@/lib/routes";
+import { AI_PASTE_HEADING, buildAiPasteText } from "./ai-paste-text";
+import { CopyTextButton } from "./copy-text-button";
 
 /**
  * 高山市版: ホームの一番上。画像は置かず、キャッチコピーとサイトの使い方を文字で出す。
  * 「・」は箇条書きの部品を使わず、文字のまま出す。
  */
 export function Hero() {
+  const aiPasteText = buildAiPasteText(siteConfig.siteName, env.webUrl);
   return (
     // モバイルではヘッダー（fixed top-4 h-16）の下から始める。md: 以上は MainLayout の上余白がある
     <Container className="pt-24 pb-2 md:pt-6">
@@ -61,6 +65,17 @@ export function Hero() {
           </Link>
           {"」にまとめてあります。"}
         </p>
+
+        {/* 高山市版: AI に貼る文。文はサーバーの HTML に最初から入れ、手で選んで写せるようにする */}
+        <div className="pt-1">
+          <h3 className="font-bold">{AI_PASTE_HEADING}</h3>
+          <div className="mt-1 rounded-lg border border-mirai-border bg-white px-3 py-2">
+            <p className="whitespace-pre-line [overflow-wrap:anywhere]">
+              {aiPasteText}
+            </p>
+          </div>
+          <CopyTextButton text={aiPasteText} />
+        </div>
       </div>
     </Container>
   );

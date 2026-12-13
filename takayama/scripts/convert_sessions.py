@@ -22,6 +22,10 @@
 - 委員会の審査は `takayama/committee/*.committee.json`（committee_tool.py merge でまとめたもの）から
   bill_committee_reviews を作る（議案ごとに1行。一括審査はまとまりの議案それぞれに同じ review と数の行、joint_key で束ねる）。
   行番号・unmatched・doubts・irregular・point_clue・答弁の late の印は落とす。詳しくは convert_committee_reviews を見る。
+- 議案と一般質問の id（詳細ページの URL `/bills/<id>`・`/questions/<id>` に出る）は、中身から決まる UUID v5 にする
+  （`pnpm seed` で入れ直しても URL が変わらないように）。名前は、議案が「bill:<会期の slug>:<議案番号>」、
+  一般質問が「general_question:<会期の slug>:<通告の順番>」。通告の順番は、その会期の質問を
+  日付とその日の順番で並べた通し番号（1から）。名前か id が重なったら止める。詳しくは stable_id を見る。
 
 標準ライブラリだけで動く（Python 3.8 以上）。
 """
@@ -31,11 +35,30 @@ from __future__ import annotations
 import json
 import re
 import sys
+import uuid
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = REPO_ROOT / "takayama" / "data"
 OUT_FILE = REPO_ROOT / "packages" / "seed" / "main" / "takayama-data.generated.ts"
+
+# 詳細ページの URL に出る id（議案・一般質問）の名前空間（UUID v5）。一度決めたら変えない
+# （変えると、公開したあとの議案・一般質問の URL が全部変わる）。verify_seed.py にも同じ値がある
+ID_NAMESPACE = uuid.UUID("07f0ced4-7b34-445a-9221-e8f80482045e")
+
+
+def stable_id(name: str) -> str:
+    """名前から決まる id（UUID v5）。同じ名前からは何度でも同じ id、違う名前からは違う id になる。"""
+    return str(uuid.uuid5(ID_NAMESPACE, name))
+
+
+def bill_id_name(session_slug: str, bill_number: str) -> str:
+    return f"bill:{session_slug}:{bill_number}"
+
+
+def question_id_name(session_slug: str, notice_seq: int) -> str:
+    return f"general_question:{session_slug}:{notice_seq}"
+
 
 # 総括資料（全議案の概要）のファイル名に含まれる語。議案ごとの議案書ではないので pdf_url には使わない
 # （12月分は 0812_00_gaiyou.pdf、9月分は 0809_gaiyou.pdf、5月臨時会は r8_3_gaiyourev.pdf、
@@ -185,6 +208,7 @@ def convert_file(path: Path) -> tuple[dict, list[dict]]:
 
         bills_out.append(
             {
+                "id": stable_id(bill_id_name(slug, number)),
                 "session_slug": slug,
                 "bill_number": number,
                 "name": bill["name"],
@@ -307,6 +331,12 @@ def convert_questions(path: Path, session_slugs: set[str]) -> list[dict]:
     base_url = raw["source_url"]
     answers = load_answers(slug)
 
+    # 通告の順番（id の名前に使う）：日付とその日の順番で並べた通し番号（1から）
+    notice_seq = {
+        (q["date"], q["order"]): i
+        for i, q in enumerate(sorted(raw["questions"], key=lambda q: (q["date"], q["order"])), 1)
+    }
+
     out = []
     seen: set[tuple[int, int]] = set()
     for q in raw["questions"]:
@@ -324,6 +354,7 @@ def convert_questions(path: Path, session_slugs: set[str]) -> list[dict]:
             fail(f"{q['name']}: 答弁の大項目の数が通告と違います")
         out.append(
             {
+                "id": stable_id(question_id_name(slug, notice_seq[(q["date"], q["order"])])),
                 "session_slug": slug,
                 "question_type": "general",
                 "questioner_name": q["name"],
@@ -798,6 +829,15 @@ def main() -> None:
 
     committee_reviews = convert_committee_reviews({(b["session_slug"], b["bill_number"]) for b in bills})
 
+    # 議案・一般質問の id（UUID v5）が重なったら止める（名前が重なったときも、ここで止まる）
+    ids_seen: dict[str, str] = {}
+    for kind, rows in (("議案", bills), ("一般質問", general_questions)):
+        for r in rows:
+            where = f"{kind} {r['session_slug']} {r.get('bill_number') or r.get('questioner_name')}"
+            if r["id"] in ids_seen:
+                fail(f"id が重なっています: {where} と {ids_seen[r['id']]}（{r['id']}）")
+            ids_seen[r["id"]] = where
+
     data = {
         "sessions": sessions,
         "tags": tags,
@@ -838,6 +878,8 @@ export interface TakayamaSeedBillContent {{
 }}
 
 export interface TakayamaSeedBill {{
+  /** 詳細ページの URL に出る id。UUID v5（名前「bill:<会期の slug>:<議案番号>」）。入れ直しても変わらない */
+  id: string;
   session_slug: string;
   bill_number: string;
   name: string;
@@ -874,6 +916,8 @@ export interface TakayamaSeedGeneralQuestionTopic {{
 }}
 
 export interface TakayamaSeedGeneralQuestion {{
+  /** 詳細ページの URL に出る id。UUID v5（名前「general_question:<会期の slug>:<通告の順番>」）。入れ直しても変わらない */
+  id: string;
   session_slug: string;
   question_type: "general" | "representative";
   questioner_name: string;

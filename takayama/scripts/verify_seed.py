@@ -47,6 +47,9 @@
     行番号・unmatched・doubts・irregular・point_clue が入っていない（持ってよい項目の名前を決めて比べる）。
     理事者・事務局の氏名（委員会の記録の出席者の一覧）が入っていない。search_text が決まりどおり
 
+14. 議案と一般質問の id が、名前（議案「bill:<会期の slug>:<議案番号>」、一般質問「general_question:<会期の slug>:<通告の順番>」。
+    通告の順番は、その会期の質問を日付とその日の順番で並べた通し番号）から作った UUID v5 と同じで、全体で重ならない
+
 生成スクリプトの関数は使わず、期待する値をこのファイルで別に組み立てて比べる。
 1 つでも違えば終了コード 1 で終わる。
 """
@@ -56,6 +59,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+import uuid
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -77,7 +81,11 @@ EXPECTED_STATUS = {
 # 前の4つの順番（featured_priority 1〜4）は変えない
 FIRST_TAGS = ["条例", "予算", "事件", "報告"]
 
+# 議案・一般質問の id の名前空間（convert_sessions.py の ID_NAMESPACE と同じ値。変えると公開後の URL が全部変わる）
+ID_NAMESPACE = uuid.UUID("07f0ced4-7b34-445a-9221-e8f80482045e")
+
 ALLOWED_BILL_KEYS = {
+    "id",
     "session_slug",
     "bill_number",
     "name",
@@ -275,6 +283,7 @@ def main() -> None:
 
     q_summary = verify_general_questions(gen)
     c_summary = verify_committee_reviews(gen)
+    id_summary = verify_ids(gen)
 
     if errors:
         print(f"照合に失敗しました（{len(errors)} 件）", file=sys.stderr)
@@ -291,6 +300,29 @@ def main() -> None:
     print(f"  照合した数字の数: {compared_numbers}")
     print(q_summary)
     print(c_summary)
+    print(id_summary)
+
+
+def verify_ids(gen: dict) -> str:
+    """議案・一般質問の id が、名前から作った UUID v5 と同じで、重ならないことを確かめる。"""
+    seen: set[str] = set()
+    for b in gen["bills"]:
+        want = str(uuid.uuid5(ID_NAMESPACE, f"bill:{b['session_slug']}:{b['bill_number']}"))
+        check(b.get("id") == want, f"議案 {b['session_slug']} {b['bill_number']}: id が名前から作った値と違います")
+        check(b.get("id") not in seen, f"議案 {b['session_slug']} {b['bill_number']}: id が重なっています")
+        seen.add(b.get("id"))
+    by_session: dict[str, list[dict]] = {}
+    for q in gen.get("generalQuestions", []):
+        by_session.setdefault(q["session_slug"], []).append(q)
+    n_q = 0
+    for slug, qs in by_session.items():
+        for i, q in enumerate(sorted(qs, key=lambda q: (q["question_date"], q["question_order"])), 1):
+            n_q += 1
+            want = str(uuid.uuid5(ID_NAMESPACE, f"general_question:{slug}:{i}"))
+            check(q.get("id") == want, f"一般質問 {slug} {q['questioner_name']}: id が名前から作った値と違います")
+            check(q.get("id") not in seen, f"一般質問 {slug} {q['questioner_name']}: id が重なっています")
+            seen.add(q.get("id"))
+    return f"  id：議案 {len(gen['bills'])} 件・一般質問 {n_q} 件が、名前から作った UUID v5 と同じで、重なりはありません"
 
 
 def expected_items_text(items: list[dict]) -> str:

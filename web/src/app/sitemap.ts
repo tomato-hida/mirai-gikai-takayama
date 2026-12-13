@@ -1,29 +1,11 @@
 import type { MetadataRoute } from "next";
-import { getBills } from "@/features/bills/server/loaders/get-bills";
-import { env } from "@/lib/env";
-import { routes } from "@/lib/routes";
+import { loadSitemapInput } from "@/features/sitemap/server/load-sitemap-input";
+import { buildSitemap } from "@/features/sitemap/shared/build-sitemap";
+
+// 高山市版: もとの URL は本番の URL（NEXT_PUBLIC_WEB_URL。env.webUrl）だけ。VERCEL_URL は使わない。
+// ビルドのときに DB を読まないよう、開くたびに作る（/llms.txt と同じ）
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.VERCEL_URL
-    ? `https://${process.env.VERCEL_URL}`
-    : env.webUrl;
-
-  const bills = await getBills();
-
-  const billUrls = bills.map((bill) => ({
-    url: `${baseUrl}${routes.billDetail(bill.id)}`,
-    lastModified: new Date(bill.updated_at),
-    changeFrequency: "weekly" as const,
-    priority: 0.8,
-  }));
-
-  return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "daily" as const,
-      priority: 1,
-    },
-    ...billUrls,
-  ];
+  return buildSitemap(await loadSitemapInput());
 }

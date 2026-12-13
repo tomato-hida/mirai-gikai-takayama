@@ -29,6 +29,8 @@ export interface TakayamaSeedBillContent {
 }
 
 export interface TakayamaSeedBill {
+  /** 詳細ページの URL に出る id。UUID v5（名前「bill:<会期の slug>:<議案番号>」）。入れ直しても変わらない */
+  id: string;
   session_slug: string;
   bill_number: string;
   name: string;
@@ -65,6 +67,8 @@ export interface TakayamaSeedGeneralQuestionTopic {
 }
 
 export interface TakayamaSeedGeneralQuestion {
+  /** 詳細ページの URL に出る id。UUID v5（名前「general_question:<会期の slug>:<通告の順番>」）。入れ直しても変わらない */
+  id: string;
   session_slug: string;
   question_type: "general" | "representative";
   questioner_name: string;
@@ -310,6 +314,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
   ],
   "bills": [
     {
+      "id": "a5313513-50a0-5ad1-a519-f7ac77c94e64",
       "session_slug": "reiwa7-01-rinjikai",
       "bill_number": "報第1号",
       "name": "令和6年度高山市一般会計補正予算（第11号）の専決処分について",
@@ -333,6 +338,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "fe8c1afd-856c-55b5-9df7-99d13224d363",
       "session_slug": "reiwa7-01-rinjikai",
       "bill_number": "議第1号",
       "name": "令和6年度高山市一般会計補正予算（第12号）",
@@ -356,6 +362,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "d778cbc3-8fcc-5c5d-835c-1f6e54ced881",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "報第2号",
       "name": "損害賠償の額の決定の専決処分について",
@@ -379,6 +386,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "432c360c-7c43-564d-bcb7-06cdcd716958",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第2号",
       "name": "令和６年度高山市一般会計補正予算（第１３号）の専決処分について",
@@ -402,6 +410,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "e87b37d2-b3b5-5bc8-9b68-0ef3dcc1135f",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第3号",
       "name": "令和６年度高山市一般会計補正予算（第１４号）の専決処分について",
@@ -425,6 +434,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "6cadaf36-9d19-5d8e-b908-1b9182715cd1",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第4号",
       "name": "刑法等の一部を改正する法律の施行に伴う関係条例の整理に関する条例について",
@@ -448,6 +458,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "057eabba-6d0c-53f4-9b92-856d7113dbfc",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第5号",
       "name": "高山市高根多目的センターの設置及び管理に関する条例について",
@@ -471,6 +482,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "86d4a4cc-36cc-5a8d-bfc3-12f9abfc9a11",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第6号",
       "name": "高山市情報公開条例の一部を改正する条例について",
@@ -494,6 +506,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "6fccca1a-dcec-526b-a2fc-70578fbde534",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第7号",
       "name": "高山市職員の勤務時間等に関する条例及び高山市職員の育児休業等に関する条例の一部を改正する条例について",
@@ -517,6 +530,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "3fd8a8ab-d930-5285-81dd-336f0739eab7",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第8号",
       "name": "高山市職員の給与に関する条例等の一部を改正する条例について",
@@ -540,6 +554,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "d815acf1-2e14-5c29-aa01-a46f15aa3ea1",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第9号",
       "name": "高山市職員の退職手当に関する条例の一部を改正する条例について",
@@ -563,6 +578,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "c520fb4d-82aa-5aaa-8b49-738df9e0527b",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第10号",
       "name": "高山市税条例の一部を改正する条例について",
@@ -586,6 +602,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "564cd056-a7f0-5148-ad31-102a20f0ce3c",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第11号",
       "name": "高山市手数料条例の一部を改正する条例について",
@@ -609,6 +626,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "ddf9148e-d89c-582f-a6e7-5ef24951a127",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第12号",
       "name": "高山市特定教育・保育施設及び特定地域型保育事業の運営に関する基準を定める条例及び高山市家庭的保育事業等の設備及び運営に関する基準を定める条例の一部を改正する条例について",
@@ -632,6 +650,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "d6e86c5b-fc7f-579c-a5de-6e3864d0bde4",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第13号",
       "name": "高山市保健センターの設置及び管理に関する条例の一部を改正する条例について",
@@ -655,6 +674,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "f0be5e8e-2133-5b92-8149-bd28fc2e6a8e",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第14号",
       "name": "高山市国民健康保険条例の一部を改正する条例について",
@@ -678,6 +698,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "2a92fab0-db92-51a1-bbdd-24423d76d84f",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第15号",
       "name": "高山市国民健康保険診療所の設置に関する条例及び高山市国民健康保険診療所医師住宅の設置に関する条例の一部を改正する条例について",
@@ -701,6 +722,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "e5a712b5-d303-5f52-b059-00e6d36b0894",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第16号",
       "name": "高山市公設地方卸売市場設置条例及び高山市公設地方卸売市場業務条例の一部を改正する条例について",
@@ -724,6 +746,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "892aa0c2-6aba-5c63-a62a-bf01a50dc050",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第17号",
       "name": "高山市企業立地促進条例の一部を改正する条例について",
@@ -747,6 +770,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "25e37855-455f-59e1-b747-89f328efa5f2",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第18号",
       "name": "高山市観光施設の設置及び管理に関する条例の一部を改正する条例について",
@@ -770,6 +794,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "4f0c968a-355d-57f9-96fc-1891aa4398d2",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第19号",
       "name": "高山市高齢者、障害者等の移動等の円滑化のために特定公園施設が満たすべき基準を定める条例の一部を改正する条例について",
@@ -793,6 +818,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "5d012150-80b3-5a05-9676-af1754f7765c",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第20号",
       "name": "高山市誰にもやさしいまちづくり条例の一部を改正する条例について",
@@ -816,6 +842,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "f5c0dd65-2e26-5f48-9673-c61809ca1433",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第21号",
       "name": "高山市立学校の設置等に関する条例及び高山市放課後児童クラブの設置等に関する条例の一部を改正する条例について",
@@ -839,6 +866,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "aac27392-7e35-50be-8d5e-fd0ecb4e720b",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第22号",
       "name": "高山市私立学校教育助成に関する条例の一部を改正する条例について",
@@ -862,6 +890,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "9930ac29-cbeb-5335-b6a1-80b9040ff958",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第23号",
       "name": "高山市体育施設等の設置及び管理に関する条例の一部を改正する条例について",
@@ -885,6 +914,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "a53f5fbe-8730-542e-a05f-5f90cc210b0f",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第24号",
       "name": "高山市布設工事監督者の配置基準及び資格基準並びに水道技術管理者の資格基準に関する条例の一部を改正する条例について",
@@ -908,6 +938,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "160689cd-d56e-5907-a842-2e9a5fb7dcb6",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第25号",
       "name": "高山市下水道条例の一部を改正する条例について",
@@ -931,6 +962,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "a6ed6693-d0fc-5d01-a487-eae1d090b9d2",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第26号",
       "name": "高山市第九次総合計画基本計画の策定について",
@@ -954,6 +986,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "57474a7e-b77f-56c3-9819-e800483cdd27",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第27号",
       "name": "高根多目的センター新築工事（建築）請負契約の変更について",
@@ -977,6 +1010,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "b2499c94-eb99-5173-8f05-43a72cd0b7c4",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第28号",
       "name": "高山市立荘川義務教育学校（仮称）等整備工事（建築）請負契約の変更について",
@@ -1000,6 +1034,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "346914a4-2615-5b57-8bcc-11dd649810f9",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第29号",
       "name": "高山市立荘川義務教育学校（仮称）等整備工事（電気）請負契約の変更について",
@@ -1023,6 +1058,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "0802bc01-7b45-5b39-b5ad-ada118bddee5",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第30号",
       "name": "高山市立荘川義務教育学校（仮称）等整備工事（機械）請負契約の変更について",
@@ -1046,6 +1082,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "985f7b08-6cbb-5919-b926-71c2331dcbce",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第31号",
       "name": "南高山地域医療センター新築工事（建築）請負契約の変更について",
@@ -1069,6 +1106,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "b4782ed9-0591-51bb-95a3-166ebccbaa37",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第32号",
       "name": "高山市公設地方卸売市場新築工事（建築）請負契約の変更について",
@@ -1092,6 +1130,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "aeb92774-fc1b-5f4d-b2b7-88fe552b7dd0",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第33号",
       "name": "高山市公設地方卸売市場新築工事（電気）請負契約の変更について",
@@ -1115,6 +1154,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "66de5cde-dd65-5210-a752-23596dd89b0c",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第34号",
       "name": "高山市公設地方卸売市場新築工事（機械）請負契約の変更について",
@@ -1138,6 +1178,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "dbe78793-94db-57dd-9e8f-8a734407f6b3",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第35号",
       "name": "土地（高山市民文化会館敷地）の取得について",
@@ -1161,6 +1202,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "e7b57bb2-51bd-5eed-bdb4-e3c1d6bb4fb8",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第36号",
       "name": "財産（中学校教師用指導書等）の取得について",
@@ -1184,6 +1226,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "d2fd3d68-53f0-5376-9104-f68ba082b450",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第37号",
       "name": "指定管理者の指定について（赤保木交流広場）",
@@ -1207,6 +1250,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "9ec43961-4ecd-57b6-ac93-816ecd65fa0c",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第38号",
       "name": "令和６年度高山市一般会計補正予算（第１６号）",
@@ -1230,6 +1274,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "852e1796-5fad-58dc-98c6-a3e0992c4fc7",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第39号",
       "name": "令和６年度高山市介護保険事業特別会計補正予算（第２号）",
@@ -1253,6 +1298,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "14e8c0f3-045b-51ea-8866-548ee8676dd1",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第40号",
       "name": "令和７年度高山市一般会計予算",
@@ -1276,6 +1322,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "6965c95b-9b45-5467-881b-f9723ffa47a6",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第41号",
       "name": "令和７年度高山市国民健康保険事業特別会計予算",
@@ -1299,6 +1346,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "a733b088-002f-53fd-b674-e7c82173e7f9",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第42号",
       "name": "令和７年度高山市地方卸売市場事業特別会計予算",
@@ -1322,6 +1370,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "6ee74a02-b7fd-55b4-b475-f6e579dbde8e",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第43号",
       "name": "令和７年度高山市学校給食費特別会計予算",
@@ -1345,6 +1394,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "2d6b769e-b013-5afc-b7cb-b0b0de2add66",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第44号",
       "name": "令和７年度高山市介護保険事業特別会計予算",
@@ -1368,6 +1418,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "5737cf88-fe8d-5646-8704-ac508ea3a9bc",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第45号",
       "name": "令和７年度高山市観光施設事業特別会計予算",
@@ -1391,6 +1442,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "018161b2-3404-575a-a5de-9497fad4d5fb",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第46号",
       "name": "令和７年度高山市後期高齢者医療事業特別会計予算",
@@ -1414,6 +1466,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "db0b0e2f-777b-5e09-9445-7e6a03819b9e",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第47号",
       "name": "令和７年度高山市水道事業会計予算",
@@ -1437,6 +1490,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "fd656631-0872-5f45-83ea-c1f7328510ee",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第48号",
       "name": "令和７年度高山市下水道事業会計予算",
@@ -1460,6 +1514,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "6b3c606b-5877-599b-ac91-c9c5d5928fba",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第49号",
       "name": "監査委員の選任について",
@@ -1483,6 +1538,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "795dd838-3d66-5090-b11d-b0e494b5c127",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第50号",
       "name": "公平委員会委員の選任について",
@@ -1506,6 +1562,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "43da80fa-b349-53cc-a7cc-e885bf8e7eb6",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第51号",
       "name": "令和６年度高山市一般会計補正予算（第１５号）の専決処分について",
@@ -1529,6 +1586,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "731328c1-7601-5035-b49f-4c49c3351fdc",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "発議第1号",
       "name": "高山市議会の個人情報の保護に関する条例の一部を改正する条例について",
@@ -1552,6 +1610,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "331b86ba-1ec6-5b3b-84f7-c4ec093b6bc6",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "発議第2号",
       "name": "刑事訴訟法の再審規定の改正を求める意見書",
@@ -1575,6 +1634,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "c8a2ef5e-135d-5f57-81a4-3aa766d77f28",
       "session_slug": "reiwa7-05-rinjikai",
       "bill_number": "報第3号",
       "name": "令和6年度高山市一般会計補正予算（第17号）の専決処分について",
@@ -1598,6 +1658,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "63e1c3a2-95d7-5fb4-8ba2-a14ff2b03692",
       "session_slug": "reiwa7-05-rinjikai",
       "bill_number": "報第4号",
       "name": "令和7年度高山市一般会計補正予算（第1号）の専決処分について",
@@ -1621,6 +1682,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "bca5da0e-9566-54da-a619-b7073b793713",
       "session_slug": "reiwa7-05-rinjikai",
       "bill_number": "議第52号",
       "name": "高山市税条例の一部を改正する条例の専決処分について",
@@ -1644,6 +1706,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "f3cec2c3-34db-5a62-9f9c-a4495b3bdd11",
       "session_slug": "reiwa7-05-rinjikai",
       "bill_number": "議第53号",
       "name": "高山市公設地方卸売市場解体及び駐車場整備工事請負契約の締結について",
@@ -1667,6 +1730,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "2f2346f8-9343-5451-8c7f-863c48efc342",
       "session_slug": "reiwa7-05-rinjikai",
       "bill_number": "議第54号",
       "name": "財産（ロータリ除雪車）の取得について",
@@ -1690,6 +1754,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "789ab6df-c309-53c4-a73e-4267f9b3f48e",
       "session_slug": "reiwa7-05-rinjikai",
       "bill_number": "議第55号",
       "name": "財産（消防団消防ポンプ自動車）の取得について",
@@ -1713,6 +1778,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "15b89601-c222-52f0-a861-95badc466cb7",
       "session_slug": "reiwa7-05-rinjikai",
       "bill_number": "議第56号",
       "name": "財産（消防団小型動力ポンプ付汎用積載車）の取得について",
@@ -1736,6 +1802,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "7a3c0ad7-da5b-53a0-ac31-ead17243adcb",
       "session_slug": "reiwa7-05-rinjikai",
       "bill_number": "議第57号",
       "name": "財産（水槽付消防ポンプ自動車）の取得について",
@@ -1759,6 +1826,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "41cda996-cb6b-5269-a2b2-9d8127a409fc",
       "session_slug": "reiwa7-05-rinjikai",
       "bill_number": "議第58号",
       "name": "財産（高規格救急自動車）の取得について",
@@ -1782,6 +1850,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "8ff5022a-8a86-51d6-a8a9-bdd7c38ebfdc",
       "session_slug": "reiwa7-05-rinjikai",
       "bill_number": "議第59号",
       "name": "監査委員の選任について",
@@ -1805,6 +1874,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "3f98e6cf-54fb-596c-bfdc-cdd80cba1785",
       "session_slug": "reiwa7-05-rinjikai",
       "bill_number": "議第60号",
       "name": "監査委員の選任について",
@@ -1828,6 +1898,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "46ee27f6-565b-54c1-9012-afbc946ac3b7",
       "session_slug": "reiwa7-05-rinjikai",
       "bill_number": "発議第3号",
       "name": "訪問介護の基本報酬引下げの見直しと介護人材確保対策の充実を求める意見書",
@@ -1851,6 +1922,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "99800adc-d69d-5f45-83c9-258d80cf70b2",
       "session_slug": "reiwa7-06-teireikai",
       "bill_number": "報第5号",
       "name": "損害賠償の額の決定の専決処分について",
@@ -1874,6 +1946,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "c1bede29-869e-590c-8c4a-9e73b8569242",
       "session_slug": "reiwa7-06-teireikai",
       "bill_number": "報第6号",
       "name": "継続費繰越計算書（一般会計）について",
@@ -1897,6 +1970,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "113b3d4b-bd57-502a-9e6b-a4b822cfb431",
       "session_slug": "reiwa7-06-teireikai",
       "bill_number": "報第7号",
       "name": "継続費繰越計算書（水道事業会計）について",
@@ -1920,6 +1994,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "adbc5b20-2c44-5914-b509-072239da4df0",
       "session_slug": "reiwa7-06-teireikai",
       "bill_number": "報第8号",
       "name": "継続費繰越計算書（下水道事業会計）について",
@@ -1943,6 +2018,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "6c841408-76e0-5de8-87d7-b455451e0e51",
       "session_slug": "reiwa7-06-teireikai",
       "bill_number": "報第9号",
       "name": "繰越明許費繰越計算書（一般会計）について",
@@ -1966,6 +2042,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "2845f2e1-82cc-584e-9fc5-d7d040c8b89a",
       "session_slug": "reiwa7-06-teireikai",
       "bill_number": "報第10号",
       "name": "事故繰越し繰越計算書（一般会計）について",
@@ -1989,6 +2066,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "5608589a-5899-5ce7-98f4-fa97ac534670",
       "session_slug": "reiwa7-06-teireikai",
       "bill_number": "報第11号",
       "name": "繰越計算書（水道事業会計）について",
@@ -2012,6 +2090,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "9dceeedc-dff3-53f8-8841-622c87bcfe91",
       "session_slug": "reiwa7-06-teireikai",
       "bill_number": "報第12号",
       "name": "令和７年度高山市一般会計補正予算（第２号）の専決処分について",
@@ -2035,6 +2114,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "b6ebfe1f-82ad-5428-b9e7-2e5ae86cd2b6",
       "session_slug": "reiwa7-06-teireikai",
       "bill_number": "議第61号",
       "name": "高山市税条例の一部を改正する条例について",
@@ -2058,6 +2138,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "57045962-bc62-53b9-a816-569057c0597a",
       "session_slug": "reiwa7-06-teireikai",
       "bill_number": "議第62号",
       "name": "高山市分担金徴収条例の一部を改正する条例について",
@@ -2081,6 +2162,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "32ac74ae-c974-51e9-a0f7-b170794484bd",
       "session_slug": "reiwa7-06-teireikai",
       "bill_number": "議第63号",
       "name": "都市計画道路松之木千島線（松之木～江名子工区）錦町残土受入地整備工事請負契約の締結について",
@@ -2104,6 +2186,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "cfcfda75-0dc5-5b5b-a256-a9844610fa2c",
       "session_slug": "reiwa7-06-teireikai",
       "bill_number": "議第64号",
       "name": "市有財産（旧坂下班消防団車庫土地）の無償譲渡について",
@@ -2127,6 +2210,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "3092fe0d-8d82-52a8-a740-2f805616003b",
       "session_slug": "reiwa7-06-teireikai",
       "bill_number": "議第65号",
       "name": "市道路線の変更について",
@@ -2150,6 +2234,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "b00e0f11-a219-5841-9625-7229bf3fe7d7",
       "session_slug": "reiwa7-06-teireikai",
       "bill_number": "議第66号",
       "name": "令和７年度高山市一般会計補正予算（第３号）",
@@ -2173,6 +2258,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "11bbcfec-fa61-547f-b5e3-4fc137bf852d",
       "session_slug": "reiwa7-06-teireikai",
       "bill_number": "議第67号",
       "name": "令和７年度高山市学校給食費特別会計補正予算（第１号）",
@@ -2196,6 +2282,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "cd1e3369-56cc-51f1-8eee-91fbe1be5159",
       "session_slug": "reiwa7-06-teireikai",
       "bill_number": "議第68号",
       "name": "都市計画道路松之木千島線（松之木～江名子工区）松之木町残土受入地整備工事請負契約の締結について",
@@ -2219,6 +2306,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "76ba51ab-9a2b-5466-976f-f99e5fec4a75",
       "session_slug": "reiwa7-06-teireikai",
       "bill_number": "議第69号",
       "name": "都市計画道路松之木千島線（松之木～江名子工区）錦町明り部道路新設工事請負契約の締結について",
@@ -2242,6 +2330,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "e4bc1fdd-44ac-5086-ad97-60bd9159e3a7",
       "session_slug": "reiwa7-06-teireikai",
       "bill_number": "議第70号",
       "name": "高山本線飛騨一ノ宮・高山間１３４ｋ９３８ｍ付近第１松倉踏切道歩道設置工事の施行に関する協定の締結について",
@@ -2265,6 +2354,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "25536310-adbb-539c-9f16-5188612882ff",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "報第13号",
       "name": "損害賠償の額の決定の専決処分について",
@@ -2288,6 +2378,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "87435379-3e1a-571c-b043-00d4bd456aaa",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "報第14号",
       "name": "債権の放棄について",
@@ -2311,6 +2402,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "92275478-c9bd-51f5-976c-19f68a698018",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "報第15号",
       "name": "継続費精算報告書（一般会計）について",
@@ -2334,6 +2426,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "8cfb724d-b148-525c-8f00-46b8bd712023",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "報第16号",
       "name": "継続費精算報告書（国民健康保険事業特別会計）について",
@@ -2357,6 +2450,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "aeceab75-c84a-510e-b658-ab6d7411bd20",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "報第17号",
       "name": "継続費精算報告書（地方卸売市場事業特別会計）について",
@@ -2380,6 +2474,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "53248393-01ac-5d0d-9885-e9da9ee52c16",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "認第1号",
       "name": "令和６年度高山市一般会計歳入歳出決算について",
@@ -2403,6 +2498,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "3e1621f7-1c85-5bc2-b89b-a8dc3c13829a",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "認第2号",
       "name": "令和６年度高山市国民健康保険事業特別会計歳入歳出決算について",
@@ -2426,6 +2522,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "81ec995f-f135-50af-9c9c-4c06cd325f92",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "認第3号",
       "name": "令和６年度高山市地方卸売市場事業特別会計歳入歳出決算について",
@@ -2449,6 +2546,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "276d880f-ce93-5787-beb1-238036213441",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "認第4号",
       "name": "令和６年度高山市学校給食費特別会計歳入歳出決算について",
@@ -2472,6 +2570,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "5cd491c8-3128-56b7-830d-c732fb630432",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "認第5号",
       "name": "令和６年度高山市介護保険事業特別会計歳入歳出決算について",
@@ -2495,6 +2594,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "8655406f-64e8-5413-8e4a-88686c176f8b",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "認第6号",
       "name": "令和６年度高山市観光施設事業特別会計歳入歳出決算について",
@@ -2518,6 +2618,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "6bb0fa57-e92b-581d-96fd-37102e35fb8e",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "認第7号",
       "name": "令和６年度高山市後期高齢者医療事業特別会計歳入歳出決算について",
@@ -2541,6 +2642,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "21cabea3-dcf5-5791-8d6a-d54187dd6ab5",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "認第8号",
       "name": "令和６年度高山市水道事業会計利益の処分及び決算について",
@@ -2564,6 +2666,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "a9a7cd16-3b17-544b-adb4-0766f62e5804",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "認第9号",
       "name": "令和６年度高山市下水道事業会計決算について",
@@ -2587,6 +2690,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "5c758c1e-6599-5536-bd61-2d8ba03f0332",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第71号",
       "name": "令和７年度高山市一般会計補正予算（第４号）の専決処分について",
@@ -2610,6 +2714,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "fce7411d-d7d8-5f44-964c-3d389f17fa8f",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第72号",
       "name": "令和７年度高山市一般会計補正予算（第５号）の専決処分について",
@@ -2633,6 +2738,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "bee7b4f0-6c55-547a-8e4f-8cb8c15e15da",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第73号",
       "name": "高山市議会議員及び高山市長の選挙における選挙運動用自動車の使用等の公営に関する条例の一部を改正する条例について",
@@ -2656,6 +2762,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "20f2c7ca-e08d-58ec-9e8c-34d3bac69b88",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第74号",
       "name": "高山市行政手続における特定の個人を識別するための番号の利用等に関する法律に基づく個人番号の利用に関する条例の一部を改正する条例について",
@@ -2679,6 +2786,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "6b5f8a86-26f8-5b36-968d-8e4b544242b0",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第75号",
       "name": "高山市職員の勤務時間等に関する条例及び高山市職員の育児休業等に関する条例の一部を改正する条例について",
@@ -2702,6 +2810,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "88a51ec8-8514-58ae-84ce-0d692bd5b8f2",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第76号",
       "name": "高山市福祉センター管理条例の一部を改正する条例について",
@@ -2725,6 +2834,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "ab0b40c5-0e32-5b99-b672-eb662ae00daf",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第77号",
       "name": "高山市清見自然体験施設の設置及び管理に関する条例の一部を改正する条例について",
@@ -2748,6 +2858,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "c38dd68c-336b-5660-a7d8-5437f0c9e4e0",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第78号",
       "name": "高山市観光施設の設置及び管理に関する条例の一部を改正する条例について",
@@ -2771,6 +2882,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "471c0160-d673-5efc-9118-d66d28d34b17",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第79号",
       "name": "岐阜県市町村会館組合規約の変更に関する協議について",
@@ -2794,6 +2906,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "0a36b7d0-c076-5950-a943-af30a4cb916f",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第80号",
       "name": "岐阜県市町村会館組合の解散及び財産処分並びに事務の承継等に関する協議について",
@@ -2817,6 +2930,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "0436efb9-faa8-50d6-a8ff-b056858e2fe9",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第81号",
       "name": "令和７年度高山市一般会計補正予算（第６号）",
@@ -2840,6 +2954,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "8a6b4832-236b-53b3-b967-3b6b5194ea85",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第82号",
       "name": "令和７年度高山市国民健康保険事業特別会計補正予算（第１号）",
@@ -2863,6 +2978,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "6b3f8696-070a-5741-bf8c-82856a3ab3a6",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第83号",
       "name": "令和７年度高山市観光施設事業特別会計補正予算（第１号）",
@@ -2886,6 +3002,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "ffd4ea22-473d-5f14-976d-83c00b2403ec",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第84号",
       "name": "令和７年度高山市後期高齢者医療事業特別会計補正予算（第１号）",
@@ -2909,6 +3026,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "747bcfcc-2c1a-538d-8bc4-20cf09f23bb8",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第85号",
       "name": "令和７年度高山市水道事業会計補正予算（第１号）",
@@ -2932,6 +3050,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "df19d653-a044-55a8-a1b4-20346d04f618",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第86号",
       "name": "教育委員会委員の任命について",
@@ -2955,6 +3074,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "051cd89e-47ea-5716-b58b-8a242ea28603",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第87号",
       "name": "固定資産評価審査委員会委員の選任について",
@@ -2978,6 +3098,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "0df95f3e-707f-526f-a25f-d9f9e6b9aad4",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第88号",
       "name": "人権擁護委員候補者の推薦について",
@@ -3001,6 +3122,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "79f996fc-88b3-50ac-a8ce-a0b827a6329c",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第89号",
       "name": "人権擁護委員候補者の推薦について",
@@ -3024,6 +3146,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "43a35775-fef1-5b07-9c1c-46157d24e4bb",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第90号",
       "name": "人権擁護委員候補者の推薦について",
@@ -3047,6 +3170,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "a3d7d472-96ad-5924-b25a-75ae20d2efff",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第91号",
       "name": "人権擁護委員候補者の推薦について",
@@ -3070,6 +3194,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "8fa15c4d-d34c-518d-839d-ab3575c61f37",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第92号",
       "name": "人権擁護委員候補者の推薦について",
@@ -3093,6 +3218,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "76e5cc38-69d7-540c-88a3-b7601706928e",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第93号",
       "name": "人権擁護委員候補者の推薦について",
@@ -3116,6 +3242,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "ab7cd9e8-5391-58bb-8b2e-2d35f55c3f37",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第94号",
       "name": "人権擁護委員候補者の推薦について",
@@ -3139,6 +3266,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "0cb1554b-2ab1-51ec-9b1c-afaa24647eec",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第95号",
       "name": "人権擁護委員候補者の推薦について",
@@ -3162,6 +3290,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "9ee02182-02d1-5b64-9084-a5f300d020a4",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第96号",
       "name": "人権擁護委員候補者の推薦について",
@@ -3185,6 +3314,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "e12c3812-bb1c-5350-9f92-1769b5e45282",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第97号",
       "name": "人権擁護委員候補者の推薦について",
@@ -3208,6 +3338,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "8cc7c0d2-a530-5147-ae02-ccbcf3f1db81",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第98号",
       "name": "人権擁護委員候補者の推薦について",
@@ -3231,6 +3362,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "def788c6-d272-5af9-baa8-40bf4efe4f3d",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第99号",
       "name": "人権擁護委員候補者の推薦について",
@@ -3254,6 +3386,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "c0d00325-b069-5d93-bf16-c83316197288",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第100号",
       "name": "人権擁護委員候補者の推薦について",
@@ -3277,6 +3410,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "acf934ed-ef4f-54ea-89fc-0db1ec486e87",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第101号",
       "name": "人権擁護委員候補者の推薦について",
@@ -3300,6 +3434,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "6c9db11c-506e-57e8-8c06-a4cde3d51fc6",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第102号",
       "name": "人権擁護委員候補者の推薦について",
@@ -3323,6 +3458,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "063ae787-297c-5f08-9195-7b20c6e518b6",
       "session_slug": "reiwa7-12-teireikai",
       "bill_number": "報第18号",
       "name": "損害賠償の額の決定の専決処分について",
@@ -3346,6 +3482,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "05c96cf5-4493-55e1-adf7-0585156e8ef0",
       "session_slug": "reiwa7-12-teireikai",
       "bill_number": "議第103号",
       "name": "高山市議会議員の議員報酬等に関する条例の一部を改正する条例について",
@@ -3369,6 +3506,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "adb713ad-b301-5994-b371-9c6f9314a40f",
       "session_slug": "reiwa7-12-teireikai",
       "bill_number": "議第104号",
       "name": "高山市特別職職員の給与に関する条例の一部を改正する条例について",
@@ -3392,6 +3530,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "7a5e3f4a-e797-54f0-a231-4c3a3966ccfc",
       "session_slug": "reiwa7-12-teireikai",
       "bill_number": "議第105号",
       "name": "高山市職員の給与に関する条例及び高山市一般職の任期付職員の採用等に関する条例の一部を改正する条例について",
@@ -3415,6 +3554,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "74325c85-2bd2-5eeb-951f-e8a19199ca3e",
       "session_slug": "reiwa7-12-teireikai",
       "bill_number": "議第106号",
       "name": "高山市特定教育・保育施設及び特定地域型保育事業の運営に関する基準を定める条例等の一部を改正する条例について",
@@ -3438,6 +3578,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "348c0de8-02c5-59e4-859d-dfb265a4b924",
       "session_slug": "reiwa7-12-teireikai",
       "bill_number": "議第107号",
       "name": "高山市乳児等通園支援事業の設備及び運営に関する基準を定める条例について",
@@ -3461,6 +3602,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "efc1cd38-7e24-5ebc-814f-a8cd676835e0",
       "session_slug": "reiwa7-12-teireikai",
       "bill_number": "議第108号",
       "name": "高山市特定乳児等通園支援事業の運営に関する基準を定める条例について",
@@ -3484,6 +3626,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "7c99c303-2ab7-5ce2-9b48-7264146e7fde",
       "session_slug": "reiwa7-12-teireikai",
       "bill_number": "議第109号",
       "name": "高山市公設地方卸売市場業務条例の一部を改正する条例について",
@@ -3507,6 +3650,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "6dc92a6d-a439-5f3e-be1a-001d1488a2ae",
       "session_slug": "reiwa7-12-teireikai",
       "bill_number": "議第110号",
       "name": "高山市火災予防条例の一部を改正する条例について",
@@ -3530,6 +3674,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "7a792a44-2dac-5abe-adc1-53cc2e327375",
       "session_slug": "reiwa7-12-teireikai",
       "bill_number": "議第111号",
       "name": "高山市ごみ処理施設建設工事請負契約の変更について",
@@ -3553,6 +3698,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "b32f7785-61a3-5ea9-8470-798c8535b31c",
       "session_slug": "reiwa7-12-teireikai",
       "bill_number": "議第112号",
       "name": "土地（一般国道４１号（石浦バイパス）改築工事用地）の取得について",
@@ -3576,6 +3722,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "e561c04e-42dd-5761-9fb8-8bf7fca3ffbd",
       "session_slug": "reiwa7-12-teireikai",
       "bill_number": "議第113号",
       "name": "高山市過疎地域持続的発展計画の策定について",
@@ -3599,6 +3746,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "374e3147-23c3-5366-8a4a-f46158dfc265",
       "session_slug": "reiwa7-12-teireikai",
       "bill_number": "議第114号",
       "name": "指定管理者の指定について（国府文化ホール　ほか１施設）",
@@ -3622,6 +3770,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "74b60cbf-1d45-5125-9808-edcb2c767283",
       "session_slug": "reiwa7-12-teireikai",
       "bill_number": "議第115号",
       "name": "指定管理者の指定について（荘川体育館　ほか２施設）",
@@ -3645,6 +3794,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "bf113814-cb1e-5d4c-afea-42a2cf92c5bc",
       "session_slug": "reiwa7-12-teireikai",
       "bill_number": "議第116号",
       "name": "指定管理者の指定について（高山市荒城農業体験交流館）",
@@ -3668,6 +3818,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "d372785a-82a6-5269-a1e6-2f8e58850903",
       "session_slug": "reiwa7-12-teireikai",
       "bill_number": "議第117号",
       "name": "令和７年度高山市一般会計補正予算（第７号）",
@@ -3691,6 +3842,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "e134ae19-3a6b-531a-806f-d40a535b118a",
       "session_slug": "reiwa7-12-teireikai",
       "bill_number": "議第118号",
       "name": "令和７年度高山市国民健康保険事業特別会計補正予算（第２号）",
@@ -3714,6 +3866,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "9a32bd4f-426d-5fdc-a9ce-a6cf4170a9ea",
       "session_slug": "reiwa7-12-teireikai",
       "bill_number": "議第119号",
       "name": "令和７年度高山市地方卸売市場事業特別会計補正予算（第１号）",
@@ -3737,6 +3890,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "8e613bb2-65ea-5771-ab93-2e5ba2040c8e",
       "session_slug": "reiwa7-12-teireikai",
       "bill_number": "議第120号",
       "name": "令和７年度高山市介護保険事業特別会計補正予算（第１号）",
@@ -3760,6 +3914,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "be2c1f3f-9776-5ca9-88bc-1d3b0b846010",
       "session_slug": "reiwa7-12-teireikai",
       "bill_number": "議第121号",
       "name": "令和７年度高山市観光施設事業特別会計補正予算（第２号）",
@@ -3783,6 +3938,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "ccdad1bd-c29e-5518-bdda-e2470d590ae0",
       "session_slug": "reiwa7-12-teireikai",
       "bill_number": "議第122号",
       "name": "令和７年度高山市後期高齢者医療事業特別会計補正予算（第２号）",
@@ -3806,6 +3962,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "964ca3f1-3f54-5e2d-bfac-0a3ec8fe68bf",
       "session_slug": "reiwa7-12-teireikai",
       "bill_number": "議第123号",
       "name": "令和７年度高山市水道事業会計補正予算（第２号）",
@@ -3829,6 +3986,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "1e32db13-e713-5e5e-84ba-0c061279dee7",
       "session_slug": "reiwa7-12-teireikai",
       "bill_number": "発議第4号",
       "name": "外国人観光客のレンタカー利用に関する意見書",
@@ -3852,6 +4010,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "cfdd2acc-b73b-515a-a525-dfccede65d3a",
       "session_slug": "reiwa7-12-teireikai",
       "bill_number": "発議第5号",
       "name": "飛騨・世界生活文化センターの今後の方針について、丁寧な対応を求める意見書",
@@ -3875,6 +4034,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "400a7f14-8da2-5af9-ae89-c4dbcf6e2762",
       "session_slug": "reiwa8-01-rinjikai",
       "bill_number": "報第1号",
       "name": "令和7年度高山市一般会計補正予算（第8号）の専決処分について",
@@ -3898,6 +4058,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "176eef61-014e-5532-856b-cb8d5980371a",
       "session_slug": "reiwa8-01-rinjikai",
       "bill_number": "議第1号",
       "name": "令和7年度高山市一般会計補正予算（第9号）",
@@ -3921,6 +4082,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "111fac2d-e9b3-506d-84cf-5d68049585d1",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "報第2号",
       "name": "損害賠償の額の決定の専決処分について",
@@ -3944,6 +4106,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "3e6f67aa-3029-520d-b0ee-f2af84347a8e",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "報第3号",
       "name": "令和７年度高山市一般会計補正予算（第１０号）の専決処分について",
@@ -3967,6 +4130,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "0c12326b-6c90-5d98-ae6f-766d7c558850",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第2号",
       "name": "令和７年度高山市一般会計補正予算（第１１号）の専決処分について",
@@ -3990,6 +4154,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "0eda48a1-6563-5735-923c-d4062a6f24fa",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第3号",
       "name": "高山市公告式条例等の一部を改正する条例について",
@@ -4013,6 +4178,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "3bb3041c-0a71-5877-aa70-b32a9a89a006",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第4号",
       "name": "高山市印鑑条例の一部を改正する条例について",
@@ -4036,6 +4202,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "9f75fca0-7ce3-5598-bce4-81acbedb3158",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第5号",
       "name": "高山市各種委員等の報酬及び費用弁償に関する条例の一部を改正する条例について",
@@ -4059,6 +4226,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "d1b99417-8dae-5642-87f1-5ca9098bc738",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第6号",
       "name": "高山市職員の旅費に関する条例について",
@@ -4082,6 +4250,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "dc101933-be28-5aad-a94f-a9ab0e7ad99c",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第7号",
       "name": "高山市特別会計条例の一部を改正する条例について",
@@ -4105,6 +4274,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "9a4ab560-d9af-5da5-9947-0ee826b33dbf",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第8号",
       "name": "高山市手数料条例の一部を改正する条例について",
@@ -4128,6 +4298,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "48905aec-c324-5674-becf-72bf7679a542",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第9号",
       "name": "高山市国民健康保険条例の一部を改正する条例について",
@@ -4151,6 +4322,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "dc153fc5-df7f-5773-9001-a28eef72da54",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第10号",
       "name": "高山市介護保険条例の一部を改正する条例について",
@@ -4174,6 +4346,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "c8d48d49-7727-5de8-85e4-55582958de44",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第11号",
       "name": "高山市指定地域密着型サービスの事業の人員、設備及び運営等に関する基準を定める条例及び高山市指定地域密着型介護予防サービスの事業の人員、設備及び運営等に関する基準を定める条例の一部を改正する条例について",
@@ -4197,6 +4370,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "dfef4f9a-0cdc-54c3-8826-ff7143c95b8a",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第12号",
       "name": "高山市観光施設の設置及び管理に関する条例の一部を改正する条例について",
@@ -4220,6 +4394,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "49c62ef1-c1af-54c4-8754-ef4a4894f8f5",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第13号",
       "name": "高山市地区公園条例の一部を改正する条例について",
@@ -4243,6 +4418,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "ec0374d7-ad5d-581c-9193-0d0fb3b9574c",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第14号",
       "name": "高山市駐車施設附置条例の一部を改正する条例について",
@@ -4266,6 +4442,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "3d0245fa-25bd-5573-ab94-13aaf324df27",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第15号",
       "name": "高山市体育施設等の設置及び管理に関する条例の一部を改正する条例について",
@@ -4289,6 +4466,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "a2f822cd-0254-5e7e-936e-3a0b364ae380",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第16号",
       "name": "高山市位山交流広場の設置及び管理に関する条例の一部を改正する条例について",
@@ -4312,6 +4490,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "fde4b0df-6080-5871-b901-edfefc985ddd",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第17号",
       "name": "中山公園野球場整備工事（建築）請負契約の締結について",
@@ -4335,6 +4514,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "36ddb5fa-fc68-56e6-825b-e1b4c2445f17",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第18号",
       "name": "中山公園野球場整備工事（電気）請負契約の締結について",
@@ -4358,6 +4538,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "1ea31e9f-85dc-584e-876b-f0e957c2b667",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第19号",
       "name": "高機能消防指令システム及び消防救急デジタル無線システム総合整備事業請負契約の変更について",
@@ -4381,6 +4562,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "8b3da9d4-8675-5082-8664-d9995c7546b4",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第20号",
       "name": "市有財産（三川農村公園公園施設）の無償譲渡について",
@@ -4404,6 +4586,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "e72789f7-3c9d-5705-b58e-dbe2037ea94b",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第21号",
       "name": "市有財産（村山農村公園公園施設）の無償譲渡について",
@@ -4427,6 +4610,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "f8e0d831-74f3-5fd0-a943-3cadd7e4bb51",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第22号",
       "name": "市有財産（三日町農村公園公園施設）の無償譲渡について",
@@ -4450,6 +4634,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "75a4a60c-0fce-5681-a5b0-cd3cc1381b38",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第23号",
       "name": "財産（消防団消防ポンプ自動車）の取得の変更について",
@@ -4473,6 +4658,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "76e9a66f-03ad-54a9-998f-c59c4230a90f",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第24号",
       "name": "令和７年度高山市一般会計補正予算（第１２号）",
@@ -4496,6 +4682,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "7d0b9397-75a7-55dd-98d5-5a2a065f5822",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第25号",
       "name": "令和７年度高山市介護保険事業特別会計補正予算（第２号）",
@@ -4519,6 +4706,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "b2e1816b-1424-5647-ac47-778f5d307d9c",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第26号",
       "name": "令和７年度高山市後期高齢者医療事業特別会計補正予算（第３号）",
@@ -4542,6 +4730,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "44551d04-e4ef-5b01-ac30-71f865616d3c",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第27号",
       "name": "令和７年度高山市下水道事業会計補正予算（第１号）",
@@ -4565,6 +4754,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "edcddd40-d405-52b6-8d3f-023b5807af22",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第28号",
       "name": "令和８年度高山市一般会計予算",
@@ -4588,6 +4778,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "e5bac35d-c374-54e6-ab81-037247df9eff",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第29号",
       "name": "令和８年度高山市国民健康保険事業特別会計予算",
@@ -4611,6 +4802,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "d0218165-1b7b-56f7-8039-4e0f73fce01a",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第30号",
       "name": "令和８年度高山市地方卸売市場事業特別会計予算",
@@ -4634,6 +4826,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "5dc0af63-cb76-54fe-95aa-072056a22d93",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第31号",
       "name": "令和８年度高山市介護保険事業特別会計予算",
@@ -4657,6 +4850,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "d4ce88f8-e404-5944-891f-1c55d30181e4",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第32号",
       "name": "令和８年度高山市観光施設事業特別会計予算",
@@ -4680,6 +4874,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "34531216-282a-56f8-bb4b-b2e0a1ed3edd",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第33号",
       "name": "令和８年度高山市後期高齢者医療事業特別会計予算",
@@ -4703,6 +4898,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "7a6a9ac0-38f5-5400-a9a0-839978e7379b",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第34号",
       "name": "令和８年度高山市水道事業会計予算",
@@ -4726,6 +4922,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "611d1d31-d026-524a-952d-0ef9744e34d0",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第35号",
       "name": "令和８年度高山市下水道事業会計予算",
@@ -4749,6 +4946,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "e5b1003e-d1f0-546d-9af2-aa4cd0054897",
       "session_slug": "reiwa8-05-rinjikai",
       "bill_number": "報第4号",
       "name": "損害賠償の額の決定の専決処分について",
@@ -4772,6 +4970,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "ccdadc28-aa6f-59d4-ad73-279fabd1426a",
       "session_slug": "reiwa8-05-rinjikai",
       "bill_number": "報第5号",
       "name": "令和7年度高山市一般会計補正予算（第13号）の専決処分について",
@@ -4795,6 +4994,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "867ac72e-7001-570e-82f2-16789696c575",
       "session_slug": "reiwa8-05-rinjikai",
       "bill_number": "議第36号",
       "name": "高山市税条例等の一部を改正する条例の専決処分について",
@@ -4818,6 +5018,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "e561bead-7dd1-56e3-933b-dabe8e6863ed",
       "session_slug": "reiwa8-05-rinjikai",
       "bill_number": "議第37号",
       "name": "財産（高規格救急自動車）の取得について",
@@ -4841,6 +5042,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "26f51546-bff0-58ed-8a13-0dedd54822ae",
       "session_slug": "reiwa8-05-rinjikai",
       "bill_number": "議第38号",
       "name": "固定資産評価員の選任について",
@@ -4864,6 +5066,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "43fe0628-4584-5762-969e-2343dfb89762",
       "session_slug": "reiwa8-05-rinjikai",
       "bill_number": "議第39号",
       "name": "監査委員の選任について",
@@ -4887,6 +5090,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "d01a959f-2cbf-513c-ae48-91581891161d",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "報第6号",
       "name": "損害賠償の額の決定の専決処分について",
@@ -4910,6 +5114,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "d0c9d292-8d7f-5fb1-a01c-6f2d4d4361a1",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "報第7号",
       "name": "継続費繰越計算書（一般会計）について",
@@ -4933,6 +5138,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "1cad7b98-c98b-51af-8e78-78bccc11bbfc",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "報第8号",
       "name": "継続費繰越計算書（下水道事業会計）について",
@@ -4956,6 +5162,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "c317bd83-8193-5351-963e-9f6a15eccbb7",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "報第9号",
       "name": "繰越明許費繰越計算書（一般会計）について",
@@ -4979,6 +5186,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "76a4a31c-646b-5d6d-9cd3-842f8c26da15",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "報第10号",
       "name": "繰越明許費繰越計算書（国民健康保険事業特別会計）について",
@@ -5002,6 +5210,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "da3d7260-b68a-5d63-a4ed-976afd031f5d",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "報第11号",
       "name": "事故繰越し繰越計算書（一般会計）について",
@@ -5025,6 +5234,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "9e7df44f-3098-5f97-aea9-69fded676f66",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "報第12号",
       "name": "繰越計算書（水道事業会計）について",
@@ -5048,6 +5258,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "dea938f0-a713-5abc-80fb-4220453df6ef",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "報第13号",
       "name": "繰越計算書（下水道事業会計）について",
@@ -5071,6 +5282,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "80d5e20b-4600-515b-827b-89a4649c0140",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "議第40号",
       "name": "高山市監査委員条例の一部を改正する条例について",
@@ -5094,6 +5306,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "5d5443fb-4b61-5450-8d47-3ac7a4220d36",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "議第41号",
       "name": "高山市印鑑条例の一部を改正する条例について",
@@ -5117,6 +5330,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "cda698e7-2713-5116-b847-ebee434c1c49",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "議第42号",
       "name": "高山市税条例の一部を改正する条例について",
@@ -5140,6 +5354,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "45334fac-482e-57ac-90dc-7a2c24fba18e",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "議第43号",
       "name": "高山市乳児等通園支援事業の設備及び運営に関する基準を定める条例及び高山市家庭的保育事業等の設備及び運営に関する基準を定める条例の一部を改正する条例について",
@@ -5163,6 +5378,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "c694d828-be56-5018-8e28-0b1e64c88af3",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "議第44号",
       "name": "高山市立学校の設置等に関する条例及び高山市放課後児童クラブの設置等に関する条例の一部を改正する条例について",
@@ -5186,6 +5402,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "bf032136-4c90-5598-be43-72d1d421b0bc",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "議第45号",
       "name": "高山市水道事業及び下水道事業の設置等に関する条例の一部を改正する条例について",
@@ -5209,6 +5426,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "cdaca503-d5dd-5ebd-bf47-b2b35627fb54",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "議第46号",
       "name": "財産（消防署消防ポンプ自動車）の取得について",
@@ -5232,6 +5450,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "519ea4df-def8-548d-a371-7b2133d48217",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "議第47号",
       "name": "財産（消防団消防ポンプ自動車）の取得について",
@@ -5255,6 +5474,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "f7b7fc63-8887-5d2f-b75b-a81ab27c898a",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "議第48号",
       "name": "財産（消防団汎用積載車）の取得について",
@@ -5278,6 +5498,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "14d19025-74c8-5ae6-8b03-a024e6364052",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "議第49号",
       "name": "令和8年度高山市一般会計補正予算（第1号）",
@@ -5301,6 +5522,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "4062729c-0ac0-5b62-ae14-ae8946c362f8",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "議第50号",
       "name": "農業委員会委員の任命について",
@@ -5324,6 +5546,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "9c47e5b2-0610-5c4f-909f-a3a180b64cf8",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "議第51号",
       "name": "農業委員会委員の任命について",
@@ -5347,6 +5570,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "f058966a-0875-5260-93e0-d9700f477e8b",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "議第52号",
       "name": "農業委員会委員の任命について",
@@ -5370,6 +5594,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "54f9f7a9-413c-5a75-b17b-da492499bef1",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "議第53号",
       "name": "農業委員会委員の任命について",
@@ -5393,6 +5618,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "0be90fb5-25db-582f-8b9d-2c27a4ce6c1d",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "議第54号",
       "name": "農業委員会委員の任命について",
@@ -5416,6 +5642,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "52ad32a3-469b-5d75-aa40-3730463a063c",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "議第55号",
       "name": "農業委員会委員の任命について",
@@ -5439,6 +5666,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "9b7f6381-c1ac-542f-907e-bbe90e2f11b6",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "議第56号",
       "name": "農業委員会委員の任命について",
@@ -5462,6 +5690,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "015995c2-f8ff-586b-9537-0e0ea0cba4e1",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "議第57号",
       "name": "農業委員会委員の任命について",
@@ -5485,6 +5714,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "da3d12b2-8765-5956-b9d0-a7cb15ad0091",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "議第58号",
       "name": "農業委員会委員の任命について",
@@ -5508,6 +5738,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "55fdfa85-4ac3-5015-b0d7-4361c3b19e43",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "議第59号",
       "name": "農業委員会委員の任命について",
@@ -5531,6 +5762,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "024b63b7-0b9a-599b-be4d-d95f74c0071f",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "議第60号",
       "name": "農業委員会委員の任命について",
@@ -5554,6 +5786,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "dd962245-f365-5f51-bc33-07a434a34315",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "議第61号",
       "name": "農業委員会委員の任命について",
@@ -5577,6 +5810,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "65bb6290-3802-5b0a-83e4-1e33e6343099",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "議第62号",
       "name": "農業委員会委員の任命について",
@@ -5600,6 +5834,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "c64f8e5a-f090-5435-9931-fd2e94c9bef3",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "議第63号",
       "name": "農業委員会委員の任命について",
@@ -5623,6 +5858,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "ce35d75b-6497-502e-b2c8-961cfdae9220",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "議第64号",
       "name": "農業委員会委員の任命について",
@@ -5646,6 +5882,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "6456392a-4146-564d-8f4e-a17940b825ac",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "議第65号",
       "name": "農業委員会委員の任命について",
@@ -5669,6 +5906,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "d3950922-50c6-51fe-a735-dc61bfbd8fd2",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "議第66号",
       "name": "農業委員会委員の任命について",
@@ -5692,6 +5930,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "330f6505-23ba-5f2c-afa5-a9e100619fdf",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "議第67号",
       "name": "農業委員会委員の任命について",
@@ -5715,6 +5954,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "8317d5e9-31c8-575e-93ea-ae2f29b9c869",
       "session_slug": "reiwa8-06-teireikai",
       "bill_number": "議第68号",
       "name": "農業委員会委員の任命について",
@@ -5738,6 +5978,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "0957be1c-c768-573e-a0d7-21a85cca17de",
       "session_slug": "reiwa8-09-teireikai",
       "bill_number": "報第14号",
       "name": "損害賠償の額の決定の専決処分について",
@@ -5761,6 +6002,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "c2e2c550-438c-5fdd-ad19-a9518da615fd",
       "session_slug": "reiwa8-09-teireikai",
       "bill_number": "報第15号",
       "name": "債権の放棄について",
@@ -5784,6 +6026,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "aaca5545-51a3-577e-b782-57e0d8f960d2",
       "session_slug": "reiwa8-09-teireikai",
       "bill_number": "報第16号",
       "name": "継続費精算報告書（一般会計）について",
@@ -5807,6 +6050,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "2ee35918-92e1-5adc-bda4-c45ec2aef0b8",
       "session_slug": "reiwa8-09-teireikai",
       "bill_number": "報第17号",
       "name": "継続費精算報告書（水道事業会計）について",
@@ -5830,6 +6074,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "06a7e5ec-20d9-55b2-995c-079c5d2e8ff2",
       "session_slug": "reiwa8-09-teireikai",
       "bill_number": "認第1号",
       "name": "令和7年度高山市一般会計歳入歳出決算について",
@@ -5853,6 +6098,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "bd8c0c78-21ae-5a52-8c06-5c0c59a80d3d",
       "session_slug": "reiwa8-09-teireikai",
       "bill_number": "認第2号",
       "name": "令和7年度高山市国民健康保険事業特別会計歳入歳出決算について",
@@ -5876,6 +6122,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "8d00caec-9389-582c-ba0f-f6f75236e895",
       "session_slug": "reiwa8-09-teireikai",
       "bill_number": "認第3号",
       "name": "令和7年度高山市地方卸売市場事業特別会計歳入歳出決算について",
@@ -5899,6 +6146,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "b5bf6a25-64a0-5c46-8258-3f20fd19d753",
       "session_slug": "reiwa8-09-teireikai",
       "bill_number": "認第4号",
       "name": "令和7年度高山市学校給食費特別会計歳入歳出決算について",
@@ -5922,6 +6170,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "5362e632-6261-575f-aff6-4fce31aa8ea9",
       "session_slug": "reiwa8-09-teireikai",
       "bill_number": "認第5号",
       "name": "令和7年度高山市介護保険事業特別会計歳入歳出決算について",
@@ -5945,6 +6194,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "b031e386-e0dd-523b-abe9-180f6bc2136c",
       "session_slug": "reiwa8-09-teireikai",
       "bill_number": "認第6号",
       "name": "令和7年度高山市観光施設事業特別会計歳入歳出決算について",
@@ -5968,6 +6218,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "57c0d129-1369-5f24-a7a1-ed84813149b3",
       "session_slug": "reiwa8-09-teireikai",
       "bill_number": "認第7号",
       "name": "令和7年度高山市後期高齢者医療事業特別会計歳入歳出決算について",
@@ -5991,6 +6242,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "d3623a32-fbf8-5f16-ba4b-94e5097c568d",
       "session_slug": "reiwa8-09-teireikai",
       "bill_number": "認第8号",
       "name": "令和7年度高山市水道事業会計利益の処分及び決算について",
@@ -6014,6 +6266,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "9a18a244-a931-5e6c-93c4-17e35b678776",
       "session_slug": "reiwa8-09-teireikai",
       "bill_number": "認第9号",
       "name": "令和7年度高山市下水道事業会計決算について",
@@ -6037,6 +6290,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "c7935cfa-bba6-55df-9de1-53e6abfb7fbd",
       "session_slug": "reiwa8-09-teireikai",
       "bill_number": "議第69号",
       "name": "高山市認可地縁団体の印鑑の登録及び証明に関する条例の一部を改正する条例について",
@@ -6060,6 +6314,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "bc3a591d-b845-5213-9576-fd262f8efae0",
       "session_slug": "reiwa8-09-teireikai",
       "bill_number": "議第70号",
       "name": "地域経済牽引事業の促進による地域の成長発展の基盤強化に関する法律の施行に伴う高山市固定資産税の特例に関する条例の一部を改正する条例について",
@@ -6083,6 +6338,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "d61be738-1ce4-50a5-89f0-2e67f627425e",
       "session_slug": "reiwa8-09-teireikai",
       "bill_number": "議第71号",
       "name": "地域再生法に規定する地方活力向上地域における高山市固定資産税の特例に関する条例の一部を改正する条例について",
@@ -6106,6 +6362,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "5c54afb9-aa81-5056-828c-3640b8a167e1",
       "session_slug": "reiwa8-09-teireikai",
       "bill_number": "議第72号",
       "name": "高山市廃棄物の処理及び清掃に関する条例の一部を改正する条例について",
@@ -6129,6 +6386,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "b6dec73a-351c-5065-ac27-1a832ba97f3e",
       "session_slug": "reiwa8-09-teireikai",
       "bill_number": "議第73号",
       "name": "高山市美しい景観と潤いのあるまちづくり条例の一部を改正する条例について",
@@ -6152,6 +6410,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "c47f6667-eb2e-5de2-9d50-259b4218ad49",
       "session_slug": "reiwa8-09-teireikai",
       "bill_number": "議第74号",
       "name": "朝日・高根義務教育学校（仮称）整備工事（建築）請負契約の締結について",
@@ -6175,6 +6434,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "21cf0b57-55fe-502a-9d3a-525dccb0f58c",
       "session_slug": "reiwa8-09-teireikai",
       "bill_number": "議第75号",
       "name": "令和8年度高山市一般会計補正予算（第2号）",
@@ -6198,6 +6458,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "46881017-fd95-5915-aa8d-ee72be1efcbb",
       "session_slug": "reiwa8-09-teireikai",
       "bill_number": "議第76号",
       "name": "令和8年度高山市国民健康保険事業特別会計補正予算（第1号）",
@@ -6221,6 +6482,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "73684214-7215-5bb1-be5f-23d17171ab5e",
       "session_slug": "reiwa8-09-teireikai",
       "bill_number": "議第77号",
       "name": "令和8年度高山市地方卸売市場事業特別会計補正予算（第1号）",
@@ -6244,6 +6506,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "4e4adba0-da08-5d88-a8f0-490dd84a18d1",
       "session_slug": "reiwa8-09-teireikai",
       "bill_number": "議第78号",
       "name": "副市長の選任について",
@@ -6267,6 +6530,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "691638b2-711a-591d-9504-2f58f8f2e26f",
       "session_slug": "reiwa8-09-teireikai",
       "bill_number": "議第79号",
       "name": "教育委員会委員の任命について",
@@ -6290,6 +6554,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "e783d5a9-b175-527e-867c-3cb71a6bcb7f",
       "session_slug": "reiwa8-09-teireikai",
       "bill_number": "議第80号",
       "name": "固定資産評価審査委員会委員の選任について",
@@ -6313,6 +6578,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "62bfd376-d8af-55a1-8a8a-94e2cf19a13f",
       "session_slug": "reiwa8-09-teireikai",
       "bill_number": "議第81号",
       "name": "人権擁護委員候補者の推薦について",
@@ -6336,6 +6602,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "d4ae4606-bfab-5003-9534-37cd9364d47f",
       "session_slug": "reiwa8-09-teireikai",
       "bill_number": "議第82号",
       "name": "人権擁護委員候補者の推薦について",
@@ -6359,6 +6626,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "ed62f6a9-e2a4-53e0-9977-cf1042e46732",
       "session_slug": "reiwa8-09-teireikai",
       "bill_number": "議第83号",
       "name": "人権擁護委員候補者の推薦について",
@@ -6382,6 +6650,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "9e667041-9c54-5fe5-bebe-b1f4fecbfa5b",
       "session_slug": "reiwa8-09-teireikai",
       "bill_number": "議第84号",
       "name": "人権擁護委員候補者の推薦について",
@@ -6405,6 +6674,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "a40eb03a-8d4a-53bc-a58c-cc55e0512b2e",
       "session_slug": "reiwa8-09-teireikai",
       "bill_number": "議第85号",
       "name": "高山市芸術文化顕彰について",
@@ -6428,6 +6698,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "6482c00d-23b0-537a-9c5c-c6cd7a511ca6",
       "session_slug": "reiwa8-09-teireikai",
       "bill_number": "議第86号",
       "name": "高山市芸術文化顕彰について",
@@ -6451,6 +6722,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "54ca3bd8-cb70-52e0-9a60-690ec27faddc",
       "session_slug": "reiwa8-09-teireikai",
       "bill_number": "発議第1号",
       "name": "軽油引取税の課税免除の特例措置の継続を求める意見書",
@@ -6474,6 +6746,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "34e130a1-e6fc-51dc-afe0-4ef2ad8c2b8c",
       "session_slug": "reiwa8-09-teireikai",
       "bill_number": "請願第1号",
       "name": "憲法改正にあたって慎重審議を国会に対して求める意見書の提出を求める請願",
@@ -6497,6 +6770,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "64160fa6-f9a0-531b-879d-53bdf476a357",
       "session_slug": "reiwa8-12-teireikai",
       "bill_number": "報第18号",
       "name": "損害賠償の額の決定の専決処分について",
@@ -6520,6 +6794,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "8a88a8d0-57f9-54be-93a7-a988652a31c3",
       "session_slug": "reiwa8-12-teireikai",
       "bill_number": "議第87号",
       "name": "高山市議会議員の議員報酬等に関する条例の一部を改正する条例について",
@@ -6543,6 +6818,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "0354060e-4847-501a-a4ed-031f2bfcd9dc",
       "session_slug": "reiwa8-12-teireikai",
       "bill_number": "議第88号",
       "name": "高山市特別職職員の給与に関する条例の一部を改正する条例について",
@@ -6566,6 +6842,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "e1462487-8cf9-5219-ba98-5b0065a4c880",
       "session_slug": "reiwa8-12-teireikai",
       "bill_number": "議第89号",
       "name": "高山市職員の給与に関する条例等の一部を改正する条例について",
@@ -6589,6 +6866,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "c76d8eb6-ae9a-5c26-8e5d-3b2261adb837",
       "session_slug": "reiwa8-12-teireikai",
       "bill_number": "議第90号",
       "name": "高山市手数料条例の一部を改正する条例について",
@@ -6612,6 +6890,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "11bfa3fa-5b9b-5b37-8547-d805b8708304",
       "session_slug": "reiwa8-12-teireikai",
       "bill_number": "議第91号",
       "name": "高山市福祉医療費助成金条例の一部を改正する条例について",
@@ -6635,6 +6914,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "82877161-bc7f-51e8-9064-4673044506dd",
       "session_slug": "reiwa8-12-teireikai",
       "bill_number": "議第92号",
       "name": "高山市観光施設の設置及び管理に関する条例の一部を改正する条例について",
@@ -6658,6 +6938,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "81d51269-21b9-5f8f-ac84-956f58f9ab9c",
       "session_slug": "reiwa8-12-teireikai",
       "bill_number": "議第93号",
       "name": "高山市火災予防条例の一部を改正する条例について",
@@ -6681,6 +6962,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "cc980e86-2051-599f-a308-79c2bfa05344",
       "session_slug": "reiwa8-12-teireikai",
       "bill_number": "議第94号",
       "name": "高山市消防団条例の一部を改正する条例について",
@@ -6704,6 +6986,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "f7c069ed-210d-50da-b82d-38b2464533ce",
       "session_slug": "reiwa8-12-teireikai",
       "bill_number": "議第95号",
       "name": "中山公園野球場整備工事（人工芝）請負契約の締結について",
@@ -6727,6 +7010,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "5f557ffc-fcf8-59b8-a194-d29a0bc6dabf",
       "session_slug": "reiwa8-12-teireikai",
       "bill_number": "議第96号",
       "name": "北小学校屋内運動場長寿命化改修工事（建築）請負契約の締結について",
@@ -6750,6 +7034,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "99c0aabb-fb82-50fa-8034-a52262b98fd1",
       "session_slug": "reiwa8-12-teireikai",
       "bill_number": "議第97号",
       "name": "高山本線飛騨一ノ宮・高山間134k938m付近第1松倉踏切道歩道設置工事の施行に関する協定の変更について",
@@ -6773,6 +7058,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "dc5b5bd8-f2db-520b-a3b2-e7f6f7620227",
       "session_slug": "reiwa8-12-teireikai",
       "bill_number": "議第98号",
       "name": "損害賠償の額の決定について",
@@ -6796,6 +7082,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "8c2fda71-a4e9-59f5-b358-f3a87d661873",
       "session_slug": "reiwa8-12-teireikai",
       "bill_number": "議第99号",
       "name": "指定管理者の指定について（飛騨高山まちの体験交流館）",
@@ -6819,6 +7106,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "9402ae79-f0fc-5161-abc7-9433eb986bb7",
       "session_slug": "reiwa8-12-teireikai",
       "bill_number": "議第100号",
       "name": "指定管理者の指定について（飛驒高山観光案内所）",
@@ -6842,6 +7130,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "4d1460ce-5faa-5de6-815c-ffea2ce58959",
       "session_slug": "reiwa8-12-teireikai",
       "bill_number": "議第101号",
       "name": "指定管理者の指定について（久々野ふるさと公園）",
@@ -6865,6 +7154,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "5c5fc96e-b354-503e-ae56-5d0217ff4d48",
       "session_slug": "reiwa8-12-teireikai",
       "bill_number": "議第102号",
       "name": "指定管理者の指定の変更について（四十八滝公園）",
@@ -6888,6 +7178,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "2695ca58-da6f-5458-80e2-ae479266af5d",
       "session_slug": "reiwa8-12-teireikai",
       "bill_number": "議第103号",
       "name": "令和8年度高山市一般会計補正予算（第3号）",
@@ -6911,6 +7202,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "13581528-d58e-5fb7-8990-fbed4e7384ce",
       "session_slug": "reiwa8-12-teireikai",
       "bill_number": "議第104号",
       "name": "令和8年度高山市国民健康保険事業特別会計補正予算（第2号）",
@@ -6934,6 +7226,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "c3e392f2-22eb-50fe-8297-aaaa9b48fbc5",
       "session_slug": "reiwa8-12-teireikai",
       "bill_number": "議第105号",
       "name": "令和8年度高山市介護保険事業特別会計補正予算（第1号）",
@@ -6957,6 +7250,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "3cfd8abd-f55c-5834-9569-1ebdfc6efbb4",
       "session_slug": "reiwa8-12-teireikai",
       "bill_number": "議第106号",
       "name": "令和8年度高山市観光施設事業特別会計補正予算（第1号）",
@@ -6980,6 +7274,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "0c073e42-fd18-51f3-b927-e4f26086c022",
       "session_slug": "reiwa8-12-teireikai",
       "bill_number": "議第107号",
       "name": "令和8年度高山市後期高齢者医療事業特別会計補正予算（第1号）",
@@ -7003,6 +7298,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       }
     },
     {
+      "id": "38373e2f-66da-58f3-a094-304883b389db",
       "session_slug": "reiwa8-12-teireikai",
       "bill_number": "議第108号",
       "name": "令和8年度高山市水道事業会計補正予算（第1号）",
@@ -7028,6 +7324,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
   ],
   "generalQuestions": [
     {
+      "id": "1e1dde26-c008-5f24-a5e8-650a4c8658d7",
       "session_slug": "reiwa7-03-teireikai",
       "question_type": "general",
       "questioner_name": "岩垣和彦",
@@ -7159,6 +7456,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "6f97464b-587f-5735-bc0c-6f3faff42513",
       "session_slug": "reiwa7-03-teireikai",
       "question_type": "general",
       "questioner_name": "倉田博之",
@@ -7312,6 +7610,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "808b33ba-c808-553f-a36a-fe5441be84b1",
       "session_slug": "reiwa7-03-teireikai",
       "question_type": "general",
       "questioner_name": "片野晶子",
@@ -7515,6 +7814,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "109e34bc-bbef-5de2-b3e1-a6f84e0f95da",
       "session_slug": "reiwa7-03-teireikai",
       "question_type": "general",
       "questioner_name": "小井戸真人",
@@ -7648,6 +7948,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "e7912d5c-ce25-56d4-95b4-f44a6cc6fba0",
       "session_slug": "reiwa7-03-teireikai",
       "question_type": "general",
       "questioner_name": "坂下美千代",
@@ -7801,6 +8102,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "dd383127-fd13-5291-8e04-f4c480ed8f84",
       "session_slug": "reiwa7-03-teireikai",
       "question_type": "general",
       "questioner_name": "上嶋希代子",
@@ -7903,6 +8205,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "ebda3bd8-5a68-57bf-99f3-987002c4265c",
       "session_slug": "reiwa7-03-teireikai",
       "question_type": "general",
       "questioner_name": "松山篤夫",
@@ -8133,6 +8436,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "94aa25ef-5e6b-56f5-90b9-481bfe306495",
       "session_slug": "reiwa7-03-teireikai",
       "question_type": "general",
       "questioner_name": "車戸明良",
@@ -8315,6 +8619,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "effa9d3d-0b42-54c1-aba3-18b26258c085",
       "session_slug": "reiwa7-03-teireikai",
       "question_type": "general",
       "questioner_name": "中村匠郎",
@@ -8475,6 +8780,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "bb649747-215d-5f40-b3fb-391a0c0f7a57",
       "session_slug": "reiwa7-03-teireikai",
       "question_type": "general",
       "questioner_name": "水野千惠子",
@@ -8654,6 +8960,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "05753c21-18d3-5142-ad6f-87414880b8a7",
       "session_slug": "reiwa7-03-teireikai",
       "question_type": "general",
       "questioner_name": "西田稔",
@@ -8867,6 +9174,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "f3c69b3f-cfc8-55a8-9a47-7eb595c1f82d",
       "session_slug": "reiwa7-03-teireikai",
       "question_type": "general",
       "questioner_name": "丸山純平",
@@ -9075,6 +9383,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "c1c85cb2-4491-5e89-b5eb-9b8c3f7a1bdb",
       "session_slug": "reiwa7-03-teireikai",
       "question_type": "general",
       "questioner_name": "益田大輔",
@@ -9353,6 +9662,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "2d47f247-f6fa-5989-a31c-26e579e712d6",
       "session_slug": "reiwa7-03-teireikai",
       "question_type": "general",
       "questioner_name": "中筬博之",
@@ -9520,6 +9830,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "1233de9b-9e2e-5783-b74e-4510aab5c948",
       "session_slug": "reiwa7-06-teireikai",
       "question_type": "general",
       "questioner_name": "坂下美千代",
@@ -9687,6 +9998,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "c7de0308-b78e-535d-ab4b-3208896b9bf6",
       "session_slug": "reiwa7-06-teireikai",
       "question_type": "general",
       "questioner_name": "上嶋希代子",
@@ -9846,6 +10158,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "ee4965ca-17c1-5401-b2ed-fa2ad1c3fda0",
       "session_slug": "reiwa7-06-teireikai",
       "question_type": "general",
       "questioner_name": "松山篤夫",
@@ -10164,6 +10477,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "5f1ff1ef-1a31-5bda-bde8-3995c6c89775",
       "session_slug": "reiwa7-06-teireikai",
       "question_type": "general",
       "questioner_name": "車戸明良",
@@ -10370,6 +10684,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "5de5f87a-ded7-5e04-acb4-5e3a215e2ed5",
       "session_slug": "reiwa7-06-teireikai",
       "question_type": "general",
       "questioner_name": "中村匠郎",
@@ -10530,6 +10845,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "7133e151-7f77-5710-aa55-699bc079ee87",
       "session_slug": "reiwa7-06-teireikai",
       "question_type": "general",
       "questioner_name": "戸田柳平",
@@ -10675,6 +10991,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "b907325d-ab09-5ce2-b590-729a92dbb3c2",
       "session_slug": "reiwa7-06-teireikai",
       "question_type": "general",
       "questioner_name": "平戸芳文",
@@ -10772,6 +11089,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "64751e22-2284-54d8-8d9c-6dbb2c669d16",
       "session_slug": "reiwa7-06-teireikai",
       "question_type": "general",
       "questioner_name": "石原正裕",
@@ -10927,6 +11245,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "b1df703e-afdf-5345-bed8-b45386484a77",
       "session_slug": "reiwa7-06-teireikai",
       "question_type": "general",
       "questioner_name": "西本泰輝",
@@ -11043,6 +11362,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "20be72d7-77bb-57ae-a63f-4e296e398da9",
       "session_slug": "reiwa7-06-teireikai",
       "question_type": "general",
       "questioner_name": "丸山純平",
@@ -11164,6 +11484,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "5bf1f226-3e2a-57d3-a2c0-d729f5bc5b83",
       "session_slug": "reiwa7-06-teireikai",
       "question_type": "general",
       "questioner_name": "益田大輔",
@@ -11464,6 +11785,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "614444b4-f004-5cdf-8e56-e903bf815473",
       "session_slug": "reiwa7-06-teireikai",
       "question_type": "general",
       "questioner_name": "山腰恵一",
@@ -11689,6 +12011,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "330ceccb-1926-5267-9969-887cd1028cce",
       "session_slug": "reiwa7-06-teireikai",
       "question_type": "general",
       "questioner_name": "中筬博之",
@@ -11880,6 +12203,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "afde9bb9-696e-582d-9104-1eceef730b90",
       "session_slug": "reiwa7-06-teireikai",
       "question_type": "general",
       "questioner_name": "片野晶子",
@@ -12064,6 +12388,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "9a289e9b-c5dc-5909-a89c-ec49c3132a5e",
       "session_slug": "reiwa7-06-teireikai",
       "question_type": "general",
       "questioner_name": "倉田博之",
@@ -12218,6 +12543,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "3913d2e5-36fd-516c-9119-52719059dad7",
       "session_slug": "reiwa7-09-teireikai",
       "question_type": "general",
       "questioner_name": "坂下美千代",
@@ -12407,6 +12733,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "8f72a280-c47f-5841-9028-383767a504df",
       "session_slug": "reiwa7-09-teireikai",
       "question_type": "general",
       "questioner_name": "上嶋希代子",
@@ -12589,6 +12916,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "c89041ec-1381-592e-8670-0d00c1bfe98b",
       "session_slug": "reiwa7-09-teireikai",
       "question_type": "general",
       "questioner_name": "松山篤夫",
@@ -12841,6 +13169,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "afb343ca-de13-5d3e-b469-a4413caf0591",
       "session_slug": "reiwa7-09-teireikai",
       "question_type": "general",
       "questioner_name": "中村匠郎",
@@ -13001,6 +13330,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "0705fba8-33b1-5de7-b921-9f064b8cce37",
       "session_slug": "reiwa7-09-teireikai",
       "question_type": "general",
       "questioner_name": "平戸芳文",
@@ -13156,6 +13486,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "e505b214-d6cc-58e2-b9fb-64d888c77b4f",
       "session_slug": "reiwa7-09-teireikai",
       "question_type": "general",
       "questioner_name": "水野千惠子",
@@ -13335,6 +13666,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "3dcc94fb-3f7b-568e-a889-04354d745067",
       "session_slug": "reiwa7-09-teireikai",
       "question_type": "general",
       "questioner_name": "西田稔",
@@ -13519,6 +13851,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "3d8e1716-614e-5636-aee3-b81d10373598",
       "session_slug": "reiwa7-09-teireikai",
       "question_type": "general",
       "questioner_name": "榎隆司",
@@ -13696,6 +14029,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "5f2845fa-a79a-518b-8de3-cb415ac88e5d",
       "session_slug": "reiwa7-09-teireikai",
       "question_type": "general",
       "questioner_name": "丸山純平",
@@ -13887,6 +14221,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "eb4d6ba0-c74f-50b5-bb97-0337d1848ae3",
       "session_slug": "reiwa7-09-teireikai",
       "question_type": "general",
       "questioner_name": "益田大輔",
@@ -14158,6 +14493,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "637ab589-e95b-5dcb-b516-510125e74266",
       "session_slug": "reiwa7-09-teireikai",
       "question_type": "general",
       "questioner_name": "山腰恵一",
@@ -14376,6 +14712,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "872656b6-96ff-5d88-a2ab-cb83c7331cda",
       "session_slug": "reiwa7-09-teireikai",
       "question_type": "general",
       "questioner_name": "中筬博之",
@@ -14560,6 +14897,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "e224d493-0a60-52ef-8200-bab88efac7f9",
       "session_slug": "reiwa7-09-teireikai",
       "question_type": "general",
       "questioner_name": "片野晶子",
@@ -14792,6 +15130,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "ee72c314-0df7-5ff2-9c91-9e1c10632f8d",
       "session_slug": "reiwa7-09-teireikai",
       "question_type": "general",
       "questioner_name": "岩垣和彦",
@@ -14930,6 +15269,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "8ff8e32b-550d-5abe-92f4-f1019cf842e6",
       "session_slug": "reiwa7-09-teireikai",
       "question_type": "general",
       "questioner_name": "倉田博之",
@@ -15027,6 +15367,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "a4f1255d-2d95-58da-a844-143294e3facb",
       "session_slug": "reiwa7-09-teireikai",
       "question_type": "general",
       "questioner_name": "小井戸真人",
@@ -15172,6 +15513,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "6ae47a21-df5f-5fd1-bff5-b0ec9d4e9fd5",
       "session_slug": "reiwa7-12-teireikai",
       "question_type": "general",
       "questioner_name": "松山篤夫",
@@ -15486,6 +15828,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "d3282029-5aad-5a32-b20f-8ce433f46bb2",
       "session_slug": "reiwa7-12-teireikai",
       "question_type": "general",
       "questioner_name": "車戸明良",
@@ -15685,6 +16028,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "a7167889-4c4e-5448-8aea-8c1639e94f5f",
       "session_slug": "reiwa7-12-teireikai",
       "question_type": "general",
       "questioner_name": "戸田柳平",
@@ -15794,6 +16138,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "352b8cbd-0126-556a-825c-3f7622f4243f",
       "session_slug": "reiwa7-12-teireikai",
       "question_type": "general",
       "questioner_name": "石原正裕",
@@ -15927,6 +16272,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "07a38e65-6d7f-53a4-bd04-9dbc9bbcc0b7",
       "session_slug": "reiwa7-12-teireikai",
       "question_type": "general",
       "questioner_name": "西本泰輝",
@@ -16104,6 +16450,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "ac96bf85-69fc-5b2b-8040-0ad6bf4d8c55",
       "session_slug": "reiwa7-12-teireikai",
       "question_type": "general",
       "questioner_name": "西田稔",
@@ -16259,6 +16606,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "ad7c90a0-03a3-591e-a746-f4b209b7cceb",
       "session_slug": "reiwa7-12-teireikai",
       "question_type": "general",
       "questioner_name": "渡辺甚一",
@@ -16462,6 +16810,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "85004f20-3e0e-53ba-bc22-ff410339dea6",
       "session_slug": "reiwa7-12-teireikai",
       "question_type": "general",
       "questioner_name": "丸山純平",
@@ -16593,6 +16942,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "e25d8756-3f68-5ebe-8ecd-818e8d7c675f",
       "session_slug": "reiwa7-12-teireikai",
       "question_type": "general",
       "questioner_name": "益田大輔",
@@ -16903,6 +17253,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "4c11df16-9f30-583e-97fd-417232028094",
       "session_slug": "reiwa7-12-teireikai",
       "question_type": "general",
       "questioner_name": "山腰恵一",
@@ -17082,6 +17433,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "93e71f87-415d-5de2-825f-63e0768739f0",
       "session_slug": "reiwa7-12-teireikai",
       "question_type": "general",
       "questioner_name": "中筬博之",
@@ -17278,6 +17630,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "471c3cfb-742a-560d-93c8-e9bbdec40ce1",
       "session_slug": "reiwa7-12-teireikai",
       "question_type": "general",
       "questioner_name": "片野晶子",
@@ -17394,6 +17747,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "782f148a-577d-5977-bed4-e82ad2b128d8",
       "session_slug": "reiwa7-12-teireikai",
       "question_type": "general",
       "questioner_name": "倉田博之",
@@ -17527,6 +17881,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "bb719503-0084-502f-afff-d4fc5dbc1a54",
       "session_slug": "reiwa7-12-teireikai",
       "question_type": "general",
       "questioner_name": "坂下美千代",
@@ -17717,6 +18072,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "74b3b477-d0be-55d3-90ae-4550ab99d4c9",
       "session_slug": "reiwa7-12-teireikai",
       "question_type": "general",
       "questioner_name": "上嶋希代子",
@@ -17880,6 +18236,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "ec0acc32-6bc5-5616-8415-a8ce10d491a3",
       "session_slug": "reiwa8-03-teireikai",
       "question_type": "general",
       "questioner_name": "中村匠郎",
@@ -18059,6 +18416,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "b4290e4b-2634-53f9-b9a4-0e4cc2684580",
       "session_slug": "reiwa8-03-teireikai",
       "question_type": "general",
       "questioner_name": "西田稔",
@@ -18262,6 +18620,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "514d98d5-10e3-56b5-8225-1cc2da550671",
       "session_slug": "reiwa8-03-teireikai",
       "question_type": "general",
       "questioner_name": "榎隆司",
@@ -18456,6 +18815,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "13242798-95ea-5829-a06b-abeeb61bdd4c",
       "session_slug": "reiwa8-03-teireikai",
       "question_type": "general",
       "questioner_name": "丸山純平",
@@ -18635,6 +18995,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "8876a7c5-942d-54c5-981c-8b122c23ab5e",
       "session_slug": "reiwa8-03-teireikai",
       "question_type": "general",
       "questioner_name": "益田大輔",
@@ -18911,6 +19272,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "073874a3-75fc-5ac7-9fb4-2fe5ed4eaf50",
       "session_slug": "reiwa8-03-teireikai",
       "question_type": "general",
       "questioner_name": "山腰恵一",
@@ -19078,6 +19440,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "ba1996e2-37b9-5c5a-aefd-7996eea14d29",
       "session_slug": "reiwa8-03-teireikai",
       "question_type": "general",
       "questioner_name": "中筬博之",
@@ -19303,6 +19666,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "47a78f72-9dbb-5e8f-afbe-494083e4318d",
       "session_slug": "reiwa8-03-teireikai",
       "question_type": "general",
       "questioner_name": "片野晶子",
@@ -19592,6 +19956,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "c89b1abd-ae4a-5490-96d4-d12b3b5ff164",
       "session_slug": "reiwa8-03-teireikai",
       "question_type": "general",
       "questioner_name": "岩垣和彦",
@@ -19730,6 +20095,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "fe9e1339-7860-5e27-82f0-24726d0f3d72",
       "session_slug": "reiwa8-03-teireikai",
       "question_type": "general",
       "questioner_name": "倉田博之",
@@ -19805,6 +20171,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "ba0d2504-db9e-5111-a0d0-624c0ec9968c",
       "session_slug": "reiwa8-03-teireikai",
       "question_type": "general",
       "questioner_name": "小井戸真人",
@@ -19938,6 +20305,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "31ad3d4a-2bf8-500e-86c5-6bdb3cb2b0a8",
       "session_slug": "reiwa8-03-teireikai",
       "question_type": "general",
       "questioner_name": "坂下美千代",
@@ -20059,6 +20427,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "45de8e2a-e7e2-5d2a-8e0d-fc72ebfad965",
       "session_slug": "reiwa8-03-teireikai",
       "question_type": "general",
       "questioner_name": "上嶋希代子",
@@ -20154,6 +20523,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "693515e2-3c06-5119-b7a2-bedb10da1f46",
       "session_slug": "reiwa8-03-teireikai",
       "question_type": "general",
       "questioner_name": "松山篤夫",
@@ -20399,6 +20769,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "7e77a0a8-1110-5d32-a45a-27746b4e5715",
       "session_slug": "reiwa8-03-teireikai",
       "question_type": "general",
       "questioner_name": "車戸明良",
@@ -20641,6 +21012,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "dc1bba77-d7f1-5a00-9dfb-a4dfff79c097",
       "session_slug": "reiwa8-06-teireikai",
       "question_type": "general",
       "questioner_name": "丸山純平",
@@ -20832,6 +21204,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "dd7489dc-3d7e-598c-ba94-60f526652aee",
       "session_slug": "reiwa8-06-teireikai",
       "question_type": "general",
       "questioner_name": "益田大輔",
@@ -21134,6 +21507,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "6f517bf8-f507-53dd-ae54-137945b1faac",
       "session_slug": "reiwa8-06-teireikai",
       "question_type": "general",
       "questioner_name": "山腰恵一",
@@ -21313,6 +21687,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "bb3d85ec-44b7-52ad-a8ec-96b16cec8ce7",
       "session_slug": "reiwa8-06-teireikai",
       "question_type": "general",
       "questioner_name": "中筬博之",
@@ -21492,6 +21867,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "6333fe9f-87d1-541e-9e9f-e87ab9f3fdb8",
       "session_slug": "reiwa8-06-teireikai",
       "question_type": "general",
       "questioner_name": "戸田柳平",
@@ -21635,6 +22011,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "3d62672a-91f9-5526-a74f-86bc38453bc4",
       "session_slug": "reiwa8-06-teireikai",
       "question_type": "general",
       "questioner_name": "水野千惠子",
@@ -21766,6 +22143,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "875aefb8-1443-5136-8ce6-ecdc5c46c097",
       "session_slug": "reiwa8-06-teireikai",
       "question_type": "general",
       "questioner_name": "西本泰輝",
@@ -21957,6 +22335,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "8dc4afba-41d8-5c94-a517-26562dd310e7",
       "session_slug": "reiwa8-06-teireikai",
       "question_type": "general",
       "questioner_name": "片野晶子",
@@ -22196,6 +22575,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "c9799b24-9ce4-51f0-82a1-02cf652c53c0",
       "session_slug": "reiwa8-06-teireikai",
       "question_type": "general",
       "questioner_name": "倉田博之",
@@ -22315,6 +22695,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "da4838bb-c21f-51c8-b0f9-23d11b4bf076",
       "session_slug": "reiwa8-06-teireikai",
       "question_type": "general",
       "questioner_name": "坂下美千代",
@@ -22470,6 +22851,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "cef68f84-5c44-58d6-b015-91c5569cdcf1",
       "session_slug": "reiwa8-06-teireikai",
       "question_type": "general",
       "questioner_name": "上嶋希代子",
@@ -22625,6 +23007,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "b14220a5-a101-58d7-afbd-84f26b7da84e",
       "session_slug": "reiwa8-06-teireikai",
       "question_type": "general",
       "questioner_name": "松山篤夫",
@@ -22778,6 +23161,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "e0ef5b5c-d428-5181-81b1-aec91403f481",
       "session_slug": "reiwa8-06-teireikai",
       "question_type": "general",
       "questioner_name": "車戸明良",
@@ -23023,6 +23407,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "1abfe14f-cea7-52f3-8cfc-9b8dbfe068cd",
       "session_slug": "reiwa8-06-teireikai",
       "question_type": "general",
       "questioner_name": "平戸芳文",
@@ -23226,6 +23611,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "086d699d-f7ae-52a6-95d9-5c29c9d1949e",
       "session_slug": "reiwa8-06-teireikai",
       "question_type": "general",
       "questioner_name": "西田稔",
@@ -23417,6 +23803,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "d776d0bf-4397-54d4-b831-5319506d809a",
       "session_slug": "reiwa8-09-teireikai",
       "question_type": "general",
       "questioner_name": "山腰恵一",
@@ -23678,6 +24065,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "ce26e919-bd7f-5cf7-827c-150fe3c6c9be",
       "session_slug": "reiwa8-09-teireikai",
       "question_type": "general",
       "questioner_name": "中筬博之",
@@ -23845,6 +24233,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "27264832-ff0d-564e-b198-c63d7caf4e30",
       "session_slug": "reiwa8-09-teireikai",
       "question_type": "general",
       "questioner_name": "中村匠郎",
@@ -24036,6 +24425,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "3b7e2f7b-1e5f-5907-b577-1e747a4ae75c",
       "session_slug": "reiwa8-09-teireikai",
       "question_type": "general",
       "questioner_name": "片野晶子",
@@ -24319,6 +24709,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "9d6177f2-1bbc-5497-b8cd-17170ef5657b",
       "session_slug": "reiwa8-09-teireikai",
       "question_type": "general",
       "questioner_name": "岩垣和彦",
@@ -24440,6 +24831,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "84bddcf2-9735-533c-8b79-1503769ef92f",
       "session_slug": "reiwa8-09-teireikai",
       "question_type": "general",
       "questioner_name": "倉田博之",
@@ -24591,6 +24983,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "12591c41-ea20-5564-a63b-72fc6f9c168c",
       "session_slug": "reiwa8-09-teireikai",
       "question_type": "general",
       "questioner_name": "小井戸真人",
@@ -24712,6 +25105,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "7aa0587b-da4a-59ec-95a5-cdbfe574f7b0",
       "session_slug": "reiwa8-09-teireikai",
       "question_type": "general",
       "questioner_name": "丸山純平",
@@ -24879,6 +25273,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "070c59bb-955d-5a93-827b-c1f5048627ca",
       "session_slug": "reiwa8-09-teireikai",
       "question_type": "general",
       "questioner_name": "坂下美千代",
@@ -25022,6 +25417,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "2943f71a-8342-52b0-8c54-94a82e12a19d",
       "session_slug": "reiwa8-09-teireikai",
       "question_type": "general",
       "questioner_name": "上嶋希代子",
@@ -25209,6 +25605,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "ae7c6ec9-29f3-5922-9df5-1a1e1368e77f",
       "session_slug": "reiwa8-09-teireikai",
       "question_type": "general",
       "questioner_name": "松山篤夫",
@@ -25502,6 +25899,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "0c762768-0853-582b-adec-0853be4a02e3",
       "session_slug": "reiwa8-09-teireikai",
       "question_type": "general",
       "questioner_name": "伊東寿充",
@@ -25623,6 +26021,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "0098b1f5-70b1-5fd6-a6ab-8e434a878665",
       "session_slug": "reiwa8-09-teireikai",
       "question_type": "general",
       "questioner_name": "西田稔",
@@ -25790,6 +26189,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "fcd78f4e-6b2b-5d69-a206-ae308b0d94ca",
       "session_slug": "reiwa8-09-teireikai",
       "question_type": "general",
       "questioner_name": "水門義昭",
@@ -25963,6 +26363,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "ae5d3aba-46ac-5a5a-835a-480770e0f77f",
       "session_slug": "reiwa8-12-teireikai",
       "question_type": "general",
       "questioner_name": "戸田柳平",
@@ -25996,6 +26397,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "4dd75ca1-0eb2-5b06-84fe-ffe413d5c9a9",
       "session_slug": "reiwa8-12-teireikai",
       "question_type": "general",
       "questioner_name": "水野千惠子",
@@ -26029,6 +26431,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "b32441dd-6b1f-5e2c-ba28-545675657715",
       "session_slug": "reiwa8-12-teireikai",
       "question_type": "general",
       "questioner_name": "西本泰輝",
@@ -26062,6 +26465,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "eb191754-5088-52c9-a22e-4d6174535d12",
       "session_slug": "reiwa8-12-teireikai",
       "question_type": "general",
       "questioner_name": "平戸芳文",
@@ -26095,6 +26499,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "412cd390-fdf4-5d8f-9d50-4aa15c8a223a",
       "session_slug": "reiwa8-12-teireikai",
       "question_type": "general",
       "questioner_name": "沼津光夫",
@@ -26136,6 +26541,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "c89eba55-04f3-5f39-b4a9-c978cf96f4a6",
       "session_slug": "reiwa8-12-teireikai",
       "question_type": "general",
       "questioner_name": "片野晶子",
@@ -26177,6 +26583,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "03098a55-483a-518f-9107-605aff143b11",
       "session_slug": "reiwa8-12-teireikai",
       "question_type": "general",
       "questioner_name": "岩垣和彦",
@@ -26210,6 +26617,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "2e71c69c-60d9-5eff-b948-4a05acaac33e",
       "session_slug": "reiwa8-12-teireikai",
       "question_type": "general",
       "questioner_name": "倉田博之",
@@ -26251,6 +26659,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "213d3635-2d12-5400-bc8f-13d98e8907ce",
       "session_slug": "reiwa8-12-teireikai",
       "question_type": "general",
       "questioner_name": "丸山純平",
@@ -26292,6 +26701,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "c2bcf314-3c5b-5cb2-8243-14c194f95d12",
       "session_slug": "reiwa8-12-teireikai",
       "question_type": "general",
       "questioner_name": "坂下美千代",
@@ -26333,6 +26743,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "f868da81-3387-5461-9a27-044613f9a0a1",
       "session_slug": "reiwa8-12-teireikai",
       "question_type": "general",
       "questioner_name": "上嶋希代子",
@@ -26382,6 +26793,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "c67e6065-7201-50b6-a120-66543ba091c6",
       "session_slug": "reiwa8-12-teireikai",
       "question_type": "general",
       "questioner_name": "松山篤夫",
@@ -26415,6 +26827,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "6c004caf-7b53-5690-a9b9-a8941b62b64c",
       "session_slug": "reiwa8-12-teireikai",
       "question_type": "general",
       "questioner_name": "車戸明良",
@@ -26456,6 +26869,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "35596c69-c4d5-5584-b7a1-fdb3d640add7",
       "session_slug": "reiwa8-12-teireikai",
       "question_type": "general",
       "questioner_name": "伊東寿充",
@@ -26489,6 +26903,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "ce2da4e0-205a-5898-94e4-4558e9442905",
       "session_slug": "reiwa8-12-teireikai",
       "question_type": "general",
       "questioner_name": "西田稔",
@@ -26538,6 +26953,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "4280bcfd-dcd8-548b-9fc8-127c1c09dec8",
       "session_slug": "reiwa8-12-teireikai",
       "question_type": "general",
       "questioner_name": "水門義昭",
@@ -26571,6 +26987,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "d0897704-925a-5adc-b76f-7f720578dbe6",
       "session_slug": "reiwa8-12-teireikai",
       "question_type": "general",
       "questioner_name": "山腰恵一",
@@ -26612,6 +27029,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "publish_status": "published"
     },
     {
+      "id": "e659e9ab-ff0a-542a-a629-c6d528603c83",
       "session_slug": "reiwa8-12-teireikai",
       "question_type": "general",
       "questioner_name": "中筬博之",

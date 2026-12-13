@@ -11,7 +11,7 @@ import { routes } from "@/lib/routes";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: `過去の議会一覧 | ${siteConfig.siteName}`,
+  title: `会期の一覧 | ${siteConfig.siteName}`,
   description: `${siteConfig.councilName}で過去に開催された定例会の一覧です。`,
 };
 
@@ -38,11 +38,11 @@ export default async function SessionsPage() {
       )}
       <div className="mb-6">
         <h1 className="font-rounded text-2xl font-bold text-mirai-text pc:text-3xl">
-          過去の議会一覧
+          会期の一覧
         </h1>
         <p className="mt-2 text-sm text-mirai-text-secondary">
           {siteConfig.councilName}
-          で過去に開催された定例会をご覧いただけます。
+          の定例会と臨時会を、会期ごとにご覧いただけます。
         </p>
       </div>
 

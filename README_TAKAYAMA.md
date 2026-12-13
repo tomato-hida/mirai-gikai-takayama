@@ -73,15 +73,21 @@
 - AI チャット・AI インタビューの API（`/api/chat`、`/api/interview/chat`、`/api/interview/complete`）は、`features` が `false` なら 404 を返す。「AIインタビュー受付中」「AIインタビューに協力する」も、`features.aiInterview` が `false` なら DB の設定に関係なく出さない。
 - フォントを Google から取り込むのをやめた（上の変更点の表）。ビルドの結果の CSS・JS に `fonts.googleapis.com`・`fonts.gstatic.com` は無い。
 
+**済んだもの（2026-12-13）**
+
+- ~~サイトマップが `VERCEL_URL`（デプロイごとの URL）を使い、会期・一般質問のページが入っていない~~ → 本番の URL（`NEXT_PUBLIC_WEB_URL`）だけを使い、会期の一覧・会期ごとの議案の一覧・一般質問・委員会の一覧（中身があるものだけ）・議案と一般質問の詳細・固定ページを入れた。`published` だけ。開くたびに匿名の鍵で読む（`web/src/app/sitemap.ts`、`web/src/features/sitemap/`）
+- ~~`robots.txt` が無い~~ → `web/src/app/robots.ts` を作った。検索エンジンに載せるかは `NEXT_PUBLIC_SEARCH_INDEXING`（`off` のときだけ載せない。robots.txt で全部を断り、メタタグも noindex・nofollow）。載せるときは全部を許し（`/preview`・`/api` は巡回しない）、サイトマップの URL を書く。AI の巡回を名前で止める行は書いていない（`web/src/lib/search-indexing.ts`）。**載せるかどうかは、とまとが公開の日までに決める**
+- ~~データを入れ直すあいだの表示~~ → `MAINTENANCE_MODE=on` で、公開側のすべてのページが 503 の短いページになる（`web/src/lib/maintenance.ts`、`web/src/middleware.ts`）。手順は下の「本番のデータを入れ直す手順」
+- ~~`pnpm seed` のたびに議案と一般質問の詳細の URL が変わる~~ → id を中身から決まる UUID v5 にした（`takayama/README.md` の「議案と一般質問の id」）
+
 **まだ残っているもの**
 
-- **ソースコードの公開。** 高山市議会事務局の回答（2026-12-11）により、市の資料の PDF の写しは公開のリポジトリに置かない。作業用のリポジトリは履歴に PDF の写しがあるので、公開にしない。公開用のリポジトリを別に作り、`takayama/scripts/export_public.py` で作った写し（履歴なし）を入れる。フッターの「ソースコード（GitHub）」（`sourceCodeUrl`）は、公開用のリポジトリが出来たら付け替える。AGPL-3.0 により、ネットワーク越しに提供するなら改変後のソースコードを公開する必要がある（`FORK_GUIDELINES.md` の 6）。
+- **ソースコードの公開。** 高山市議会事務局の回答（2026-12-11）により、市の資料の PDF の写しは公開のリポジトリに置かない。作業用のリポジトリは履歴に PDF の写しがあるので、公開にしない。公開用のリポジトリ（https://github.com/tomato-hida/mirai-gikai-takayama 、ブランチ `main`）は2026-12-12 に作ってあり、`takayama/scripts/sync_public.py` で作業用から写している（PDF の写しは入っていない）。**いまは非公開。公開の日に公開へ切り替える**（切り替えは、とまとが行う）。フッターの「ソースコード（GitHub）」（`sourceCodeUrl`）は、もう公開用のリポジトリを指している。AGPL-3.0 により、ネットワーク越しに提供するなら改変後のソースコードを公開する必要がある（`FORK_GUIDELINES.md` の 6）ので、サイトを出すより先に切り替える。
 - **議案は開発用に `published`（公開）で入れています。** 外部に置く場合は `draft` に戻すか、公開してよいものだけを `published` にすること（`takayama/scripts/convert_sessions.py` の `PUBLISH_STATUS`）。
 - 議案データは「公開前に必ず原典と照合すること」という前提の下書きです（`takayama/data/*.json` の `_note`）。
 - **`/llms.txt` には Basic 認証がかかりません。** `web/src/middleware.ts` は HTML のページだけを認証するため、文字で返す `/llms.txt` は認証なしで読めます。また Basic 認証は、User-Agent に `Chrome-Lighthouse` などを入れると通り抜けられます（`web/src/lib/basic-auth.ts` の `isPageSpeedInsights`）。Basic 認証で隠して外に置くなら、両方を直すこと。
 - **本番の URL。** `NEXT_PUBLIC_WEB_URL` を本番の URL にしないと、OGP 画像などの URL が `http://localhost:3000` を指す（`web/src/lib/env.ts`、`web/src/app/layout.tsx` の `metadataBase`）。
-- **`robots`。** `robots.txt` が無く、メタタグは「検索エンジンに載せてよい」（`web/src/app/layout.tsx` の `robots`）。公開と同時に検索に載ってよいかを決めること。
-- **サイトマップ。** `web/src/app/sitemap.ts` は `VERCEL_URL`（デプロイごとの URL）があればそれを使うので、Vercel に置くと正式な URL が出ないおそれがある。会期・一般質問のページは入っていない。
+- **検索エンジンに載せるか。** 仕組みは出来た（上の「済んだもの（2026-12-13）」）。載せるかどうかを決めて、`NEXT_PUBLIC_SEARCH_INDEXING` を置く（載せないなら `off`）。
 - **本番の DB に `db reset` をしない。** `supabase/seed.sql` が流れ、開発用の初期の管理者ログインが作られる。本番にはマイグレーションだけを当てる（2026-12-09 の調べ）。
 - **`pnpm seed` は、表を全部消してから入れ直す**（`packages/seed/shared/helper.ts` の `clearAllData`）。本番に向けるときは気をつける。
 - **クラウドの Supabase で、新しい利用者の登録と匿名ログインを無効にする。** `supabase/config.toml` の設定は手元だけに効き、クラウドの既定は登録あり。
@@ -170,7 +176,7 @@ pnpm exec dotenv -e .env -- npx -y supabase@3.1.0 start
 
 Supabase CLI は、テンプレートの CI と同じ 3.1.0 に固定しています（最新版だと設定ファイルの互換が切れることがあるため）。
 
-**5.（Codespace のターミナル）DB を作り直して、管理者ユーザーと議案56件（9月33・12月23）を入れる**
+**5.（Codespace のターミナル）DB を作り直して、管理者ユーザーと議案56件（9月33・12月23）（当時の件数）を入れる**
 
 ```bash
 pnpm exec dotenv -e .env -- npx -y supabase@3.1.0 db reset
@@ -322,7 +328,7 @@ SKIP_INSTALL_SIMPLE_GIT_HOOKS=1 pnpm install --frozen-lockfile
 
    `-x vector` で、ログ集め（analytics）の `vector` を外しています。Windows の Docker Desktop では `vector` が起動と停止をくり返すためです（Docker のポート 2375 を開けば動くが、その設定はしない）。アプリには影響しません。
 
-4. **初回と、データを入れ直したいときだけ**：DB を作り直して、議案56件（9月33・12月23）を入れる。
+4. **初回と、データを入れ直したいときだけ**：DB を作り直して、議案56件（9月33・12月23）（当時の件数）を入れる。
 
    ```bash
    pnpm exec dotenv -e .env -- npx -y supabase@3.1.0 db reset
@@ -383,7 +389,7 @@ PowerShell での打ち方は確かめていません。
 
 ## 次の定例会のデータを足す
 
-いま入っている会期は、令和7年第1回臨時会（1月）・第2回定例会（3月）・第3回臨時会（5月）・第4回定例会（6月）・第5回定例会（9月）・第6回定例会（12月）と、令和8年第1回臨時会（1月）・第2回定例会（3月）・第3回臨時会（5月）・第4回定例会（6月）・第5回定例会（9月）・第6回定例会（12月）です。会期ごとの件数は進行メモを見てください。一般質問の答弁の要約が入っているのは、令和7年の3月・6月・9月と、令和8年の3月・6月・9月です（あとから出た訂正の入れ方は [takayama/README.md](takayama/README.md) の「あとから出た訂正」）。
+いま入っている会期は、令和7年第1回臨時会（1月）・第2回定例会（3月）・第3回臨時会（5月）・第4回定例会（6月）・第5回定例会（9月）・第6回定例会（12月）と、令和8年第1回臨時会（1月）・第2回定例会（3月）・第3回臨時会（5月）・第4回定例会（6月）・第5回定例会（9月）・第6回定例会（12月）です。会期ごとの件数は、サイトの「会期の一覧」と各会期のページで見られます。一般質問の答弁の要約が入っているのは、令和7年の3月・6月・9月と、令和8年の3月・6月・9月です（あとから出た訂正の入れ方は [takayama/README.md](takayama/README.md) の「あとから出た訂正」）。
 前の年（令和7年以前）の会期の入れ方（軽くする線、記者会見の PDF、特別委員会の付託）は [takayama/README.md](takayama/README.md) の「前の年（令和7年以前）の会期を足すとき」にあります。
 変換の決まり（状態・経過の1行・タグ・出典など）は [takayama/README.md](takayama/README.md) にあります。
 
@@ -424,6 +430,91 @@ PowerShell での打ち方は確かめていません。
 
 5. 画面で確かめる：`/sessions` に会期が並ぶ、会期ごとの一覧の件数、議案ページの状態の下の経過の1行、管理画面の議案の件数とタグの絞り込み。
 6. 生成された `packages/seed/main/takayama-data.generated.ts` と JSON をコミットする。
+
+---
+
+## 本番に出す手順
+
+2026-12-13 にコードを読んで書いた。まだ出していない（デプロイ・クラウドの設定はしていない）。分からない所は「要確認」と書いた。
+
+### 1. 公開側（web）の環境変数
+
+値はここに書かない。Vercel の画面で置く。**環境変数を変えたら、再デプロイが要る**（Vercel の文書：変えた値は前のデプロイには効かず、次のデプロイから効く。[Environment variables](https://vercel.com/docs/environment-variables)）。`NEXT_PUBLIC_` で始まるものは、ビルドのときに埋め込まれる。
+
+| 区分 | 名前 | 何に使うか |
+|---|---|---|
+| 要る | `NEXT_PUBLIC_SUPABASE_URL` | クラウドの Supabase の URL。無いと起動しない（`web/src/lib/env.ts`） |
+| 要る | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | 匿名の鍵。公開側はこれだけで読む。無いと起動しない |
+| 要る | `NEXT_PUBLIC_WEB_URL` | 本番の URL。OGP・サイトマップ・robots.txt・ホームの「AI に貼る文」に出る。無いと `http://localhost:3000` になる |
+| 要る | `REVALIDATE_SECRET` | `/api/revalidate`（キャッシュを消す）の合言葉。長い乱数にする。無いと `/api/revalidate` は 500 |
+| **置いてはいけない** | `SUPABASE_SERVICE_ROLE_KEY` | RLS を通り越す鍵。公開側には渡さない（渡すとプレビュー `/preview/bills/[id]` が動くようになる。渡さなければ 404） |
+| 任意 | `NEXT_PUBLIC_SEARCH_INDEXING` | `off` のときだけ検索エンジンに載せない |
+| 任意 | `MAINTENANCE_MODE` | `on` のとき、メンテナンス中の表示（下の「本番のデータを入れ直す手順」） |
+| 任意 | `SUPABASE_URL` | サーバーの側から Supabase を読む URL。無ければ `NEXT_PUBLIC_SUPABASE_URL` を使う（`packages/supabase/src/public.ts`） |
+| 置かない | `BASIC_AUTH_USER`・`BASIC_AUTH_PASSWORD` | 正式に公開するなら使わない（上の「外に出すときにやること」） |
+| 置かない | `AI_GATEWAY_API_KEY`・`LANGFUSE_*`・`CHAT_*`・`ADMIN_URL` | AI チャット・インタビュー・プレビューのためのもの。切ってあるので要らない |
+
+`VERCEL_ENV` は Vercel が自分で置く（記録の名前に使うだけ）。
+
+### 2. クラウドの DB（Supabase）
+
+- マイグレーション（`supabase/migrations/`）だけを当てる。**`db reset` をしない**（`supabase/seed.sql` が流れ、開発用の管理者ログインが作られる）。当て方（`supabase link` と `supabase db push` など）は**要確認**
+- Authentication の設定で、新しい利用者の登録（sign up）と匿名ログイン（anonymous sign-ins）を無効にする（`supabase/config.toml` は手元だけに効く）
+
+### 3. データを入れる
+
+- 手元から `pnpm seed` で入れる。向き先と鍵は、手元だけに置くファイル（例：`.env.production`。`.env.*` はコミットされない）に `SUPABASE_URL` と `SUPABASE_SERVICE_ROLE_KEY` を書き、`pnpm exec dotenv -e .env.production -- pnpm --filter @mirai-gikai/seed seed` のように流す（この打ち方は**要確認**。手元の DB では試していない）。**service role の鍵は手元の環境にだけ置く**。seed は表を全部消してから入れ直す
+- 入れたあと、`verify_db.py` を**匿名の鍵**で流す（`VERIFY_SUPABASE_URL`・`VERIFY_SUPABASE_ANON_KEY`。`takayama/README.md`）
+- キャッシュを消す：`curl -X POST https://<本番の URL>/api/revalidate -H "Authorization: Bearer $REVALIDATE_SECRET"`
+- 議案は開発用に `published` で入れている。出してよいものだけが `published` になっているかを、入れる前に決める（上の「外に出すときにやること」）
+
+### 4. Vercel
+
+- Vercel が読むのは、**公開用のリポジトリ（tomato-hida/mirai-gikai-takayama）の `main`**。作業用のリポジトリはつながない
+- 出すのは公開側（`web`）だけ。**管理画面（`admin`）は外に出さない**
+- モノレポ（pnpm のワークスペース）の設定（Root Directory を `web` にするか、ビルドとインストールのコマンド、Node.js の版）は**要確認**
+- テンプレートにあった Vercel へのデプロイの workflow（`.github/_disabled/deploy_web.yml`）は止めたまま。使わない
+- 関数の応答は 4.5MB まで（ストリーミングの応答は別。[Functions limitations](https://vercel.com/docs/functions/limitations)）。いちばん大きい議案の詳細は約2.6MB（2026-12-13、`next start` で測った。応答はストリーミング）
+
+### 5. 公開の日の順番
+
+1. 公開用のリポジトリを公開に切り替える（とまとが行う）
+2. サイトを出す（Vercel）
+3. 高山市議会事務局に知らせる
+4. リンク集に申請する
+
+---
+
+## 本番のデータを入れ直す手順
+
+2026-12-13 に手元で測った数をもとに書いた。**メンテナンス表示を使う形（A）と、使わずに夜にそのまま入れ直す形（B）のどちらにするかは、とまとが決める。**
+
+### 測った数（手元の DB・`next start`、2026-12-13）
+
+- `pnpm seed`（表を全部消してから入れ直す）は、手元の DB で **約1.8秒**（3回で 1.7〜2.4秒。会期12・議案292・一般質問122・委員会の審査142）。クラウドの DB に手元から入れるときは、ネットの往復の分だけ長くなる（**要確認**。初めて入れるときに測る）
+- 入れ直しの途中に開いたときに出るもの：
+  - **キャッシュがあるとき**（公開側は DB の読み取りを最大10分持つ）：ホーム・議案の一覧・議案の詳細は、入れ直しの前の中身のまま。`/llms.txt`（キャッシュを持たない）だけ、一瞬「委員会の審査の読み方」の節が無いもの（委員会の審査がまだ0件の間）が出た
+  - **キャッシュが無いとき**：一瞬、議案の無いホーム・議案の無い一覧（状態は 200）、議案の詳細の 404、本文と委員会の審査の無い詳細が出た。どれも1秒ほどで、入れ終わると元に戻る
+- 議案と一般質問の詳細の URL は、入れ直しの前と後で同じ（2026-12-13 から。`takayama/README.md` の「議案と一般質問の id」）。キャッシュに残った古いページのリンクも切れない
+- 入れ直したあとは、必ずキャッシュを消す（`/api/revalidate`）。消さないと、10分まで前の中身が出る。手元では、前の入れ直しのキャッシュが残っていて、会期ごとの委員会の一覧が 404 になったことがある（id が変わる前のキャッシュ）
+
+### A. メンテナンス表示を使う
+
+1. Vercel の環境変数 `MAINTENANCE_MODE` を `on` にして、**再デプロイする**（Vercel の文書：環境変数を変えても、前のデプロイには効かず、次のデプロイから効く。[Environment variables](https://vercel.com/docs/environment-variables)）。公開側のすべてのページ（`/llms.txt`・サイトマップを含む）が 503 と「ただいま、データを入れ替えています。」になる。`/api/revalidate` だけは動く
+2. 手元から `pnpm seed` で入れる（下の「本番に出す手順」の 3）
+3. `verify_db.py` を匿名の鍵で流す
+4. `MAINTENANCE_MODE` を消して（または `on` 以外にして）、もう一度再デプロイする
+5. キャッシュを消す（`/api/revalidate`）
+
+再デプロイが2回要るので、表示が出ている時間は、ビルドの時間2回分（手元の `next build` は約26秒。Vercel では**要確認**）と、入れ直しの時間になる。
+
+### B. メンテナンス表示を使わず、夜にそのまま入れ直す
+
+1. 開く人の少ない時間に、手元から `pnpm seed` で入れる
+2. `verify_db.py` を匿名の鍵で流す
+3. キャッシュを消す（`/api/revalidate`）
+
+入れ直しの間（手元では2秒ほど）は、キャッシュのあるページは前の中身のまま、キャッシュの無いページは上の「キャッシュが無いとき」のものが出ることがある。
 
 ---
 

@@ -11,9 +11,9 @@ DB の中身を、匿名の鍵（anon）で読んで、生成物と照らす（�
 照らすもの（生成物 packages/seed/main/takayama-data.generated.ts と比べる）：
 
 1. 件数：会期、議案、議案の中身、タグ、議案とタグの組、一般質問、委員会の審査
-2. 議案ごと：会期と番号、名前、状態、経過の1行、公開の状態と日時、PDF、区分（タグ）、
+2. 議案ごと：id（生成物の UUID v5）、会期と番号、名前、状態、経過の1行、公開の状態と日時、PDF、区分（タグ）、
    中身（やさしい版・くわしい版の題・要約・本文）が一字も同じ
-3. 一般質問ごと：議員名・会派・議席番号・日・順番・要約・題と小項目と答弁の要約（topics）・
+3. 一般質問ごと：id（生成物の UUID v5）・議員名・会派・議席番号・日・順番・要約・題と小項目と答弁の要約（topics）・
    search_text・出典が一字も同じ
 4. 委員会の審査ごと：review の中身、数の列、search_text、日付が同じ
 5. 一般質問の原文の列（raw_text・answer_raw_text）を名指しで読むと、断られる
@@ -261,7 +261,8 @@ def main() -> None:
         check(d is not None, f"{label} が DB に無い（匿名で読めない）")
         if not d:
             continue
-        compare_fields(label, b, d, ["name", "status", "status_note", "publish_status", "pdf_url"])
+        # id は生成物の UUID v5（入れ直しても詳細ページの URL が変わらない）
+        compare_fields(label, b, d, ["id", "name", "status", "status_note", "publish_status", "pdf_url"])
         check(same_time(b["published_at"], d["published_at"]), f"{label}：published_at が生成物と違う")
         check(tags_by_bill.get(d["id"]) == [b["category"]], f"{label}：区分（タグ）が生成物と違う")
         for level in ("normal", "hard"):
@@ -279,7 +280,7 @@ def main() -> None:
     db_questions = {qkey(slug_by_session.get(q["council_session_id"]), q): q for q in questions}
     check(len(db_questions) == len(questions), "一般質問：鍵（会期・種類・日・順番・議員名）が重なっている")
     q_fields = [
-        "questioner_party", "questioner_number", "question_date", "summary", "topics",
+        "id", "questioner_party", "questioner_number", "question_date", "summary", "topics",
         "search_text", "source_url", "publish_status",
     ]
     gen_q_keys = set()

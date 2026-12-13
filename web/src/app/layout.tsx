@@ -13,6 +13,10 @@ import type { ReactNode } from "react";
 import { brandColors } from "@/config/brand";
 import { siteConfig } from "@/config/site.config";
 import { env } from "@/lib/env";
+import {
+  buildRobotsMeta,
+  isSearchIndexingEnabled,
+} from "@/lib/search-indexing";
 
 const isDev = process.env.NODE_ENV === "development";
 const ogImage = {
@@ -46,17 +50,8 @@ export const metadata: Metadata = {
     description: siteConfig.siteDescription,
     images: [ogImage.url],
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+  // 高山市版: NEXT_PUBLIC_SEARCH_INDEXING が "off" のときだけ noindex・nofollow（src/lib/search-indexing.ts）
+  robots: buildRobotsMeta(isSearchIndexingEnabled()),
 };
 
 export const viewport: Viewport = {

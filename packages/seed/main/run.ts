@@ -11,6 +11,7 @@
  * - 議案の区分（条例・予算・事件・報告・認定・人事・発議・請願）はタグとして付ける
  * - 一般質問（takayama/data/*.questions.json から生成）を general_questions に入れる
  * - 委員会の審査（takayama/committee/*.committee.json から生成）を bill_committee_reviews に入れる
+ * - 議案と一般質問の id は生成物の値（UUID v5。convert_sessions.py の stable_id）で入れる。入れ直しても URL が変わらない
  * - publish_status は published（開発用。外部に置く場合は draft に戻すこと）
  */
 import type { Database } from "@mirai-gikai/supabase";
@@ -59,6 +60,8 @@ async function seedDatabase() {
         throw new Error(`Council session not found: ${b.session_slug}`);
       }
       return {
+        // id は生成物の UUID v5（会期の slug と議案番号から決まる）。入れ直しても詳細ページの URL が変わらない
+        id: b.id,
         name: b.name,
         bill_number: b.bill_number,
         status: b.status,

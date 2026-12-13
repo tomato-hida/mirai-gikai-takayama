@@ -11,9 +11,20 @@ import {
   isPageSpeedInsights,
   validateBasicAuth,
 } from "./lib/basic-auth";
+import {
+  buildMaintenanceResponse,
+  isMaintenanceExempt,
+  isMaintenanceMode,
+} from "./lib/maintenance";
 import { updateSupabaseSession } from "./lib/supabase/middleware";
 
 export async function middleware(request: NextRequest) {
+  // 高山市版: メンテナンス中（MAINTENANCE_MODE=on）は、DB を読まずに 503 の短いページを返す
+  // （/api/revalidate だけは通す）。src/lib/maintenance.ts
+  if (isMaintenanceMode() && !isMaintenanceExempt(request.nextUrl.pathname)) {
+    return buildMaintenanceResponse(request.nextUrl.pathname);
+  }
+
   // /dev routes: 本番では404、開発ではauthスキップ
   if (request.nextUrl.pathname.startsWith("/dev")) {
     if (process.env.NODE_ENV !== "development") {
