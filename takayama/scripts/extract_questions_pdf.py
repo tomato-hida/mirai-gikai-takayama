@@ -5,11 +5,12 @@
 使い方（リポジトリ直下で。Windows の Git Bash には pdftotext が付いている）:
     pdftotext -raw -enc UTF-8 takayama/sources/ippann2609.pdf takayama/sources/ippann2609.raw.txt
     python takayama/scripts/extract_questions_pdf.py          # すべての会期
-    python takayama/scripts/extract_questions_pdf.py 12       # 令和8年12月だけ（03・06・09・12・r7-03・r7-06 のどれか）
+    python takayama/scripts/extract_questions_pdf.py 12       # 令和8年12月だけ（03・06・09・12・r7-03・r7-06・r7-09 のどれか）
 
 会期ごとの入力・出力は SESSIONS にある。キーは令和8年が月（03・06・09・12）、令和7年は「r7-」＋月。
 - r7-03：takayama/sources/ippan2503.raw.txt → takayama/data/reiwa7-03-teireikai.questions.json
 - r7-06：takayama/sources/isshitu2506.raw.txt → takayama/data/reiwa7-06-teireikai.questions.json
+- r7-09：takayama/sources/ippan0709.raw.txt → takayama/data/reiwa7-09-teireikai.questions.json
 - 03：takayama/sources/ippan2603-03.raw.txt → takayama/data/reiwa8-03-teireikai.questions.json
 - 06：takayama/sources/ippan2606-02.raw.txt → takayama/data/reiwa8-06-teireikai.questions.json
 - 09：takayama/sources/ippann2609.raw.txt → takayama/data/reiwa8-09-teireikai.questions.json
@@ -222,6 +223,31 @@ SESSIONS: dict[str, dict] = {
             {"questioner": "倉田博之", "location": "1-①", "kind": "空白", "detail": "文字版は「①契約の目的　②契約の方法」のように全角の空白、PDF から取り出した文字は半角の空白（3か所）"},
             {"questioner": "倉田博之", "location": "1-②", "kind": "桁区切り・小数点", "detail": "文字版は「２３,９１１.４８㎡」と半角の「,」「.」、PDF は全角の「，」「．」"},
             {"questioner": "倉田博之", "location": "1-③", "kind": "空白", "detail": "PDF は「べきものだ。 工事未完了」と句点のあとに空白があり、文字版には無い"},
+        ],
+    },
+    "r7-09": {
+        "year": 2025,  # 令和7年
+        "raw_txt": "ippan0709.raw.txt",
+        "pdf": "ippan0709.pdf",
+        "out_json": "reiwa7-09-teireikai.questions.json",
+        "source_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/425/ippan0709.pdf",
+        "session_slug": "reiwa7-09-teireikai",
+        "title": "令和７年第５回高山市議会定例会 一般質問",
+        "footer_re": re.compile(r"^-\s*(\d+)\s*-$"),
+        "tsuukoku_txt": "kaigiroku/tsuukoku_092500sr.txt",
+        "attendance_txt": "kaigiroku/2025-09-01_dai1gou.txt",
+        "speech_txts": [
+            "kaigiroku/2025-09-08_dai2gou.txt",
+            "kaigiroku/2025-09-09_dai3gou.txt",
+            "kaigiroku/2025-09-10_dai4gou.txt",
+        ],
+        "drafted_on": "2026-12-12",
+        "ruby_fixes": [],
+        # 順序表の会派名「未 来」の空白は、令和7年3月と同じく外す（松山篤夫）
+        "notice_text_differences": [
+            {"questioner": "榎隆司", "location": "2（大項目の題）", "kind": "字の違い", "detail": "文字版は「飛騨民俗村」、PDF は「飛驒民俗村」（驒）"},
+            {"questioner": "益田大輔", "location": "1-⑤", "kind": "中黒", "detail": "文字版は全角の「・」（医療・介護）、PDF は半角の「･」"},
+            {"questioner": "倉田博之", "location": "2-②", "kind": "空白", "detail": "PDF は「② 広島市長は」と番号のあとに半角の空白があり、文字版には無い"},
         ],
     },
 }

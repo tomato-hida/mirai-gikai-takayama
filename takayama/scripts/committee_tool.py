@@ -22,6 +22,7 @@
 第5回定例会（9月、reiwa8-09-teireikai。産業建設委員会だけ）、
 令和7年第1回定例会（3月、reiwa7-03-teireikai。総務環境・福祉文教・産業建設委員会と、特別委員会2つ（駅西 ekinishi・自総 jichi-sougou））、
 令和7年第4回定例会（6月、reiwa7-06-teireikai。総務環境・産業建設・予算決算特別委員会。表と論点は Claude Code が記録から作った）。
+令和7年第5回定例会（9月、reiwa7-09-teireikai。総務環境・福祉文教・産業建設・予算決算特別委員会の9月22日。表と論点は Claude Code が記録から作った）。
 check は、下書きの置き場所 takayama/committee/drafts/<会期>/<委員会>/ から会期と委員会を決める。
 下書きは、まとまりごとに1つ。ファイル名は議案番号を「・」でつないだもの（「議第17号・議第18号.json」）。
 論点は、論点整理の日の委員長のまとめを「、」の切れ目で分けたもの（チャットの側で決めた分け方。文字は変えない）。
@@ -69,7 +70,12 @@ check が確かめること:
   進行の言葉（「よろしいですか。」など）を入れないことは、check では見分けない。
   答弁のあとの言葉（2026-12-06 追加。3月の予算決算 議第28号の812行「款が違いますので。」）は {line, text, position: "after"} で、
   関わる問いのやり取りに付ける。line はこのやり取りの最後の答弁の行より後、次のやり取りの最初の問いの行（区切りの最後の
-  やり取りなら質疑を終える行、区切りでなければ範囲の終わり）より前。position が無いものは、これまでどおり。position は "after" だけ
+  やり取りなら質疑を終える行、区切りでなければ範囲の終わり）より前。position が無いものは、これまでどおり。position は "after" か "between" か "before_answer"
+  2つの答弁のあいだの言葉（2026-12-13 追加。令和7年9月の認第1号 9月18日の826・849・1307行。答弁が問いに答えていない所を
+  委員長が指した言葉）は {line, text, position: "between"} で、line はこのやり取りの最初の答弁の行より後、最後の答弁の行より前
+  （late の答弁は数えない）
+  問いのあと・答弁の前の言葉（2026-12-13 追加。令和7年9月の認第1号 9月19日の1109行。委員長が問いの中身を確かめた言葉）は
+  {line, text, position: "before_answer"} で、line はこのやり取りの最後の問いの行より後、最初の答弁の行より前（late の答弁は数えない）
 - 委員間討議：held が表と同じ。held なら statements の委員の発言の no は 1 から順、lines は討議の所の ◆（または副委員長の ○。
   2026-12-11 追加。令和7年3月の福祉文教 議第14号の409行）の開始行、speaker は
   見出しの氏名、closing は表の行。held でなければ statements は空、closing は null。表の line が None の議案（委員間討議に
@@ -98,7 +104,7 @@ check が確かめること:
 - 全体のファイル（2026-12-06 追加。議第28号/part00.json）：区切りに入らない、議案全体のこと。part を持たず、overall に
   method（審査の方法の委員長の言葉 {date, file, line, text}。line が表の method_line で、text がその行と一字も同じ）、
   overview_explanation（予算全体の説明 {date, file, lines, role}。lines が表の overview_explanation の行で、その行が ◎ の
-  開始行、role が見出しの役職。要約しない）、parts（区切りの一覧 [{no, label}]。表と同じ）を持つ。shinsa は date・file
+  開始行、role が見出しの役職。要約しない。表が None の議案は null（2026-12-13 追加。令和7年9月の認第1号））、parts（区切りの一覧 [{no, label}]。表と同じ）を持つ。shinsa は date・file
   （委員間討議と採決の日の記録）と discussion・results だけ（range・explanation・exchanges・unmatched・no_question は
   持たない）。discussion と results は常任委員会の下書きと同じ決まり（討議の所の ◆ が statements にちょうど1回ずつ記録の順、
   委員長の言葉がその行にある、結果の行が表と同じ）
@@ -148,6 +154,8 @@ COMMITTEE_ROOT = REPO_ROOT / "takayama" / "committee"
 YK_0316 = {"date": "2026-03-16", "file": "2026-03-16_yosan-kessan_shinsa.txt"}
 YK_0317 = {"date": "2026-03-17", "file": "2026-03-17_yosan-kessan_shinsa.txt"}
 YK7_0314 = {"date": "2025-03-14", "file": "2025-03-14_yosan-kessan_shinsa.txt"}
+YK7_0918 = {"date": "2025-09-18", "file": "2025-09-18_yosan-kessan_shinsa.txt"}
+YK7_0919 = {"date": "2025-09-19", "file": "2025-09-19_yosan-kessan_shinsa.txt"}
 YK7_0317 = {"date": "2025-03-17", "file": "2025-03-17_yosan-kessan_shinsa.txt"}
 
 COMMITTEES_0303 = {
@@ -1399,12 +1407,218 @@ COMMITTEES_R7_0606 = {
     },
 }
 
+# 令和7年第5回定例会（9月、reiwa7-09-teireikai。2026-12-12、第33段階）。表と論点は Claude Code が記録から作った。
+# 論点整理は9月4日（3つの常任委員会）。委員の発言があっても、論点は委員長のまとめの文から「、」の切れ目で切り出す。
+COMMITTEES_R7_0909 = {
+    # 総務環境：審査は9月12日。議第79・80号は論点整理（55行）でも審査（265行）でも一括議題。
+    # 議第73号は、質疑のあと委員が委員間討議を申し出て（134・136行）、討議を行い（137行）、申し出た委員が取り下げた（157行）。
+    # 委員長がそれを諮り（159行）、「では、そのようにさせていただきます。」（161行）を終結の言葉とした。終結の言葉「委員間討議を終結します」は無い
+    "soumu-kankyou": {
+        "name": "総務環境委員会",
+        "ronten": {"date": "2025-09-04", "file": "2025-09-04_soumu-kankyou_ronten.txt"},
+        "shinsa": {"date": "2025-09-12", "file": "2025-09-12_soumu-kankyou_shinsa.txt"},
+        "bills": [
+            {
+                "bill_numbers": ["議第73号"],
+                "range": [45, 168],
+                "honkaigi_line": 26,
+                "source_lines": [32],
+                "points": [
+                    "市長選と市議選の市の予算への影響額",
+                ],
+                "discussion": {"held": True, "quote_lines": [137], "range": [134, 161], "closing_line": 161},
+                "result_lines": [167],
+            },
+            {
+                "bill_numbers": ["議第75号"],
+                "range": [169, 260],
+                "honkaigi_line": 42,
+                "source_lines": [48],
+                # 2つ目は「これは取得者ですとか取得率等」までを1つにした（取得状況の中身の言葉）
+                "points": [
+                    "職員の対象の範囲",
+                    "職員の育児休業の取得状況、これは取得者ですとか取得率等",
+                    "育児休業等の取得の仕方ですとか手続きの関係",
+                    "職場への影響と対応策",
+                ],
+                "discussion": {"held": False, "line": 255},
+                "result_lines": [259],
+            },
+            {
+                # 「１つは解散に伴う財産処分についてということで」「２つ目には、解散に伴う事務の継承等について」は見出しとして論点にしない
+                "bill_numbers": ["議第79号", "議第80号"],
+                "range": [265, 350],
+                "honkaigi_line": 57,
+                "source_lines": [63],
+                "points": [
+                    "県民ふれあい会館入居基金の額",
+                    "財政調整積立金の額と高山市への配分額",
+                    "軽自動車税申告書特別調査事務の内容と高山市の負担額",
+                    "解散により、仮称で岐阜県軽自動車税事務共同処理協議会ができるということですので、この負担額など市への影響",
+                ],
+                "discussion": {"held": False, "line": 345},
+                "result_lines": [349],
+            },
+        ],
+    },
+    # 福祉文教：審査は9月16日
+    "fukushi-bunkyou": {
+        "name": "福祉文教委員会",
+        "ronten": {"date": "2025-09-04", "file": "2025-09-04_fukushi-bunkyou_ronten.txt"},
+        "shinsa": {"date": "2025-09-16", "file": "2025-09-16_fukushi-bunkyou_shinsa.txt"},
+        "bills": [
+            {
+                "bill_numbers": ["議第74号"],
+                "range": [53, 158],
+                "honkaigi_line": 27,
+                "source_lines": [33],
+                "points": [
+                    "市民に対しての影響",
+                    "行政の負担とコスト",
+                    "データの取扱い",
+                    "セキュリティ",
+                    "属性",
+                    "該当者",
+                    "負担",
+                    "事務手続はどうなるのか",
+                ],
+                "discussion": {"held": False, "line": 153},
+                "result_lines": [157],
+            },
+            {
+                "bill_numbers": ["議第76号"],
+                "range": [159, 195],
+                "honkaigi_line": 44,
+                "source_lines": [50],
+                "points": [
+                    "就労選択支援という新たなサービスによる市と市民への影響",
+                    "運用",
+                    "周知の方法",
+                ],
+                "discussion": {"held": False, "line": 190},
+                "result_lines": [194],
+            },
+        ],
+    },
+    # 産業建設：審査は9月17日。議第77号のまとめは47・48行（46行は委員長の理解の言葉）
+    "sangyou-kensetsu": {
+        "name": "産業建設委員会",
+        "ronten": {"date": "2025-09-04", "file": "2025-09-04_sangyou-kensetsu_ronten.txt"},
+        "shinsa": {"date": "2025-09-17", "file": "2025-09-17_sangyou-kensetsu_shinsa.txt"},
+        "bills": [
+            {
+                "bill_numbers": ["議第77号"],
+                "range": [54, 135],
+                "honkaigi_line": 26,
+                "source_lines": [47, 48],
+                "points": [
+                    "利用者への説明",
+                    "可決されてから導入までの期間が短い中でのそういった決定",
+                    "条例の本文に、そういった宿泊税のことを金額を明記しないという問題",
+                    "やはり払われなかった人の対応というのはどうなるのか",
+                    "小人という定義",
+                ],
+                "discussion": {"held": False, "line": 130},
+                "result_lines": [134],
+            },
+            {
+                "bill_numbers": ["議第78号"],
+                "range": [140, 205],
+                "honkaigi_line": 64,
+                "source_lines": [77],
+                "points": [
+                    "この宿泊業務の廃止ということについて、もう以前からも廃止されているけれども、それまでの経緯",
+                    "なぜこのタイミングなのか",
+                    "事前に予約を受けている者に対する説明というのはどうだったのか",
+                    "バンガローということで、どういった点でそういった宿泊税を徴収するのか",
+                    "人数の把握",
+                    "市がどのように、直接関与できるのか",
+                    "宿泊税を徴収することによって、やはり有効な利用ということの観点から、その方向性",
+                ],
+                "discussion": {"held": False, "line": 200},
+                "result_lines": [204],
+            },
+        ],
+    },
+    # 予算決算特別委員会（9月22日。認第1号の9月18・19日はあとの段階）。論点整理の回が無い。記録の順に持つ（番号の順にしない）。
+    # 認第2・4号は委員間討議があり、起立採決。認第3号は省略（412行）のあとに「以上で委員間討議を終結します。」（413行）がある。
+    # 議第82・84・83号は質疑0問。委員間討議は、申出を尋ねずに省略を諮った（961・987・1017行）
+    "yosan-kessan": {
+        "name": "予算決算特別委員会",
+        "ronten": None,
+        "shinsa": {"date": "2025-09-22", "file": "2025-09-22_yosan-kessan_shinsa.txt"},
+        "bills": [
+            # 認第1号（一般会計決算。2026-12-13、第34段階）。9月18日と19日の2日にまたがる。委員長が審査の方法を述べて（18日 161行）、
+            # 款ごとに13の区切りにしている（令和7年3月の議第40号と同じ持ち方）。label は質疑を始める委員長の言葉（open_line）の中の文字のまま
+            # （161行の審査の方法の文と、説明を求める行は「歳入の」「歳出の」が付く）。区切り3・4は質疑が無い（no_question_line）。
+            # 会計管理者の歳入歳出全体の説明（18日 166〜179行）は、区切り1の説明（165行からの発言）の中にあるので、overview_explanation は持たない（None）。
+            # 区切り5は、質疑を終えた（384行）あと、休憩をはさんで、会計管理者の前の問いへの答え（389行）と、その答えを受けた問い（390行）と答弁（392行）がある。
+            # after_close（質疑を終えたあとの行の範囲）に 389〜392 を持ち、range もそこまで広げる。late の答弁とやり取りは、after_close の中まで通す。
+            # 18日の143〜158行（委員長・副委員長の互選）は範囲の外
+            {
+                "bill_numbers": ["認第1号"],
+                "points": [],
+                "ranges": [
+                    {"shinsa": YK7_0918, "range": [159, 1328]},
+                    {"shinsa": YK7_0919, "range": [146, 1290]},
+                ],
+                "method_line": {"shinsa": YK7_0918, "line": 161},
+                "overview_explanation": None,
+                "parts": [
+                    {"no": 1, "label": "第１款市税", "shinsa": YK7_0918, "range": [164, 222], "open_line": 201, "close_line": 222},
+                    {"no": 2, "label": "第２款地方譲与税から第１２款交通安全対策特別交付金まで", "shinsa": YK7_0918, "range": [223, 243], "open_line": 233, "close_line": 243},
+                    {"no": 3, "label": "第１３款分担金及び負担金並びに第１４款使用料及び手数料", "shinsa": YK7_0918, "range": [248, 273], "open_line": 271, "close_line": 273, "no_question_line": 273},
+                    {"no": 4, "label": "第１５款国庫支出金及び第１６款県支出金", "shinsa": YK7_0918, "range": [274, 316], "open_line": 314, "close_line": 316, "no_question_line": 316},
+                    {"no": 5, "label": "第１７款財産収入から第２２款市債まで", "shinsa": YK7_0918, "range": [317, 392], "open_line": 339, "close_line": 384, "after_close": [389, 392]},
+                    {"no": 6, "label": "第８款消防費", "shinsa": YK7_0918, "range": [393, 490], "open_line": 411, "close_line": 490},
+                    {"no": 7, "label": "第１款議会費及び第２款総務費", "shinsa": YK7_0918, "range": [495, 955], "open_line": 629, "close_line": 955},
+                    {"no": 8, "label": "第３款民生費及び第４款衛生費", "shinsa": YK7_0918, "range": [960, 1328], "open_line": 1074, "close_line": 1328},
+                    {"no": 9, "label": "第５款農林水産業費及び第６款商工費", "shinsa": YK7_0919, "range": [147, 661], "open_line": 238, "close_line": 661},
+                    {"no": 10, "label": "第７款土木費", "shinsa": YK7_0919, "range": [666, 751], "open_line": 708, "close_line": 751},
+                    {"no": 11, "label": "第９款教育費", "shinsa": YK7_0919, "range": [756, 1050], "open_line": 810, "close_line": 1050},
+                    {"no": 12, "label": "第１０款災害復旧費から第１２款予備費まで", "shinsa": YK7_0919, "range": [1055, 1085], "open_line": 1078, "close_line": 1085},
+                    {"no": 13, "label": "一般会計全般", "shinsa": YK7_0919, "range": [1090, 1240], "open_line": 1090, "close_line": 1240},
+                ],
+                "discussion": {"held": True, "shinsa": YK7_0919, "quote_lines": [1243], "range": [1243, 1281], "closing_line": 1281},
+                "result_shinsa": YK7_0919,
+                "result_lines": [1285, 1288],
+            },
+            {
+                "bill_numbers": ["認第2号"],
+                "range": [115, 320],
+                "points": [],
+                "discussion": {"held": True, "quote_lines": [273], "range": [273, 311], "closing_line": 311},
+                "result_lines": [316, 319],
+            },
+            {"bill_numbers": ["認第7号"], "range": [321, 365], "points": [], "discussion": {"held": False, "line": 359}, "result_lines": [364]},
+            {"bill_numbers": ["認第3号"], "range": [370, 419], "points": [], "discussion": {"held": False, "line": 412}, "result_lines": [418]},
+            {
+                "bill_numbers": ["認第4号"],
+                "range": [424, 514],
+                "points": [],
+                "discussion": {"held": True, "quote_lines": [482], "range": [482, 505], "closing_line": 505},
+                "result_lines": [510, 513],
+            },
+            {"bill_numbers": ["認第5号"], "range": [519, 654], "points": [], "discussion": {"held": False, "line": 647}, "result_lines": [653]},
+            {"bill_numbers": ["認第6号"], "range": [659, 720], "points": [], "discussion": {"held": False, "line": 714}, "result_lines": [719]},
+            {"bill_numbers": ["認第8号"], "range": [725, 778], "points": [], "discussion": {"held": False, "line": 773}, "result_lines": [777]},
+            {"bill_numbers": ["認第9号"], "range": [779, 826], "points": [], "discussion": {"held": False, "line": 821}, "result_lines": [825]},
+            {"bill_numbers": ["議第81号"], "range": [831, 936], "points": [], "discussion": {"held": False, "line": 931}, "result_lines": [935]},
+            {"bill_numbers": ["議第82号"], "range": [941, 968], "points": [], "discussion": {"held": False, "line": 961}, "result_lines": [967], "no_question_line": 960},
+            {"bill_numbers": ["議第84号"], "range": [969, 994], "points": [], "discussion": {"held": False, "line": 987}, "result_lines": [993], "no_question_line": 986},
+            {"bill_numbers": ["議第83号"], "range": [999, 1024], "points": [], "discussion": {"held": False, "line": 1017}, "result_lines": [1023], "no_question_line": 1016},
+            {"bill_numbers": ["議第85号"], "range": [1029, 1066], "points": [], "discussion": {"held": False, "line": 1061}, "result_lines": [1065]},
+        ],
+    },
+}
+
 SESSIONS = {
     "reiwa8-03-teireikai": COMMITTEES_0303,
     "reiwa8-06-teireikai": COMMITTEES_0306,
     "reiwa8-09-teireikai": COMMITTEES_0309,
     "reiwa7-03-teireikai": COMMITTEES_R7_0303,
     "reiwa7-06-teireikai": COMMITTEES_R7_0606,
+    "reiwa7-09-teireikai": COMMITTEES_R7_0909,
 }
 
 # 数字の直後の2文字には「。」も含める（「１件。」が「１件でございます」で通らないように）。
@@ -1554,12 +1768,17 @@ def show_parts(b: dict, part_no: int | None) -> None:
             v = b[k]
             print(f"審査の方法 {v['shinsa']['date']} [{v['line']}] {load_lines(v['shinsa']['file'])[v['line'] - 1]}")
         v = b["overview_explanation"]
-        print(f"予算全体の説明 {v['shinsa']['date']} {v['lines']}")
+        if v is None:
+            print("予算全体の説明：持たない（区切り1の説明の中にある。令和7年9月の認第1号）")
+        else:
+            print(f"予算全体の説明 {v['shinsa']['date']} {v['lines']}")
         for pt in b["parts"]:
             ls = load_lines(pt["shinsa"]["file"])
             print(f"\n区切り{pt['no']}「{pt['label']}」 {pt['shinsa']['date']} {pt['range'][0]}〜{pt['range'][1]}")
             print(f"  [{pt['open_line']}] {ls[pt['open_line'] - 1]}")
             print(f"  [{pt['close_line']}] {ls[pt['close_line'] - 1]}")
+            if "after_close" in pt:
+                print(f"  質疑を終えたあとの行の範囲 {pt['after_close'][0]}〜{pt['after_close'][1]}")
         print("\n（区切りの発言は show <議案番号> --part <no>）")
         return
     pt = next((x for x in b["parts"] if x["no"] == part_no), None)
@@ -1573,6 +1792,14 @@ def show_parts(b: dict, part_no: int | None) -> None:
         if a <= s["start_line"] <= z:
             print(f"\n[{s['start_line']}-{s['end_line']}] {s['marker']} {s['heading']}（{s['role']}）")
             print(s["text"].replace("\r\n", "\n"))
+
+
+def part_end(part: dict) -> int:
+    """区切りの、やり取り・late の答弁を置いてよい行の上の端（その行は含まない）。ふつうは質疑を終える行（close_line）。
+    after_close（質疑を終えたあとの行の範囲。2026-12-13 追加。令和7年9月の認第1号の区切り5の389〜392行）があれば、その終わりの次の行"""
+    if "after_close" in part:
+        return part["after_close"][1] + 1
+    return part["close_line"]
 
 
 def check_quotes(where: str, text: str | None, lines: list[str], errs: list[str], need: bool = True) -> None:
@@ -1972,7 +2199,8 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
     late_answers: list[tuple[str, list[int], int]] = []
     # 答弁のあとの委員長の言葉（chair の position: "after"）の上の端：次のやり取りの最初の問いの行。
     # 区切りの最後のやり取りなら質疑を終える行、区切りでなければ範囲の終わり
-    end_limit = part["close_line"] if part is not None else z
+    # 区切りに after_close（質疑を終えたあとの行の範囲。2026-12-13 追加。令和7年9月の認第1号の区切り5）があれば、その終わりの次の行
+    end_limit = part_end(part) if part is not None else z
     next_first_q = [min(e2.get("question_lines") or [end_limit]) for e2 in exchanges[1:]] + [end_limit]
     for ei, e in enumerate(exchanges):
         w = f"やり取り{e.get('no')}"
@@ -2084,8 +2312,22 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
             if extra:
                 errs.append(f"{w} chair: 持ってよい項目は line・text・position だけ（今 {sorted(extra)}）")
             pos = c_.get("position")
-            if "position" in c_ and pos != "after":
-                errs.append(f"{w} chair: position は \"after\" だけ（答弁のあとの言葉のとき）。無ければ問いの前・途中の言葉（今 {pos!r}）")
+            if "position" in c_ and pos not in ("after", "between", "before_answer"):
+                errs.append(f"{w} chair: position は \"after\"（答弁のあとの言葉）か \"between\"（2つの答弁のあいだの言葉）か \"before_answer\"（問いのあと・答弁の前の言葉）だけ。無ければ問いの前・途中の言葉（今 {pos!r}）")
+            elif pos == "before_answer":
+                # 問いのあと・答弁の前の言葉（2026-12-13 追加。令和7年9月の認第1号 9月19日の1109行）：
+                # このやり取りの最後の問いの行より後で、最初の答弁の行より前（late の答弁は数えない）
+                a_lines = [x for an in e.get("answers") or [] if an.get("late") is not True for x in an.get("lines") or []]
+                a_first = min(a_lines or [0])
+                if not (a_lines and q_last < ln < a_first):
+                    errs.append(f"{w} chair: {ln} 行（before_answer）は、このやり取りの最後の問い（{q_last} 行）と最初の答弁（{a_first} 行）のあいだにありません")
+            elif pos == "between":
+                # 2つの答弁のあいだの言葉（2026-12-13 追加。令和7年9月の認第1号 9月18日の826・849・1307行）：
+                # このやり取りの最初の答弁の行より後で、最後の答弁の行より前（late の答弁は数えない）
+                a_lines = [x for an in e.get("answers") or [] if an.get("late") is not True for x in an.get("lines") or []]
+                a_first = min(a_lines or [0])
+                if not (a_lines and a_first < ln < a_last):
+                    errs.append(f"{w} chair: {ln} 行（between）は、このやり取りの最初の答弁（{a_first} 行）と最後の答弁（{a_last} 行）のあいだにありません")
             elif pos == "after":
                 # 答弁のあとの言葉（2026-12-06 追加。3月の予算決算 議第28号の812行）：
                 # このやり取りの最後の答弁の行より後で、次のやり取りの最初の問いの行（最後のやり取りなら質疑を終える行）より前
@@ -2124,7 +2366,7 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
     # 委員間討議（の委員長の言葉）と採決の結果の行より前
     if late_answers:
         if part is not None:
-            stop = part["close_line"]
+            stop = part_end(part)
         else:
             stop = min([x for x in ([tdis.get("line")] + list(tdis.get("quote_lines") or []) + list(b.get("result_lines") or [])) if x] or [z + 1])
         for wa, lns, ei in late_answers:
@@ -2136,6 +2378,13 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
                 e1 = exchanges[ei]
                 lo = max(list(e1.get("question_lines") or []) + [x for an in e1.get("answers") or [] if an.get("late") is not True for x in an.get("lines") or []] or [0])
                 lo_what = "もとのやり取り（最後のやり取り）の最後の行"
+            # after_close（2026-12-13 追加）の中の late は、次のやり取りが同じ after_close の中で始まっても、
+            # もとのやり取りの最後の行より後ならよい（令和7年9月の認第1号の区切り5：389行の late、390行からの最後のやり取り）
+            ac = part.get("after_close") if part is not None else None
+            if ac and lns and all(isinstance(x, int) and ac[0] <= x <= ac[1] for x in lns):
+                e1 = exchanges[ei]
+                lo = max(list(e1.get("question_lines") or []) + [x for an in e1.get("answers") or [] if an.get("late") is not True for x in an.get("lines") or []] or [0])
+                lo_what = "もとのやり取りの最後の行"
             if not lns:
                 errs.append(f"{wa}: late の答弁に lines がありません")
             for ln in lns:
@@ -2153,6 +2402,21 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
                 if ln in dis_q:
                     errs.append(f"unmatched {ln}: 委員間討議の所の ◆。statements に入れる")
                 used_q.append(ln)
+
+    # 区切りの、質疑を終える行より後の行（2026-12-13 追加）：after_close の中だけ。after_close が無い区切りは、後の行を使えない
+    if part is not None:
+        cl = part["close_line"]
+        ac = part.get("after_close")
+        late_lns = []
+        for e in sh.get("exchanges") or []:
+            late_lns += list(e.get("question_lines") or [])
+            for an in e.get("answers") or []:
+                late_lns += list(an.get("lines") or [])
+        for u in sh.get("unmatched") or []:
+            late_lns += list(u.get("lines") or [])
+        for ln in late_lns:
+            if isinstance(ln, int) and ln > cl and not (ac and ac[0] <= ln <= ac[1]):
+                errs.append(f"{ln} 行は質疑を終える行（{cl} 行）より後" + (f"で、質疑を終えたあとの行の範囲 {ac[0]}〜{ac[1]} の外" if ac else "（この区切りは after_close を持たない）"))
 
     # 論点に関わる発言（質疑が0の論点だけ）
     all_sp = speeches(s_split)
@@ -2363,11 +2627,15 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
         # 予算全体の説明（行と役職だけ。要約しない）
         oe = ov.get("overview_explanation") or {}
         oz = whole["overview_explanation"]
-        if set(oe) != {"date", "file", "lines", "role"}:
+        if oz is None:
+            # 表が予算全体の説明を持たない議案（令和7年9月の認第1号。説明は区切り1の中にある）は null
+            if ov.get("overview_explanation") is not None:
+                errs.append("overall.overview_explanation は null（表が予算全体の説明を持たない議案）")
+        elif set(oe) != {"date", "file", "lines", "role"}:
             errs.append("overall.overview_explanation は {date, file, lines, role}（要約しない）")
-        if oe.get("date") != oz["shinsa"]["date"] or oe.get("file") != oz["shinsa"]["file"]:
+        elif oe.get("date") != oz["shinsa"]["date"] or oe.get("file") != oz["shinsa"]["file"]:
             errs.append(f"overall.overview_explanation の date・file は {oz['shinsa']['date']}・{oz['shinsa']['file']}")
-        if oe.get("lines") != oz["lines"]:
+        elif oe.get("lines") != oz["lines"]:
             errs.append(f"overall.overview_explanation.lines は {oz['lines']}（今 {oe.get('lines')}）")
         else:
             o_sp = {s["start_line"]: s for s in speeches(load_split(oz["shinsa"]["file"]))}

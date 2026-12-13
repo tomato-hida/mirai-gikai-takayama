@@ -49,9 +49,13 @@ export const JOINT_LABEL = "一括審査";
 /** 委員間討議があった議案の、見出しの下に出す言葉 */
 export const DISCUSSION_LABEL = "委員間討議あり";
 
-/** 審査の区切りを持つ議案（3月の議第28号）の論点の欄：「論点整理の記録なし（審査の区切り 9つ）」 */
+/**
+ * 審査の区切りを持つ議案（3月の議第28号）の論点の欄：「論点整理の記録なし（審査の区切り 9つ）」。
+ * 10以上は、論点の数と同じく「○個」（令和7年9月の認第1号は「審査の区切り 13個」）
+ */
 export function partsPointLabel(partCount: number): string {
-  return `${NO_RONTEN_LABEL}（審査の区切り ${partCount}つ）`;
+  const n = partCount >= 10 ? `${partCount}個` : `${partCount}つ`;
+  return `${NO_RONTEN_LABEL}（審査の区切り ${n}）`;
 }
 
 function pointLabel(r: CommitteeReviewListRecord): string {

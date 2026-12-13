@@ -125,6 +125,16 @@ SESSIONS = {
             "2025-06-11": "2025-06-11_dai4gou",
         },
     },
+    "reiwa7-09-teireikai": {
+        "label": "令和7年第5回定例会",
+        "drafted_on": "2026-12-12",
+        "drafts": DRAFTS_ROOT / "reiwa7-09-teireikai",
+        "date_file": {
+            "2025-09-08": "2025-09-08_dai2gou",
+            "2025-09-09": "2025-09-09_dai3gou",
+            "2025-09-10": "2025-09-10_dai4gou",
+        },
+    },
 }
 DEFAULT_SESSION = "reiwa8-09-teireikai"
 

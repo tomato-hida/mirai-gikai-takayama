@@ -863,8 +863,25 @@ def verify_committee_reviews(gen: dict) -> str:
                             ok = c["line"] > alast and (not same_file or c["line"] < min(nxt["question_lines"]))
                             check(ok, f"{w}: 答弁のあとの委員長の言葉（{c['line']} 行）が、答弁のあと・次の問いの前にありません")
                             pos = "after"
+                        elif c.get("position") == "before_answer":
+                            # 問いのあと・答弁の前の委員長の言葉（令和7年9月の認第1号から）：最後の問いより後で、最初の答弁（late でない）より前
+                            afirst = min(ln for a in se["answers"] if not a.get("late") for ln in a["lines"])
+                            check(qmax < c["line"] < afirst, f"{w}: 答弁の前の委員長の言葉（{c['line']} 行）が、問いのあと・答弁の前にありません")
+                            want_ch.append({"position": "before_answer", "text": body})
+                            continue
+                        elif c.get("position") == "between":
+                            # 2つの答弁のあいだの委員長の言葉（令和7年9月の認第1号から）：行番号の代わりに、
+                            # その言葉より前に終わっている答弁の数（after_answer）。その次の答弁は、言葉より後に始まる
+                            ans_src = [a for a in se["answers"] if not a.get("late")]
+                            before = [a for a in ans_src if max(a["lines"]) < c["line"]]
+                            after_ = [a for a in ans_src if min(a["lines"]) > c["line"]]
+                            check(len(before) >= 1 and len(after_) >= 1 and len(before) + len(after_) == len(ans_src)
+                                  and ans_src[: len(before)] == before,
+                                  f"{w}: 答弁の途中の委員長の言葉（{c['line']} 行）が、2つの答弁のあいだにありません")
+                            want_ch.append({"position": "between", "after_answer": len(before), "text": body})
+                            continue
                         else:
-                            check("position" not in c, f"{w}: 委員長の言葉の position が after ではありません")
+                            check("position" not in c, f"{w}: 委員長の言葉の position が after・before_answer・between ではありません")
                         check(pos is not None, f"{w}: 委員長の言葉（{c['line']} 行）の位置が、問いの前でも途中でもありません")
                         want_ch.append({"position": pos, "text": body})
                     check(ge.get("chair") == want_ch, f"{w}: chair（委員長の言葉と問いとの前後）が違います")

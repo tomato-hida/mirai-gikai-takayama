@@ -176,6 +176,8 @@ describe("buildCommitteeReviewView", () => {
       untouched: null,
       chairBefore: [],
       chairDuring: [],
+      chairBeforeAnswer: [],
+      chairBetween: [],
       chairAfter: [],
     });
     expect(v.exchanges[1].pointLabels).toEqual(["論点のほか"]);
@@ -234,6 +236,55 @@ describe("buildCommitteeReviewView", () => {
       [[], []],
       [[], []],
     ]);
+  });
+
+  it("答弁の前（before_answer）は chairBeforeAnswer に、答弁の途中（between）は chairBetween に、記録の文字のまま「」で", () => {
+    const base = record();
+    const v = buildCommitteeReviewView(
+      record(
+        {},
+        {
+          exchanges: [
+            {
+              ...base.review.exchanges[0],
+              answers: [
+                { role: "指令課長", summary: "答えた。" },
+                { role: "指令課長", summary: "続けて答えた。" },
+              ],
+              chair: [
+                {
+                  position: "between",
+                  after_answer: 1,
+                  text: "移住先地域については分からない。",
+                },
+              ],
+            },
+            {
+              ...base.review.exchanges[1],
+              chair: [
+                {
+                  position: "before_answer",
+                  text: "事業全般の執行率ということだと思いますが。",
+                },
+              ],
+            },
+          ],
+        }
+      )
+    );
+    expect(v.exchanges[0].chairBetween).toEqual([
+      {
+        afterAnswer: 1,
+        line: "委員長（答弁の途中で）：「移住先地域については分からない。」",
+      },
+    ]);
+    expect(v.exchanges[0].chairBeforeAnswer).toEqual([]);
+    expect(v.exchanges[0].chairDuring).toEqual([]);
+    expect(v.exchanges[1].chairBeforeAnswer).toEqual([
+      "委員長（答弁の前に）：「事業全般の執行率ということだと思いますが。」",
+    ]);
+    expect(v.exchanges[1].chairBetween).toEqual([]);
+    expect(v.exchanges[1].chairDuring).toEqual([]);
   });
 
   it("委員長のまとめを「」に入れ、注記は4文", () => {

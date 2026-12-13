@@ -185,6 +185,15 @@ export function buildCommitteeReviewView(
     chairDuring: (e.chair ?? [])
       .filter((c) => c.position === "during")
       .map((c) => `委員長（問いの途中で）：「${c.text}」`),
+    chairBeforeAnswer: (e.chair ?? [])
+      .filter((c) => c.position === "before_answer")
+      .map((c) => `委員長（答弁の前に）：「${c.text}」`),
+    chairBetween: (e.chair ?? [])
+      .filter((c) => c.position === "between")
+      .map((c) => ({
+        afterAnswer: c.after_answer ?? 0,
+        line: `委員長（答弁の途中で）：「${c.text}」`,
+      })),
     chairAfter: (e.chair ?? [])
       .filter((c) => c.position === "after")
       .map((c) => `委員長（答弁のあとに）：「${c.text}」`),

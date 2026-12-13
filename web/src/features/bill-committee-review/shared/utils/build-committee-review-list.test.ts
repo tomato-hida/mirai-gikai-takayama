@@ -3,6 +3,7 @@ import type { CommitteeReviewListRecord } from "../types";
 import {
   buildCommitteeReviewList,
   compareBillNumber,
+  partsPointLabel,
 } from "./build-committee-review-list";
 
 function rec(
@@ -269,5 +270,12 @@ describe("buildCommitteeReviewList", () => {
     expect(groups[0].rows[1].exchangeLabel).toBe("432問");
     expect(groups[0].rows[1].untouchedLabel).toBe("9問");
     expect(groups[0].rows[1].discussion).toBe(true);
+  });
+});
+
+describe("partsPointLabel（審査の区切りの数）", () => {
+  it("9以下は「○つ」、10以上は論点の数と同じく「○個」", () => {
+    expect(partsPointLabel(9)).toBe("論点整理の記録なし（審査の区切り 9つ）");
+    expect(partsPointLabel(13)).toBe("論点整理の記録なし（審査の区切り 13個）");
   });
 });

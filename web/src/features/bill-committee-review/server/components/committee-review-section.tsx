@@ -1,5 +1,5 @@
 import { ExternalLink } from "lucide-react";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import {
   ChatBubbleAnswer,
   ChatBubbleQuestion,
@@ -412,13 +412,24 @@ function ExchangeItem({ e }: { e: CommitteeExchangeView }) {
           {line}
         </p>
       ))}
+      {/* 問いのあと・答弁の前の委員長の言葉（令和7年9月の認第1号から。記録の文字のまま） */}
+      {e.chairBeforeAnswer.map((line) => (
+        <p key={line} className="text-sm leading-relaxed">
+          {line}
+        </p>
+      ))}
       {e.answers.map((a, k) => (
-        <ChatBubbleAnswer
-          key={`${a.role}-${k}`}
-          text={a.summary}
-          role={a.role}
-          name=""
-        />
+        <Fragment key={`${a.role}-${k}`}>
+          <ChatBubbleAnswer text={a.summary} role={a.role} name="" />
+          {/* 2つの答弁のあいだの委員長の言葉（令和7年9月の認第1号から。記録の文字のまま、強めない） */}
+          {e.chairBetween
+            .filter((c) => c.afterAnswer === k + 1)
+            .map((c) => (
+              <p key={c.line} className="text-sm leading-relaxed">
+                {c.line}
+              </p>
+            ))}
+        </Fragment>
       ))}
       {e.untouched && (
         <div className="ml-10 rounded-lg border border-dashed border-gray-300 px-3 py-2 text-xs leading-relaxed text-mirai-text-secondary">

@@ -42,9 +42,15 @@ export type CommitteeExchange = {
   untouched: { asked: string[]; answered: string[] } | null;
   /**
    * 質疑の途中の委員長の言葉（9月から。記録の文字のまま）。無いやり取りは項目が無い。
-   * after は答弁のあとの委員長の言葉（3月の議第28号から）
+   * after は答弁のあとの委員長の言葉（3月の議第28号から）。
+   * before_answer は問いのあと・答弁の前、between は2つの答弁のあいだの言葉（令和7年9月の認第1号から）。
+   * between は after_answer（その言葉より前にある答弁の数。1から）を持つ
    */
-  chair?: { position: "before" | "during" | "after"; text: string }[];
+  chair?: {
+    position: "before" | "during" | "after" | "before_answer" | "between";
+    after_answer?: number;
+    text: string;
+  }[];
   /** 区切りを持つ議案（3月の議第28号）だけ：区切りの no。このとき no は議案を通した番号 */
   part?: number;
   /** 区切りを持つ議案だけ：区切りの中の番号（1から） */
@@ -150,6 +156,13 @@ export type CommitteeExchangeView = {
   chairBefore: string[];
   /** 問いの要約の下・答弁の上に出す委員長の言葉（「委員長（問いの途中で）：「…」」） */
   chairDuring: string[];
+  /** 問いの要約の下・最初の答弁の上に出す委員長の言葉（「委員長（答弁の前に）：「…」」。令和7年9月の認第1号から） */
+  chairBeforeAnswer: string[];
+  /**
+   * 2つの答弁のあいだに出す委員長の言葉（「委員長（答弁の途中で）：「…」」。令和7年9月の認第1号から）。
+   * afterAnswer は、その言葉より前に出す答弁の数（1から）
+   */
+  chairBetween: { afterAnswer: number; line: string }[];
   /** 答弁の下に出す委員長の言葉（「委員長（答弁のあとに）：「…」」。3月の議第28号から） */
   chairAfter: string[];
 };

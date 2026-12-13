@@ -459,7 +459,12 @@ def committee_members(review: dict) -> set[str]:
 def chair_of(e: dict, w: str) -> list[dict]:
     """やり取りの chair（[{line, text}]）→ [{position, text}]。行番号は落とし、問いとの前後だけを持つ。
     最初の問いの行より前は before、問いの行と問いの行の間は during。下書きに position: "after" があるもの
-    （答弁のあとの委員長の言葉。3月の議第28号 812行）は after（答弁の最後の行より後）。それ以外は変換が対応していない形。"""
+    （答弁のあとの委員長の言葉。3月の議第28号 812行）は after（答弁の最後の行より後）。
+    position: "before_answer"（問いのあと・答弁の前。令和7年9月の認第1号 1109行）は before_answer。
+    position: "between"（2つの答弁のあいだ。令和7年9月の認第1号 826・849・1307・1026行）は between で、
+    行番号の代わりに、答弁の並びの中の位置 after_answer（その言葉より前にある答弁の数。1から、答弁の数より小さい）を持つ。
+    1つの答弁の行の中に入る between（答弁の行の最初と最後のあいだ）は、2つの答弁のあいだにならないので止める。
+    それ以外は変換が対応していない形。"""
     out = []
     qs = e["question_lines"]
     for c in e.get("chair") or []:
@@ -468,8 +473,26 @@ def chair_of(e: dict, w: str) -> list[dict]:
             if not c["line"] > last:
                 fail(f"{w}: 答弁のあとの委員長の言葉（{c['line']} 行）が、最後の答弁より後ではありません")
             pos = "after"
+        elif c.get("position") == "before_answer":
+            first = min(ln for a in e["answers"] if not a.get("late") for ln in a["lines"])
+            if not max(qs) < c["line"] < first:
+                fail(f"{w}: 答弁の前の委員長の言葉（{c['line']} 行）が、最後の問いと最初の答弁のあいだにありません")
+            out.append({"position": "before_answer", "text": c["text"]})
+            continue
+        elif c.get("position") == "between":
+            ans = [a for a in e["answers"] if not a.get("late")]
+            if e["answers"][: len(ans)] != ans:
+                fail(f"{w}: late の答弁が、ほかの答弁より前にあります（変換が対応していない形）")
+            for a in ans:
+                if min(a["lines"]) < c["line"] < max(a["lines"]):
+                    fail(f"{w}: 答弁の途中の委員長の言葉（{c['line']} 行）が、1つの答弁の行の中にあります（2つの答弁のあいだにならない）")
+            k = sum(1 for a in ans if max(a["lines"]) < c["line"])
+            if not 1 <= k < len(ans) or not all(min(a["lines"]) > c["line"] for a in ans[k:]):
+                fail(f"{w}: 答弁の途中の委員長の言葉（{c['line']} 行）が、2つの答弁のあいだにありません")
+            out.append({"position": "between", "after_answer": k, "text": c["text"]})
+            continue
         elif "position" in c:
-            fail(f"{w}: 委員長の言葉の position が {c['position']}（下書きに書くのは after だけ）")
+            fail(f"{w}: 委員長の言葉の position が {c['position']}（下書きに書くのは after・before_answer・between だけ）")
         elif c["line"] < min(qs):
             pos = "before"
         elif min(qs) < c["line"] < max(qs):
@@ -888,7 +911,7 @@ export interface TakayamaSeedCommitteeExchange {{
   question_is_quote: boolean;
   answers: {{ role: string; summary: string }}[];
   untouched: {{ asked: string[]; answered: string[] }} | null;
-  chair?: {{ position: "before" | "during" | "after"; text: string }}[];
+  chair?: {{ position: "before" | "during" | "after" | "before_answer" | "between"; after_answer?: number; text: string }}[];
   part?: number;
   part_no?: number;
 }}

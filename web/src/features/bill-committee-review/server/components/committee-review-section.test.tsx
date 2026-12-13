@@ -393,6 +393,39 @@ describe("CommitteeReviewSection の審査の区切り（3月の議第28号の�
   });
 });
 
+describe("CommitteeReviewSection の令和7年9月の形（答弁の前・答弁の途中の委員長の言葉）", () => {
+  it("答弁の前の言葉は問いと最初の答弁のあいだ、答弁の途中の言葉は1つ目と2つ目の答弁のあいだに出す", () => {
+    const r = record(1);
+    r.review.exchanges = [
+      {
+        ...exchange(1),
+        answers: [
+          { role: "総務課長", summary: "答弁A" },
+          { role: "総務課長", summary: "答弁B" },
+        ],
+        chair: [
+          { position: "before_answer", text: "前の言葉です。" },
+          { position: "between", after_answer: 1, text: "途中の言葉です。" },
+        ],
+      },
+    ];
+    render(<CommitteeReviewSection reviews={[r]} />);
+    const order = [
+      screen.getByText("問い1"),
+      screen.getByText("委員長（答弁の前に）：「前の言葉です。」"),
+      screen.getByText("答弁A"),
+      screen.getByText("委員長（答弁の途中で）：「途中の言葉です。」"),
+      screen.getByText("答弁B"),
+    ];
+    for (let i = 0; i + 1 < order.length; i++) {
+      expect(
+        order[i].compareDocumentPosition(order[i + 1]) &
+          Node.DOCUMENT_POSITION_FOLLOWING
+      ).toBeTruthy();
+    }
+  });
+});
+
 describe("CommitteeReviewSection の令和7年3月の形", () => {
   it("採決のあとの発言は、見出し・注記・「役職：要約」を出す。無い議案は出さない", () => {
     const r = record(1);
