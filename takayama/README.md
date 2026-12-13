@@ -19,7 +19,7 @@ python takayama/scripts/verify_seed.py        # JSON と照合（違いがあれ
 python takayama/scripts/verify_db.py          # seed のあと：DB を匿名の鍵で読んで生成物と照らす（違いがあれば 1）
 ```
 
-`verify_db.py` の向き先は、環境変数 `VERIFY_SUPABASE_URL`・`VERIFY_SUPABASE_ANON_KEY`。無ければ手元の `.env` の `NEXT_PUBLIC_SUPABASE_URL`・`NEXT_PUBLIC_SUPABASE_ANON_KEY`。使うのは匿名の鍵だけで（role が anon でない鍵を渡すと止まる）、service role の鍵は要らない。本番の DB に向けるときも、匿名の鍵を渡す。鍵の値は画面に出さない。
+`verify_db.py` の向き先は、環境変数 `VERIFY_SUPABASE_URL`・`VERIFY_SUPABASE_ANON_KEY`。無ければ手元の `.env` の `NEXT_PUBLIC_SUPABASE_URL`・`NEXT_PUBLIC_SUPABASE_ANON_KEY`。使うのは匿名の鍵だけで（role が anon でない鍵を渡すと止まる。古い形の鍵（JWT）は中の role で、新しい形の鍵は頭の `sb_publishable_`（匿名）・`sb_secret_`（service role）で見分ける）、service role の鍵は要らない。本番の DB に向けるときも、匿名の鍵を渡す。鍵の値は画面に出さない。
 
 - 照らすもの：件数（会期・議案・議案の中身・タグ・議案とタグの組・一般質問・委員会の審査）、議案ごと（会期と番号・名前・状態・経過の1行・公開の状態と日時・PDF・区分・やさしい版とくわしい版の題・要約・本文）、一般質問ごと（議員名・会派・議席番号・日・順番・要約・`topics`（題・小項目・答弁の要約）・`search_text`・出典）、委員会の審査ごと（`review`・数の列・`search_text`・日付）。どれも一字も同じであること
 - 断られること：一般質問の原文の列（`raw_text`・`answer_raw_text`）を名指しで読む、`select=*` で読む。読めてはいけない表（プレビューの札・インタビュー・リアクション・有識者登録・チャット・AI の設定・分析・記者会見・委員会議事録・委員会）は0行か断られる。`tags` に1行足す試しは断られる。**通ってしまったら、足した行をその場で消し、終了コード 2 で止まる**（そのときは決まりを見直す）

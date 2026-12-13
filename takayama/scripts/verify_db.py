@@ -110,9 +110,17 @@ def target() -> tuple[str, str, str]:
 
 
 def role_of(key: str) -> str | None:
-    """鍵（JWT）の中の role を読む。署名は確かめない（どの鍵かを見分けるだけ）。"""
+    """鍵の role を見分ける。署名は確かめない（どの鍵かを見分けるだけ）。
+
+    - 新しい形の鍵（JWT ではない短い文字列）：頭が sb_publishable_ なら anon、sb_secret_ なら service_role
+    - 古い形の鍵（JWT）：中の role を読む
+    """
     import base64
 
+    if key.startswith("sb_publishable_"):
+        return "anon"
+    if key.startswith("sb_secret_"):
+        return "service_role"
     parts = key.split(".")
     if len(parts) != 3:
         return None
@@ -126,7 +134,12 @@ def role_of(key: str) -> str | None:
 class Api:
     def __init__(self, url: str, key: str) -> None:
         self.url = url
-        self.headers = {"apikey": key, "Authorization": "Bearer " + key}
+        # 新しい形の鍵（sb_ で始まる）は apikey のヘッダーだけに置く（Supabase の文書：Authorization には置かない）。
+        # 古い形の鍵（JWT）は、これまでどおり両方に置く
+        if key.startswith("sb_"):
+            self.headers = {"apikey": key}
+        else:
+            self.headers = {"apikey": key, "Authorization": "Bearer " + key}
 
     def request(self, method: str, path: str, body=None, headers=None):
         h = dict(self.headers)

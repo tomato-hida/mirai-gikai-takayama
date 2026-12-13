@@ -435,7 +435,7 @@ PowerShell での打ち方は確かめていません。
 
 ## 本番に出す手順
 
-2026-12-13 にコードを読んで書いた。まだ出していない（デプロイ・クラウドの設定はしていない）。分からない所は「要確認」と書いた。
+2026-12-13 にコードを読んで書き、同じ日にクラウドの DB（Supabase）に表とデータを入れて確かめた（公開の準備 第4段階）。サイトはまだ出していない（Vercel にはつないでいない）。分からない所は「要確認」と書いた。
 
 ### 1. 公開側（web）の環境変数
 
@@ -444,7 +444,7 @@ PowerShell での打ち方は確かめていません。
 | 区分 | 名前 | 何に使うか |
 |---|---|---|
 | 要る | `NEXT_PUBLIC_SUPABASE_URL` | クラウドの Supabase の URL。無いと起動しない（`web/src/lib/env.ts`） |
-| 要る | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | 匿名の鍵。公開側はこれだけで読む。無いと起動しない |
+| 要る | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | 匿名の鍵。公開側はこれだけで読む。無いと起動しない。新しい形の鍵（`sb_publishable_` で始まる）で動く（下の「鍵の形」） |
 | 要る | `NEXT_PUBLIC_WEB_URL` | 本番の URL。OGP・サイトマップ・robots.txt・ホームの「AI に貼る文」に出る。無いと `http://localhost:3000` になる |
 | 要る | `REVALIDATE_SECRET` | `/api/revalidate`（キャッシュを消す）の合言葉。長い乱数にする。無いと `/api/revalidate` は 500 |
 | **置いてはいけない** | `SUPABASE_SERVICE_ROLE_KEY` | RLS を通り越す鍵。公開側には渡さない（渡すとプレビュー `/preview/bills/[id]` が動くようになる。渡さなければ 404） |
@@ -456,15 +456,38 @@ PowerShell での打ち方は確かめていません。
 
 `VERCEL_ENV` は Vercel が自分で置く（記録の名前に使うだけ）。
 
+**鍵の形**（2026-12-13 に確かめた）：クラウドの鍵は新しい形（匿名 `sb_publishable_…`、service role `sb_secret_…`。JWT ではない）。`@supabase/supabase-js`（2.74.0）は、鍵を `apikey` と `Authorization: Bearer` の両方に同じ値で付ける。Supabase の文書（[API keys](https://supabase.com/docs/guides/api/api-keys)）では、新しい形の鍵は `apikey` に置き、`Authorization` に置けるのは `apikey` と同じ値のときだけ（前の形との互換）。なので web・seed は直さずに動いた。`verify_db.py` は鍵を JWT として読んでいたので、頭の `sb_publishable_`・`sb_secret_` でも見分けるように直し、新しい形の鍵は `apikey` だけに付ける。`sb_secret_` の鍵はブラウザから使うと断られる（同じ文書。`User-Agent` で見分ける）。
+
 ### 2. クラウドの DB（Supabase）
 
-- マイグレーション（`supabase/migrations/`）だけを当てる。**`db reset` をしない**（`supabase/seed.sql` が流れ、開発用の管理者ログインが作られる）。当て方（`supabase link` と `supabase db push` など）は**要確認**
-- Authentication の設定で、新しい利用者の登録（sign up）と匿名ログイン（anonymous sign-ins）を無効にする（`supabase/config.toml` は手元だけに効く）
+- マイグレーション（`supabase/migrations/`）だけを当てる。**`db reset` をしない**（`supabase/seed.sql` が流れ、開発用の管理者ログインが作られる）
+- 当て方（2026-12-13 にこれで当てた。`supabase login`・`supabase link` は要らない）：手元だけのファイルに `SUPABASE_DB_URL`（Supabase の画面の Connect にある Session pooler の接続文字列。ポート 5432）を書き、Git Bash で
+
+  ```bash
+  pnpm exec dotenv -e <手元だけのファイル> -- sh -c 'npx -y supabase@3.1.0 db push --remote="$SUPABASE_DB_URL" --skip-vault --dry-run'   # 当たるものの一覧だけ
+  pnpm exec dotenv -e <手元だけのファイル> -- sh -c 'npx -y supabase@3.1.0 db push --remote="$SUPABASE_DB_URL" --skip-vault --yes'
+  ```
+
+  - CLI 3.1.0 には `--db-url` が無い。接続文字列は `--remote=<url>` で渡す（`db push --help`）
+  - `seed.sql` は `--include-seed` を付けたときだけ流れる。付けない（出力の `"seeds":[]` で確かめられる）
+  - `--skip-vault`：`config.toml` の vault の値を書きに行かない（いまは vault を使っていない）
+  - 接続文字列を打つコマンドに直接書かない（パスワードがコマンドの記録に残る）
+  - 15本で約4秒。新しいマイグレーションを足したときも同じ打ち方（当たっていないものだけが当たる）
+- Authentication の設定で、新しい利用者の登録（sign up）と匿名ログイン（anonymous sign-ins）を無効にする（`supabase/config.toml` は手元だけに効く）。2026-12-13 に、匿名の鍵で登録すると `signup_disabled`、匿名ログインは `anonymous_provider_disabled` で断られることを確かめた
+- プロジェクトを作るときの「新しい表に API の権限を自動で付ける」「新しい表の RLS を自動で有効にする」：当てたあとの表ごとの RLS・匿名とログイン済みの権限は、手元の DB と同じだった。クラウドにだけ、RLS を自動で有効にするための関数 `public.rls_auto_enable()` とイベントトリガー `ensure_rls` がある（Supabase が作るもの。この関数は匿名の鍵で呼んでも動かない）
 
 ### 3. データを入れる
 
-- 手元から `pnpm seed` で入れる。向き先と鍵は、手元だけに置くファイル（例：`.env.production`。`.env.*` はコミットされない）に `SUPABASE_URL` と `SUPABASE_SERVICE_ROLE_KEY` を書き、`pnpm exec dotenv -e .env.production -- pnpm --filter @mirai-gikai/seed seed` のように流す（この打ち方は**要確認**。手元の DB では試していない）。**service role の鍵は手元の環境にだけ置く**。seed は表を全部消してから入れ直す
-- 入れたあと、`verify_db.py` を**匿名の鍵**で流す（`VERIFY_SUPABASE_URL`・`VERIFY_SUPABASE_ANON_KEY`。`takayama/README.md`）
+- 手元から seed で入れる。**service role の鍵は手元の環境にだけ置く**。seed は表を全部消してから入れ直す。ルートの `pnpm seed` は `.env`（手元の DB）を読むので使わず、手元だけのファイルを読ませて seed の package を直接流す（2026-12-13 にこれで入れた）：
+
+  ```bash
+  pnpm exec dotenv -e <手元だけのファイル> -- sh -c 'echo "$SUPABASE_URL"; pnpm --filter @mirai-gikai/seed seed'   # 流す前に、出た URL がクラウドのものかを見る
+  ```
+
+  - 要るのは `SUPABASE_URL` と `SUPABASE_SERVICE_ROLE_KEY` の2つ
+  - クラウドの DB へは約5秒（2026-12-13。pnpm と tsx の起動を含む。手元の DB は約1.8秒）
+  - 認証の利用者・ストレージには書かない（`packages/seed` は public の表を消して入れるだけ）
+- 入れたあと、`verify_db.py` を**匿名の鍵**で流す（`VERIFY_SUPABASE_URL`・`VERIFY_SUPABASE_ANON_KEY`。`takayama/README.md`）。新しい形の鍵（`sb_publishable_`）でも動く
 - キャッシュを消す：`curl -X POST https://<本番の URL>/api/revalidate -H "Authorization: Bearer $REVALIDATE_SECRET"`
 - 議案は開発用に `published` で入れている。出してよいものだけが `published` になっているかを、入れる前に決める（上の「外に出すときにやること」）
 
@@ -472,7 +495,20 @@ PowerShell での打ち方は確かめていません。
 
 - Vercel が読むのは、**公開用のリポジトリ（tomato-hida/mirai-gikai-takayama）の `main`**。作業用のリポジトリはつながない
 - 出すのは公開側（`web`）だけ。**管理画面（`admin`）は外に出さない**
-- モノレポ（pnpm のワークスペース）の設定（Root Directory を `web` にするか、ビルドとインストールのコマンド、Node.js の版）は**要確認**
+- `web/vercel.json`：git からの自動デプロイは **`main` だけ**（`"deploymentEnabled": { "**": false, "main": true }`）。Vercel の文書（[Git configuration](https://vercel.com/docs/project-configuration/git-configuration)）：枝の名前は minimatch の書き方で、いくつかの決まりに当たるときは、1つでも `true` があれば出す。`**` と `main` を並べた例は文書に無いので、つないだ日に、`main` 以外の枝を push しても出ないことを**要確認**。`admin/vercel.json` は `false` のまま（管理画面は出さない）
+- Vercel の画面で入れるもの（2026-12-13 に文書とリポジトリの作りから確かめた）：
+
+  | 項目 | 値 | わけ |
+  |---|---|---|
+  | Root Directory | `web` | 出すのは `web`。`vercel.json` も `web` にある |
+  | Include files outside the root directory in the Build Step | オン（2020年8月より後に作ったプロジェクトは、はじめからオン） | `web` が `packages/*`（`@mirai-gikai/supabase`・`shared`）を読む。`next.config.ts` の `turbopack.root` も `../` |
+  | Framework Preset | Next.js | |
+  | Install Command | 既定のまま（`pnpm-lock.yaml` を見て pnpm を使う。`lockfileVersion: '9.0'` は pnpm 9・10） | ワークスペースのルートから入れるかは文書に書いていない（**要確認**。最初のビルドの記録で見る）。うまくいかなければ `pnpm install --filter web...` を試す |
+  | Build Command | 既定のまま（`web/package.json` の `build` ＝ `next build --turbopack`） | ルートの `build`（`dotenv -e .env`）は使わない。`web` のビルドは `.env` も `dotenv` も読まない（2026-12-13 に、2つの環境変数だけでビルドできた） |
+  | Node.js Version | 24.x | `web/package.json` の `engines.node` が `24.x`。文書では `engines` が画面の設定より勝つ。Code Check も Node 24・pnpm 10 |
+  | 環境変数 | 上の「1. 公開側（web）の環境変数」 | |
+
+- 関数の置き場所（リージョン）：文書では Hobby（無料）は「1つのリージョン」まで、既定は `iad1`（米国東部）。東京は `hnd1`。Hobby で `hnd1` を選べるかは、文書に書いていない（**要確認**）。入れるなら `web/vercel.json` に `"regions": ["hnd1"]`（まだ入れていない。とまとが決める）。DB が東京にあるので、`iad1` のままだと DB への往復が太平洋を渡る
 - テンプレートにあった Vercel へのデプロイの workflow（`.github/_disabled/deploy_web.yml`）は止めたまま。使わない
 - 関数の応答は 4.5MB まで（ストリーミングの応答は別。[Functions limitations](https://vercel.com/docs/functions/limitations)）。いちばん大きい議案の詳細は約2.6MB（2026-12-13、`next start` で測った。応答はストリーミング）
 
@@ -491,7 +527,7 @@ PowerShell での打ち方は確かめていません。
 
 ### 測った数（手元の DB・`next start`、2026-12-13）
 
-- `pnpm seed`（表を全部消してから入れ直す）は、手元の DB で **約1.8秒**（3回で 1.7〜2.4秒。会期12・議案292・一般質問122・委員会の審査142）。クラウドの DB に手元から入れるときは、ネットの往復の分だけ長くなる（**要確認**。初めて入れるときに測る）
+- `pnpm seed`（表を全部消してから入れ直す）は、手元の DB で **約1.8秒**（3回で 1.7〜2.4秒。会期12・議案292・一般質問122・委員会の審査142）。クラウドの DB に手元から入れると **約5秒**（2026-12-13、pnpm と tsx の起動の約0.5秒を含む）。入れ直しの途中に崩れたページが出る時間も、そのぶん長くなる
 - 入れ直しの途中に開いたときに出るもの：
   - **キャッシュがあるとき**（公開側は DB の読み取りを最大10分持つ）：ホーム・議案の一覧・議案の詳細は、入れ直しの前の中身のまま。`/llms.txt`（キャッシュを持たない）だけ、一瞬「委員会の審査の読み方」の節が無いもの（委員会の審査がまだ0件の間）が出た
   - **キャッシュが無いとき**：一瞬、議案の無いホーム・議案の無い一覧（状態は 200）、議案の詳細の 404、本文と委員会の審査の無い詳細が出た。どれも1秒ほどで、入れ終わると元に戻る
@@ -501,7 +537,7 @@ PowerShell での打ち方は確かめていません。
 ### A. メンテナンス表示を使う
 
 1. Vercel の環境変数 `MAINTENANCE_MODE` を `on` にして、**再デプロイする**（Vercel の文書：環境変数を変えても、前のデプロイには効かず、次のデプロイから効く。[Environment variables](https://vercel.com/docs/environment-variables)）。公開側のすべてのページ（`/llms.txt`・サイトマップを含む）が 503 と「ただいま、データを入れ替えています。」になる。`/api/revalidate` だけは動く
-2. 手元から `pnpm seed` で入れる（下の「本番に出す手順」の 3）
+2. 手元から seed で入れる（上の「本番に出す手順」の 3）
 3. `verify_db.py` を匿名の鍵で流す
 4. `MAINTENANCE_MODE` を消して（または `on` 以外にして）、もう一度再デプロイする
 5. キャッシュを消す（`/api/revalidate`）
@@ -510,11 +546,11 @@ PowerShell での打ち方は確かめていません。
 
 ### B. メンテナンス表示を使わず、夜にそのまま入れ直す
 
-1. 開く人の少ない時間に、手元から `pnpm seed` で入れる
+1. 開く人の少ない時間に、手元から seed で入れる（上の「本番に出す手順」の 3）
 2. `verify_db.py` を匿名の鍵で流す
 3. キャッシュを消す（`/api/revalidate`）
 
-入れ直しの間（手元では2秒ほど）は、キャッシュのあるページは前の中身のまま、キャッシュの無いページは上の「キャッシュが無いとき」のものが出ることがある。
+入れ直しの間（手元の DB では2秒ほど、クラウドでは5秒ほど）は、キャッシュのあるページは前の中身のまま、キャッシュの無いページは上の「キャッシュが無いとき」のものが出ることがある。
 
 ---
 
