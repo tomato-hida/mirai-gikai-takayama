@@ -48,7 +48,7 @@ export function PreviousSessionSection({
           />
         </h2>
         <p className="text-sm font-bold text-primary-accent">
-          過去の定例会に上程された議案
+          前の会期に上程された議案
         </p>
       </div>
 

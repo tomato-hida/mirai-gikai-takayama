@@ -69,7 +69,7 @@ export default async function SessionQuestionsPage({ params }: Props) {
           href={routes.sessions()}
           className="inline-flex items-center gap-1 text-sm text-mirai-text-secondary hover:text-mirai-text"
         >
-          過去の定例会一覧
+          会期の一覧
           <ChevronRight className="w-4 h-4" />
         </Link>
       </div>

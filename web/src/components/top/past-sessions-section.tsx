@@ -26,23 +26,23 @@ export function PastSessionsSection({
     .slice(0, MAX_VISIBLE_SESSIONS);
   const subtitle =
     showBills && showGeneralQuestions
-      ? "過去に開催された定例会の議案や一般質問をご覧いただけます"
+      ? "定例会と臨時会の議案や一般質問を、会期ごとにご覧いただけます"
       : showBills
-        ? "過去に開催された定例会の議案をご覧いただけます"
-        : "過去に開催された定例会の一般質問をご覧いただけます";
+        ? "定例会と臨時会の議案を、会期ごとにご覧いただけます"
+        : "定例会と臨時会の一般質問を、会期ごとにご覧いただけます";
 
   return (
     <section className="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
         <h2 className="text-[22px] font-bold text-mirai-text leading-[1.48]">
-          過去の定例会
+          会期ごとに見る
         </h2>
         <p className="text-xs text-mirai-text-secondary">{subtitle}</p>
       </div>
 
       {visibleSessions.length === 0 ? (
         <p className="text-mirai-text-secondary text-sm py-4">
-          過去の定例会はまだ掲載されていません。
+          会期はまだ掲載されていません。
         </p>
       ) : (
         <ul className="flex flex-col divide-y divide-mirai-border">
@@ -70,7 +70,7 @@ export function PastSessionsSection({
 
       <div className="flex justify-center">
         <Button variant="outline" size="lg" asChild className="rounded-full">
-          <Link href={routes.sessions() as Route}>過去の議会を一覧で表示</Link>
+          <Link href={routes.sessions() as Route}>会期の一覧を見る</Link>
         </Button>
       </div>
     </section>
