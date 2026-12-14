@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: `会期の一覧 | ${siteConfig.siteName}`,
-  description: `${siteConfig.councilName}で過去に開催された定例会の一覧です。`,
+  description: `${siteConfig.councilName}の定例会と臨時会の、会期の一覧です。`,
 };
 
 export default async function SessionsPage() {
