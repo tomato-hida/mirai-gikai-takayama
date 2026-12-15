@@ -8,10 +8,12 @@ type CurrentCouncilSessionProps = {
 
 export function CurrentCouncilSession({ session }: CurrentCouncilSessionProps) {
   return (
-    <div className="relative w-full bg-mirai-surface-warm px-6 py-6">
-      <div className="flex items-center gap-5">
+    // 高山市版: スマホの幅（md 未満）は2段（上に「本日は」と札、下に会期名と日付）。
+    // 下に兎の線画の場所（pb-14）を空け、文字と重ならないようにする。md 以上は前のまま
+    <div className="relative w-full bg-mirai-surface-warm px-6 pt-6 pb-14 md:py-6">
+      <div className="flex flex-col items-start gap-3 md:flex-row md:items-center md:gap-5">
         <div className="flex items-center gap-4 flex-1">
-          <h2 className="text-xl font-bold text-gray-800 leading-[0.9]">
+          <h2 className="text-xl font-bold text-gray-800 leading-[0.9] whitespace-nowrap">
             本日は
           </h2>
           <div

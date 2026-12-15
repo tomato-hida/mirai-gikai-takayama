@@ -13,7 +13,7 @@ export function buildAiPasteText(siteName: string, webUrl: string): string {
   const url = webUrl.replace(/\/+$/, "");
   return [
     `${siteName}（${url}）を見てください。`,
-    "最初に、次のページを読んでから質問に答えてください。",
+    "先に次のページを読んで、質問に答えてください。",
     `${url}/for-ai-readers`,
   ].join("\n");
 }

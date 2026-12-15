@@ -445,7 +445,7 @@ PowerShell での打ち方は確かめていません。
 |---|---|---|
 | 要る | `NEXT_PUBLIC_SUPABASE_URL` | クラウドの Supabase の URL。無いと起動しない（`web/src/lib/env.ts`） |
 | 要る | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | 匿名の鍵。公開側はこれだけで読む。無いと起動しない。新しい形の鍵（`sb_publishable_` で始まる）で動く（下の「鍵の形」） |
-| 要る | `NEXT_PUBLIC_WEB_URL` | 本番の URL。OGP・サイトマップ・robots.txt・ホームの「AI に貼る文」に出る。無いと `http://localhost:3000` になる |
+| 要る | `NEXT_PUBLIC_WEB_URL` | 本番の URL。OGP・サイトマップ・robots.txt・ホームの「ご自身の AI に貼る文」に出る。無いと `http://localhost:3000` になる |
 | 要る | `REVALIDATE_SECRET` | `/api/revalidate`（キャッシュを消す）の合言葉。長い乱数にする。無いと `/api/revalidate` は 500 |
 | **置いてはいけない** | `SUPABASE_SERVICE_ROLE_KEY` | RLS を通り越す鍵。公開側には渡さない（渡すとプレビュー `/preview/bills/[id]` が動くようになる。渡さなければ 404） |
 | 任意 | `NEXT_PUBLIC_SEARCH_INDEXING` | `off` のときだけ検索エンジンに載せない |

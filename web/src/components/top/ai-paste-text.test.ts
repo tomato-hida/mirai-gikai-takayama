@@ -4,7 +4,7 @@ import { AI_PASTE_HEADING, buildAiPasteText } from "./ai-paste-text";
 describe("buildAiPasteText", () => {
   it("3行の文を、サイト名と末尾の / を外した URL で作る", () => {
     expect(buildAiPasteText("みらい議会＠高山市", "https://example.jp/")).toBe(
-      "みらい議会＠高山市（https://example.jp）を見てください。\n最初に、次のページを読んでから質問に答えてください。\nhttps://example.jp/for-ai-readers"
+      "みらい議会＠高山市（https://example.jp）を見てください。\n先に次のページを読んで、質問に答えてください。\nhttps://example.jp/for-ai-readers"
     );
   });
 });

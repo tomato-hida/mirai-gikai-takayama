@@ -65,8 +65,8 @@ export function HeaderClient({
 
   return (
     <header className="px-3 fixed top-4 left-0 right-0 z-40 max-w-[1440px] mx-auto">
-      <div className="rounded-2xl bg-white shadow-sm mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
+      <div className="rounded-2xl bg-white shadow-sm mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center gap-2 h-16">
           {/* Logo / Site Title */}
           {/* 高山市版: 横並びのメニューはサイト名のすぐ右に置く（右側の補助ナビの幅がページで違っても動かないように） */}
           <div className="flex items-center gap-6">
@@ -87,7 +87,8 @@ export function HeaderClient({
                 className={
                   isArchiveLayout
                     ? "text-sm sm:text-base font-bold whitespace-nowrap"
-                    : "text-xl font-bold"
+                    : // 高山市版: スマホの幅（md 未満）では字を小さくし、1行に収める。md 以上は前のまま
+                      "text-base font-bold whitespace-nowrap md:text-xl md:whitespace-normal"
                 }
               >
                 {siteConfig.siteName}
@@ -98,8 +99,9 @@ export function HeaderClient({
           </div>
 
           {/* Navigation */}
+          {/* 高山市版: スマホの幅（md 未満）では、ボタンの間を詰め、外の余白を px-3 にして1行に収める。md 以上は前のまま */}
           <nav
-            className="flex items-center space-x-2"
+            className="flex items-center space-x-1 md:space-x-2"
             aria-label="補助ナビゲーション"
           >
             {showDifficultySelector && (

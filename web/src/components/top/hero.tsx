@@ -17,14 +17,25 @@ export function Hero() {
     // モバイルではヘッダー（fixed top-4 h-16）の下から始める。md: 以上は MainLayout の上余白がある
     <Container className="pt-24 pb-2 md:pt-6">
       {/* 3行の切れ目は <br /> で固定。1行に入らない幅では、その行の中で折れる */}
+      {/* 高山市版: スマホの幅（md 未満）だけ、5行の切れ目にする。md 以上は前の3行のまま */}
       {/* 後ろに青海波（globals.css の bg-seigaiha）。地の色はこの場所の背景（main の bg-mirai-surface）と同じ。
           横は -mx-3 と px-3 で打ち消し、文字の横の位置は変えない */}
       <p className="bg-seigaiha [--seigaiha-ground:var(--color-mirai-surface)] [--wave:#dfe4ea] -mx-3 rounded-lg px-3 py-3 font-bold text-xl md:text-2xl leading-relaxed">
-        {`${siteConfig.councilName}で、何が出されて、何が質されて`}
+        {/* 1行目は md 以上では前と同じ1つの文のまま出す（文を分けると字の位置がわずかにずれるため） */}
+        <span className="hidden md:inline">
+          {`${siteConfig.councilName}で、何が出されて、何が質されて`}
+        </span>
+        <span className="md:hidden">
+          {`${siteConfig.councilName}で、`}
+          <br />
+          {"何が出されて、何が質されて"}
+        </span>
         <br />
         {"どう答えて、どう決まったか。"}
         <br />
-        {"記録を、AI と一緒に読める形に並べました。"}
+        {"記録を、AI と一緒に"}
+        <br className="md:hidden" />
+        {"読める形に並べました。"}
       </p>
       {siteConfig.features.showTeamMiraiSection && (
         <p className="mt-2 font-lexend text-xs">powered by Team Mirai & AI</p>

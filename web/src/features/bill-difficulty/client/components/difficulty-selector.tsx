@@ -71,7 +71,8 @@ export function DifficultySelector({
 
   return (
     <div className="flex items-center gap-2">
-      <span className="text-sm font-bold" style={labelStyle}>
+      {/* 高山市版: スマホの幅で「詳し／く」と折れないように、折り返さない */}
+      <span className="text-sm font-bold whitespace-nowrap" style={labelStyle}>
         {label != null ? (
           label
         ) : (
