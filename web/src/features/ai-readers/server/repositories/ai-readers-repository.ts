@@ -38,6 +38,48 @@ export async function findCouncilSessionNamesOldestFirst(): Promise<string[]> {
   return (data ?? []).map((row) => row.name);
 }
 
+/** 会期ごとの入口に出す会期（開始日の新しい順）。slug の無い会期はページが無いので入れない */
+export async function findCouncilSessionsNewestFirst(): Promise<
+  { id: string; name: string; slug: string }[]
+> {
+  const supabase = createPublicClient();
+  const { data, error } = await supabase
+    .from("council_sessions")
+    .select("id, name, slug")
+    .order("start_date", { ascending: false });
+
+  if (error) {
+    throw new Error(`Failed to fetch council sessions: ${error.message}`);
+  }
+  return (data ?? []).flatMap((s) =>
+    s.slug ? [{ id: s.id, name: s.name, slug: s.slug }] : []
+  );
+}
+
+/**
+ * 会期の公開中の議案の数。会期ごとの議案の一覧のページ（findPublishedBillsByDietSession）と同じ絞り込み
+ * （公開中で、やさしい版の中身がある議案）で数える
+ */
+export async function countPublishedBillsBySession(
+  councilSessionId: string
+): Promise<number> {
+  const supabase = createPublicClient();
+  const { count, error } = await supabase
+    .from("bills")
+    .select("id, bill_contents!inner (difficulty_level)", {
+      count: "exact",
+      head: true,
+    })
+    .eq("council_session_id", councilSessionId)
+    .eq("publish_status", "published")
+    .eq("bill_contents.difficulty_level", "normal");
+
+  if (error) {
+    throw new Error(`Failed to count bills by session: ${error.message}`);
+  }
+  return count ?? 0;
+}
+
 /** 5つの表それぞれで、いちばん新しい updated_at を返す（行が無い表は入れない） */
 export async function findLatestUpdatedAts(): Promise<string[]> {
   const supabase = createPublicClient();

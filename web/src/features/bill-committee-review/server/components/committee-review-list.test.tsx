@@ -8,6 +8,8 @@ import { CommitteeReviewList } from "./committee-review-list";
 function group(summaryParts: string[]): CommitteeReviewListGroup {
   return {
     committeeName: "予算決算特別委員会",
+    billCount: 0,
+    exchangeTotal: 0,
     summaryLine: summaryParts.join("　"),
     summaryParts,
     rows: [],

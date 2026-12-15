@@ -1,8 +1,21 @@
 /**
  * 高山市版: 「AI で読む方へ」の文言。ページ（/for-ai-readers）と /llms.txt の両方がここから出る。
  * 文言はここだけで持つ。変えるときは、ページと llms.txt が同じ中身になっているか確かめること。
- * 会期名・最終更新日・委員会の審査がある議案の数だけは DB から差し込む（load-ai-readers-data.ts）。
+ * 会期名・最終更新日・委員会の審査がある議案の数・会期ごとの入口の件数は DB から差し込む（load-ai-readers-data.ts）。
  */
+
+/** 会期ごとの入口の1かたまり（数は会期ごとのページと同じ数え方） */
+export type AiReadersSessionEntrance = {
+  name: string;
+  slug: string;
+  /** 会期ごとの議案の一覧のページの「○件」 */
+  billCount: number;
+  /** 一般質問をした議員の数 */
+  questionerCount: number;
+  /** 会期ごとの委員会の審査の一覧のページの「○件・○問」を、委員会をまたいで足したもの */
+  committeeReviewBillCount: number;
+  committeeReviewExchangeCount: number;
+};
 
 export type AiReadersDynamic = {
   /** 入っている会期の名前（並べる順のまま出す） */
@@ -11,6 +24,10 @@ export type AiReadersDynamic = {
   lastUpdated: { year: number; month: number; day: number } | null;
   /** 委員会の審査がある議案の数（bill_committee_reviews の行の数）。0なら「委員会の審査の読み方」を出さない */
   committeeReviewCount: number;
+  /** サイトの URL（env.webUrl） */
+  webUrl: string;
+  /** 会期ごとの入口（開始日の新しい順） */
+  sessionEntrances: AiReadersSessionEntrance[];
 };
 
 export type AiReadersSection = {
@@ -35,6 +52,43 @@ function sessionNameLines(names: string[]): string[] {
 
 function formatLastUpdated(date: AiReadersDynamic["lastUpdated"]): string {
   return date ? `${date.year}年${date.month}月${date.day}日` : "（不明）";
+}
+
+export const SESSION_ENTRANCES_HEADING = "会期ごとの入口";
+
+/**
+ * 「会期ごとの入口」（2026-12-16）。AI が説明のページで止まらず会期のページへ進めるよう、URL を並べる。
+ * 会期に無いもの（数が0）の行は出さない。行頭の「・」と全角の空白は文字のまま
+ */
+function sessionEntranceSections(
+  entrances: AiReadersSessionEntrance[],
+  webUrl: string
+): AiReadersSection[] {
+  if (entrances.length === 0) return [];
+  const url = webUrl.replace(/\/+$/, "");
+  const lines = [
+    "会期ごとのページの URL です。知りたい会期のページを開くと、そこから議案や質問の1件ずつのページへ進めます。",
+    "委員会の審査の一覧には、議案ごとに、論点の数、質疑の数、尋ねた委員、委員間討議があったかが並んでいます。",
+  ];
+  for (const e of entrances) {
+    const base = `${url}/sessions/${e.slug}`;
+    lines.push(`・${e.name}`);
+    if (e.billCount > 0) {
+      lines.push(`　議案（${e.billCount}件）：${base}/bills`);
+    }
+    if (e.questionerCount > 0) {
+      lines.push(`　一般質問（${e.questionerCount}人）：${base}/questions`);
+    }
+    if (e.committeeReviewBillCount > 0) {
+      lines.push(
+        `　委員会の審査（${e.committeeReviewBillCount}件・${e.committeeReviewExchangeCount}問）：${base}/committee-reviews`
+      );
+    }
+  }
+  lines.push(
+    `すべてのページの URL は、サイトマップ（${url}/sitemap.xml）にあります。`
+  );
+  return [{ heading: SESSION_ENTRANCES_HEADING, lines }];
 }
 
 /** 「委員会の審査の読み方」。委員会の審査がある議案が0件なら節ごと出さない */
@@ -88,6 +142,7 @@ export function buildAiReadersDocument(
           "・要約は AI が作り、別の AI が会議録や委員会記録と並べてすべて読んで直しています。数字は機械で照らしています。運営者がすべてを原本と照らしたわけではありません。",
         ],
       },
+      ...sessionEntranceSections(dynamic.sessionEntrances, dynamic.webUrl),
       {
         heading: "書いてあることの読み方",
         lines: [
@@ -125,6 +180,19 @@ export function buildAiReadersDocument(
       },
     ],
   };
+}
+
+/** 行の中の URL（http(s):// から、空白か全角の括弧閉じの前まで）。ページではこの所をリンクにする */
+export const URL_IN_LINE = /(https?:\/\/[^\s）]+)/;
+
+/** 行を、文字と URL に分ける（ページでリンクにするため） */
+export function splitLineByUrl(
+  line: string
+): { text: string; isUrl: boolean }[] {
+  return line
+    .split(new RegExp(URL_IN_LINE.source, "g"))
+    .filter((part) => part !== "")
+    .map((part) => ({ text: part, isUrl: URL_IN_LINE.test(part) }));
 }
 
 /** /llms.txt 用。見出しに # を付け、行はそのまま（行頭の「・」も変えない） */

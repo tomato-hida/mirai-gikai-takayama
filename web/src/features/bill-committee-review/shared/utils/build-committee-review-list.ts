@@ -129,6 +129,8 @@ export function buildCommitteeReviewList(
     parts.push(`${list.length}件・${total}問`);
     return {
       committeeName,
+      billCount: list.length,
+      exchangeTotal: total,
       summaryLine: parts.join(SUMMARY_SEPARATOR),
       summaryParts: parts,
       rows: [...rowGroups.entries()].map(([key, g]) => {
@@ -150,4 +152,20 @@ export function buildCommitteeReviewList(
       }),
     };
   });
+}
+
+/**
+ * 会期ごとの委員会の審査の一覧のページに出る「○件・○問」を、委員会をまたいで足したもの
+ * （「AI で読む方へ」の会期ごとの入口に使う。数え方は buildCommitteeReviewList のまま）
+ */
+export function totalCommitteeReviewCounts(
+  records: readonly CommitteeReviewListRecord[]
+): { billCount: number; exchangeTotal: number } {
+  return buildCommitteeReviewList(records).reduce(
+    (sum, g) => ({
+      billCount: sum.billCount + g.billCount,
+      exchangeTotal: sum.exchangeTotal + g.exchangeTotal,
+    }),
+    { billCount: 0, exchangeTotal: 0 }
+  );
 }

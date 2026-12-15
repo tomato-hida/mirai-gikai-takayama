@@ -97,7 +97,8 @@ export function Hero() {
         {/* 高山市版: AI に貼る文。文はサーバーの HTML に最初から入れ、手で選んで写せるようにする */}
         <div className="pt-1">
           <h3 className="font-bold">{AI_PASTE_HEADING}</h3>
-          <div className="mt-1 rounded-lg border border-mirai-border bg-white px-3 py-2">
+          {/* md 未満は左右の余白を少し詰める（375px で2行目が2文字だけ折れていた） */}
+          <div className="mt-1 rounded-lg border border-mirai-border bg-white px-3 py-2 max-md:px-2.5">
             <p className="whitespace-pre-line [overflow-wrap:anywhere]">
               {aiPasteText}
             </p>

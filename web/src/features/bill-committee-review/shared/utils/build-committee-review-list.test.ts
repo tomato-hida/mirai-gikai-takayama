@@ -4,6 +4,7 @@ import {
   buildCommitteeReviewList,
   compareBillNumber,
   partsPointLabel,
+  totalCommitteeReviewCounts,
 } from "./build-committee-review-list";
 
 function rec(
@@ -277,5 +278,45 @@ describe("partsPointLabel（審査の区切りの数）", () => {
   it("9以下は「○つ」、10以上は論点の数と同じく「○個」", () => {
     expect(partsPointLabel(9)).toBe("論点整理の記録なし（審査の区切り 9つ）");
     expect(partsPointLabel(13)).toBe("論点整理の記録なし（審査の区切り 13個）");
+  });
+});
+
+describe("totalCommitteeReviewCounts", () => {
+  it("委員会ごとの「○件・○問」を足す（一括審査の問いは、まとまりで1回だけ）", () => {
+    const records = [
+      rec({ billId: "a", billNumber: "議第1号", exchangeCount: 5 }),
+      rec({
+        billId: "b",
+        billNumber: "議第2号",
+        exchangeCount: 7,
+        jointKey: "j",
+      }),
+      rec({
+        billId: "c",
+        billNumber: "議第3号",
+        exchangeCount: 7,
+        jointKey: "j",
+      }),
+      rec({
+        billId: "d",
+        billNumber: "議第4号",
+        committeeName: "産業建設委員会",
+        committeeOrder: 3,
+        exchangeCount: 4,
+      }),
+    ];
+    const groups = buildCommitteeReviewList(records);
+    expect(groups.map((g) => g.summaryParts.at(-1))).toEqual([
+      "3件・12問",
+      "1件・4問",
+    ]);
+    expect(totalCommitteeReviewCounts(records)).toEqual({
+      billCount: 4,
+      exchangeTotal: 16,
+    });
+    expect(totalCommitteeReviewCounts([])).toEqual({
+      billCount: 0,
+      exchangeTotal: 0,
+    });
   });
 });

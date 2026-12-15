@@ -260,6 +260,10 @@ export type CommitteeReviewListRecord = {
 /** 一覧の、委員会ごとのまとまり（画面用の形） */
 export type CommitteeReviewListGroup = {
   committeeName: string;
+  /** 委員会の見出しの下の「○件・○問」の件（議案の数。一括審査の議案も1件ずつ） */
+  billCount: number;
+  /** 同じく問（一括審査のまとまりは1回だけ数える） */
+  exchangeTotal: number;
   /** 「論点整理：令和8年3月3日　審査：令和8年3月11日　4件・40問」 */
   summaryLine: string;
   /** summaryLine を「　」で分ける前の、折れないひとかたまりずつ */

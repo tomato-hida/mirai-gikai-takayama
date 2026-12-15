@@ -1,9 +1,14 @@
 import { describe, expect, it } from "vitest";
 import {
+  type AiReadersSessionEntrance,
   buildAiReadersDocument,
+  SESSION_ENTRANCES_HEADING,
+  splitLineByUrl,
   toAiReadersMarkdown,
 } from "./ai-readers-content";
 import { latestJapanDate } from "./latest-japan-date";
+
+const PROD_URL = "https://mirai-gikai-takayama.vercel.app";
 
 describe("buildAiReadersDocument", () => {
   it("会期名を1行に1つ、字下げした「・」で並べ、最終更新日を ○年○月○日 で差し込む", () => {
@@ -11,6 +16,8 @@ describe("buildAiReadersDocument", () => {
       sessionNames: ["会期A", "会期B"],
       lastUpdated: { year: 2026, month: 12, day: 2 },
       committeeReviewCount: 0,
+      webUrl: PROD_URL,
+      sessionEntrances: [],
     });
     expect(doc.sections[0].lines.slice(1, 4)).toEqual([
       "・入っているのは、次の会期です。最終更新は2026年12月2日です。",
@@ -25,6 +32,8 @@ describe("buildAiReadersDocument", () => {
       sessionNames: [],
       lastUpdated: null,
       committeeReviewCount: 0,
+      webUrl: PROD_URL,
+      sessionEntrances: [],
     });
     expect(doc.sections[0].lines.slice(1, 3)).toEqual([
       "・入っているのは、次の会期です。最終更新は（不明）です。",
@@ -37,6 +46,8 @@ describe("buildAiReadersDocument", () => {
       sessionNames: [],
       lastUpdated: null,
       committeeReviewCount: 0,
+      webUrl: PROD_URL,
+      sessionEntrances: [],
     });
     const first = (heading: string) =>
       doc.sections.find((s) => s.heading === heading)?.lines[0];
@@ -53,6 +64,8 @@ describe("buildAiReadersDocument", () => {
       sessionNames: ["会期A"],
       lastUpdated: null,
       committeeReviewCount: 4,
+      webUrl: PROD_URL,
+      sessionEntrances: [],
     });
     for (const line of doc.sections.flatMap((s) => s.lines)) {
       expect(line.startsWith("・") || line.startsWith("　・")).toBe(true);
@@ -66,6 +79,8 @@ describe("委員会の審査の読み方", () => {
       sessionNames: [],
       lastUpdated: null,
       committeeReviewCount: 0,
+      webUrl: PROD_URL,
+      sessionEntrances: [],
     });
     expect(doc.sections.map((s) => s.heading)).toEqual([
       "このサイトについて",
@@ -81,6 +96,8 @@ describe("委員会の審査の読み方", () => {
       sessionNames: [],
       lastUpdated: null,
       committeeReviewCount: 4,
+      webUrl: PROD_URL,
+      sessionEntrances: [],
     });
     expect(doc.sections.map((s) => s.heading)).toEqual([
       "このサイトについて",
@@ -180,5 +197,134 @@ describe("latestJapanDate", () => {
   it("空なら null", () => {
     expect(latestJapanDate([])).toBeNull();
     expect(latestJapanDate(["not a date"])).toBeNull();
+  });
+});
+
+describe("会期ごとの入口", () => {
+  const entrance = (
+    over: Partial<AiReadersSessionEntrance>
+  ): AiReadersSessionEntrance => ({
+    name: "会期",
+    slug: "slug",
+    billCount: 0,
+    questionerCount: 0,
+    committeeReviewBillCount: 0,
+    committeeReviewExchangeCount: 0,
+    ...over,
+  });
+  const build = (entrances: AiReadersSessionEntrance[], webUrl = PROD_URL) =>
+    buildAiReadersDocument({
+      sessionNames: ["令和8年第5回定例会", "令和8年第6回定例会"],
+      lastUpdated: null,
+      committeeReviewCount: 3,
+      webUrl,
+      sessionEntrances: entrances,
+    });
+
+  it("「このサイトについて」（入っている会期の一覧）のすぐ次の節に、文言どおり、本番の形の URL で並べる", () => {
+    const doc = build([
+      entrance({
+        name: "令和8年第6回定例会",
+        slug: "reiwa8-12-teireikai",
+        billCount: 24,
+        questionerCount: 15,
+        committeeReviewBillCount: 17,
+        committeeReviewExchangeCount: 142,
+      }),
+      entrance({
+        name: "令和8年第5回定例会",
+        slug: "reiwa8-09-teireikai",
+        billCount: 33,
+        questionerCount: 14,
+        committeeReviewBillCount: 21,
+        committeeReviewExchangeCount: 98,
+      }),
+    ]);
+    expect(doc.sections.map((s) => s.heading).slice(0, 3)).toEqual([
+      "このサイトについて",
+      SESSION_ENTRANCES_HEADING,
+      "書いてあることの読み方",
+    ]);
+    expect(doc.sections[1].lines).toEqual([
+      "会期ごとのページの URL です。知りたい会期のページを開くと、そこから議案や質問の1件ずつのページへ進めます。",
+      "委員会の審査の一覧には、議案ごとに、論点の数、質疑の数、尋ねた委員、委員間討議があったかが並んでいます。",
+      "・令和8年第6回定例会",
+      "　議案（24件）：https://mirai-gikai-takayama.vercel.app/sessions/reiwa8-12-teireikai/bills",
+      "　一般質問（15人）：https://mirai-gikai-takayama.vercel.app/sessions/reiwa8-12-teireikai/questions",
+      "　委員会の審査（17件・142問）：https://mirai-gikai-takayama.vercel.app/sessions/reiwa8-12-teireikai/committee-reviews",
+      "・令和8年第5回定例会",
+      "　議案（33件）：https://mirai-gikai-takayama.vercel.app/sessions/reiwa8-09-teireikai/bills",
+      "　一般質問（14人）：https://mirai-gikai-takayama.vercel.app/sessions/reiwa8-09-teireikai/questions",
+      "　委員会の審査（21件・98問）：https://mirai-gikai-takayama.vercel.app/sessions/reiwa8-09-teireikai/committee-reviews",
+      "すべてのページの URL は、サイトマップ（https://mirai-gikai-takayama.vercel.app/sitemap.xml）にあります。",
+    ]);
+  });
+
+  it("会期に無いもの（0）の行は出さない", () => {
+    const doc = build([
+      entrance({ name: "臨時会", slug: "rinji", billCount: 2 }),
+      entrance({
+        name: "定例会",
+        slug: "teirei",
+        billCount: 10,
+        questionerCount: 3,
+      }),
+    ]);
+    const lines = doc.sections[1].lines;
+    expect(lines.slice(2, -1)).toEqual([
+      "・臨時会",
+      `　議案（2件）：${PROD_URL}/sessions/rinji/bills`,
+      "・定例会",
+      `　議案（10件）：${PROD_URL}/sessions/teirei/bills`,
+      `　一般質問（3人）：${PROD_URL}/sessions/teirei/questions`,
+    ]);
+    expect(lines.join("\n")).not.toMatch(/committee-reviews/);
+  });
+
+  it("URL の末尾の / は付けない", () => {
+    const doc = build([entrance({ slug: "s", billCount: 1 })], `${PROD_URL}/`);
+    expect(doc.sections[1].lines).toContain(
+      `　議案（1件）：${PROD_URL}/sessions/s/bills`
+    );
+    expect(doc.sections[1].lines.at(-1)).toBe(
+      `すべてのページの URL は、サイトマップ（${PROD_URL}/sitemap.xml）にあります。`
+    );
+  });
+
+  it("会期が無ければ節ごと出さない", () => {
+    expect(build([]).sections.map((s) => s.heading)).not.toContain(
+      SESSION_ENTRANCES_HEADING
+    );
+  });
+
+  it("/llms.txt では URL を文字のまま出す", () => {
+    const md = toAiReadersMarkdown(
+      build([entrance({ slug: "s", billCount: 1 })])
+    );
+    expect(md).toContain(`## 会期ごとの入口\n\n会期ごとのページの URL です。`);
+    expect(md).toContain(`　議案（1件）：${PROD_URL}/sessions/s/bills\n`);
+  });
+});
+
+describe("splitLineByUrl", () => {
+  it("URL の所だけを分け、全角の括弧閉じの前で終える", () => {
+    expect(
+      splitLineByUrl(
+        `すべてのページの URL は、サイトマップ（${PROD_URL}/sitemap.xml）にあります。`
+      )
+    ).toEqual([
+      { text: "すべてのページの URL は、サイトマップ（", isUrl: false },
+      { text: `${PROD_URL}/sitemap.xml`, isUrl: true },
+      { text: "）にあります。", isUrl: false },
+    ]);
+    expect(
+      splitLineByUrl(`　議案（1件）：${PROD_URL}/sessions/s/bills`)
+    ).toEqual([
+      { text: "　議案（1件）：", isUrl: false },
+      { text: `${PROD_URL}/sessions/s/bills`, isUrl: true },
+    ]);
+    expect(splitLineByUrl("・URL の無い行")).toEqual([
+      { text: "・URL の無い行", isUrl: false },
+    ]);
   });
 });

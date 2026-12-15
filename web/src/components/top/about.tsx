@@ -62,8 +62,11 @@ export function About() {
                 </p>
 
                 <div className="flex flex-col gap-4">
+                  {/* 高山市版: md 未満では、余白と字を少し小さくし、それでも入らない幅では折り返す（375px で 19px はみ出していた） */}
                   <LinkButton
                     href="https://gikai.team-mir.ai/"
+                    className="max-md:max-w-full max-md:whitespace-normal max-md:px-4"
+                    textClassName="max-md:text-[13px]"
                     icon={{
                       src: "/icons/interview-icon-3.svg",
                       alt: "",

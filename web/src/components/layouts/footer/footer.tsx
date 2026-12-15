@@ -63,11 +63,19 @@ function FooterLogoSection() {
 function FooterSiteNotice() {
   return (
     <div className="mb-7 flex flex-col gap-1 text-center text-[12px] leading-relaxed text-slate-700">
-      {/* 1文を1行に。幅の広い画面では途中で折り返さない長さ */}
-      <p>{"このサイトは、高山市・高山市議会の公式サイトではありません。"}</p>
+      {/* 1文を1行に。幅の広い画面では途中で折り返さない長さ。md 未満で1〜2文字だけ落ちる2つの文は、句の切れ目で折る */}
+      <p>
+        {"このサイトは、高山市・高山市議会の"}
+        <br className="md:hidden" />
+        {"公式サイトではありません。"}
+      </p>
       <p>{"個人が公表資料から作ったまとめです。"}</p>
       <p>{"答弁は要約で、「可決」の札は認定・同意を含みます。"}</p>
-      <p>{"正確な内容は、各ページの出典にある市の資料で確かめてください。"}</p>
+      <p>
+        {"正確な内容は、各ページの出典にある"}
+        <br className="md:hidden" />
+        {"市の資料で確かめてください。"}
+      </p>
       <p>
         {"くわしくは「"}
         <Link
