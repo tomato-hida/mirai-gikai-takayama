@@ -31,6 +31,23 @@ export function Hero() {
       )}
 
       <div className="py-4 space-y-3 text-sm leading-relaxed">
+        {/* 高山市版: プレオープン中のお知らせ。2行の切れ目は <br /> で固定。正式に開くときは features.preOpenNotice を false に */}
+        {siteConfig.features.preOpenNotice && (
+          <p data-testid="pre-open-notice">
+            {
+              "プレオープン中です。いまの議員の任期（令和5年5月〜）の分を、新しい年から順に載せています。"
+            }
+            <br />
+            {"いま入っている会期は「"}
+            <Link
+              href={routes.sessions() as Route}
+              className="underline underline-offset-2 hover:text-primary-accent"
+            >
+              会期の一覧
+            </Link>
+            {"」で見られます。"}
+          </p>
+        )}
         <h2 className="font-bold">このサイトの使い方</h2>
         <div className="space-y-1">
           <p>

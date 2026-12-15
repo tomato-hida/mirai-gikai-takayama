@@ -187,5 +187,10 @@ export const siteConfig = {
      * @see FORK_GUIDELINES.md 5. 免責文言の表示
      */
     showTeamMiraiSection: false as boolean,
+    /**
+     * 高山市版: ホームのキャッチコピーの下に出す、プレオープン中のお知らせ（2行）。
+     * 正式に開くときに false にすると消える。
+     */
+    preOpenNotice: true as boolean,
   },
 } as const;
