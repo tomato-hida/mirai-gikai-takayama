@@ -81,7 +81,7 @@ function sessionEntranceSections(
     }
     if (e.committeeReviewBillCount > 0) {
       lines.push(
-        `　委員会の審査（${e.committeeReviewBillCount}件・${e.committeeReviewExchangeCount}問）：${base}/committee-reviews`
+        `　委員会の審査（議案${e.committeeReviewBillCount}件・質疑${e.committeeReviewExchangeCount}問）：${base}/committee-reviews`
       );
     }
   }
@@ -92,13 +92,16 @@ function sessionEntranceSections(
 }
 
 /** 「委員会の審査の読み方」。委員会の審査がある議案が0件なら節ごと出さない */
-function committeeReviewSections(count: number): AiReadersSection[] {
+function committeeReviewSections(
+  count: number,
+  totalBillCount: number
+): AiReadersSection[] {
   if (count <= 0) return [];
   return [
     {
       heading: "委員会の審査の読み方",
       lines: [
-        `・議案のページの「委員会の審査」は、高山市議会の委員会記録をもとにしています。この欄がある議案は、いまは${count}件です。`,
+        `・議案のページの「委員会の審査」は、高山市議会の委員会記録をもとにしています。この欄がある議案は、入っている議案${totalBillCount}件のうち、いまは${count}件です。`,
         "・この欄が無い議案は、まだ入れていないだけです。委員会の審査が無かったという意味ではありません。",
         "・論点は、委員会が審査の前に行う論点整理での委員長のまとめから、このサイトが切り出したものです。言葉は委員長の言葉のままで、まとめの全文も載せています。問いと答弁は要約です。委員は氏名を、答弁した人は役職だけを書いています。",
         "・どの問いをどの論点に当てたかは、このサイトの読み方です。論点を直接尋ねた問いだけを数えています。",
@@ -116,13 +119,18 @@ function committeeReviewSections(count: number): AiReadersSection[] {
         "・「はい・いいえでは答えていない」は、はい・いいえを求めた問いに、答弁がその言葉では答えていないということです。問いと答弁の言葉を並べてあります。",
         "・記録で伏せ字になっている所は、そう書いています。中身は書いていません。",
         "・上のメニューの「委員会」は、この欄がある議案の一覧です。質疑の数は、委員の問いと、それへの答弁の組を1問と数えています。",
-        "・一括して審査された議案は、同じ論点と質疑を、それぞれの議案のページに出しています。数は、まとまりで1回だけ数えています。",
+        "・一括して審査された議案は、同じ論点と質疑を、それぞれの議案のページに出しています。質疑の数（○問）は、まとまりで1回だけ数えています。議案の数（○件）は1件ずつ数えています。",
         "・一括して審査された議案で、論点整理が議案によって別の日に行われたときは、委員長のまとめを日ごとに載せ、論点の表に、どの日の論点かを書いています。",
         "・委員間討議は、委員の発言の要約です。発言した委員が言ったことだけを書いています。賛成、反対は、委員が自分でそう言ったときだけ書いています。",
         "・審査のあと、別の日の委員会で答弁が訂正されたときは、もとのやり取りに、その日の答弁として足し、上に「○年○月○日の委員会での答弁」と書いています。もとの答弁の要約は、訂正の前の記録のままです。",
       ],
     },
   ];
+}
+
+/** 入っている議案の数（会期ごとの議案の一覧のページの「○件」の和） */
+function totalBillCount(entrances: AiReadersSessionEntrance[]): number {
+  return entrances.reduce((n, e) => n + e.billCount, 0);
 }
 
 export function buildAiReadersDocument(
@@ -154,7 +162,10 @@ export function buildAiReadersDocument(
           "・議案番号は、年ごとに1から振り直されます。番号は、会期と組にして読んでください。",
         ],
       },
-      ...committeeReviewSections(dynamic.committeeReviewCount),
+      ...committeeReviewSections(
+        dynamic.committeeReviewCount,
+        totalBillCount(dynamic.sessionEntrances)
+      ),
       {
         heading: "令和7年以前の会期について",
         lines: [

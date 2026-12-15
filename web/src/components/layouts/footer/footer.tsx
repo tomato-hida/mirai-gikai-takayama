@@ -167,8 +167,11 @@ function FooterAttribution() {
     "underline underline-offset-2 transition-colors hover:text-slate-900";
   return (
     <div className="flex flex-col gap-1 text-center text-[11px] leading-relaxed text-slate-600">
+      {/* 「と」のあとで必ず改行する（幅の狭い画面では、それぞれの行の中で折れてもよい） */}
       <p>
-        本サイトのソフトウェアは、チームみらいが公開する『みらい議会』（AGPL-3.0）と、その地方議会版テンプレートをもとにしています
+        本サイトのソフトウェアは、チームみらいが公開する『みらい議会』（AGPL-3.0）と
+        <br />
+        その地方議会版テンプレートをもとにしています
       </p>
       <p className="flex flex-wrap justify-center gap-x-3">
         <a

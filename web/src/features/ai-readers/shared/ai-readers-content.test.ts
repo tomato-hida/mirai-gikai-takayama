@@ -112,7 +112,7 @@ describe("委員会の審査の読み方", () => {
       "・論点は、委員会が審査の前に行う論点整理での委員長のまとめから、このサイトが切り出したものです。言葉は委員長の言葉のままで、まとめの全文も載せています。問いと答弁は要約です。委員は氏名を、答弁した人は役職だけを書いています。"
     );
     expect(doc.sections[2].lines[0]).toBe(
-      "・議案のページの「委員会の審査」は、高山市議会の委員会記録をもとにしています。この欄がある議案は、いまは4件です。"
+      "・議案のページの「委員会の審査」は、高山市議会の委員会記録をもとにしています。この欄がある議案は、入っている議案0件のうち、いまは4件です。"
     );
     // 質疑が0問の議案の行は、「質疑は記録に見当たらない」の行のあと
     expect(doc.sections[2].lines[4]).toMatch(
@@ -158,7 +158,7 @@ describe("委員会の審査の読み方", () => {
       "・上のメニューの「委員会」は、この欄がある議案の一覧です。質疑の数は、委員の問いと、それへの答弁の組を1問と数えています。"
     );
     expect(doc.sections[2].lines.slice(18)).toEqual([
-      "・一括して審査された議案は、同じ論点と質疑を、それぞれの議案のページに出しています。数は、まとまりで1回だけ数えています。",
+      "・一括して審査された議案は、同じ論点と質疑を、それぞれの議案のページに出しています。質疑の数（○問）は、まとまりで1回だけ数えています。議案の数（○件）は1件ずつ数えています。",
       "・一括して審査された議案で、論点整理が議案によって別の日に行われたときは、委員長のまとめを日ごとに載せ、論点の表に、どの日の論点かを書いています。",
       "・委員間討議は、委員の発言の要約です。発言した委員が言ったことだけを書いています。賛成、反対は、委員が自分でそう言ったときだけ書いています。",
       // 別の日の委員会での答弁の訂正の行（2026-12-13）は、節の終わり
@@ -251,11 +251,11 @@ describe("会期ごとの入口", () => {
       "・令和8年第6回定例会",
       "　議案（24件）：https://mirai-gikai-takayama.vercel.app/sessions/reiwa8-12-teireikai/bills",
       "　一般質問（15人）：https://mirai-gikai-takayama.vercel.app/sessions/reiwa8-12-teireikai/questions",
-      "　委員会の審査（17件・142問）：https://mirai-gikai-takayama.vercel.app/sessions/reiwa8-12-teireikai/committee-reviews",
+      "　委員会の審査（議案17件・質疑142問）：https://mirai-gikai-takayama.vercel.app/sessions/reiwa8-12-teireikai/committee-reviews",
       "・令和8年第5回定例会",
       "　議案（33件）：https://mirai-gikai-takayama.vercel.app/sessions/reiwa8-09-teireikai/bills",
       "　一般質問（14人）：https://mirai-gikai-takayama.vercel.app/sessions/reiwa8-09-teireikai/questions",
-      "　委員会の審査（21件・98問）：https://mirai-gikai-takayama.vercel.app/sessions/reiwa8-09-teireikai/committee-reviews",
+      "　委員会の審査（議案21件・質疑98問）：https://mirai-gikai-takayama.vercel.app/sessions/reiwa8-09-teireikai/committee-reviews",
       "すべてのページの URL は、サイトマップ（https://mirai-gikai-takayama.vercel.app/sitemap.xml）にあります。",
     ]);
   });
@@ -288,6 +288,20 @@ describe("会期ごとの入口", () => {
     );
     expect(doc.sections[1].lines.at(-1)).toBe(
       `すべてのページの URL は、サイトマップ（${PROD_URL}/sitemap.xml）にあります。`
+    );
+  });
+
+  it("委員会の審査の読み方の1行目の全体の議案の数は、会期ごとの議案の数の和", () => {
+    const doc = build([
+      entrance({ slug: "a", billCount: 24, committeeReviewBillCount: 17 }),
+      entrance({ slug: "b", billCount: 33 }),
+      entrance({ slug: "c", billCount: 2 }),
+    ]);
+    const review = doc.sections.find(
+      (s) => s.heading === "委員会の審査の読み方"
+    );
+    expect(review?.lines[0]).toBe(
+      "・議案のページの「委員会の審査」は、高山市議会の委員会記録をもとにしています。この欄がある議案は、入っている議案59件のうち、いまは3件です。"
     );
   });
 
