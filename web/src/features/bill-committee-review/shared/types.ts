@@ -149,6 +149,17 @@ export type CommitteeReviewBody = {
     skipped_explanation: string;
     no_question_words: string;
   };
+  /**
+   * 閉会中の継続審査になった議案（令和6年9月の議第97・98号）だけ：本会議で継続審査に決した日と言葉、
+   * 委員長が継続審査であることを述べた日と言葉、本会議の採決の日・会期の名前・言葉（記録の字のまま）
+   */
+  keizoku?: {
+    decision: { date: string; text: string };
+    chair_words: { date: string; text: string }[];
+    vote: { date: string; session: string; text: string };
+  };
+  /** 採決のあとの委員長の言葉（令和6年9月の議第97・98号・議第91号・認第1号から。ある議案だけ）。記録の字のまま、記録の順 */
+  chair_after?: string[];
 };
 
 /** DB の1行（画面に要る列だけ。search_text は取らない） */
@@ -298,6 +309,11 @@ export type CommitteeReviewListRecord = {
    * 古いテストのデータなど、項目が無いときは連合審査会でないと読む
    */
   rengouName?: string | null;
+  /**
+   * 閉会中の継続審査になった議案（令和6年9月の議第97・98号）だけ true。論点整理と審査の日は会期の外の日なので、
+   * 委員会の見出しの日には入れず、行に出す。項目が無いときは継続審査でないと読む
+   */
+  keizoku?: boolean;
 };
 
 /** 一覧の、委員会ごとのまとまり（画面用の形） */
@@ -319,6 +335,8 @@ export type CommitteeReviewListGroup = {
     discussion: boolean;
     /** 連合審査会で説明と質疑をした議案の行だけ true（「連合審査会」の札） */
     rengou: boolean;
+    /** 閉会中の継続審査の議案の行だけ：その行の論点整理と審査の日（「論点整理：令和6年10月11日　審査：令和6年10月18日」）。ほかは null */
+    keizokuDates: string | null;
     exchangeLabel: string;
     pointLabel: string;
     untouchedLabel: string;

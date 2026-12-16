@@ -51,6 +51,9 @@ export const DISCUSSION_LABEL = "委員間討議あり";
 /** 連合審査会で説明と質疑をした議案（令和6年12月の議第100号）の、見出しの下に出す言葉 */
 export const RENGOU_LABEL = "連合審査会";
 
+/** 閉会中の継続審査になった議案の行の札 */
+export const KEIZOKU_LABEL = "閉会中の継続審査";
+
 /**
  * 審査の区切りを持つ議案（3月の議第28号）の論点の欄：「論点整理の記録なし（審査の区切り 9つ）」。
  * 10以上は、論点の数と同じく「○個」（令和7年9月の認第1号は「審査の区切り 13個」）
@@ -105,10 +108,12 @@ export function buildCommitteeReviewList(
   );
 
   return groups.map(({ committeeName, list }) => {
+    // 閉会中の継続審査の議案（議第97・98号）の日は、会期の外の日なので見出しには入れず、その行に出す
+    const inSession = list.filter((r) => !r.keizoku);
     const ronten = uniqueSorted(
-      list.flatMap((r) => (r.rontenDate ? [r.rontenDate] : []))
+      inSession.flatMap((r) => (r.rontenDate ? [r.rontenDate] : []))
     );
-    const shinsa = uniqueSorted(list.flatMap((r) => r.shinsaDates));
+    const shinsa = uniqueSorted(inSession.flatMap((r) => r.shinsaDates));
     // 一括審査のまとまりは1行に（list は議案番号の順なので、まとまりの最初の議案の位置に入る）
     const rowGroups = new Map<string, CommitteeReviewListRecord[]>();
     for (const r of list) {
@@ -147,6 +152,7 @@ export function buildCommitteeReviewList(
           joint: r.jointKey !== null,
           discussion: r.discussionStatementCount > 0,
           rengou: g.some((x) => Boolean(x.rengouName)),
+          keizokuDates: r.keizoku ? datesLine(r) : null,
           exchangeLabel: `${r.exchangeCount}問`,
           pointLabel: pointLabel(r),
           untouchedLabel:
@@ -210,4 +216,16 @@ export function totalCommitteeReviewCounts(
     missingPointTotal,
     noRontenBillCount: records.filter((r) => r.rontenDate === null).length,
   };
+}
+
+/** 行の論点整理と審査の日（閉会中の継続審査の議案の行に出す）：「論点整理：令和6年10月11日　審査：令和6年10月18日」 */
+function datesLine(r: CommitteeReviewListRecord): string {
+  const parts: string[] = [];
+  if (r.rontenDate) parts.push(`論点整理：${formatReiwaDate(r.rontenDate)}`);
+  if (r.shinsaDates.length > 0) {
+    parts.push(
+      `審査：${uniqueSorted(r.shinsaDates).map(formatReiwaDate).join("、")}`
+    );
+  }
+  return parts.join(SUMMARY_SEPARATOR);
 }

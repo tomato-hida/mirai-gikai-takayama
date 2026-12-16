@@ -84,6 +84,9 @@ export function pointGroupHeading(committee: string): string {
   return `${committee}の論点整理から`;
 }
 
+/** 採決のあとの委員長の言葉の、要点の行の見出し */
+export const CHAIR_AFTER_HEADING = "採決のあとの委員長の言葉";
+
 /** 議案の結果でない採決（result_kinds）の、結果の行の見出し。表に無い種類は種類の名前のまま */
 export const RESULT_KIND_HEADINGS: Record<string, string> = {
   継続審査の採決: "継続審査とするかの採決",
@@ -109,6 +112,30 @@ export function rengouNote(input: {
   return (
     `この議案の説明と質疑は、${formatReiwaDate(input.rengouDate)}の${input.rengouName}（${input.committeeCount}つの委員会の委員が出席）で行われました。` +
     `${day}${input.committeeName}では質疑は無く、${input.discussionHeld ? "委員間討議と採決" : "採決"}が行われました。`
+  );
+}
+
+/**
+ * 閉会中の継続審査になった議案（令和6年9月の議第97・98号）の注記。日付と会期の名前は review.keizoku と審査の日から出す：
+ * 「この議案は、令和6年9月26日の本会議で閉会中の継続審査となり、委員会の審査は閉会中の令和6年10月18日に行われました。
+ * 本会議の採決は、次の会期（令和6年第5回定例会）の12月2日です。」（採決の日は、審査の日と同じ年なら年を省く）
+ */
+export function keizokuNote(input: {
+  decisionDate: string;
+  shinsaDate: string;
+  voteDate: string;
+  voteSession: string;
+}): string {
+  const vote = formatReiwaDate(input.voteDate);
+  const shinsaYear = /^令和\d+年/.exec(formatReiwaDate(input.shinsaDate))?.[0];
+  const voteDay =
+    shinsaYear && vote.startsWith(shinsaYear) && vote !== shinsaYear
+      ? vote.slice(shinsaYear.length)
+      : vote;
+  return (
+    `この議案は、${formatReiwaDate(input.decisionDate)}の本会議で閉会中の継続審査となり、` +
+    `委員会の審査は閉会中の${formatReiwaDate(input.shinsaDate)}に行われました。` +
+    `本会議の採決は、次の会期（${input.voteSession}）の${voteDay}です。`
   );
 }
 
@@ -220,6 +247,10 @@ export function buildCommitteeReviewView(
     } else {
       summaryLines.push(`結果：${quotedJoin(r.results)}`);
     }
+  }
+  // 採決のあとの委員長の言葉（令和6年9月の議第97・98号・議第91号・認第1号から。ある議案だけ）：結果のすぐ下に、記録の字のまま
+  if (r.chair_after && r.chair_after.length > 0) {
+    summaryLines.push(`${CHAIR_AFTER_HEADING}：${quotedJoin(r.chair_after)}`);
   }
 
   const points: CommitteePointRow[] = r.points.map((p) => ({
@@ -400,6 +431,18 @@ export function buildCommitteeReviewView(
     committeeName: record.committee_name,
     summaryLines,
     notes: [
+      // 閉会中の継続審査になった議案（議第97・98号）だけ、注記の頭に継続審査のことを書く
+      ...(r.keizoku
+        ? [
+            keizokuNote({
+              decisionDate: r.keizoku.decision.date,
+              shinsaDate:
+                record.shinsa_dates[record.shinsa_dates.length - 1] ?? "",
+              voteDate: r.keizoku.vote.date,
+              voteSession: r.keizoku.vote.session,
+            }),
+          ]
+        : []),
       // 連合審査会の議案（議第100号）だけ、注記の頭に連合審査会のことを書く
       ...(r.rengou
         ? [

@@ -3,6 +3,8 @@
 takayama/sources/**/*.pdf
 # 通告書の PDF から取り出した文字
 takayama/sources/ippan*.txt
+# 令和6年以前の通告書の PDF から取り出した文字。名前が年の数字で始まる（令和6年9月の 202409ippan.pdf。あとで足す 202403ippannsitumon.pdf・202406ippan.pdf・2023ippansitsumon1.pdf なども当たる）
+takayama/sources/20*ippa*.txt
 # 令和7年6月の通告書の PDF（isshitu2506.pdf）から取り出した文字
 takayama/sources/isshitu*.txt
 # 令和7年12月の通告書の PDF（isshitsu2512.pdf）から取り出した文字

@@ -2,9 +2,11 @@ import { describe, expect, it } from "vitest";
 import type { CommitteeExchange, CommitteeReviewRecord } from "../types";
 import {
   buildCommitteeReviewView,
+  CHAIR_AFTER_HEADING,
   COMMITTEE_REVIEW_NOTES,
   circledNumber,
   formatReiwaDate,
+  keizokuNote,
   NO_QUESTION_NOTE,
   NO_HONKAIGI_SHITSUGI_LINE,
   NO_QUESTIONER,
@@ -1122,5 +1124,67 @@ describe("連合審査会・別の委員会の論点整理の回・議案の結�
     expect(v.pointGroups).toBeNull();
     expect(v.exchanges.every((e) => e.questionerCommittee === null)).toBe(true);
     expect(v.summaryLines.some((l) => l.startsWith("継続審査"))).toBe(false);
+  });
+});
+
+describe("閉会中の継続審査と採決のあとの委員長の言葉（令和6年9月の議第97・98号）", () => {
+  const keizoku = {
+    decision: { date: "2024-09-26", text: "決した言葉" },
+    chair_words: [
+      { date: "2024-10-11", text: "言葉A" },
+      { date: "2024-10-18", text: "言葉B" },
+    ],
+    vote: {
+      date: "2024-12-02",
+      session: "令和6年第5回定例会",
+      text: "採決の言葉",
+    },
+  };
+
+  it("注記の文は、データの日と会期から作る（採決の日は、審査の日と同じ年なら年を省く）", () => {
+    expect(
+      keizokuNote({
+        decisionDate: "2024-09-26",
+        shinsaDate: "2024-10-18",
+        voteDate: "2024-12-02",
+        voteSession: "令和6年第5回定例会",
+      })
+    ).toBe(
+      "この議案は、令和6年9月26日の本会議で閉会中の継続審査となり、委員会の審査は閉会中の令和6年10月18日に行われました。本会議の採決は、次の会期（令和6年第5回定例会）の12月2日です。"
+    );
+    expect(
+      keizokuNote({
+        decisionDate: "2025-12-20",
+        shinsaDate: "2025-12-25",
+        voteDate: "2026-03-02",
+        voteSession: "令和8年第1回定例会",
+      })
+    ).toContain("次の会期（令和8年第1回定例会）の令和8年3月2日です。");
+  });
+
+  it("継続審査の議案だけ、注記の頭に継続審査のことを書く。採決のあとの委員長の言葉は結果のすぐ下に「」で", () => {
+    const view = buildCommitteeReviewView(
+      record(
+        { ronten_date: "2024-10-11", shinsa_dates: ["2024-10-18"] },
+        { keizoku, chair_after: ["申し添えA", "申し添えB"] }
+      )
+    );
+    expect(view.notes[0]).toBe(
+      "この議案は、令和6年9月26日の本会議で閉会中の継続審査となり、委員会の審査は閉会中の令和6年10月18日に行われました。本会議の採決は、次の会期（令和6年第5回定例会）の12月2日です。"
+    );
+    expect(view.notes.slice(1)).toEqual(COMMITTEE_REVIEW_NOTES);
+    const i = view.summaryLines.indexOf("結果：「御異議なしと認めます。」");
+    expect(i).toBeGreaterThanOrEqual(0);
+    expect(view.summaryLines[i + 1]).toBe(
+      `${CHAIR_AFTER_HEADING}：「申し添えA」「申し添えB」`
+    );
+  });
+
+  it("項目が無い議案（前からの会期）は、注記も要点の行も変わらない", () => {
+    const view = buildCommitteeReviewView(record());
+    expect(view.notes).toEqual(COMMITTEE_REVIEW_NOTES);
+    expect(
+      view.summaryLines.some((x) => x.startsWith(CHAIR_AFTER_HEADING))
+    ).toBe(false);
   });
 });

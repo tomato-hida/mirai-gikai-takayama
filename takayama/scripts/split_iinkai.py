@@ -161,6 +161,22 @@ FILES = [
     "2024-12-17_rengou_shinsa.txt",
     # 令和6年第5回定例会（12月）予算決算特別委員会（議第121〜123・128〜132号）
     "2024-12-18_yosan-kessan_shinsa.txt",
+    # 令和6年第4回定例会（9月）総務環境委員会
+    "2024-09-05_soumu-kankyou_ronten.txt",
+    "2024-09-13_soumu-kankyou_shinsa.txt",
+    # 令和6年第4回定例会（9月）福祉文教委員会
+    "2024-09-05_fukushi-bunkyou_ronten.txt",
+    "2024-09-17_fukushi-bunkyou_shinsa.txt",
+    # 令和6年第4回定例会（9月）福祉文教委員会、閉会中の継続審査（議第97・98号。10月11日は論点整理、10月18日は審査）
+    "2024-10-11_fukushi-bunkyou_ronten.txt",
+    "2024-10-18_fukushi-bunkyou_shinsa.txt",
+    # 令和6年第4回定例会（9月）産業建設委員会
+    "2024-09-05_sangyou-kensetsu_ronten.txt",
+    "2024-09-18_sangyou-kensetsu_shinsa.txt",
+    # 令和6年第4回定例会（9月）予算決算特別委員会（9月19日・20日は認第1号、24日は認第2〜9号と議第91・92号）
+    "2024-09-19_yosan-kessan_shinsa.txt",
+    "2024-09-20_yosan-kessan_shinsa.txt",
+    "2024-09-24_yosan-kessan_shinsa.txt",
 ]
 
 # 行の頭に全角の空白が無いが、前の発言の続きとして扱う行（記録のファイル → 行番号。1 から数える）

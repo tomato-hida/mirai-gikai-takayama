@@ -126,10 +126,14 @@ def format_date_ja(iso: str) -> str:
     return f"{int(y)}年{int(m)}月{int(d)}日"
 
 
-def build_status_note(introduced_on: str | None, committee: str | None, result: str | None) -> str | None:
+def build_status_note(
+    introduced_on: str | None, committee: str | None, result: str | None, result_steps: list | None = None
+) -> str | None:
     """経過の1行。上程が null なら上程を省き、付託が null なら「付託 なし」。
 
     3つとも null（12月分）なら None（空のまま）。
+    result_steps（閉会中の継続審査の議案だけ。令和6年9月の議第97・98号）があれば、
+    「結果」は段ごとの結果と日を「→」でつなぐ（最後の段の結果は result と同じ）。
     """
     if introduced_on is None and committee is None and result is None:
         return None
@@ -137,9 +141,22 @@ def build_status_note(introduced_on: str | None, committee: str | None, result: 
     if introduced_on is not None:
         parts.append(f"上程 {format_date_ja(introduced_on)}")
     parts.append(f"付託 {committee if committee is not None else 'なし'}")
-    if result is not None:
+    if result_steps:
+        parts.append("結果 " + format_result_steps(result_steps))
+    elif result is not None:
         parts.append(f"結果 {result}")
     return "／".join(parts)
+
+
+def format_result_steps(steps: list) -> str:
+    """result_steps の段を「継続審査（2024年9月26日）→ 原案可決（2024年12月2日。…）」の形にする。"""
+    out = []
+    for step in steps:
+        inner = format_date_ja(step["on"])
+        if step.get("note"):
+            inner += "。" + step["note"]
+        out.append(f"{step['result']}（{inner}）")
+    return " → ".join(out)
 
 
 def source_label(source: str) -> str:
@@ -201,7 +218,19 @@ def convert_file(path: Path) -> tuple[dict, list[dict]]:
         # 上程日があればその日、なければ開会日。9:00（日本時間）= 0:00（UTC）にして、
         # サーバーが UTC でも日本時間でも日付がずれないようにする
         published_at = f"{introduced_on or session['start_date']}T09:00:00+09:00"
-        status_note = build_status_note(introduced_on, bill.get("committee"), bill.get("result"))
+        result_steps = bill.get("result_steps")
+        if result_steps is not None:
+            if (
+                not isinstance(result_steps, list)
+                or len(result_steps) < 2
+                or any(set(st) - {"result", "on", "note"} or not st.get("result") or not st.get("on") for st in result_steps)
+            ):
+                fail(f"{path.name} {number}: result_steps の形が違います（{{result, on, note?}} を2つ以上）")
+            if result_steps[-1]["result"] != bill.get("result"):
+                fail(f"{path.name} {number}: result_steps の最後の結果が result と違います")
+            if [st["on"] for st in result_steps] != sorted(st["on"] for st in result_steps):
+                fail(f"{path.name} {number}: result_steps の日が順に並んでいません")
+        status_note = build_status_note(introduced_on, bill.get("committee"), bill.get("result"), result_steps)
 
         sources = list(bill["sources"])
         urls = source_urls(base, sources)
@@ -529,8 +558,16 @@ def chair_of(e: dict, w: str) -> list[dict]:
                 fail(f"{w}: 答弁の途中の委員長の言葉（{c['line']} 行）が、2つの答弁のあいだにありません")
             out.append({"position": "between", "after_answer": k, "text": c["text"]})
             continue
+        elif c.get("position") == "before_late":
+            # late の答弁のすぐ前の言葉（令和6年9月の議第81号の121〜122行）：画面の形は between と同じ。
+            # after_answer は、その late の答弁より前にある答弁の数（late の答弁は、言葉より後に始まる最初の答弁）
+            k = next((i for i, a in enumerate(e["answers"]) if a.get("late") and min(a["lines"]) > c["line"]), None)
+            if k is None or k < 1 or any(min(a["lines"]) > c["line"] for a in e["answers"][:k]):
+                fail(f"{w}: late の答弁の前の委員長の言葉（{c['line']} 行）が、late の答弁の前にありません")
+            out.append({"position": "between", "after_answer": k, "text": c["text"]})
+            continue
         elif "position" in c:
-            fail(f"{w}: 委員長の言葉の position が {c['position']}（下書きに書くのは after・before_answer・between だけ）")
+            fail(f"{w}: 委員長の言葉の position が {c['position']}（下書きに書くのは after・before_answer・between・before_late だけ）")
         elif c["line"] < min(qs):
             pos = "before"
         elif min(qs) < c["line"] < max(qs):
@@ -744,6 +781,20 @@ def build_committee_review(r: dict, where: str) -> tuple[dict, str]:
         }
     elif sh.get("skipped_explanation") or sh.get("no_question_words"):
         fail(f"{where}: 連合審査会でない議案が skipped_explanation・no_question_words を持っています")
+    kz = sh.get("keizoku")
+    if kz:
+        # 閉会中の継続審査になった議案（令和6年9月の議第97・98号）だけ：本会議で継続審査に決した日と言葉、委員長が述べた言葉、
+        # 本会議の採決の会期と日と言葉（記録の字のまま。行番号と記録のファイル名は落とす）
+        review["keizoku"] = {
+            "decision": {"date": kz["decision"]["date"], "text": kz["decision"]["text"]},
+            "chair_words": [{"date": x["date"], "text": x["text"]} for x in kz["chair_words"]],
+            "vote": {"date": kz["vote"]["date"], "session": kz["vote"]["session"], "text": kz["vote"]["text"]},
+        }
+    ca = sh.get("chair_after")
+    if ca:
+        # 採決のあとの委員長の言葉（令和6年9月の議第97・98号・議第91号・認第1号から）。記録の字のまま、記録の順（行番号は落とす）。
+        # 無い議案は項目を持たない
+        review["chair_after"] = [x["text"] for x in ca]
     if points:
         # 論点が無い議案は「論点のほか」も無いので other を持たない
         review["other"] = {"count": len(others), "questioners": questioners_of(others)}
@@ -798,6 +849,8 @@ def build_committee_review(r: dict, where: str) -> tuple[dict, str]:
         if p["missing"]:
             parts.append(p["missing"])
         parts.extend(x["quote"] for x in p["related"])
+    # 採決のあとの委員長の言葉（ある議案だけ）。継続審査の言葉は、画面の注記に日と会期だけを出すので、検索には入れない
+    parts.extend(review.get("chair_after") or [])
     labels = {p["no"]: p["label"] for p in review.get("parts") or []}
     for e in exchanges:
         if e.get("part") in labels and e.get("part_no") == 1:
@@ -1076,6 +1129,12 @@ export interface TakayamaSeedCommitteeReview {{
     ronten_rounds?: {{ date: string; bills: string[]; sources: string[]; committee?: string; honkaigi_shitsugi?: string | null }}[];
     result_kinds?: (string | null)[];
     rengou?: {{ name: string; date: string; skipped_explanation: string; no_question_words: string }};
+    keizoku?: {{
+      decision: {{ date: string; text: string }};
+      chair_words: {{ date: string; text: string }}[];
+      vote: {{ date: string; session: string; text: string }};
+    }};
+    chair_after?: string[];
   }};
   search_text: string;
   exchange_count: number;

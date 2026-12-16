@@ -67,6 +67,8 @@ type ListRow = {
   part_count: number;
   /** 連合審査会の名前（review の rengou.name。連合審査会の議案だけ。ほかは null） */
   rengou_name: string | null;
+  /** 閉会中の継続審査で決した日（review の keizoku.decision.date。継続審査の議案だけ。ほかは null） */
+  keizoku_decision_date: string | null;
   bills: {
     id: string;
     bill_number: string;
@@ -90,6 +92,7 @@ export async function findCommitteeReviewListBySession(
        exchange_count, point_count, no_question_point_count, untouched_count,
        joint_key, discussion_statement_count, part_count,
        rengou_name:review->rengou->>name,
+       keizoku_decision_date:review->keizoku->decision->>date,
        bills!inner (id, bill_number, name, bill_contents (title))`
     )
     .eq("bills.council_session_id", councilSessionId)
@@ -124,6 +127,7 @@ export async function findCommitteeReviewListBySession(
         discussionStatementCount: row.discussion_statement_count,
         partCount: row.part_count,
         rengouName: row.rengou_name ?? null,
+        keizoku: Boolean(row.keizoku_decision_date),
       },
     ];
   });

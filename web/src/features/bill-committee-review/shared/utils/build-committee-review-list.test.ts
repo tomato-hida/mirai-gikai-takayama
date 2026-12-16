@@ -78,6 +78,7 @@ describe("buildCommitteeReviewList", () => {
       joint: false,
       discussion: false,
       rengou: false,
+      keizokuDates: null,
       exchangeLabel: "8問",
       pointLabel: "4つ（質疑が記録に見当たらないもの 3つ）",
       untouchedLabel: "なし",
@@ -411,5 +412,49 @@ describe("連合審査会の札", () => {
       "17個（質疑が記録に見当たらないもの 2つ）"
     );
     expect(groups[0].summaryParts.at(-1)).toBe("2件・85問");
+  });
+});
+
+describe("閉会中の継続審査の札", () => {
+  it("継続審査の議案（令和6年9月の議第97・98号）の日は見出しに入れず、行に札と日を出す。件と問いは会期に数える", () => {
+    const groups = buildCommitteeReviewList([
+      rec({
+        billId: "a",
+        billNumber: "議第81号",
+        committeeName: "福祉文教委員会",
+        rontenDate: "2024-09-05",
+        shinsaDates: ["2024-09-17"],
+        exchangeCount: 5,
+      }),
+      rec({
+        billId: "b",
+        billNumber: "議第97号",
+        committeeName: "福祉文教委員会",
+        rontenDate: "2024-10-11",
+        shinsaDates: ["2024-10-18"],
+        exchangeCount: 20,
+        jointKey: "議第97号・議第98号",
+        keizoku: true,
+      }),
+      rec({
+        billId: "c",
+        billNumber: "議第98号",
+        committeeName: "福祉文教委員会",
+        rontenDate: "2024-10-11",
+        shinsaDates: ["2024-10-18"],
+        exchangeCount: 20,
+        jointKey: "議第97号・議第98号",
+        keizoku: true,
+      }),
+    ]);
+    expect(groups[0].summaryParts).toEqual([
+      "論点整理：令和6年9月5日",
+      "審査：令和6年9月17日",
+      "3件・25問",
+    ]);
+    expect(groups[0].rows.map((r) => r.keizokuDates)).toEqual([
+      null,
+      "論点整理：令和6年10月11日　審査：令和6年10月18日",
+    ]);
   });
 });

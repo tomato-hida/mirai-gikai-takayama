@@ -159,7 +159,17 @@ def expected_status_note(bill: dict) -> str | None:
         y, m, d = (int(x) for x in on.split("-"))
         parts.append(f"上程 {y}年{m}月{d}日")
     parts.append("付託 " + (committee if committee is not None else "なし"))
-    if result is not None:
+    steps = bill.get("result_steps")
+    if steps:
+        # 閉会中の継続審査の議案（令和6年9月の議第97・98号）：段ごとの結果と日を「→」でつなぐ
+        if steps[-1]["result"] != result:
+            return "（result_steps の最後の結果が result と違う）"
+        texts = []
+        for st in steps:
+            y, m, d = (int(x) for x in st["on"].split("-"))
+            texts.append(st["result"] + f"（{y}年{m}月{d}日" + ("。" + st["note"] if st.get("note") else "") + "）")
+        parts.append("結果 " + " → ".join(texts))
+    elif result is not None:
         parts.append(f"結果 {result}")
     return "／".join(parts)
 
@@ -729,6 +739,12 @@ def verify_committee_reviews(gen: dict) -> str:
                 want_rkeys = want_rkeys | {"ronten_rounds"}
             if srg:
                 want_rkeys = want_rkeys | {"rengou"}
+            skz = r["shinsa"].get("keizoku")
+            if skz:
+                want_rkeys = want_rkeys | {"keizoku"}
+            sca = r["shinsa"].get("chair_after")
+            if sca:
+                want_rkeys = want_rkeys | {"chair_after"}
             sres = r["shinsa"]["results"]
             if any(x.get("bill_result") is False for x in sres):
                 want_rkeys = want_rkeys | {"result_kinds"}
@@ -997,8 +1013,17 @@ def verify_committee_reviews(gen: dict) -> str:
                                   f"{w}: 答弁の途中の委員長の言葉（{c['line']} 行）が、2つの答弁のあいだにありません")
                             want_ch.append({"position": "between", "after_answer": len(before), "text": body})
                             continue
+                        elif c.get("position") == "before_late":
+                            # late の答弁のすぐ前の委員長の言葉（令和6年9月の議第81号の121〜122行）：記録で、言葉の次の発言が
+                            # その late の答弁の最初の行。生成物は between で、after_answer はその答弁より前の答弁の数
+                            k = next((j for j, a in enumerate(se["answers"]) if a.get("late") and min(a["lines"]) > c["line"]), None)
+                            nseg = min((x for x in segs if x > c["line"]), default=None)
+                            check(k is not None and k >= 1 and nseg == min(se["answers"][k]["lines"]),
+                                  f"{w}: late の答弁の前の委員長の言葉（{c['line']} 行）の次の発言が、その late の答弁ではありません")
+                            want_ch.append({"position": "between", "after_answer": k, "text": body})
+                            continue
                         else:
-                            check("position" not in c, f"{w}: 委員長の言葉の position が after・before_answer・between ではありません")
+                            check("position" not in c, f"{w}: 委員長の言葉の position が after・before_answer・between・before_late ではありません")
                         check(pos is not None, f"{w}: 委員長の言葉（{c['line']} 行）の位置が、問いの前でも途中でもありません")
                         want_ch.append({"position": pos, "text": body})
                     check(ge.get("chair") == want_ch, f"{w}: chair（委員長の言葉と問いとの前後）が違います")
@@ -1103,6 +1128,43 @@ def verify_committee_reviews(gen: dict) -> str:
                 + f" / 委員会の順 {g.get('committee_order')}"
             )
 
+            # 閉会中の継続審査（令和6年9月の議第97・98号。まとめたファイルの shinsa.keizoku）：決した言葉・採決の言葉は本会議の会議録、
+            # 委員長の言葉は委員会の記録の、その行の本文と一字も同じ。日はファイルの日と同じ。決した日 ＜ 委員長の言葉の日 ＜ 採決の日。
+            # 採決の会期の名前は、生成した会期の一覧にあり、その会期の日の中に採決の日があること
+            if skz:
+                gkz = rv.get("keizoku") or {}
+
+                def kz_body(dirp: Path, x: dict) -> str:
+                    rec = (dirp / x["file"]).read_text(encoding="utf-8").split("\n")
+                    return re.sub(r"^[○◆◎][^　]+　", "", rec[x["line"] - 1].rstrip("\r")).strip("　")
+
+                want_kz = {
+                    "decision": {"date": skz["decision"]["date"], "text": kz_body(KAIGIROKU_DIR, skz["decision"])},
+                    "chair_words": [{"date": x["date"], "text": kz_body(IINKAI_DIR, x)} for x in skz["chair_words"]],
+                    "vote": {"date": skz["vote"]["date"], "session": skz["vote"]["session"], "text": kz_body(KAIGIROKU_DIR, skz["vote"])},
+                }
+                check(gkz == want_kz, f"{label}: 継続審査の言葉が、記録の行と一字も同じではないか、日・会期が違います")
+                for x in [skz["decision"], *skz["chair_words"], skz["vote"]]:
+                    check(x["file"].startswith(x["date"] + "_"), f"{label}: 継続審査の {x['file']} の日が {x['date']} ではありません")
+                    check(x["text"] == kz_body(KAIGIROKU_DIR if x in (skz["decision"], skz["vote"]) else IINKAI_DIR, x), f"{label}: まとめたファイルの継続審査の {x['file']} {x['line']} 行の言葉が記録と違います")
+                cw_dates = [x["date"] for x in skz["chair_words"]]
+                check(skz["decision"]["date"] < min(cw_dates) and max(cw_dates) < skz["vote"]["date"], f"{label}: 継続審査の日の並びが違います")
+                # 会期の一覧の名前は「令和6年第5回定例会（12月定例会）」の形。括弧の前が採決の会期の名前と同じもの
+                vs = next((x for x in gen["sessions"] if re.sub(r"（[^）]*）$", "", x["name"]) == skz["vote"]["session"]), None)
+                check(vs is not None and vs["start_date"] <= skz["vote"]["date"] <= vs["end_date"], f"{label}: 採決の会期「{skz['vote']['session']}」が会期の一覧に無いか、採決の日がその会期の外です")
+                check(vs is None or vs["slug"] != slug, f"{label}: 継続審査の採決の会期が、議案の会期と同じです")
+            else:
+                check("keizoku" not in rv, f"{label}: 継続審査でないのに keizoku があります")
+            # 採決のあとの委員長の言葉（まとめたファイルの shinsa.chair_after）：委員会の審査の日の記録の、その行の本文と一字も同じで、
+            # 結果の行より後
+            if sca:
+                crec = (IINKAI_DIR / r["shinsa"]["file"]).read_text(encoding="utf-8").split("\n")
+                check(rv.get("chair_after") == [re.sub(r"^[○◆◎][^　]+　", "", crec[x["line"] - 1].rstrip("\r")).strip("　") for x in sca] == [x["text"] for x in sca],
+                      f"{label}: 採決のあとの委員長の言葉が、記録の行と一字も同じではありません")
+                check(min(x["line"] for x in sca) > max(x["line"] for x in sres), f"{label}: 採決のあとの委員長の言葉が、結果の行より後ではありません")
+            else:
+                check("chair_after" not in rv, f"{label}: 採決のあとの委員長の言葉が無いのに chair_after があります")
+
             # search_text：論点の文・missing・関わる発言の言葉、やり取りごとに委員の氏名・問い・役職・要約を改行でつなぐ
             # 区切りを持つ議案は、頭に審査の方法の文、区切りの名前をその区切りの最初のやり取りの前に
             parts: list[str] = [r["overall"]["method"]["text"]] if sparts else []
@@ -1118,6 +1180,7 @@ def verify_committee_reviews(gen: dict) -> str:
                 if sp.get("missing"):
                     parts.append(sp["missing"])
                 parts.extend(x["quote"] for x in sp.get("related") or [])
+            parts.extend(x["text"] for x in sca or [])
             for se in src_ex:
                 if sparts and se["no"] == 1:
                     parts.append(plabel[se["part"]])

@@ -6,6 +6,7 @@ import type { CommitteeReviewListGroup } from "../../shared/types";
 import {
   DISCUSSION_LABEL,
   JOINT_LABEL,
+  KEIZOKU_LABEL,
   RENGOU_LABEL,
   SUMMARY_SEPARATOR,
 } from "../../shared/utils/build-committee-review-list";
@@ -84,6 +85,13 @@ export function CommitteeReviewList({ groups }: CommitteeReviewListProps) {
                         </Link>
                       ))}
                     </div>
+                    {/* 閉会中の継続審査の議案（議第97・98号）だけ：札と、その行の論点整理・審査の日（見出しの日と違う） */}
+                    {r.keizokuDates !== null && (
+                      <span className="mt-1 block text-xs text-mirai-text-secondary">
+                        <span className="font-semibold">{KEIZOKU_LABEL}</span>
+                        <span className="block">{r.keizokuDates}</span>
+                      </span>
+                    )}
                     {/* 連合審査会で説明と質疑をした議案（議第100号）だけ */}
                     {r.rengou && (
                       <span className="mt-1 block text-xs text-mirai-text-secondary">
