@@ -20,7 +20,7 @@ import { routes } from "@/lib/routes";
 import { Hero } from "./hero";
 
 const LINE1 =
-  "プレオープン中です。いまの議員の任期（令和5年5月〜）の分を、新しい年から順に載せています。";
+  "プレオープン中です。いまの議員の任期（令和5年5月〜）の分を、新しい会期から順に載せています。";
 const LINE2 = "いま入っている会期は「会期の一覧」で見られます。";
 
 const setPreOpenNotice = (value: boolean) => {

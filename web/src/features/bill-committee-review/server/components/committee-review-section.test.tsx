@@ -629,3 +629,130 @@ describe("CommitteeReviewSection（論点整理の回が2つある一括審査�
     expect(screen.queryByText("令和7年6月5日（議第63号）")).toBeNull();
   });
 });
+
+describe("CommitteeReviewSection（連合審査会。令和6年12月の議第100号の形）", () => {
+  function r100(): CommitteeReviewRecord {
+    const base = record(3, 1);
+    return {
+      ...base,
+      committee_name: "産業建設委員会",
+      ronten_date: "2024-12-05",
+      shinsa_dates: ["2024-12-17"],
+      review: {
+        ...base.review,
+        joint_bills: ["議第100号"],
+        ronten_sources: ["産業建設のまとめ", "総務環境のまとめ"],
+        ronten_rounds: [
+          {
+            date: "2024-12-05",
+            bills: ["議第100号"],
+            sources: ["産業建設のまとめ"],
+            committee: "産業建設委員会",
+          },
+          {
+            date: "2024-12-05",
+            bills: ["議第100号"],
+            sources: ["総務環境のまとめ"],
+            committee: "総務環境委員会",
+          },
+        ],
+        points: [
+          {
+            no: 1,
+            text: "使途",
+            missing: null,
+            count: 1,
+            questioners: ["丸山純平"],
+            related: [],
+            round: 1,
+            committee: "産業建設委員会",
+          },
+          {
+            no: 2,
+            text: "意義",
+            missing: null,
+            count: 0,
+            questioners: [],
+            related: [],
+            round: 2,
+            committee: "総務環境委員会",
+          },
+        ],
+        other: { count: 2, questioners: ["戸田柳平"] },
+        exchanges: [
+          {
+            ...exchange(1),
+            questioner: "丸山純平",
+            points: [1],
+            questioner_committee: "産業建設委員会",
+          },
+          {
+            ...exchange(2),
+            questioner: "戸田柳平",
+            questioner_committee: "総務環境委員会",
+          },
+          {
+            ...exchange(3),
+            questioner: "戸田柳平",
+            questioner_committee: "総務環境委員会",
+          },
+        ],
+        results: [
+          "継続審査の起立を求めた言葉。",
+          "継続審査は否決。",
+          "起立により採決します。",
+          "可決。",
+        ],
+        result_kinds: ["継続審査の採決", "継続審査の採決", null, null],
+        rengou: {
+          name: "産業建設委員会総務環境委員会連合審査会",
+          date: "2024-12-17",
+          skipped_explanation: "説明は省略します。",
+          no_question_words: "以上で質疑を終わります。",
+        },
+      },
+    };
+  }
+
+  it("注記の頭に連合審査会、論点の表は委員会ごとの見出しの行（回の列なし）、やり取りに委員会の札", () => {
+    const { container } = render(<CommitteeReviewSection reviews={[r100()]} />);
+    expect(
+      screen.getByText(
+        "この議案の説明と質疑は、令和6年12月17日の産業建設委員会総務環境委員会連合審査会（2つの委員会の委員が出席）で行われました。同じ日の産業建設委員会では質疑は無く、委員間討議と採決が行われました。"
+      )
+    ).toBeInTheDocument();
+    const heads = [...container.querySelectorAll("tbody th")].map(
+      (x) => x.textContent
+    );
+    expect(heads).toEqual([
+      "産業建設委員会の論点整理から",
+      "総務環境委員会の論点整理から",
+    ]);
+    expect(container.querySelectorAll("thead th")).toHaveLength(3);
+    expect(screen.queryByText("論点整理の回")).toBeNull();
+    // 論点の行は見出しの行のあとに（番号は通し）
+    const rows = [...container.querySelectorAll("tbody tr")].map(
+      (x) => x.textContent ?? ""
+    );
+    expect(rows[0]).toBe("産業建設委員会の論点整理から");
+    expect(rows[1]).toContain("① 使途");
+    expect(rows[2]).toBe("総務環境委員会の論点整理から");
+    expect(rows[3]).toContain("② 意義");
+    expect(rows[4]).toContain("論点のほかの質疑");
+    // 札：委員会の名前（やり取りの数だけ）
+    expect(
+      screen.getAllByText("産業建設委員会", { selector: "span" })
+    ).toHaveLength(1);
+    expect(
+      screen.getAllByText("総務環境委員会", { selector: "span" })
+    ).toHaveLength(2);
+    expect(
+      screen.getByText(
+        "継続審査とするかの採決：「継続審査の起立を求めた言葉。」「継続審査は否決。」"
+      )
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("結果：「起立により採決します。」「可決。」")
+    ).toBeInTheDocument();
+  });
+});

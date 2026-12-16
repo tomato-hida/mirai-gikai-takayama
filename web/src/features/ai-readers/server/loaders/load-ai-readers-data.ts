@@ -41,6 +41,10 @@ async function loadSessionEntrances(): Promise<AiReadersSessionEntrance[]> {
         questionerCount: new Set(questions.map((q) => q.questioner_name)).size,
         committeeReviewBillCount: review.billCount,
         committeeReviewExchangeCount: review.exchangeTotal,
+        committeeReviewZeroQuestionBillCount: review.zeroQuestionBillCount,
+        committeeReviewPointCount: review.pointTotal,
+        committeeReviewMissingPointCount: review.missingPointTotal,
+        committeeReviewNoRontenBillCount: review.noRontenBillCount,
       };
     })
   );

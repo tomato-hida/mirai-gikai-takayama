@@ -170,6 +170,7 @@ describe("buildCommitteeReviewView", () => {
       key: 1,
       no: 1,
       questioner: "水野千惠子委員",
+      questionerCommittee: null,
       pointLabels: ["論点③"],
       question: "どう算出したか。",
       answers: [{ role: "指令課長", summary: "答えた。", dateNote: null }],
@@ -893,5 +894,233 @@ describe("buildCommitteeReviewView（論点整理の回が2つある一括審査
     expect(v.rontenSourceGroups).toBeNull();
     expect(v.points.every((p) => p.round === null)).toBe(true);
     expect(v.summaryLines[1]).toBe("論点整理：令和8年3月3日");
+  });
+});
+
+describe("連合審査会・別の委員会の論点整理の回・議案の結果でない採決（令和6年12月の議第100号）", () => {
+  const ex = (
+    no: number,
+    questioner: string,
+    committee: string,
+    points: number[]
+  ): CommitteeExchange => ({
+    no,
+    questioner,
+    questioner_title: "委員",
+    points,
+    question: `問い${no}`,
+    question_is_quote: false,
+    answers: [{ role: "飛騨高山プロモーション戦略部長", summary: `答え${no}` }],
+    untouched: null,
+    questioner_committee: committee,
+  });
+  const point = (
+    no: number,
+    committee: string,
+    round: number,
+    count: number
+  ) => ({
+    no,
+    text: `論点${no}の文`,
+    missing: null,
+    count,
+    questioners: count > 0 ? ["丸山純平"] : [],
+    related: [],
+    round,
+    committee,
+  });
+  const r100 = () =>
+    record(
+      {
+        committee_name: "産業建設委員会",
+        ronten_date: "2024-12-05",
+        shinsa_dates: ["2024-12-17"],
+      },
+      {
+        joint_bills: ["議第100号"],
+        honkaigi_shitsugi: "産業建設の本会議の質疑の言葉。",
+        ronten_sources: ["産業建設のまとめ", "総務環境のまとめ"],
+        ronten_rounds: [
+          {
+            date: "2024-12-05",
+            bills: ["議第100号"],
+            sources: ["産業建設のまとめ"],
+            committee: "産業建設委員会",
+            honkaigi_shitsugi: "産業建設の本会議の質疑の言葉。",
+          },
+          {
+            date: "2024-12-05",
+            bills: ["議第100号"],
+            sources: ["総務環境のまとめ"],
+            committee: "総務環境委員会",
+            honkaigi_shitsugi: "本会議における質疑がありました。",
+          },
+        ],
+        points: [
+          point(1, "産業建設委員会", 1, 1),
+          point(2, "産業建設委員会", 1, 0),
+          point(3, "総務環境委員会", 2, 1),
+        ],
+        other: { count: 0, questioners: [] },
+        exchanges: [
+          ex(1, "丸山純平", "産業建設委員会", [1]),
+          ex(2, "戸田柳平", "総務環境委員会", [3]),
+        ],
+        discussion: {
+          held: true,
+          quotes: ["討議を行います。"],
+          statements: [
+            { no: 1, speaker: "片野晶子", summary: "継続審査とすべき。" },
+          ],
+          closing: "以上で、委員間討議を終結します。",
+        },
+        results: [
+          "それでは、お諮りします。本案を継続審査とすることに賛成の委員の起立を求めます。",
+          "起立少数です。よって、本案を継続審査とすることは否決されました。",
+          "御異議がありますので、起立により採決します。",
+          "起立多数です。よって本案は原案のとおり可決すべきものと決しました。",
+        ],
+        result_kinds: ["継続審査の採決", "継続審査の採決", null, null],
+        rengou: {
+          name: "産業建設委員会総務環境委員会連合審査会",
+          date: "2024-12-17",
+          skipped_explanation: "理事者の説明は、…省略します。",
+          no_question_words:
+            "御質疑はないようですので、以上で質疑を終わります。",
+        },
+      }
+    );
+
+  it("まとめの行：論点整理は同じ日の2つの委員会を1つに、本会議の質疑は委員会ごと、継続審査の採決は見出しを付けて議案の結果と分ける（記録の順）", () => {
+    const v = buildCommitteeReviewView(r100());
+    expect(v.summaryLines).toEqual([
+      "産業建設委員会",
+      "論点整理：令和6年12月5日（産業建設委員会・総務環境委員会）",
+      "審査：令和6年12月17日",
+      "本会議の質疑（産業建設委員会の論点整理）：「産業建設の本会議の質疑の言葉。」",
+      "本会議の質疑（総務環境委員会の論点整理）：「本会議における質疑がありました。」",
+      "産業建設委員会での説明と質疑：「理事者の説明は、…省略します。」「御質疑はないようですので、以上で質疑を終わります。」",
+      "委員間討議：「討議を行います。」",
+      "継続審査とするかの採決：「それでは、お諮りします。本案を継続審査とすることに賛成の委員の起立を求めます。」「起立少数です。よって、本案を継続審査とすることは否決されました。」",
+      "結果：「御異議がありますので、起立により採決します。」「起立多数です。よって本案は原案のとおり可決すべきものと決しました。」",
+    ]);
+  });
+
+  it("注記の頭に連合審査会のこと。出典は記録ごと", () => {
+    const v = buildCommitteeReviewView(r100());
+    expect(v.notes[0]).toBe(
+      "この議案の説明と質疑は、令和6年12月17日の産業建設委員会総務環境委員会連合審査会（2つの委員会の委員が出席）で行われました。同じ日の産業建設委員会では質疑は無く、委員間討議と採決が行われました。"
+    );
+    expect(v.notes.slice(1)).toEqual([...COMMITTEE_REVIEW_NOTES]);
+    expect(v.sourceText).toBe(
+      "出典：高山市議会 産業建設委員会記録（令和6年12月5日、令和6年12月17日）、総務環境委員会記録（令和6年12月5日）、産業建設委員会総務環境委員会連合審査会記録（令和6年12月17日）。高山市議会の会議録検索システムで読めます。"
+    );
+  });
+
+  it("論点は委員会ごとに分け（番号は通し）、回の列は出さない。まとめは委員会ごと", () => {
+    const v = buildCommitteeReviewView(r100());
+    expect(v.hasPointRounds).toBe(false);
+    expect(
+      v.pointGroups?.map((g) => [g.heading, g.points.map((p) => p.label)])
+    ).toEqual([
+      ["産業建設委員会の論点整理から", ["① 論点1の文", "② 論点2の文"]],
+      ["総務環境委員会の論点整理から", ["③ 論点3の文"]],
+    ]);
+    expect(v.points.every((p) => p.round === null)).toBe(true);
+    expect(v.rontenSourceGroups?.map((g) => g.heading)).toEqual([
+      "令和6年12月5日（産業建設委員会）",
+      "令和6年12月5日（総務環境委員会）",
+    ]);
+  });
+
+  it("やり取りに、問いをした委員の委員会の札", () => {
+    const v = buildCommitteeReviewView(r100());
+    expect(
+      v.exchanges.map((e) => [e.questioner, e.questionerCommittee])
+    ).toEqual([
+      ["丸山純平委員", "産業建設委員会"],
+      ["戸田柳平委員", "総務環境委員会"],
+    ]);
+  });
+
+  it("連合審査会の日と委員会の審査の日が違えば「同じ日の」と書かない。討議が無ければ「採決」だけ", () => {
+    const base = r100();
+    const v = buildCommitteeReviewView({
+      ...base,
+      shinsa_dates: ["2024-12-18"],
+      review: {
+        ...base.review,
+        discussion: { held: false, quotes: [], statements: [], closing: null },
+      },
+    });
+    expect(v.notes[0]).toBe(
+      "この議案の説明と質疑は、令和6年12月17日の産業建設委員会総務環境委員会連合審査会（2つの委員会の委員が出席）で行われました。令和6年12月18日の産業建設委員会では質疑は無く、採決が行われました。"
+    );
+  });
+
+  it("同じ議案の論点整理の回が2つ（令和6年12月の議第106号）：回ごとの本会議の質疑、言葉の無い回はその旨、論点の表に回の列", () => {
+    const v = buildCommitteeReviewView(
+      record(
+        { ronten_date: "2024-12-05", shinsa_dates: ["2024-12-13"] },
+        {
+          joint_bills: ["議第106号"],
+          ronten_rounds: [
+            {
+              date: "2024-12-05",
+              bills: ["議第106号"],
+              sources: ["まとめ1"],
+              honkaigi_shitsugi: "本会議における質疑はありませんでした。",
+            },
+            {
+              date: "2024-12-11",
+              bills: ["議第106号"],
+              sources: ["まとめ2"],
+              honkaigi_shitsugi: null,
+            },
+          ],
+          points: [
+            {
+              no: 1,
+              text: "一",
+              missing: null,
+              count: 1,
+              questioners: ["戸田柳平"],
+              related: [],
+              round: 1,
+            },
+            {
+              no: 2,
+              text: "二",
+              missing: null,
+              count: 0,
+              questioners: [],
+              related: [],
+              round: 2,
+            },
+          ],
+        }
+      )
+    );
+    expect(v.summaryLines.slice(1, 5)).toEqual([
+      "論点整理：令和6年12月5日（議第106号）、令和6年12月11日（議第106号）",
+      "審査：令和6年12月13日",
+      "本会議の質疑（令和6年12月5日の論点整理）：「本会議における質疑はありませんでした。」",
+      "本会議の質疑（令和6年12月11日の論点整理）：論点整理の回の記録に、本会議の質疑についての言葉はありません。",
+    ]);
+    expect(v.hasPointRounds).toBe(true);
+    expect(v.pointGroups).toBeNull();
+    expect(v.points.map((p) => p.round)).toEqual([
+      "令和6年12月5日（議第106号）",
+      "令和6年12月11日（議第106号）",
+    ]);
+    expect(v.notes).toEqual(COMMITTEE_REVIEW_NOTES);
+  });
+
+  it("連合審査会の無い議案は、注記・出典・札・まとめの行がこれまでのまま", () => {
+    const v = buildCommitteeReviewView(record());
+    expect(v.notes).toEqual(COMMITTEE_REVIEW_NOTES);
+    expect(v.pointGroups).toBeNull();
+    expect(v.exchanges.every((e) => e.questionerCommittee === null)).toBe(true);
+    expect(v.summaryLines.some((l) => l.startsWith("継続審査"))).toBe(false);
   });
 });

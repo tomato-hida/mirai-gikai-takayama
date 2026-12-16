@@ -43,6 +43,12 @@
   その前の行が1つ以上の〔…〕の行で、さらにその前が発言の終わりであることを確かめる（違えば止まる）。
   この表に無い所は、これまでと同じ切り分けで、出す JSON も変わらない
 
+例外（HEADING_CHAR_VARIANTS）:
+- 見出しと出席者の一覧で、氏の字の形だけが違う所を、記録のファイルと（見出しの字 → 一覧の字）で指す
+  （令和6年12月17日の産業建設委員会：見出し「◎尾崎建築住宅課長」、一覧「尾﨑啓介君」）。
+  見出しをその字に置き換えたうえで一覧に当てる。出す JSON の見出し（heading）は記録の字のまま。
+  指した字の組が、そのファイルで一度も使われなければ止まる。この表に無いファイルは、これまでと同じ
+
 例外（UNLISTED_LINES）:
 - 出席者の一覧に載っていない理事者の見出しを、記録のファイルと行番号で指し、役職だけを当てる（speaker は null）
   （令和7年3月14日の予算決算の735・738行「◎森本総務課職員」）
@@ -141,6 +147,20 @@ FILES = [
     "2025-12-16_sangyou-kensetsu_shinsa.txt",
     # 令和7年第6回定例会（12月）予算決算特別委員会（議第117〜123号）
     "2025-12-17_yosan-kessan_shinsa.txt",
+    # 令和6年第5回定例会（12月）総務環境委員会（論点整理が12月5日と、追加の議第125〜127号の12月11日の2回）
+    "2024-12-05_soumu-kankyou_ronten.txt",
+    "2024-12-11_soumu-kankyou_ronten.txt",
+    "2024-12-13_soumu-kankyou_shinsa.txt",
+    # 令和6年第5回定例会（12月）福祉文教委員会
+    "2024-12-05_fukushi-bunkyou_ronten.txt",
+    "2024-12-16_fukushi-bunkyou_shinsa.txt",
+    # 令和6年第5回定例会（12月）産業建設委員会
+    "2024-12-05_sangyou-kensetsu_ronten.txt",
+    "2024-12-17_sangyou-kensetsu_shinsa.txt",
+    # 令和6年第5回定例会（12月）産業建設委員会総務環境委員会連合審査会（議第100号の説明と質疑。キー rengou）
+    "2024-12-17_rengou_shinsa.txt",
+    # 令和6年第5回定例会（12月）予算決算特別委員会（議第121〜123・128〜132号）
+    "2024-12-18_yosan-kessan_shinsa.txt",
 ]
 
 # 行の頭に全角の空白が無いが、前の発言の続きとして扱う行（記録のファイル → 行番号。1 から数える）
@@ -163,6 +183,12 @@ BRACKET_RE = re.compile(r"^　*〔.*〕$")
 UNLISTED_LINES: dict[str, dict[int, str]] = {
     # 「◎森本総務課職員」。一覧の理事者の欄に総務課職員が無い
     "2025-03-14_yosan-kessan_shinsa.txt": {735: "総務課職員", 738: "総務課職員"},
+}
+
+# 見出しと出席者の一覧で、氏の字の形だけが違う所（記録のファイル → 見出しの字 → 一覧の字）
+HEADING_CHAR_VARIANTS: dict[str, dict[str, str]] = {
+    # 見出し「◎尾崎建築住宅課長」、一覧「建築住宅課長　尾﨑啓介君」（2026-12-16、令和6年12月17日の産業建設）
+    "2024-12-17_sangyou-kensetsu_shinsa.txt": {"崎": "﨑"},
 }
 
 HEAD_RE = re.compile(r"^([○◆◎])([^　\s]+)　")
@@ -271,6 +297,7 @@ def split_file(name: str) -> dict:
     cont_lines = CONTINUATION_LINES.get(name, set())
     used_cont: set[int] = set()
     used_unlisted: set[int] = set()
+    used_variants: set[str] = set()
     for n in cont_lines:
         if not (1 <= n <= len(lines)):
             fail(f"{name}: 続きとして指した {n} 行目がありません")
@@ -307,7 +334,13 @@ def split_file(name: str) -> dict:
                 used_unlisted.add(i + 1)
                 who = {"role": role, "speaker": None, "roster_line": None}
             else:
-                who = resolve_heading(heading, marker, roster)
+                variants = HEADING_CHAR_VARIANTS.get(name, {})
+                looked = heading
+                for a, b in variants.items():
+                    if a in looked:
+                        looked = looked.replace(a, b)
+                        used_variants.add(a)
+                who = resolve_heading(looked, marker, roster)
             start = i
             i += 1
             while i < len(lines) and not HEAD_RE.match(lines[i]) and (CONT_RE.match(lines[i]) or (i + 1) in cont_lines):
@@ -349,6 +382,8 @@ def split_file(name: str) -> dict:
         push_other(i)
         i += 1
 
+    if used_variants != set(HEADING_CHAR_VARIANTS.get(name, {})):
+        fail(f"{name}: 字の形の違いとして指した字 {sorted(set(HEADING_CHAR_VARIANTS.get(name, {})) - used_variants)} が、見出しにありません")
     if used_unlisted != set(UNLISTED_LINES.get(name, {})):
         fail(f"{name}: 一覧に無い見出しとして指した行 {sorted(set(UNLISTED_LINES.get(name, {})) - used_unlisted)} が、見出しの行ではありません")
     if used_after != after_bracket:

@@ -77,6 +77,7 @@ describe("buildCommitteeReviewList", () => {
       bills: [{ billId: "b", billNumber: "議第3号", title: "見出し" }],
       joint: false,
       discussion: false,
+      rengou: false,
       exchangeLabel: "8問",
       pointLabel: "4つ（質疑が記録に見当たらないもの 3つ）",
       untouchedLabel: "なし",
@@ -310,13 +311,105 @@ describe("totalCommitteeReviewCounts", () => {
       "3件・12問",
       "1件・4問",
     ]);
-    expect(totalCommitteeReviewCounts(records)).toEqual({
+    expect(totalCommitteeReviewCounts(records)).toMatchObject({
       billCount: 4,
       exchangeTotal: 16,
     });
     expect(totalCommitteeReviewCounts([])).toEqual({
       billCount: 0,
       exchangeTotal: 0,
+      zeroQuestionBillCount: 0,
+      pointTotal: 0,
+      missingPointTotal: 0,
+      noRontenBillCount: 0,
     });
+  });
+
+  it("会期ごとの集計：0問の議案は1件ずつ、論点は一括審査のまとまりで1回だけ、論点整理の記録が無い委員会の議案は論点に入れない", () => {
+    const records = [
+      // 1件だけの議案（論点4つ・見当たらない1つ）
+      rec({
+        billId: "a",
+        billNumber: "議第1号",
+        pointCount: 4,
+        noQuestionPointCount: 1,
+      }),
+      // 一括審査（3件・0問・論点2つ・見当たらない2つ）：論点は1回だけ、0問の議案は3件
+      ...["議第2号", "議第3号", "議第4号"].map((n) =>
+        rec({
+          billId: n,
+          billNumber: n,
+          exchangeCount: 0,
+          pointCount: 2,
+          noQuestionPointCount: 2,
+          jointKey: "議第2号・議第3号・議第4号",
+        })
+      ),
+      // 2つの委員会の論点整理の回がある議案（議第100号）：両方の論点を合わせた数（17）
+      rec({
+        billId: "e",
+        billNumber: "議第100号",
+        committeeName: "産業建設委員会",
+        committeeOrder: 3,
+        exchangeCount: 80,
+        pointCount: 17,
+        noQuestionPointCount: 2,
+        rengouName: "産業建設委員会総務環境委員会連合審査会",
+      }),
+      // 論点整理の記録が無い委員会（0問の議案も1件）
+      rec({
+        billId: "f",
+        billNumber: "議第121号",
+        committeeName: "予算決算特別委員会",
+        committeeOrder: 4,
+        rontenDate: null,
+        exchangeCount: 0,
+        pointCount: 0,
+      }),
+    ];
+    expect(totalCommitteeReviewCounts(records)).toEqual({
+      billCount: 6,
+      exchangeTotal: 8 + 0 + 80 + 0,
+      zeroQuestionBillCount: 4,
+      pointTotal: 4 + 2 + 17,
+      missingPointTotal: 1 + 2 + 2,
+      noRontenBillCount: 1,
+    });
+  });
+});
+
+describe("連合審査会の札", () => {
+  it("連合審査会の議案の行だけ rengou が true。数は1件・やり取りの数", () => {
+    const groups = buildCommitteeReviewList([
+      rec({
+        billId: "e",
+        billNumber: "議第100号",
+        committeeName: "産業建設委員会",
+        committeeOrder: 3,
+        exchangeCount: 80,
+        pointCount: 17,
+        noQuestionPointCount: 2,
+        discussionStatementCount: 22,
+        rengouName: "産業建設委員会総務環境委員会連合審査会",
+      }),
+      rec({
+        billId: "g",
+        billNumber: "議第102号",
+        committeeName: "産業建設委員会",
+        committeeOrder: 3,
+        exchangeCount: 5,
+        rengouName: null,
+      }),
+    ]);
+    expect(
+      groups[0].rows.map((r) => [r.bills[0].billNumber, r.rengou])
+    ).toEqual([
+      ["議第100号", true],
+      ["議第102号", false],
+    ]);
+    expect(groups[0].rows[0].pointLabel).toBe(
+      "17個（質疑が記録に見当たらないもの 2つ）"
+    );
+    expect(groups[0].summaryParts.at(-1)).toBe("2件・85問");
   });
 });

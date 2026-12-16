@@ -511,7 +511,9 @@ def verify_answers(gen: dict) -> str:
                                 src_all += body
                             summ = a["summary"]
                             n = summ.count("。")
-                            check(2 <= n <= 4 and summ.endswith("。"), f"{label} {key}: 要約が2〜4文ではありません（{n} 文）")
+                            # 記録の答弁が1文だけのときは、要約も1文でよい（answers_tool.py の check と同じ決まり）
+                            low = 1 if src_all.count("。") == 1 else 2
+                            check(low <= n <= 4 and summ.endswith("。"), f"{label} {key}: 要約が{low}〜4文ではありません（{n} 文）")
                             for tok in ANSWER_NUM_TOKEN.findall(summ):
                                 n_nums += 1
                                 check(tok in src_all, f"{label} {key}: 数字「{tok}」が答弁の原文にありません")
@@ -614,6 +616,14 @@ CR_POINT_KEYS = {"no", "text", "missing", "count", "questioners", "related"}
 # 論点整理の回が2つある一括審査（令和7年6月の議第63・68・69号。まとめたファイルの ronten.more）だけ：
 # review の ronten_rounds（回ごとの日・議案・委員長のまとめの全文）と、論点の round（回の番号。1から）
 CR_ROUND_KEYS = {"date", "bills", "sources"}
+# 令和6年12月から（2026-12-16 追加）：回ごとに本会議の質疑の言葉が違うときだけ、回に honkaigi_shitsugi（議第106号・議第100号）。
+# 別の委員会の論点整理の回（議第100号。まとめたファイルの ronten.more の committee）だけ、回と論点に committee
+CR_ROUND_HONKAIGI_KEY = "honkaigi_shitsugi"
+CR_COMMITTEE_KEY = "committee"
+# 連合審査会の議案（令和6年12月の議第100号。まとめたファイルの shinsa.rengou）だけ：review の rengou と、やり取りの questioner_committee
+CR_RENGOU_KEYS = {"name", "date", "skipped_explanation", "no_question_words"}
+# 議案の結果でない採決（議第100号の継続審査の採決）がある議案だけ：review の result_kinds（results と同じ並び。議案の結果は null）
+CR_RESULT_KIND_WORD = {"継続審査の採決": "継続審査"}
 CR_RELATED_KEYS = {"speaker", "speaker_is_member", "quote"}
 CR_EXCHANGE_KEYS = {"no", "questioner", "questioner_title", "points", "question", "question_is_quote", "answers", "untouched"}
 CR_ANSWER_KEYS = {"role", "summary"}
@@ -684,6 +694,10 @@ def verify_committee_reviews(gen: dict) -> str:
             staff: list[dict] = []
             smore = (srt or {}).get("more") or []
             roster_files = ([srt["file"]] if srt else []) + [m["file"] for m in smore] + [r["shinsa"]["file"]]
+            # 連合審査会の議案（令和6年12月の議第100号）は、連合審査会の記録の出席者（2つの委員会の委員）も合わせる
+            srg = r["shinsa"].get("rengou")
+            if srg and srg["file"] not in roster_files:
+                roster_files.append(srg["file"])
             roster_files += [x["file"] for x in sparts if x["file"] not in roster_files]
             for f in roster_files:
                 roster = json.loads((SPLIT_IINKAI_DIR / f.replace(".txt", ".speeches.json")).read_text(encoding="utf-8"))["roster"]
@@ -713,6 +727,11 @@ def verify_committee_reviews(gen: dict) -> str:
                 want_rkeys = want_rkeys | CR_PART_REVIEW_KEYS
             if smore:
                 want_rkeys = want_rkeys | {"ronten_rounds"}
+            if srg:
+                want_rkeys = want_rkeys | {"rengou"}
+            sres = r["shinsa"]["results"]
+            if any(x.get("bill_result") is False for x in sres):
+                want_rkeys = want_rkeys | {"result_kinds"}
             check(set(rv) == want_rkeys, f"{label}: review の項目が違います {sorted(set(rv) ^ want_rkeys)}")
             if r["shinsa"]["exchanges"]:
                 check(not snq, f"{label}: やり取りがあるのに、まとめたファイルに no_question があります")
@@ -743,24 +762,76 @@ def verify_committee_reviews(gen: dict) -> str:
             if smore:
                 # 回ごとに：日・議案・まとめの全文がまとめたファイルと同じで、まとめの文は記録のその行と一字も同じ
                 more_bills = [n for m in smore for n in m["bill_numbers"]]
-                want_rounds = [{"date": srt["date"], "bills": [n for n in nums if n not in more_bills], "sources": [x["text"] for x in srt["sources"]]}]
+                # 同じ議案の論点整理の回が2つ（令和6年12月の議第106号・議第100号。ronten.more の議案がまとまりの議案と同じ）なら、
+                # 1つ目の回の議案もまとまりの議案。そうでなければ（令和7年6月の議第63・68・69号）まとまりから more の議案を引いたもの
+                same_bills = all(list(m["bill_numbers"]) == list(nums) for m in smore)
+                main_bills = list(nums) if same_bills else [n for n in nums if n not in more_bills]
+                want_rounds = [{"date": srt["date"], "bills": main_bills, "sources": [x["text"] for x in srt["sources"]]}]
                 want_rounds += [{"date": m["date"], "bills": list(m["bill_numbers"]), "sources": [x["text"] for x in m["sources"]]} for m in smore]
+                with_committee = any("committee" in m for m in smore)
+                if with_committee:
+                    want_rounds[0]["committee"] = r["committee"]
+                    for wr_, m in zip(want_rounds[1:], smore):
+                        wr_["committee"] = m.get("committee")
+                hs = [(x.get("honkaigi_shitsugi") or {}).get("text") for x in [srt, *smore]]
+                if len(set(hs)) != 1:
+                    for wr_, h in zip(want_rounds, hs):
+                        wr_["honkaigi_shitsugi"] = h
+                check(len({(x["date"], x.get("committee")) for x in want_rounds}) == len(want_rounds), f"{label}: 論点整理の回の日（と委員会）が重なっています")
                 grounds = rv.get("ronten_rounds")
                 check(isinstance(grounds, list) and len(grounds) == len(want_rounds), f"{label}: 論点整理の回の数が違います")
                 for i, (wr, gr) in enumerate(zip(want_rounds, grounds or []), start=1):
                     w = f"{label} 論点整理の回{i}"
-                    check(set(gr) == CR_ROUND_KEYS, f"{w}: 項目が違います {sorted(set(gr) ^ CR_ROUND_KEYS)}")
+                    want_round_keys = set(wr)
+                    check(set(gr) == want_round_keys, f"{w}: 項目が違います {sorted(set(gr) ^ want_round_keys)}")
+                    check(want_round_keys - CR_ROUND_KEYS <= {CR_ROUND_HONKAIGI_KEY, CR_COMMITTEE_KEY}, f"{w}: 想定外の項目")
+                    if CR_COMMITTEE_KEY in wr:
+                        check(gr.get("committee") == wr["committee"], f"{w}: 委員会がまとめたファイルと違います（生成 {gr.get('committee')} / まとめ {wr['committee']}）")
+                    if CR_ROUND_HONKAIGI_KEY in wr:
+                        check(gr.get("honkaigi_shitsugi") == wr["honkaigi_shitsugi"], f"{w}: 本会議の質疑の文がまとめたファイルと違います")
                     check(gr.get("date") == wr["date"] and gr.get("bills") == wr["bills"], f"{w}: 日か議案がまとめたファイルと違います（生成 {gr.get('date')} {gr.get('bills')} / まとめ {wr['date']} {wr['bills']}）")
                     check(gr.get("sources") == wr["sources"], f"{w}: 委員長のまとめの全文がまとめたファイルと違います")
                     rsrc = (srt if i == 1 else smore[i - 2])
                     rec = (IINKAI_DIR / rsrc["file"]).read_text(encoding="utf-8").split("\n")
                     check(rsrc["file"].startswith(wr["date"]), f"{w}: 記録のファイルの日が回の日と違います")
                     for x in rsrc["sources"]:
-                        check(rec[x["line"] - 1].lstrip("　").rstrip("\r") == x["text"], f"{w}: まとめの文が記録の {x['line']} 行と一字も同じではありません")
+                        # 行の頭の発言の見出し（「○石原正裕委員長　」）は外して比べる（令和6年12月の議第100号・議第106号のまとめは見出しの行から始まる）
+                        check(re.sub(r"^[○◆◎][^　]+　", "", rec[x["line"] - 1].rstrip("\r")).lstrip("　") == x["text"], f"{w}: まとめの文が記録の {x['line']} 行と一字も同じではありません")
+                    if CR_ROUND_HONKAIGI_KEY in wr and rsrc.get("honkaigi_shitsugi"):
+                        hx = rsrc["honkaigi_shitsugi"]
+                        check(bool(hx.get("text")) and hx["text"] in rec[hx["line"] - 1], f"{w}: 本会議の質疑の文が記録の {hx['line']} 行にありません")
                 for i, m in enumerate(smore, start=2):
                     for no in m["point_nos"]:
                         want_round[no] = i
             check(rv.get("results") == [x["text"] for x in r["shinsa"]["results"]], f"{label}: 結果の文が違います")
+            # 議案の結果でない採決の印（まとめたファイルの bill_result: false と kind。令和6年12月の議第100号の継続審査の採決）。
+            # 印の行は、その採決の言葉（「継続審査」）を記録の文字のまま含み、印の無い行は含まない
+            # （まとめたファイルを信じずに、どの議案の結果の文からも確かめる。印が外れたら、ここで止まる）
+            want_kinds = [x.get("kind") if x.get("bill_result") is False else None for x in sres]
+            g_kinds = rv.get("result_kinds") if "result_kinds" in rv else [None] * len(sres)
+            if "result_kinds" in want_rkeys:
+                check(g_kinds == want_kinds, f"{label}: 議案の結果でない採決の印がまとめたファイルと違います（生成 {g_kinds} / まとめ {want_kinds}）")
+                check(any(k is None for k in g_kinds or []), f"{label}: 議案の結果（印の無い行）がありません")
+            for x, kd in zip(sres, g_kinds or []):
+                word = CR_RESULT_KIND_WORD.get(kd) if kd else None
+                check(kd is None or word is not None, f"{label}: 議案の結果でない採決の kind「{kd}」が想定外")
+                if kd:
+                    check(bool(word) and word in x["text"], f"{label}: 議案の結果でない採決の印の行（{x['line']} 行）に「{word}」がありません")
+                else:
+                    check(not any(wd in x["text"] for wd in CR_RESULT_KIND_WORD.values()), f"{label}: {x['line']} 行は議案の結果でない採決の言葉を含むのに、印がありません")
+            if srg:
+                # 連合審査会：名前と日がまとめたファイルと同じ。説明を省いた言葉・質疑が無かった言葉は、委員会の審査の日の記録のその行の本文と一字も同じ
+                grg = rv.get("rengou") or {}
+                check(set(grg) == CR_RENGOU_KEYS, f"{label}: 連合審査会の項目が違います {sorted(set(grg) ^ CR_RENGOU_KEYS)}")
+                check(grg.get("name") == srg["name"] and grg.get("date") == srg["date"], f"{label}: 連合審査会の名前か日がまとめたファイルと違います")
+                check(srg["file"].startswith(srg["date"] + "_") and srg["date"] in r["shinsa"]["dates" if "dates" in r["shinsa"] else "date"], f"{label}: 連合審査会の記録の日が、連合審査会の日・審査の日と合いません")
+                srec = (IINKAI_DIR / r["shinsa"]["file"]).read_text(encoding="utf-8").split("\n")
+                for key in ("skipped_explanation", "no_question_words"):
+                    sx = r["shinsa"].get(key) or {}
+                    body = re.sub(r"^[○◆◎][^　]+　", "", srec[sx.get("line", 1) - 1].rstrip("\r")).strip("　")
+                    check(grg.get(key) == sx.get("text") == body, f"{label}: 連合審査会の {key} が、委員会の審査の日の記録の {sx.get('line')} 行と一字も同じではありません")
+            else:
+                check("rengou" not in rv, f"{label}: 連合審査会でないのに rengou があります")
             sdis = r["shinsa"]["discussion"]
             gdis = rv.get("discussion") or {}
             check(isinstance(gdis, dict) and set(gdis) == CR_DISCUSSION_KEYS, f"{label}: 委員間討議の項目が違います")
@@ -794,9 +865,19 @@ def verify_committee_reviews(gen: dict) -> str:
             def speech_segs(f: str) -> dict:
                 return {x["start_line"]: x for x in json.loads((SPLIT_IINKAI_DIR / f.replace(".txt", ".speeches.json")).read_text(encoding="utf-8"))["segments"] if x["kind"] == "speech"}
 
-            segs_of = {f: speech_segs(f) for f in {r["shinsa"]["file"]} | {x["file"] for x in sparts}}
+            segs_of = {f: speech_segs(f) for f in {r["shinsa"]["file"]} | {x["file"] for x in sparts} | ({srg["file"]} if srg else set())}
             part_file = {x["no"]: x["file"] for x in sparts}
-            segs = segs_of[r["shinsa"]["file"]]
+            # 連合審査会の議案は、やり取りの行は連合審査会の記録（委員間討議・結果は委員会の審査の日の記録）
+            segs = segs_of[srg["file"] if srg else r["shinsa"]["file"]]
+            # 問いをした委員の委員会（連合審査会の議案だけ）：その委員会の論点整理の回の記録の出席者の一覧で決める
+            # （まとめたファイルの questioner_committee を信じずに、委員会ごとの記録から確かめる）
+            committee_roster: dict[str, set[str]] = {}
+            if srg and srt:
+                for rf, cname in [(srt["file"], r["committee"])] + [(m["file"], m.get("committee")) for m in smore]:
+                    if not cname:
+                        continue
+                    rr = json.loads((SPLIT_IINKAI_DIR / rf.replace(".txt", ".speeches.json")).read_text(encoding="utf-8"))["roster"]
+                    committee_roster.setdefault(cname, set()).update(x["name"].replace("　", "") for x in rr if x["group"] == "出席議員")
 
             def seg_body(seg: dict) -> str:
                 return "".join(re.sub(r"^[○◆◎][^　]+　", "", ln).strip("　") for ln in seg["text"].split("\r\n"))
@@ -872,8 +953,12 @@ def verify_committee_reviews(gen: dict) -> str:
                     segs = segs_of[part_file[se["part"]]]
                 # 質疑の途中の委員長の言葉（9月から）：まとめたファイルに chair があるやり取りだけ、chair を持つ
                 sch = se.get("chair") or []
-                want_keys = CR_EXCHANGE_KEYS | ({"chair"} if sch else set()) | (CR_PART_EXCHANGE_KEYS if sparts else set())
+                want_keys = CR_EXCHANGE_KEYS | ({"chair"} if sch else set()) | (CR_PART_EXCHANGE_KEYS if sparts else set()) | ({"questioner_committee"} if srg else set())
                 check(set(ge) == want_keys, f"{w}: 項目が違います {sorted(set(ge) ^ want_keys)}")
+                if srg:
+                    in_roster = [c for c, names in committee_roster.items() if se["questioner"] in names]
+                    check(ge.get("questioner_committee") == se.get("questioner_committee"), f"{w}: questioner_committee がまとめたファイルと違います")
+                    check(in_roster == [ge.get("questioner_committee")], f"{w}: 問いをした委員の委員会「{ge.get('questioner_committee')}」が、論点整理の回の記録の出席者の一覧 {in_roster} と合いません")
                 if sparts:
                     # review の no は議案を通した番号、part_no は区切りの中の番号
                     check(ge.get("part") == se["part"] and ge.get("part_no") == se["no"], f"{w}: part・part_no が違います")
@@ -960,8 +1045,16 @@ def verify_committee_reviews(gen: dict) -> str:
             check(len(gpts) == len(spts), f"{label}: 論点の数が違います")
             for sp, gp in zip(spts, gpts):
                 w = f"{label} 論点{sp['no']}"
-                want_pkeys = CR_POINT_KEYS | ({"round"} if smore else set())
+                p_committee = smore and any("committee" in m for m in smore)
+                want_pkeys = CR_POINT_KEYS | ({"round"} if smore else set()) | ({"committee"} if p_committee else set())
                 check(set(gp) == want_pkeys, f"{w}: 項目が違います {sorted(set(gp) ^ want_pkeys)}")
+                if p_committee:
+                    # 論点の委員会：その論点の回の委員会で、まとめたファイルの論点の committee と同じ。論点の文はその回のまとめの中にある
+                    rno = want_round.get(sp["no"], 1)
+                    rsrc_p = srt if rno == 1 else smore[rno - 2]
+                    want_c = r["committee"] if rno == 1 else rsrc_p.get("committee")
+                    check(gp.get("committee") == want_c == sp.get("committee"), f"{w}: 論点の委員会が違います（生成 {gp.get('committee')} / 回 {want_c} / まとめ {sp.get('committee')}）")
+                    check(sp["text"] in "".join(x["text"] for x in rsrc_p["sources"]), f"{w}: 論点の文が、その回（{want_c}）の委員長のまとめにありません")
                 if smore:
                     check(gp.get("round") == want_round.get(sp["no"], 1), f"{w}: 論点の回が違います（生成 {gp.get('round')} / まとめ {want_round.get(sp['no'], 1)}）")
                 check(gp.get("no") == sp["no"] and gp.get("text") == sp["text"], f"{w}: 論点の文がまとめたファイルと違います")

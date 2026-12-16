@@ -441,7 +441,10 @@ QUESTIONER_TITLES = ("委員", "副委員長")
 
 
 def exchange_file(review: dict, e: dict) -> str:
-    """やり取りの記録のファイル。区切りを持つ議案（3月の議第28号）は、そのやり取りの区切りの日の記録。"""
+    """やり取りの記録のファイル。区切りを持つ議案（3月の議第28号）は、そのやり取りの区切りの日の記録。
+    連合審査会の議案（令和6年12月の議第100号。shinsa.rengou）は、連合審査会の記録。"""
+    if review["shinsa"].get("rengou"):
+        return review["shinsa"]["rengou"]["file"]
     for p in review["shinsa"].get("parts") or []:
         if p["no"] == e.get("part"):
             return p["file"]
@@ -475,6 +478,10 @@ def committee_members(review: dict) -> set[str]:
     files += [m["file"] for m in (review.get("ronten") or {}).get("more") or [] if m["file"] not in files]
     # 区切りを持つ議案（3月の議第28号）は、区切りの日の記録（2日分）も合わせる
     files += [p["file"] for p in review["shinsa"].get("parts") or [] if p["file"] not in files]
+    # 連合審査会の議案（令和6年12月の議第100号）は、連合審査会の記録の出席者（2つの委員会の委員）も合わせる
+    rg = review["shinsa"].get("rengou")
+    if rg and rg["file"] not in files:
+        files.append(rg["file"])
     if review["shinsa"]["file"] not in files:
         files.append(review["shinsa"]["file"])
     for f in files:
@@ -564,35 +571,63 @@ def build_committee_review(r: dict, where: str) -> tuple[dict, str]:
         )
     others = [e for e in exchanges_src if not e.get("points")]
 
-    # 論点整理の回が2つある一括審査（令和7年6月の議第63・68・69号。下書きの ronten.more）だけ：
-    # 回ごとの日・議案・委員長のまとめの全文（ronten_rounds）と、論点ごとの回の番号（round。1から）を持つ。
-    # ほかの審査の review は変えない（項目を足さない）
+    # 論点整理の回が2つある審査（下書きの ronten.more）だけ：回ごとの日・議案・委員長のまとめの全文（ronten_rounds）と、
+    # 論点ごとの回の番号（round。1から）を持つ。ほかの審査の review は変えない（項目を足さない）。
+    # - 令和7年6月の議第63・68・69号：一括審査のまとまりの議案の論点整理が2つの回に分かれている。
+    #   1つ目の回の議案は、まとまりの議案から ronten.more の議案を引いたもの
+    # - 令和6年12月の議第106号（2026-12-16 追加）：同じ議案の論点整理の回が2つ（12月11日にやり直し）。
+    #   ronten.more の議案がまとまりの議案と同じときは、どの回の議案もまとまりの議案
+    # - 令和6年12月の議第100号（2026-12-16 追加）：別の委員会の論点整理の回（ronten.more の committee）。
+    #   回と論点に committee（委員会の名前。1つ目の回は審査の委員会）を持つ。同じ日の回は、委員会が違えばよい
+    # 回ごとに本会議の質疑の言葉が違う（議第106号の2つ目の回は言葉が無い、議第100号は委員会ごとに違う）ときだけ、
+    # 回に honkaigi_shitsugi（文か null）を持つ。review の honkaigi_shitsugi は1つ目の回のまま
     rounds = None
     more = (rt or {}).get("more") or []
     if more:
         more_bills = [n for m in more for n in m["bill_numbers"]]
-        main_bills = [n for n in r["bill_numbers"] if n not in more_bills]
-        if not main_bills or len(set(more_bills)) != len(more_bills) or not set(more_bills) < set(r["bill_numbers"]):
-            fail(f"{where}: ronten.more の議案が、まとまりの議案と合いません")
-        hs = {(x.get("honkaigi_shitsugi") or {}).get("text") for x in [rt, *more]}
-        if len(hs) != 1:
-            # 回ごとに本会議の質疑の言葉が違う形は、変換が対応していない
-            fail(f"{where}: 論点整理の回ごとに本会議の質疑の言葉が違います（変換が対応していない形）")
+        if all(list(m["bill_numbers"]) == list(r["bill_numbers"]) for m in more):
+            main_bills = list(r["bill_numbers"])
+        else:
+            main_bills = [n for n in r["bill_numbers"] if n not in more_bills]
+            if not main_bills or len(set(more_bills)) != len(more_bills) or not set(more_bills) < set(r["bill_numbers"]):
+                fail(f"{where}: ronten.more の議案が、まとまりの議案と合いません")
+        with_committee = any("committee" in m for m in more)
+        if with_committee and not all(m.get("committee") for m in more):
+            fail(f"{where}: ronten.more の committee が、回によってあったり無かったりします")
+        hs = [(x.get("honkaigi_shitsugi") or {}).get("text") for x in [rt, *more]]
+        per_round_honkaigi = len(set(hs)) != 1
         rounds = [{"date": rt["date"], "bills": main_bills, "sources": [x["text"] for x in rt["sources"]]}]
+        if with_committee:
+            rounds[0]["committee"] = r["committee"]
         round_of: dict[int, int] = {}
         for i, m in enumerate(more, start=2):
-            rounds.append({"date": m["date"], "bills": list(m["bill_numbers"]), "sources": [x["text"] for x in m["sources"]]})
+            rd = {"date": m["date"], "bills": list(m["bill_numbers"]), "sources": [x["text"] for x in m["sources"]]}
+            if with_committee:
+                rd["committee"] = m["committee"]
+            rounds.append(rd)
             for no in m["point_nos"]:
                 if no in round_of:
                     fail(f"{where}: 論点{no} が2つの回にあります")
                 round_of[no] = i
-        if len({x["date"] for x in rounds}) != len(rounds):
+        if per_round_honkaigi:
+            for rd, h in zip(rounds, hs):
+                rd["honkaigi_shitsugi"] = h
+        if len({(x["date"], x.get("committee")) for x in rounds}) != len(rounds):
             fail(f"{where}: 論点整理の回の日が重なっています")
         nos = {p["no"] for p in points}
         if not set(round_of) <= nos:
             fail(f"{where}: ronten.more の point_nos に、論点に無い番号があります")
         for p in points:
             p["round"] = round_of.get(p["no"], 1)
+            if with_committee:
+                # 論点の委員会（その論点を出した論点整理の回の委員会）。下書きの論点の committee と合うこと
+                want = rounds[p["round"] - 1]["committee"]
+                got = next(x.get("committee") for x in rt["points"] if x["no"] == p["no"])
+                if got != want:
+                    fail(f"{where}: 論点{p['no']} の委員会「{got}」が、論点整理の回の委員会「{want}」と違います")
+                p["committee"] = want
+    elif any("committee" in x for x in (rt["points"] if rt else [])):
+        fail(f"{where}: 別の委員会の論点整理の回が無いのに、論点が committee を持っています")
 
     exchanges = []
     for e in exchanges_src:
@@ -635,6 +670,13 @@ def build_committee_review(r: dict, where: str) -> tuple[dict, str]:
         if "part" in e:
             ex["part"] = e["part"]
             ex["part_no"] = e["no"]
+        if sh.get("rengou"):
+            # 連合審査会の議案（令和6年12月の議第100号）だけ：問いをした委員の委員会。ほかの議案は項目を持たない
+            if not e.get("questioner_committee"):
+                fail(f"{w}: 連合審査会のやり取りに questioner_committee がありません")
+            ex["questioner_committee"] = e["questioner_committee"]
+        elif "questioner_committee" in e:
+            fail(f"{w}: 連合審査会でない議案のやり取りが questioner_committee を持っています")
         chair = chair_of(e, w)
         if chair:
             # 質疑の途中の委員長の言葉（9月から）。無いやり取りは項目を持たない（3月・6月の review は変えない）
@@ -673,6 +715,35 @@ def build_committee_review(r: dict, where: str) -> tuple[dict, str]:
     }
     if rounds:
         review["ronten_rounds"] = rounds
+    # 議案の結果でない採決（令和6年12月の議第100号の継続審査の採決。下書きの results の bill_result: false と kind）がある議案だけ：
+    # results と同じ並びで、議案の結果でない採決の kind（議案の結果は null）。ほかの議案は項目を持たない
+    kinds = []
+    for x in sh["results"]:
+        if "bill_result" in x or "kind" in x:
+            if x.get("bill_result") is not False or not x.get("kind"):
+                fail(f"{where}: 結果の bill_result・kind の形が違います（bill_result: false と kind の組だけ）")
+            kinds.append(x["kind"])
+        else:
+            kinds.append(None)
+    if any(kinds):
+        review["result_kinds"] = kinds
+    rg = sh.get("rengou")
+    if rg:
+        # 連合審査会の議案（令和6年12月の議第100号）だけ：連合審査会の名前と日、委員会の審査の日の
+        # 説明を省いた言葉・質疑が無かった言葉（記録の字のまま。行番号と記録のファイル名は落とす）
+        if sh.get("explanation") is not None or sh.get("no_question") is not None:
+            fail(f"{where}: 連合審査会の議案の shinsa.explanation・no_question は null のはず")
+        se, nw = sh.get("skipped_explanation"), sh.get("no_question_words")
+        if not (se and se.get("text") and nw and nw.get("text")):
+            fail(f"{where}: 連合審査会の議案に、説明を省いた言葉か質疑が無かった言葉がありません")
+        review["rengou"] = {
+            "name": rg["name"],
+            "date": rg["date"],
+            "skipped_explanation": se["text"],
+            "no_question_words": nw["text"],
+        }
+    elif sh.get("skipped_explanation") or sh.get("no_question_words"):
+        fail(f"{where}: 連合審査会でない議案が skipped_explanation・no_question_words を持っています")
     if points:
         # 論点が無い議案は「論点のほか」も無いので other を持たない
         review["other"] = {"count": len(others), "questioners": questioners_of(others)}
@@ -948,6 +1019,7 @@ export interface TakayamaSeedCommitteePoint {{
   questioners: string[];
   related: TakayamaSeedCommitteeRelated[];
   round?: number;
+  committee?: string;
 }}
 
 export interface TakayamaSeedCommitteeExchange {{
@@ -962,6 +1034,7 @@ export interface TakayamaSeedCommitteeExchange {{
   chair?: {{ position: "before" | "during" | "after" | "before_answer" | "between"; after_answer?: number; text: string }}[];
   part?: number;
   part_no?: number;
+  questioner_committee?: string;
 }}
 
 export interface TakayamaSeedCommitteePart {{
@@ -1000,7 +1073,9 @@ export interface TakayamaSeedCommitteeReview {{
     has_ronten?: false;
     method?: string;
     parts?: TakayamaSeedCommitteePart[];
-    ronten_rounds?: {{ date: string; bills: string[]; sources: string[] }}[];
+    ronten_rounds?: {{ date: string; bills: string[]; sources: string[]; committee?: string; honkaigi_shitsugi?: string | null }}[];
+    result_kinds?: (string | null)[];
+    rengou?: {{ name: string; date: string; skipped_explanation: string; no_question_words: string }};
   }};
   search_text: string;
   exchange_count: number;

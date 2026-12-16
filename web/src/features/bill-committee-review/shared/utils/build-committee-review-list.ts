@@ -48,6 +48,8 @@ export const NO_RONTEN_LABEL = "論点整理の記録なし";
 export const JOINT_LABEL = "一括審査";
 /** 委員間討議があった議案の、見出しの下に出す言葉 */
 export const DISCUSSION_LABEL = "委員間討議あり";
+/** 連合審査会で説明と質疑をした議案（令和6年12月の議第100号）の、見出しの下に出す言葉 */
+export const RENGOU_LABEL = "連合審査会";
 
 /**
  * 審査の区切りを持つ議案（3月の議第28号）の論点の欄：「論点整理の記録なし（審査の区切り 9つ）」。
@@ -144,6 +146,7 @@ export function buildCommitteeReviewList(
           })),
           joint: r.jointKey !== null,
           discussion: r.discussionStatementCount > 0,
+          rengou: g.some((x) => Boolean(x.rengouName)),
           exchangeLabel: `${r.exchangeCount}問`,
           pointLabel: pointLabel(r),
           untouchedLabel:
@@ -154,18 +157,57 @@ export function buildCommitteeReviewList(
   });
 }
 
+/** 会期ごとの委員会の審査の数（「AI で読む方へ」の会期ごとの入口に使う） */
+export type CommitteeReviewSessionCounts = {
+  /** 一覧のページの「○件」の和（議案の数。一括審査の議案も1件ずつ） */
+  billCount: number;
+  /** 一覧のページの「○問」の和（一括審査のまとまりは1回だけ） */
+  exchangeTotal: number;
+  /** 質疑が0問の議案の数（議案の数と同じ数え方。一括審査でも1件ずつ） */
+  zeroQuestionBillCount: number;
+  /**
+   * 論点整理で出た論点の数（一覧の論点の欄の数の和。一括審査のまとまりは1回だけ。
+   * 2つの委員会の論点整理の回がある議案（令和6年12月の議第100号）は、両方の論点）。
+   * 論点整理の記録が無い委員会の議案は入れない
+   */
+  pointTotal: number;
+  /** そのうち、質疑が記録に見当たらない論点の数（議案のページの論点の表で「質疑は記録に見当たらない」と出るもの） */
+  missingPointTotal: number;
+  /** 論点整理の記録が無い委員会（予算決算特別委員会など）の議案の数（一括審査でも1件ずつ） */
+  noRontenBillCount: number;
+};
+
 /**
- * 会期ごとの委員会の審査の一覧のページに出る「○件・○問」を、委員会をまたいで足したもの
- * （「AI で読む方へ」の会期ごとの入口に使う。数え方は buildCommitteeReviewList のまま）
+ * 会期ごとの委員会の審査の一覧のページの数を、委員会をまたいで足したもの
+ * （「AI で読む方へ」の会期ごとの入口に使う。数え方は buildCommitteeReviewList のまま。数は書き込まずに数える）
  */
 export function totalCommitteeReviewCounts(
   records: readonly CommitteeReviewListRecord[]
-): { billCount: number; exchangeTotal: number } {
-  return buildCommitteeReviewList(records).reduce(
+): CommitteeReviewSessionCounts {
+  const total = buildCommitteeReviewList(records).reduce(
     (sum, g) => ({
       billCount: sum.billCount + g.billCount,
       exchangeTotal: sum.exchangeTotal + g.exchangeTotal,
     }),
     { billCount: 0, exchangeTotal: 0 }
   );
+  // 論点はまとまり（joint_key が同じ行、委員会ごと）で1回だけ数える。一覧の行と同じまとめ方
+  const seen = new Set<string>();
+  let pointTotal = 0;
+  let missingPointTotal = 0;
+  for (const r of records) {
+    if (r.rontenDate === null) continue;
+    const key = `${r.committeeName}:${r.jointKey ?? `bill:${r.billId}:${r.billNumber}`}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    pointTotal += r.pointCount;
+    missingPointTotal += r.noQuestionPointCount;
+  }
+  return {
+    ...total,
+    zeroQuestionBillCount: records.filter((r) => r.exchangeCount === 0).length,
+    pointTotal,
+    missingPointTotal,
+    noRontenBillCount: records.filter((r) => r.rontenDate === null).length,
+  };
 }

@@ -15,6 +15,15 @@ export type AiReadersSessionEntrance = {
   /** 会期ごとの委員会の審査の一覧のページの「○件・○問」を、委員会をまたいで足したもの */
   committeeReviewBillCount: number;
   committeeReviewExchangeCount: number;
+  /**
+   * 会期ごとの集計（2026-12-16、令和6年 第3段階）。数は会期ごとの委員会の審査の一覧のページの行から数える
+   * （totalCommitteeReviewCounts）：質疑が0問の議案の数、論点整理で出た論点の数と、そのうち質疑が記録に
+   * 見当たらないものの数、論点整理の記録が無い委員会の議案の数
+   */
+  committeeReviewZeroQuestionBillCount: number;
+  committeeReviewPointCount: number;
+  committeeReviewMissingPointCount: number;
+  committeeReviewNoRontenBillCount: number;
 };
 
 export type AiReadersDynamic = {
@@ -83,12 +92,45 @@ function sessionEntranceSections(
       lines.push(
         `　委員会の審査（議案${e.committeeReviewBillCount}件・質疑${e.committeeReviewExchangeCount}問）：${base}/committee-reviews`
       );
+      const counts = committeeReviewCountsLine(e);
+      if (counts) lines.push(counts);
     }
   }
   lines.push(
     `すべてのページの URL は、サイトマップ（${url}/sitemap.xml）にあります。`
   );
   return [{ heading: SESSION_ENTRANCES_HEADING, lines }];
+}
+
+/**
+ * 会期ごとの入口の、委員会の審査の行の下の1行（2026-12-16）。数が0の項目は出さない
+ * （質疑が0問の議案が無い会期は1文目を、論点が無い会期は2文目を出さない。どちらも無ければ行ごと出さない）。
+ * 論点整理の記録が無い委員会の議案がある会期だけ、論点の数に入れていないことを添える
+ */
+export function committeeReviewCountsLine(
+  e: Pick<
+    AiReadersSessionEntrance,
+    | "committeeReviewZeroQuestionBillCount"
+    | "committeeReviewPointCount"
+    | "committeeReviewMissingPointCount"
+    | "committeeReviewNoRontenBillCount"
+  >
+): string | null {
+  const parts: string[] = [];
+  if (e.committeeReviewZeroQuestionBillCount > 0) {
+    parts.push(
+      `うち質疑が0問の議案は${e.committeeReviewZeroQuestionBillCount}件（説明と採決は行われています）。`
+    );
+  }
+  if (e.committeeReviewPointCount > 0) {
+    parts.push(
+      `論点整理で出た論点${e.committeeReviewPointCount}のうち、質疑が記録に見当たらないものは${e.committeeReviewMissingPointCount}` +
+        (e.committeeReviewNoRontenBillCount > 0
+          ? "（論点整理の記録が無い委員会の議案は、論点の数に入れていません）。"
+          : "。")
+    );
+  }
+  return parts.length > 0 ? `　　${parts.join("")}` : null;
 }
 
 /** 「委員会の審査の読み方」。委員会の審査がある議案が0件なら節ごと出さない */
@@ -121,6 +163,8 @@ function committeeReviewSections(
         "・上のメニューの「委員会」は、この欄がある議案の一覧です。質疑の数は、委員の問いと、それへの答弁の組を1問と数えています。",
         "・一括して審査された議案は、同じ論点と質疑を、それぞれの議案のページに出しています。質疑の数（○問）は、まとまりで1回だけ数えています。議案の数（○件）は1件ずつ数えています。",
         "・一括して審査された議案で、論点整理が議案によって別の日に行われたときは、委員長のまとめを日ごとに載せ、論点の表に、どの日の論点かを書いています。",
+        "・2つの委員会の連合審査会で説明と質疑が行われた議案（令和6年12月の議第100号）は、連合審査会の質疑を、付託された委員会の審査の欄に載せ、問いをした委員の名前のそばに、その委員の委員会を書いています。付託された委員会では質疑は無く、委員間討議と採決が行われました。論点は、2つの委員会の論点整理から、委員会ごとに分けて載せています。",
+        "・継続審査とするかの採決が行われた議案は、その採決の結果を「継続審査とするかの採決」として、議案の結果とは分けて載せています。",
         "・委員間討議は、委員の発言の要約です。発言した委員が言ったことだけを書いています。賛成、反対は、委員が自分でそう言ったときだけ書いています。",
         "・審査のあと、別の日の委員会で答弁が訂正されたときは、もとのやり取りに、その日の答弁として足し、上に「○年○月○日の委員会での答弁」と書いています。もとの答弁の要約は、訂正の前の記録のままです。",
       ],
@@ -147,7 +191,7 @@ export function buildAiReadersDocument(
           "・高山市や高山市議会の公式サイトではありません。政党が運営するものでもありません。個人が、市議会の公表資料をもとに作ったまとめです。",
           `・入っているのは、次の会期です。最終更新は${formatLastUpdated(dynamic.lastUpdated)}です。`,
           ...sessionNameLines(dynamic.sessionNames),
-          "・要約は AI が作り、別の AI が会議録や委員会記録と並べてすべて読んで直しています。数字は機械で照らしています。運営者がすべてを原本と照らしたわけではありません。",
+          "・答弁と委員会の質疑の要約は AI が作り、載せる前に、別の AI が会議録や委員会記録と並べてすべて読んで直しています。数字は機械で照らしています。運営者がすべてを原本と照らしたわけではありません。",
         ],
       },
       ...sessionEntranceSections(dynamic.sessionEntrances, dynamic.webUrl),
@@ -169,8 +213,8 @@ export function buildAiReadersDocument(
       {
         heading: "令和7年以前の会期について",
         lines: [
-          "・令和7年以前の会期は、いまの議員の任期（令和5年5月から）の分を、新しい年から順に入れています。入っている会期は、上の一覧のとおりです。",
-          "・令和7年以前の予算と決算の議案は、市の「提出議案の概要」「当初予算の概要」と会議録から作っています。予算書・決算書の細目（事業ごとの金額、継続費、債務負担行為、地方債など）は入れていません。",
+          "・令和7年以前の会期は、いまの議員の任期（令和5年5月から）の分を、新しい会期から順に入れています。入っている会期は、上の一覧のとおりです。",
+          "・令和7年以前の予算と決算の議案は、市の「提出議案の概要」「当初予算の概要」と会議録から作っています。予算書・補正予算書・決算書の細目（事業ごとの金額、継続費、債務負担行為、地方債など）は入れていません。",
           "・条例などの議案は、議案書と概要、会議録から作っています。",
           "・会派と議員は、その会期の時点のものです。会期によって違うことがあります。",
         ],

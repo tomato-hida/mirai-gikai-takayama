@@ -18,6 +18,8 @@ export type CommitteePoint = {
   related: CommitteeRelated[];
   /** 論点整理の回が2つある一括審査（令和7年6月の議第63・68・69号）だけ：この論点の回（ronten_rounds の番号。1から） */
   round?: number;
+  /** 別の委員会の論点整理の回がある議案（令和6年12月の議第100号）だけ：この論点を出した論点整理の回の委員会 */
+  committee?: string;
 };
 
 /** 論点整理の回（論点整理の回が2つある一括審査だけ） */
@@ -28,6 +30,13 @@ export type CommitteeRontenRound = {
   bills: string[];
   /** その回の委員長のまとめの全文 */
   sources: string[];
+  /** 別の委員会の論点整理の回がある議案（令和6年12月の議第100号）だけ：その回の委員会（1つ目の回は審査の委員会） */
+  committee?: string;
+  /**
+   * 回ごとに本会議の質疑の言葉が違うとき（令和6年12月の議第106号・議第100号）だけ：その回の本会議の質疑の言葉。
+   * 言葉が記録に無い回は null
+   */
+  honkaigi_shitsugi?: string | null;
 };
 
 export type CommitteeExchange = {
@@ -59,6 +68,8 @@ export type CommitteeExchange = {
   part?: number;
   /** 区切りを持つ議案だけ：区切りの中の番号（1から） */
   part_no?: number;
+  /** 連合審査会の議案（令和6年12月の議第100号）だけ：問いをした委員の委員会 */
+  questioner_committee?: string;
 };
 
 /** 審査の区切り（3月の議第28号。委員長が述べた審査の方法のとおり、款ごとの区切り） */
@@ -122,6 +133,22 @@ export type CommitteeReviewBody = {
    * このとき ronten_sources は、どの回のまとめも回の順につないだもの
    */
   ronten_rounds?: CommitteeRontenRound[];
+  /**
+   * 議案の結果でない採決がある議案（令和6年12月の議第100号の継続審査の採決）だけ：results と同じ並びで、
+   * 議案の結果でない採決の種類（「継続審査の採決」）。議案の結果（原案の採決）は null
+   */
+  result_kinds?: (string | null)[];
+  /**
+   * 連合審査会で説明と質疑をした議案（令和6年12月の議第100号）だけ：連合審査会の名前と日、
+   * 委員会の審査の日の委員長の言葉（説明を省いた言葉・質疑が無かった言葉。記録の文字のまま）。
+   * このとき exchanges は連合審査会のやり取り
+   */
+  rengou?: {
+    name: string;
+    date: string;
+    skipped_explanation: string;
+    no_question_words: string;
+  };
 };
 
 /** DB の1行（画面に要る列だけ。search_text は取らない） */
@@ -145,6 +172,13 @@ export type CommitteePointRow = {
   round: string | null;
 };
 
+/** 論点の表の、委員会ごとのまとまり（別の委員会の論点整理の回がある議案だけ。令和6年12月の議第100号） */
+export type CommitteePointGroup = {
+  /** 「産業建設委員会の論点整理から」 */
+  heading: string;
+  points: CommitteePointRow[];
+};
+
 export type CommitteeExchangeView = {
   /** React の key（議案を通した番号。区切りを持たない議案は no と同じ） */
   key: number;
@@ -152,6 +186,8 @@ export type CommitteeExchangeView = {
   no: number;
   /** 「水野千惠子委員」「益田大輔副委員長」 */
   questioner: string;
+  /** 連合審査会の議案だけ：問いをした委員の委員会の札（「産業建設委員会」）。ほかは null */
+  questionerCommittee: string | null;
   pointLabels: string[];
   question: string;
   /** dateNote は、別の日の委員会での答弁だけ（「令和7年12月17日の委員会での答弁」）。ほかは null */
@@ -210,6 +246,8 @@ export type CommitteeReviewView = {
   /** 論点が無い議案は false（論点の表を出さない） */
   hasPoints: boolean;
   points: CommitteePointRow[];
+  /** 別の委員会の論点整理の回がある議案（議第100号）だけ：論点を委員会ごとに分けたもの（番号は通し）。ほかは null */
+  pointGroups: CommitteePointGroup[] | null;
   other: { countLabel: string; questioners: string } | null;
   exchangesLabel: string;
   exchanges: CommitteeExchangeView[];
@@ -255,6 +293,11 @@ export type CommitteeReviewListRecord = {
   discussionStatementCount: number;
   /** 審査の区切りの数（区切りを持たない議案は 0） */
   partCount: number;
+  /**
+   * 連合審査会で説明と質疑をした議案（令和6年12月の議第100号）だけ：連合審査会の名前。ほかは null。
+   * 古いテストのデータなど、項目が無いときは連合審査会でないと読む
+   */
+  rengouName?: string | null;
 };
 
 /** 一覧の、委員会ごとのまとまり（画面用の形） */
@@ -274,6 +317,8 @@ export type CommitteeReviewListGroup = {
     bills: { billId: string; billNumber: string; title: string }[];
     joint: boolean;
     discussion: boolean;
+    /** 連合審査会で説明と質疑をした議案の行だけ true（「連合審査会」の札） */
+    rengou: boolean;
     exchangeLabel: string;
     pointLabel: string;
     untouchedLabel: string;

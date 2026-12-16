@@ -43,10 +43,11 @@ export function Hero() {
 
       <div className="py-4 space-y-3 text-sm leading-relaxed">
         {/* 高山市版: プレオープン中のお知らせ。2行の切れ目は <br /> で固定。正式に開くときは features.preOpenNotice を false に */}
+        {/* lg:-mr-2：lg 以上（左右の余白 32px）で、1行目（約643px）が本文の幅（636px）で折れないよう、右の余白に8pxはみ出してよいことにする */}
         {siteConfig.features.preOpenNotice && (
-          <p data-testid="pre-open-notice">
+          <p data-testid="pre-open-notice" className="lg:-mr-2">
             {
-              "プレオープン中です。いまの議員の任期（令和5年5月〜）の分を、新しい年から順に載せています。"
+              "プレオープン中です。いまの議員の任期（令和5年5月〜）の分を、新しい会期から順に載せています。"
             }
             <br />
             {"いま入っている会期は「"}

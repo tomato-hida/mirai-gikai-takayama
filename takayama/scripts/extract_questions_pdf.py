@@ -5,9 +5,10 @@
 使い方（リポジトリ直下で。Windows の Git Bash には pdftotext が付いている）:
     pdftotext -raw -enc UTF-8 takayama/sources/ippann2609.pdf takayama/sources/ippann2609.raw.txt
     python takayama/scripts/extract_questions_pdf.py          # すべての会期
-    python takayama/scripts/extract_questions_pdf.py 12       # 令和8年12月だけ（03・06・09・12・r7-03・r7-06・r7-09・r7-12 のどれか）
+    python takayama/scripts/extract_questions_pdf.py 12       # 令和8年12月だけ（03・06・09・12・r6-12・r7-03・r7-06・r7-09・r7-12 のどれか）
 
-会期ごとの入力・出力は SESSIONS にある。キーは令和8年が月（03・06・09・12）、令和7年は「r7-」＋月。
+会期ごとの入力・出力は SESSIONS にある。キーは令和8年が月（03・06・09・12）、令和7年は「r7-」＋月、令和6年は「r6-」＋月。
+- r6-12：takayama/sources/ippan2412-2.raw.txt → takayama/data/reiwa6-12-teireikai.questions.json
 - r7-03：takayama/sources/ippan2503.raw.txt → takayama/data/reiwa7-03-teireikai.questions.json
 - r7-06：takayama/sources/isshitu2506.raw.txt → takayama/data/reiwa7-06-teireikai.questions.json
 - r7-09：takayama/sources/ippan0709.raw.txt → takayama/data/reiwa7-09-teireikai.questions.json
@@ -277,6 +278,37 @@ SESSIONS: dict[str, dict] = {
             {"questioner": "戸田柳平", "location": "2-①", "kind": "空白", "detail": "PDF は「５２．７％ が」と％のあとに半角の空白があり、文字版には無い"},
             {"questioner": "西本泰輝", "location": "1-④", "kind": "空白", "detail": "PDF は「国際観光都市 飛騨高山」と半角の空白があり、文字版には無い"},
             {"questioner": "倉田博之", "location": "1-①〜⑧", "kind": "段落", "detail": "どれも小項目の題（「着工の遅れについて」など）のあとに本文が続く。文字版は題と本文を改行で分け、本文の頭に全角の空白がある。PDF は題の行のあとに1行あけて本文"},
+        ],
+    },
+    "r6-12": {
+        "year": 2024,  # 令和6年
+        "raw_txt": "ippan2412-2.raw.txt",
+        "pdf": "ippan2412-2.pdf",
+        "out_json": "reiwa6-12-teireikai.questions.json",
+        "source_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/048/ippan2412-2.pdf",
+        "session_slug": "reiwa6-12-teireikai",
+        "title": "令和６年第５回高山市議会定例会 一般質問",
+        "footer_re": re.compile(r"^-\s*(\d+)\s*-$"),
+        "tsuukoku_txt": "kaigiroku/tsuukoku_122000sr.txt",
+        "attendance_txt": "kaigiroku/2024-12-02_dai1gou.txt",
+        "speech_txts": [
+            "kaigiroku/2024-12-09_dai2gou.txt",
+            "kaigiroku/2024-12-10_dai3gou.txt",
+            "kaigiroku/2024-12-11_dai4gou.txt",
+        ],
+        "drafted_on": "2026-12-16",
+        "ruby_fixes": [
+            {"questioner": "倉田博之", "location": "1-①", "base": "趨勢", "reading": "すうせい", "extracted": "のすうせい趨勢の", "fixed": "の趨勢の"},
+        ],
+        # 順序表の会派は通告のまま（片野晶子「無会派」、倉田博之「創政・改革クラブ」）
+        "notice_text_differences": [
+            {"questioner": "倉田博之", "location": "1-①", "kind": "ふりがな", "detail": "文字版は「趨勢」に RUBY のタグで読み（すうせい）を付けている"},
+            {"questioner": "松山篤夫", "location": "3-①", "kind": "字の違い", "detail": "文字版は「有機ふっ素化合物」、PDF は「有機フッ素化合物」"},
+            {"questioner": "松山篤夫", "location": "3-②", "kind": "小数点", "detail": "文字版は小数点が半角の「.」（2か所）"},
+            {"questioner": "車戸明良", "location": "2-①", "kind": "小数点・桁区切り", "detail": "文字版は「３７２万４,０００人」「１０.８％」と半角の「,」「.」"},
+            {"questioner": "車戸明良", "location": "2-②", "kind": "字の違い", "detail": "文字版は「予想されるなか」、PDF は「予想される中」"},
+            {"questioner": "平戸芳文", "location": "2-②", "kind": "読点", "detail": "文字版は「益々広がるなか、市として」と読点があり、PDF には無い"},
+            {"questioner": "石原正裕", "location": "3", "kind": "字の違い", "detail": "大項目の題。文字版は「壁引上げ」、PDF は「壁引き上げ」"},
         ],
     },
 }

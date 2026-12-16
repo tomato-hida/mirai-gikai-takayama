@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   type AiReadersSessionEntrance,
   buildAiReadersDocument,
+  committeeReviewCountsLine,
   SESSION_ENTRANCES_HEADING,
   splitLineByUrl,
   toAiReadersMarkdown,
@@ -24,7 +25,9 @@ describe("buildAiReadersDocument", () => {
       "　・会期A",
       "　・会期B",
     ]);
-    expect(doc.sections[0].lines[4]).toMatch(/^・要約は AI が作り/);
+    expect(doc.sections[0].lines[4]).toBe(
+      "・答弁と委員会の質疑の要約は AI が作り、載せる前に、別の AI が会議録や委員会記録と並べてすべて読んで直しています。数字は機械で照らしています。運営者がすべてを原本と照らしたわけではありません。"
+    );
   });
 
   it("会期が無いときは、一覧の所に「（まだ会期がありません）」と出す", () => {
@@ -107,7 +110,14 @@ describe("委員会の審査の読み方", () => {
       "入っていないもの",
       "人に伝えるとき",
     ]);
-    expect(doc.sections[2].lines).toHaveLength(22);
+    expect(doc.sections[2].lines).toHaveLength(24);
+    // 連合審査会の読み方（令和6年12月の議第100号）と、継続審査とするかの採決の読み方
+    expect(doc.sections[2].lines).toContain(
+      "・2つの委員会の連合審査会で説明と質疑が行われた議案（令和6年12月の議第100号）は、連合審査会の質疑を、付託された委員会の審査の欄に載せ、問いをした委員の名前のそばに、その委員の委員会を書いています。付託された委員会では質疑は無く、委員間討議と採決が行われました。論点は、2つの委員会の論点整理から、委員会ごとに分けて載せています。"
+    );
+    expect(doc.sections[2].lines).toContain(
+      "・継続審査とするかの採決が行われた議案は、その採決の結果を「継続審査とするかの採決」として、議案の結果とは分けて載せています。"
+    );
     expect(doc.sections[2].lines[2]).toBe(
       "・論点は、委員会が審査の前に行う論点整理での委員長のまとめから、このサイトが切り出したものです。言葉は委員長の言葉のままで、まとめの全文も載せています。問いと答弁は要約です。委員は氏名を、答弁した人は役職だけを書いています。"
     );
@@ -160,6 +170,8 @@ describe("委員会の審査の読み方", () => {
     expect(doc.sections[2].lines.slice(18)).toEqual([
       "・一括して審査された議案は、同じ論点と質疑を、それぞれの議案のページに出しています。質疑の数（○問）は、まとまりで1回だけ数えています。議案の数（○件）は1件ずつ数えています。",
       "・一括して審査された議案で、論点整理が議案によって別の日に行われたときは、委員長のまとめを日ごとに載せ、論点の表に、どの日の論点かを書いています。",
+      "・2つの委員会の連合審査会で説明と質疑が行われた議案（令和6年12月の議第100号）は、連合審査会の質疑を、付託された委員会の審査の欄に載せ、問いをした委員の名前のそばに、その委員の委員会を書いています。付託された委員会では質疑は無く、委員間討議と採決が行われました。論点は、2つの委員会の論点整理から、委員会ごとに分けて載せています。",
+      "・継続審査とするかの採決が行われた議案は、その採決の結果を「継続審査とするかの採決」として、議案の結果とは分けて載せています。",
       "・委員間討議は、委員の発言の要約です。発言した委員が言ったことだけを書いています。賛成、反対は、委員が自分でそう言ったときだけ書いています。",
       // 別の日の委員会での答弁の訂正の行（2026-12-13）は、節の終わり
       "・審査のあと、別の日の委員会で答弁が訂正されたときは、もとのやり取りに、その日の答弁として足し、上に「○年○月○日の委員会での答弁」と書いています。もとの答弁の要約は、訂正の前の記録のままです。",
@@ -200,6 +212,25 @@ describe("latestJapanDate", () => {
   });
 });
 
+describe("令和7年以前の会期について（2026-12-16、令和6年12月を入れたあとも本当の文に）", () => {
+  it("「新しい会期から順に」、補正予算書の細目も入れていないこと", () => {
+    const doc = buildAiReadersDocument({
+      sessionNames: [],
+      lastUpdated: null,
+      committeeReviewCount: 0,
+      webUrl: PROD_URL,
+      sessionEntrances: [],
+    });
+    const sec = doc.sections.find(
+      (s) => s.heading === "令和7年以前の会期について"
+    );
+    expect(sec?.lines.slice(0, 2)).toEqual([
+      "・令和7年以前の会期は、いまの議員の任期（令和5年5月から）の分を、新しい会期から順に入れています。入っている会期は、上の一覧のとおりです。",
+      "・令和7年以前の予算と決算の議案は、市の「提出議案の概要」「当初予算の概要」と会議録から作っています。予算書・補正予算書・決算書の細目（事業ごとの金額、継続費、債務負担行為、地方債など）は入れていません。",
+    ]);
+  });
+});
+
 describe("会期ごとの入口", () => {
   const entrance = (
     over: Partial<AiReadersSessionEntrance>
@@ -210,6 +241,10 @@ describe("会期ごとの入口", () => {
     questionerCount: 0,
     committeeReviewBillCount: 0,
     committeeReviewExchangeCount: 0,
+    committeeReviewZeroQuestionBillCount: 0,
+    committeeReviewPointCount: 0,
+    committeeReviewMissingPointCount: 0,
+    committeeReviewNoRontenBillCount: 0,
     ...over,
   });
   const build = (entrances: AiReadersSessionEntrance[], webUrl = PROD_URL) =>
@@ -303,6 +338,61 @@ describe("会期ごとの入口", () => {
     expect(review?.lines[0]).toBe(
       "・議案のページの「委員会の審査」は、高山市議会の委員会記録をもとにしています。この欄がある議案は、入っている議案59件のうち、いまは3件です。"
     );
+  });
+
+  it("委員会の審査の行の下に、会期ごとの集計（0問の議案・論点のうち質疑が記録に見当たらないもの）を出す", () => {
+    const doc = build([
+      entrance({
+        name: "令和6年第5回定例会",
+        slug: "reiwa6-12-teireikai",
+        committeeReviewBillCount: 33,
+        committeeReviewExchangeCount: 300,
+        committeeReviewZeroQuestionBillCount: 9,
+        committeeReviewPointCount: 46,
+        committeeReviewMissingPointCount: 5,
+        committeeReviewNoRontenBillCount: 8,
+      }),
+    ]);
+    const lines = doc.sections[1].lines;
+    const i = lines.indexOf(
+      `　委員会の審査（議案33件・質疑300問）：${PROD_URL}/sessions/reiwa6-12-teireikai/committee-reviews`
+    );
+    expect(i).toBeGreaterThan(0);
+    expect(lines[i + 1]).toBe(
+      "　　うち質疑が0問の議案は9件（説明と採決は行われています）。論点整理で出た論点46のうち、質疑が記録に見当たらないものは5（論点整理の記録が無い委員会の議案は、論点の数に入れていません）。"
+    );
+  });
+
+  it("会期ごとの集計：数が0の項目は出さない。論点整理の記録が無い委員会の議案が無ければ、その断りも出さない", () => {
+    const base = {
+      committeeReviewZeroQuestionBillCount: 0,
+      committeeReviewPointCount: 0,
+      committeeReviewMissingPointCount: 0,
+      committeeReviewNoRontenBillCount: 0,
+    };
+    expect(committeeReviewCountsLine(base)).toBeNull();
+    expect(
+      committeeReviewCountsLine({
+        ...base,
+        committeeReviewPointCount: 1,
+      })
+    ).toBe("　　論点整理で出た論点1のうち、質疑が記録に見当たらないものは0。");
+    expect(
+      committeeReviewCountsLine({
+        ...base,
+        committeeReviewZeroQuestionBillCount: 2,
+        committeeReviewNoRontenBillCount: 2,
+      })
+    ).toBe("　　うち質疑が0問の議案は2件（説明と採決は行われています）。");
+    // 委員会の審査が無い会期は、委員会の審査の行も集計の行も出さない
+    const doc = build([
+      entrance({
+        slug: "x",
+        billCount: 3,
+        committeeReviewZeroQuestionBillCount: 1,
+      }),
+    ]);
+    expect(doc.sections[1].lines.join("\n")).not.toMatch(/質疑が0問/);
   });
 
   it("会期が無ければ節ごと出さない", () => {

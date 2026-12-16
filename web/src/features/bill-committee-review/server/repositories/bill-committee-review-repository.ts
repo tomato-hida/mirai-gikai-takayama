@@ -65,6 +65,8 @@ type ListRow = {
   joint_key: string | null;
   discussion_statement_count: number;
   part_count: number;
+  /** 連合審査会の名前（review の rengou.name。連合審査会の議案だけ。ほかは null） */
+  rengou_name: string | null;
   bills: {
     id: string;
     bill_number: string;
@@ -75,7 +77,7 @@ type ListRow = {
 
 /**
  * 高山市版: 会期の委員会の審査の一覧（数の列と、やさしい版の見出しだけ）。
- * review（jsonb）と search_text は引かない。公開中の議案だけ。
+ * review（jsonb）と search_text は引かない（連合審査会の名前だけ、review の中の1つの値を引く）。公開中の議案だけ。
  */
 export async function findCommitteeReviewListBySession(
   councilSessionId: string
@@ -87,6 +89,7 @@ export async function findCommitteeReviewListBySession(
       `committee_name, committee_order, ronten_date, shinsa_dates,
        exchange_count, point_count, no_question_point_count, untouched_count,
        joint_key, discussion_statement_count, part_count,
+       rengou_name:review->rengou->>name,
        bills!inner (id, bill_number, name, bill_contents (title))`
     )
     .eq("bills.council_session_id", councilSessionId)
@@ -120,6 +123,7 @@ export async function findCommitteeReviewListBySession(
         jointKey: row.joint_key,
         discussionStatementCount: row.discussion_statement_count,
         partCount: row.part_count,
+        rengouName: row.rengou_name ?? null,
       },
     ];
   });

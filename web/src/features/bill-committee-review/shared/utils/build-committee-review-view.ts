@@ -1,6 +1,8 @@
 import type {
   CommitteeExchangeGroup,
   CommitteePartRow,
+  CommitteePointGroup,
+  CommitteePointRow,
   CommitteeRontenRound,
   CommitteeReviewRecord,
   CommitteeReviewView,
@@ -64,9 +66,50 @@ export const RONTEN_SOURCES_HEADING = "論点整理での委員長のまとめ";
 /** 論点の表の「論点整理の回」の列の見出し（論点整理の回が2つある一括審査だけ） */
 export const POINT_ROUND_HEADING = "論点整理の回";
 
-/** 論点整理の回の名前：「令和7年6月5日（議第63号）」「令和7年6月13日（議第68号・議第69号）」 */
+/**
+ * 論点整理の回の名前：「令和7年6月5日（議第63号）」「令和7年6月13日（議第68号・議第69号）」。
+ * 別の委員会の論点整理の回がある議案（令和6年12月の議第100号）は、議案の代わりに委員会：「令和6年12月5日（総務環境委員会）」
+ */
 export function rontenRoundLabel(rd: CommitteeRontenRound): string {
-  return `${formatReiwaDate(rd.date)}（${rd.bills.join("・")}）`;
+  return `${formatReiwaDate(rd.date)}（${rd.committee ?? rd.bills.join("・")}）`;
+}
+
+/** 回ごとの本会議の質疑の行の、回の呼び方：「産業建設委員会の論点整理」「令和6年12月11日の論点整理」 */
+function rontenRoundName(rd: CommitteeRontenRound): string {
+  return `${rd.committee ?? formatReiwaDate(rd.date)}の論点整理`;
+}
+
+/** 論点の表の、委員会ごとのまとまりの見出し（議第100号）：「産業建設委員会の論点整理から」 */
+export function pointGroupHeading(committee: string): string {
+  return `${committee}の論点整理から`;
+}
+
+/** 議案の結果でない採決（result_kinds）の、結果の行の見出し。表に無い種類は種類の名前のまま */
+export const RESULT_KIND_HEADINGS: Record<string, string> = {
+  継続審査の採決: "継続審査とするかの採決",
+};
+
+/**
+ * 連合審査会で説明と質疑をした議案（令和6年12月の議第100号）の注記。記録に無いことは足さない：
+ * 連合審査会の名前と日、出席した委員の委員会の数（問いをした委員の委員会を数える）、
+ * 付託された委員会の審査の日に質疑が無かったこと（委員長の言葉）、委員間討議があったか
+ */
+export function rengouNote(input: {
+  rengouName: string;
+  rengouDate: string;
+  committeeName: string;
+  shinsaDate: string | null;
+  committeeCount: number;
+  discussionHeld: boolean;
+}): string {
+  const day =
+    input.shinsaDate === null || input.shinsaDate === input.rengouDate
+      ? "同じ日の"
+      : `${formatReiwaDate(input.shinsaDate)}の`;
+  return (
+    `この議案の説明と質疑は、${formatReiwaDate(input.rengouDate)}の${input.rengouName}（${input.committeeCount}つの委員会の委員が出席）で行われました。` +
+    `${day}${input.committeeName}では質疑は無く、${input.discussionHeld ? "委員間討議と採決" : "採決"}が行われました。`
+  );
 }
 
 /** 1〜20 を丸数字に（それより大きいものは数字のまま） */
@@ -104,7 +147,20 @@ export function buildCommitteeReviewView(
   // 論点整理の回が2つある一括審査（令和7年6月の議第63・68・69号）だけ、回ごとの日と議案を並べる
   const rounds =
     r.ronten_rounds && r.ronten_rounds.length > 0 ? r.ronten_rounds : null;
-  if (rounds) {
+  // 別の委員会の論点整理の回がある議案（議第100号）は、同じ日の回を1つにまとめ、委員会を並べる：
+  // 「論点整理：令和6年12月5日（産業建設委員会・総務環境委員会）」
+  const roundsByCommittee = rounds?.some((x) => x.committee) ?? false;
+  if (rounds && roundsByCommittee) {
+    const byDate = new Map<string, string[]>();
+    for (const x of rounds) {
+      const list = byDate.get(x.date) ?? [];
+      if (x.committee && !list.includes(x.committee)) list.push(x.committee);
+      byDate.set(x.date, list);
+    }
+    summaryLines.push(
+      `論点整理：${[...byDate.entries()].map(([d, cs]) => `${formatReiwaDate(d)}（${cs.join("・")}）`).join("、")}`
+    );
+  } else if (rounds) {
     summaryLines.push(`論点整理：${rounds.map(rontenRoundLabel).join("、")}`);
   } else if (record.ronten_date) {
     summaryLines.push(`論点整理：${formatReiwaDate(record.ronten_date)}`);
@@ -120,20 +176,53 @@ export function buildCommitteeReviewView(
       `一括審査：${r.joint_bills.join("、")}（この${n}件は一括して審査されました。論点と質疑は${n}件に共通です）`
     );
   }
-  if (r.honkaigi_shitsugi) {
+  // 回ごとに本会議の質疑の言葉が違う議案（令和6年12月の議第106号・議第100号）は、回ごとに1行
+  const roundHonkaigi =
+    rounds?.some((x) => x.honkaigi_shitsugi !== undefined) ?? false;
+  if (rounds && roundHonkaigi) {
+    for (const x of rounds) {
+      summaryLines.push(
+        x.honkaigi_shitsugi
+          ? `本会議の質疑（${rontenRoundName(x)}）：「${x.honkaigi_shitsugi}」`
+          : `本会議の質疑（${rontenRoundName(x)}）：論点整理の回の記録に、本会議の質疑についての言葉はありません。`
+      );
+    }
+  } else if (r.honkaigi_shitsugi) {
     summaryLines.push(`本会議の質疑：「${r.honkaigi_shitsugi}」`);
   } else if (r.has_ronten !== false) {
     // 論点整理の回があって、本会議の質疑についての言葉が無いときだけ（論点整理の回が無い委員会は出さない）
     summaryLines.push(NO_HONKAIGI_SHITSUGI_LINE);
   }
+  // 連合審査会の議案（議第100号）：付託された委員会の審査の日の、説明を省いた言葉と質疑が無かった言葉（記録の文字のまま）
+  if (r.rengou) {
+    summaryLines.push(
+      `${record.committee_name}での説明と質疑：${quotedJoin([r.rengou.skipped_explanation, r.rengou.no_question_words])}`
+    );
+  }
   if (r.discussion.quotes.length > 0) {
     summaryLines.push(`委員間討議：${quotedJoin(r.discussion.quotes)}`);
   }
   if (r.results.length > 0) {
-    summaryLines.push(`結果：${quotedJoin(r.results)}`);
+    if (r.result_kinds && r.result_kinds.length === r.results.length) {
+      // 議案の結果でない採決（議第100号の継続審査の採決）がある議案：記録の順のまま、続く同じ種類の行を1行にまとめ、
+      // 議案の結果でない採決には見出し（「継続審査とするかの採決」）を付ける。議案の結果は「結果」
+      const kinds = r.result_kinds;
+      let i = 0;
+      while (i < r.results.length) {
+        const kind = kinds[i];
+        let j = i;
+        while (j < r.results.length && kinds[j] === kind) j++;
+        const heading =
+          kind === null ? "結果" : (RESULT_KIND_HEADINGS[kind] ?? kind);
+        summaryLines.push(`${heading}：${quotedJoin(r.results.slice(i, j))}`);
+        i = j;
+      }
+    } else {
+      summaryLines.push(`結果：${quotedJoin(r.results)}`);
+    }
   }
 
-  const points = r.points.map((p) => ({
+  const points: CommitteePointRow[] = r.points.map((p) => ({
     label: `${circledNumber(p.no)} ${p.text}`,
     missing: p.missing,
     count: p.count,
@@ -143,11 +232,27 @@ export function buildCommitteeReviewView(
       speaker: x.speaker_is_member ? `${x.speaker}委員` : x.speaker,
       quote: x.quote,
     })),
+    // 別の委員会の論点整理の回がある議案（議第100号）は、回の列の代わりに委員会ごとに分けるので、回の名前を持たない
     round:
-      rounds && p.round && rounds[p.round - 1]
+      rounds && !roundsByCommittee && p.round && rounds[p.round - 1]
         ? rontenRoundLabel(rounds[p.round - 1])
         : null,
   }));
+  // 論点を委員会ごとに分ける（議第100号。委員会は論点の並びの順。番号は通しのまま）
+  let pointGroups: CommitteePointGroup[] | null = null;
+  if (r.points.some((p) => p.committee)) {
+    const byCommittee = new Map<string, CommitteePointRow[]>();
+    r.points.forEach((p, i) => {
+      const key = p.committee ?? record.committee_name;
+      const list = byCommittee.get(key) ?? [];
+      list.push(points[i]);
+      byCommittee.set(key, list);
+    });
+    pointGroups = [...byCommittee.entries()].map(([c, list]) => ({
+      heading: pointGroupHeading(c),
+      points: list,
+    }));
+  }
 
   const other =
     r.other && r.other.count > 0
@@ -162,6 +267,8 @@ export function buildCommitteeReviewView(
     // 区切りを持つ議案は、区切りの中の番号を出す
     no: e.part_no ?? e.no,
     questioner: `${e.questioner}${e.questioner_title}`,
+    // 連合審査会の議案（議第100号）だけ：問いをした委員の委員会の札
+    questionerCommittee: e.questioner_committee ?? null,
     // 論点が無い議案は「論点のほか」も無いので、札を付けない。論点整理の回が無い委員会も付けない
     pointLabels:
       r.has_ronten === false
@@ -243,6 +350,31 @@ export function buildCommitteeReviewView(
         : []),
     ...record.shinsa_dates,
   ].map(formatReiwaDate);
+  // 別の委員会の論点整理の回・連合審査会がある議案（議第100号）は、記録ごとに出典を分ける：
+  // 「産業建設委員会記録（令和6年12月5日、令和6年12月17日）、総務環境委員会記録（令和6年12月5日）、…連合審査会記録（令和6年12月17日）」
+  let sourceRecords = `${record.committee_name}記録（${dates.join("、")}）`;
+  if (roundsByCommittee || r.rengou) {
+    const byRecord = new Map<string, string[]>();
+    const add = (name: string, d: string) => {
+      const list = byRecord.get(name) ?? [];
+      if (!list.includes(d)) list.push(d);
+      byRecord.set(name, list);
+    };
+    byRecord.set(record.committee_name, []);
+    for (const x of rounds ?? []) {
+      add(x.committee ?? record.committee_name, x.date);
+    }
+    if (!rounds && record.ronten_date) {
+      add(record.committee_name, record.ronten_date);
+    }
+    for (const d of record.shinsa_dates) add(record.committee_name, d);
+    if (r.rengou) add(r.rengou.name, r.rengou.date);
+    sourceRecords = [...byRecord.entries()]
+      .map(
+        ([name, ds]) => `${name}記録（${ds.map(formatReiwaDate).join("、")}）`
+      )
+      .join("、");
+  }
 
   // 見出しの数は委員の発言だけ。委員長の言葉は数に入れず、番号も付けない
   const memberStatementCount = r.discussion.statements.filter(
@@ -267,11 +399,30 @@ export function buildCommitteeReviewView(
   return {
     committeeName: record.committee_name,
     summaryLines,
-    notes: parts
-      ? COMMITTEE_REVIEW_NOTES_PARTS
-      : r.has_ronten === false
-        ? COMMITTEE_REVIEW_NOTES_NO_RONTEN
-        : COMMITTEE_REVIEW_NOTES,
+    notes: [
+      // 連合審査会の議案（議第100号）だけ、注記の頭に連合審査会のことを書く
+      ...(r.rengou
+        ? [
+            rengouNote({
+              rengouName: r.rengou.name,
+              rengouDate: r.rengou.date,
+              committeeName: record.committee_name,
+              shinsaDate: record.shinsa_dates[0] ?? null,
+              committeeCount: new Set(
+                r.exchanges.flatMap((e) =>
+                  e.questioner_committee ? [e.questioner_committee] : []
+                )
+              ).size,
+              discussionHeld: r.discussion.held,
+            }),
+          ]
+        : []),
+      ...(parts
+        ? COMMITTEE_REVIEW_NOTES_PARTS
+        : r.has_ronten === false
+          ? COMMITTEE_REVIEW_NOTES_NO_RONTEN
+          : COMMITTEE_REVIEW_NOTES),
+    ],
     rontenSources: r.ronten_sources.map((x) => `「${x}」`),
     rontenSourceGroups: rounds
       ? rounds.map((x) => ({
@@ -279,9 +430,10 @@ export function buildCommitteeReviewView(
           sources: x.sources.map((s) => `「${s}」`),
         }))
       : null,
-    hasPointRounds: rounds !== null,
+    hasPointRounds: rounds !== null && !roundsByCommittee,
     hasPoints: r.points.length > 0,
     points,
+    pointGroups,
     other,
     exchangesLabel: `質疑と答弁の要約（記録の順）　${r.exchanges.length}問`,
     exchanges,
@@ -302,6 +454,6 @@ export function buildCommitteeReviewView(
           }
         : null,
     discussion,
-    sourceText: `出典：高山市議会 ${record.committee_name}記録（${dates.join("、")}）。高山市議会の会議録検索システムで読めます。`,
+    sourceText: `出典：高山市議会 ${sourceRecords}。高山市議会の会議録検索システムで読めます。`,
   };
 }

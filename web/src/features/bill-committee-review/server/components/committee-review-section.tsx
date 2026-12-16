@@ -9,6 +9,7 @@ import { toSafeExternalUrl } from "@/lib/utils/safe-url";
 import type {
   CommitteeExchangeView,
   CommitteePartRow,
+  CommitteePointRow,
   CommitteeReviewRecord,
 } from "../../shared/types";
 import {
@@ -203,47 +204,35 @@ function CommitteeReview({
               </tr>
             </thead>
             <tbody className="max-sm:block max-sm:space-y-2">
-              {view.points.map((p) => (
-                <tr key={p.label} className={ROW}>
-                  <td className={CELL}>
-                    <p>{p.label}</p>
-                    {p.missing && (
-                      <p className="mt-1 text-xs text-mirai-text-secondary">
-                        {p.missing}
-                      </p>
-                    )}
-                    {p.related.length > 0 && (
-                      <div className="mt-2 text-xs text-mirai-text-secondary">
-                        <p className="font-semibold">関わる発言</p>
-                        <ul className="mt-1 space-y-1">
-                          {p.related.map((r) => (
-                            <li key={`${r.speaker}-${r.quote}`}>
-                              {`${r.speaker}：「${r.quote}」`}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                  </td>
-                  {view.hasPointRounds && (
-                    <td
-                      className={CELL_COUNT}
-                      data-label={`${POINT_ROUND_HEADING}：`}
-                    >
-                      {p.round}
-                    </td>
-                  )}
-                  <td
-                    className={p.count > 0 ? CELL_COUNT : CELL_COUNT_ZERO}
-                    data-label="質疑："
-                  >
-                    {p.countLabel}
-                  </td>
-                  <td className={CELL_WHO} data-label="尋ねた委員：">
-                    {p.questioners}
-                  </td>
-                </tr>
-              ))}
+              {/* 別の委員会の論点整理の回がある議案（議第100号）は、委員会ごとに見出しの行を入れる（番号は通し） */}
+              {view.pointGroups
+                ? view.pointGroups.map((g) => (
+                    <Fragment key={g.heading}>
+                      <tr className="max-sm:block">
+                        <th
+                          scope="rowgroup"
+                          colSpan={view.hasPointRounds ? 4 : 3}
+                          className="border border-gray-300 bg-gray-50 px-2 py-2 text-left font-semibold max-sm:block max-sm:border-0 max-sm:bg-transparent max-sm:px-0 max-sm:pt-2"
+                        >
+                          {g.heading}
+                        </th>
+                      </tr>
+                      {g.points.map((p) => (
+                        <PointRow
+                          key={p.label}
+                          p={p}
+                          hasRound={view.hasPointRounds}
+                        />
+                      ))}
+                    </Fragment>
+                  ))
+                : view.points.map((p) => (
+                    <PointRow
+                      key={p.label}
+                      p={p}
+                      hasRound={view.hasPointRounds}
+                    />
+                  ))}
               {view.other && (
                 <tr className={ROW}>
                   <td className={CELL}>論点のほかの質疑</td>
@@ -380,6 +369,52 @@ function CommitteeReview({
   );
 }
 
+/** 論点の表の1行 */
+function PointRow({
+  p,
+  hasRound,
+}: {
+  p: CommitteePointRow;
+  hasRound: boolean;
+}) {
+  return (
+    <tr className={ROW}>
+      <td className={CELL}>
+        <p>{p.label}</p>
+        {p.missing && (
+          <p className="mt-1 text-xs text-mirai-text-secondary">{p.missing}</p>
+        )}
+        {p.related.length > 0 && (
+          <div className="mt-2 text-xs text-mirai-text-secondary">
+            <p className="font-semibold">関わる発言</p>
+            <ul className="mt-1 space-y-1">
+              {p.related.map((r) => (
+                <li key={`${r.speaker}-${r.quote}`}>
+                  {`${r.speaker}：「${r.quote}」`}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </td>
+      {hasRound && (
+        <td className={CELL_COUNT} data-label={`${POINT_ROUND_HEADING}：`}>
+          {p.round}
+        </td>
+      )}
+      <td
+        className={p.count > 0 ? CELL_COUNT : CELL_COUNT_ZERO}
+        data-label="質疑："
+      >
+        {p.countLabel}
+      </td>
+      <td className={CELL_WHO} data-label="尋ねた委員：">
+        {p.questioners}
+      </td>
+    </tr>
+  );
+}
+
 /** 質疑の1つのやり取り（委員長の言葉・問い・答弁・はい・いいえ） */
 function ExchangeItem({ e }: { e: CommitteeExchangeView }) {
   return (
@@ -396,6 +431,12 @@ function ExchangeItem({ e }: { e: CommitteeExchangeView }) {
           <>
             <span>{e.no}</span>
             <span>{e.questioner}</span>
+            {/* 連合審査会の議案（議第100号）だけ：問いをした委員の委員会の札（論点の札と見分けるため枠線で） */}
+            {e.questionerCommittee && (
+              <span className="rounded-full border border-gray-400 px-2 py-0.5">
+                {e.questionerCommittee}
+              </span>
+            )}
             {e.pointLabels.map((l) => (
               <span
                 key={l}

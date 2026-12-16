@@ -6,6 +6,7 @@ import type { CommitteeReviewListGroup } from "../../shared/types";
 import {
   DISCUSSION_LABEL,
   JOINT_LABEL,
+  RENGOU_LABEL,
   SUMMARY_SEPARATOR,
 } from "../../shared/utils/build-committee-review-list";
 import { COMMITTEE_REVIEW_ANCHOR } from "./committee-review-section";
@@ -83,6 +84,12 @@ export function CommitteeReviewList({ groups }: CommitteeReviewListProps) {
                         </Link>
                       ))}
                     </div>
+                    {/* 連合審査会で説明と質疑をした議案（議第100号）だけ */}
+                    {r.rengou && (
+                      <span className="mt-1 block text-xs text-mirai-text-secondary">
+                        {RENGOU_LABEL}
+                      </span>
+                    )}
                     {r.discussion && (
                       <span className="mt-1 block text-xs text-mirai-text-secondary">
                         {DISCUSSION_LABEL}

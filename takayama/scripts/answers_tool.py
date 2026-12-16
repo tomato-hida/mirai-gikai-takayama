@@ -56,7 +56,7 @@
 }
 
 要約の決まり（check で確かめるもの）:
-- 2〜4文（「。」で終わる文）
+- 2〜4文（「。」で終わる文）。記録の答弁が1文だけ（答弁の原文の「。」が1つ）のときは、1文でよい（2文目を足さない。2026-12-16 追加）
 - 数字は、前後の単位ごと（例「平成２９年度」「１,１００人台」）もとの答弁の原文にそのまま入っていること
 - 答弁した人や議員の氏名を入れない（出席者の名簿と、「姓＋役職」の形で確かめる）
 """
@@ -143,6 +143,16 @@ SESSIONS = {
             "2025-12-08": "2025-12-08_dai2gou",
             "2025-12-09": "2025-12-09_dai3gou",
             "2025-12-10": "2025-12-10_dai4gou",
+        },
+    },
+    "reiwa6-12-teireikai": {
+        "label": "令和6年第5回定例会",
+        "drafted_on": "2026-12-16",
+        "drafts": DRAFTS_ROOT / "reiwa6-12-teireikai",
+        "date_file": {
+            "2024-12-09": "2024-12-09_dai2gou",
+            "2024-12-10": "2024-12-10_dai3gou",
+            "2024-12-11": "2024-12-11_dai4gou",
         },
     },
 }
@@ -396,8 +406,10 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
                     errs.append(f"{label}#{ei}: 1つの answers に複数の役職 {roles}。人ごとに分ける")
                 summ = a.get("summary", "")
                 n = summ.count("。")
-                if not (2 <= n <= 4) or not summ.endswith("。"):
-                    errs.append(f"{label}#{ei} {lines}: 要約は2〜4文（今 {n} 文）で「。」で終わる")
+                # 記録の答弁が1文だけのときは、要約も1文でよい（言い直しの2文目を足さない）
+                low = 1 if src.strip().count("。") == 1 else 2
+                if not (low <= n <= 4) or not summ.endswith("。"):
+                    errs.append(f"{label}#{ei} {lines}: 要約は{low}〜4文（今 {n} 文）で「。」で終わる")
                 for tok in NUM_TOKEN.findall(summ):
                     if tok not in src:
                         errs.append(f"{label}#{ei} {lines}: 数字「{tok}」が原文にありません")

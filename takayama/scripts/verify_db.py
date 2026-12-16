@@ -311,6 +311,7 @@ def main() -> None:
     # ---- 4. 委員会の審査ごと ----
     db_reviews = {(*bill_key_by_id.get(r["bill_id"], (None, None)), r["committee_name"]): r for r in reviews}
     n_rounds_reviews = 0
+    n_rengou_reviews = 0
     r_fields = [
         "joint_key", "ronten_date", "shinsa_dates", "review", "search_text", "exchange_count", "point_count",
         "no_question_point_count", "untouched_count", "discussion_statement_count", "part_count", "committee_order",
@@ -330,8 +331,35 @@ def main() -> None:
                 rv = d["review"]
                 check(len(rounds) >= 2 and rounds[0].get("date") == d["ronten_date"], f"{label}：論点整理の回の1つ目の日が ronten_date と違う")
                 check([x for rd in rounds for x in rd.get("sources", [])] == rv.get("ronten_sources"), f"{label}：回ごとのまとめをつないだものが ronten_sources と違う")
-                check(sorted(n for rd in rounds for n in rd.get("bills", [])) == sorted(rv.get("joint_bills", [])), f"{label}：回の議案が一括審査の議案と違う")
+                # 回の議案：一括審査のまとまりを回に分けたもの（令和7年6月）か、どの回もまとまりの議案と同じ（同じ議案の論点整理の回が
+                # 2つ。令和6年12月の議第106号・議第100号）
+                jb = rv.get("joint_bills", [])
+                split_ok = sorted(n for rd in rounds for n in rd.get("bills", [])) == sorted(jb)
+                same_ok = all(rd.get("bills") == jb for rd in rounds)
+                check(split_ok or same_ok, f"{label}：回の議案が一括審査の議案と違う")
                 check(all(1 <= p.get("round", 0) <= len(rounds) for p in rv.get("points", [])), f"{label}：論点の回の番号が回の数の外")
+                check(len({(rd.get("date"), rd.get("committee")) for rd in rounds}) == len(rounds), f"{label}：論点整理の回の日（と委員会）が重なっている")
+                # 別の委員会の論点整理の回（議第100号）：回と論点の委員会がそろっている
+                if any("committee" in rd for rd in rounds):
+                    check(all(rd.get("committee") for rd in rounds) and rounds[0]["committee"] == k[2], f"{label}：論点整理の回の委員会が欠けているか、1つ目の回が審査の委員会でない")
+                    check(all(p.get("committee") == rounds[p.get("round", 1) - 1].get("committee") for p in rv.get("points", [])), f"{label}：論点の委員会が、その論点の回の委員会と違う")
+                else:
+                    check(all("committee" not in p for p in rv.get("points", [])), f"{label}：別の委員会の回が無いのに、論点が委員会を持っている")
+            rv = d.get("review") or {}
+            # 連合審査会の議案（令和6年12月の議第100号）：名前と日、どのやり取りも問いをした委員の委員会を持つ（その委員会は論点整理の回の委員会）
+            rg = rv.get("rengou")
+            exs = rv.get("exchanges", [])
+            if rg is not None:
+                n_rengou_reviews += 1
+                check(set(rg) == {"name", "date", "skipped_explanation", "no_question_words"} and rg.get("date") in d["shinsa_dates"], f"{label}：連合審査会の項目か日が違う")
+                cs = {rd.get("committee") for rd in (rv.get("ronten_rounds") or [])}
+                check(all(e.get("questioner_committee") in cs for e in exs), f"{label}：問いをした委員の委員会が、論点整理の回の委員会に無い")
+            else:
+                check(all("questioner_committee" not in e for e in exs), f"{label}：連合審査会でないのに、やり取りが委員会を持っている")
+            # 議案の結果でない採決の印（議第100号の継続審査の採決）：results と同じ数で、議案の結果（null）が1つ以上
+            kinds = rv.get("result_kinds")
+            if kinds is not None:
+                check(len(kinds) == len(rv.get("results", [])) and any(x is None for x in kinds) and any(kinds), f"{label}：議案の結果でない採決の印の数か形が違う")
 
     # ---- 5. 原文の列は断られる ----
     for column in ("raw_text", "answer_raw_text"):
@@ -377,7 +405,7 @@ def main() -> None:
     print(
         "照合 OK："
         f"会期{len(sessions)}・議案{len(bills)}・中身{len(contents)}・タグ{len(tags)}・組{len(bills_tags)}、"
-        f"一般質問{len(questions)}、委員会の審査{len(reviews)}（論点整理の回が2つある審査{n_rounds_reviews}）。"
+        f"一般質問{len(questions)}、委員会の審査{len(reviews)}（論点整理の回が2つある審査{n_rounds_reviews}・連合審査会の審査{n_rengou_reviews}）。"
         f"原文の列は断られる。読めてはいけない表{forbidden_ok}/{len(FORBIDDEN_TABLES)}は0行か断られる。"
         f"書き込みは断られる（{write_refused}）"
     )
