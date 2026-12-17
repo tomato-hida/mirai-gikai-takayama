@@ -6,6 +6,7 @@ import type {
   BillStatusEnum,
   MiraiStance,
 } from "../../shared/types";
+import { sortBillsForSessionList } from "../../shared/utils/sort-bills-for-session-list";
 
 // ============================================================
 // Bills
@@ -247,7 +248,7 @@ export async function findTagsByBillIds(
 // ============================================================
 
 /**
- * 定例会IDに紐づく公開済み議案を取得
+ * 定例会IDに紐づく公開済み議案を取得（会期の議案の一覧の順。sortBillsForSessionList）
  */
 export async function findPublishedBillsByDietSession(
   councilSessionId: string,
@@ -283,11 +284,13 @@ export async function findPublishedBillsByDietSession(
     );
   }
 
-  return data;
+  // 高山市版: 同じ状態・同じ上程日の議案どうしの順を、上程議案一覧の順に決める
+  // （DB の並べ方だけでは行の順まかせで、seed のたびに変わることがあった）
+  return sortBillsForSessionList(data);
 }
 
 /**
- * 前回の定例会の公開済み議案を取得（件数制限あり）
+ * 前回の定例会の公開済み議案を取得（件数制限あり。会期の議案の一覧と同じ順の先頭）
  */
 export async function findPreviousSessionBills(
   councilSessionId: string,
@@ -316,15 +319,17 @@ export async function findPreviousSessionBills(
     .eq("publish_status", "published")
     .eq("bill_contents.difficulty_level", difficultyLevel)
     .order("status_order", { ascending: true })
-    .order("published_at", { ascending: false })
-    .limit(limit);
+    .order("published_at", { ascending: false });
 
   if (error) {
     console.error("Failed to fetch previous session bills:", error);
     return [];
   }
 
-  return data ?? [];
+  // 高山市版: DB の側で件数を切ると、同じ状態・同じ上程日の議案のうちどれが入るかが
+  // 行の順まかせになるので、会期の議案を全部取ってから一覧と同じ順に並べ、先頭を切る
+  // （1会期の議案は多くても数十件）
+  return sortBillsForSessionList(data ?? []).slice(0, limit);
 }
 
 /**
