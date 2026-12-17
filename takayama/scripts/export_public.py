@@ -187,6 +187,11 @@ def export(commit: str, out: Path, rules) -> tuple[dict, dict, list[str]]:
             with open(dest, "xb") as f:
                 f.write(data)
             written[name] = len(data)
+    # tar の終わりの印のあとにも、git archive は埋め草を出す。読み捨てないとパイプが詰まり、
+    # git archive が終わらず wait() で止まる（2026-12-17。Windows で約23分止まった）
+    while proc.stdout.read(65536):
+        pass
+    proc.stdout.close()
     if proc.wait() != 0:
         fail("git archive が失敗しました")
     return written, excluded, errors

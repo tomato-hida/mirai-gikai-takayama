@@ -5,9 +5,10 @@
 使い方（リポジトリ直下で。Windows の Git Bash には pdftotext が付いている）:
     pdftotext -raw -enc UTF-8 takayama/sources/ippann2609.pdf takayama/sources/ippann2609.raw.txt
     python takayama/scripts/extract_questions_pdf.py          # すべての会期
-    python takayama/scripts/extract_questions_pdf.py 12       # 令和8年12月だけ（03・06・09・12・r6-09・r6-12・r7-03・r7-06・r7-09・r7-12 のどれか）
+    python takayama/scripts/extract_questions_pdf.py 12       # 令和8年12月だけ（03・06・09・12・r6-06・r6-09・r6-12・r7-03・r7-06・r7-09・r7-12 のどれか）
 
 会期ごとの入力・出力は SESSIONS にある。キーは令和8年が月（03・06・09・12）、令和7年は「r7-」＋月、令和6年は「r6-」＋月。
+- r6-06：takayama/sources/202406ippan.raw.txt → takayama/data/reiwa6-06-teireikai.questions.json
 - r6-09：takayama/sources/202409ippan.raw.txt → takayama/data/reiwa6-09-teireikai.questions.json
 - r6-12：takayama/sources/ippan2412-2.raw.txt → takayama/data/reiwa6-12-teireikai.questions.json
 - r7-03：takayama/sources/ippan2503.raw.txt → takayama/data/reiwa7-03-teireikai.questions.json
@@ -279,6 +280,51 @@ SESSIONS: dict[str, dict] = {
             {"questioner": "戸田柳平", "location": "2-①", "kind": "空白", "detail": "PDF は「５２．７％ が」と％のあとに半角の空白があり、文字版には無い"},
             {"questioner": "西本泰輝", "location": "1-④", "kind": "空白", "detail": "PDF は「国際観光都市 飛騨高山」と半角の空白があり、文字版には無い"},
             {"questioner": "倉田博之", "location": "1-①〜⑧", "kind": "段落", "detail": "どれも小項目の題（「着工の遅れについて」など）のあとに本文が続く。文字版は題と本文を改行で分け、本文の頭に全角の空白がある。PDF は題の行のあとに1行あけて本文"},
+        ],
+    },
+    "r6-06": {
+        "year": 2024,  # 令和6年
+        "raw_txt": "202406ippan.raw.txt",
+        "pdf": "202406ippan.pdf",
+        "out_json": "reiwa6-06-teireikai.questions.json",
+        "source_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406ippan.pdf",
+        "session_slug": "reiwa6-06-teireikai",
+        "title": "令和６年第３回高山市議会定例会 一般質問",
+        "footer_re": re.compile(r"^-\s*(\d+)\s*-$"),
+        # 通告書の文字版は、令和7年6月の tsuukoku_062000sr.txt と分けるため _r6 を付けた名前
+        "tsuukoku_txt": "kaigiroku/tsuukoku_062000sr_r6.txt",
+        "attendance_txt": "kaigiroku/2024-05-30_dai1gou.txt",
+        "speech_txts": [
+            "kaigiroku/2024-06-06_dai2gou.txt",
+            "kaigiroku/2024-06-07_dai3gou.txt",
+            "kaigiroku/2024-06-10_dai4gou.txt",
+        ],
+        "drafted_on": "2026-12-17",
+        "ruby_fixes": [
+            {"questioner": "松山篤夫", "location": "1-②", "base": "榑", "reading": "くれ", "extracted": "ではくれ榑葺", "fixed": "では榑葺"},
+            {"questioner": "松山篤夫", "location": "1-②", "base": "榑", "reading": "くれ", "extracted": "陣屋くれ榑へぎ", "fixed": "陣屋榑へぎ"},
+            {"questioner": "松山篤夫", "location": "1-②", "base": "榑", "reading": "くれ", "extracted": "きたくれ榑板", "fixed": "きた榑板"},
+            {"questioner": "松山篤夫", "location": "1-②", "base": "榑", "reading": "くれ", "extracted": "「くれ榑へぎ」", "fixed": "「榑へぎ」"},
+            {"questioner": "松山篤夫", "location": "1-③", "base": "榑", "reading": "くれ", "extracted": "「くれ榑葺き」", "fixed": "「榑葺き」"},
+        ],
+        # 順序表の会派は通告のまま（片野晶子・小井戸真人「無会派」、岩垣和彦・倉田博之「創政・改革クラブ」）
+        # 通告の PDF と文字版（tsuukoku_062000sr_r6.txt）の違い。数と順は同じ。文言は PDF のとおり
+        "notice_text_differences": [
+            {"questioner": "戸田柳平", "location": "1-①", "kind": "全角・半角", "detail": "PDF「１８，」→文字版「１８,」、PDF「６３，」→文字版「６３,」、PDF「４２，」→文字版「４２,」、PDF「に１，」→文字版「に１,」、PDF「００，」→文字版「００,」"},
+            {"questioner": "戸田柳平", "location": "2-③", "kind": "空白", "detail": "文字版は「での」のあとに「（全角の空白）」がある"},
+            {"questioner": "石原正裕", "location": "1-②", "kind": "全角・半角", "detail": "PDF「に２，」→文字版「に２,」"},
+            {"questioner": "西本泰輝", "location": "1-①", "kind": "空白", "detail": "PDF「計画（半角の空白）」の「（半角の空白）」が文字版に無い"},
+            {"questioner": "西本泰輝", "location": "1-②", "kind": "全角・半角", "detail": "PDF「７４．」→文字版「７４.」、PDF「５８．」→文字版「５８.」、PDF「１３．」→文字版「１３.」"},
+            {"questioner": "西本泰輝", "location": "1-④", "kind": "全角・半角", "detail": "PDF「は１，」→文字版「は１,」、PDF「の２．」→文字版「の２.」"},
+            {"questioner": "西本泰輝", "location": "1-⑦", "kind": "全角・半角", "detail": "PDF「で６，」→文字版「で６,」、PDF「で６，」→文字版「で６,」、PDF「を５，」→文字版「を５,」"},
+            {"questioner": "益田大輔", "location": "2-④", "kind": "字の違い", "detail": "PDF「Ｈ（Social（半角の空白）Determinants（半角の空白）of（半角の空白）Health（半角の空白）」→文字版「Ｈ（Ｓｏｃｉａｌ（全角の空白）Ｄｅｔｅｒｍｉｎａｎｔｓ（全角の空白）ｏｆ（全角の空白）Ｈｅａｌｔｈ」"},
+            {"questioner": "益田大輔", "location": "3-②", "kind": "全角・半角", "detail": "PDF「が５．」→文字版「が５.」、PDF「ら６．」→文字版「ら６.」"},
+            {"questioner": "益田大輔", "location": "3-③", "kind": "全角・半角", "detail": "PDF「が５．」→文字版「が５.」、PDF「４２．」→文字版「４２.」、PDF「が７．」→文字版「が７.」、PDF「が４．」→文字版「が４.」"},
+            {"questioner": "倉田博之", "location": "1-①", "kind": "全角・半角", "detail": "PDF「額３，」→文字版「額３,」"},
+            {"questioner": "倉田博之", "location": "2-②", "kind": "字の有無", "detail": "PDF「を行な」の「な」が文字版に無い"},
+            {"questioner": "松山篤夫", "location": "1-②", "kind": "ふりがな", "detail": "文字版は「は榑」のあとに「(くれ)」がある、文字版は「屋榑」のあとに「(くれ)」がある、文字版は「た榑」のあとに「(くれ)」がある、文字版は「「榑」のあとに「(くれ)」がある"},
+            {"questioner": "松山篤夫", "location": "1-③", "kind": "ふりがな", "detail": "文字版は「「榑」のあとに「(くれ)」がある"},
+            {"questioner": "車戸明良", "location": "3-①", "kind": "全角・半角", "detail": "PDF「費１，」→文字版「費１,」"},
         ],
     },
     "r6-09": {

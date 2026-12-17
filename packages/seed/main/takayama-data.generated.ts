@@ -184,6 +184,14 @@ export interface TakayamaSeedData {
 export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
   "sessions": [
     {
+      "name": "令和6年第3回定例会（6月定例会）",
+      "slug": "reiwa6-06-teireikai",
+      "start_date": "2024-05-30",
+      "end_date": "2024-06-20",
+      "council_url": "https://www.city.takayama.lg.jp/shisei/1002436/1020346.html",
+      "is_active": false
+    },
+    {
       "name": "令和6年第4回定例会（9月定例会）",
       "slug": "reiwa6-09-teireikai",
       "start_date": "2024-09-02",
@@ -340,6 +348,558 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
   ],
   "bills": [
     {
+      "id": "b430d249-a31f-5e59-ac43-1c1bf08ecc46",
+      "session_slug": "reiwa6-06-teireikai",
+      "bill_number": "報第6号",
+      "name": "損害賠償の額の決定の専決処分について",
+      "category": "報告",
+      "status": "reported",
+      "status_note": "上程 2024年5月30日／付託 なし／結果 報告終了",
+      "publish_status": "published",
+      "published_at": "2024-05-30T09:00:00+09:00",
+      "pdf_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060603_hou6gou.pdf",
+      "contents": {
+        "normal": {
+          "title": "スキー場の駐車場で誘導員が転んで止めてあった車を傷つけた事故の損害賠償の額を、市長が専決処分で決めたことの報告",
+          "summary": "令和6年2月4日に飛騨高山スキー場の駐車場で、駐車場の誘導員が転んで止めてあった車（ボンネット）を傷つけた事故の損害賠償の額161,117円を、市長が専決処分（議会を開かずに決めること）で決めたことの報告です。市の過失割合は100分の100で、賠償金は全額が保険金です。",
+          "content": "## 出典\n\n- [gian0524.pdf#page=2](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=2)\n- [060603_hou6gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060603_hou6gou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        },
+        "hard": {
+          "title": "損害賠償の額の決定の専決処分について",
+          "summary": "【提出議案の概要から】令和6年2月4日、飛騨高山スキー場駐車場で発生した駐車場誘導員の転倒による駐車中の車両破損事故に関し、損害賠償金を支払うことについて専決処分したので報告する。専決年月日は令和6年5月20日、損害賠償額は161,117円。【議案書から】地方自治法第180条第1項により専決処分し、同条第2項により報告するもの。物損（ボンネット）、被害総額161,117円、市の過失割合は100分の100、賠償金161,117円の内訳は保険金161,117円・一般財源0円。【上程議案一覧から】上程は5月30日、付託なし、結果は報告終了。【会議録 第1号（令和6年5月30日）から】議長の諸般の報告の中で、「次に、報第６号　損害賠償の額の決定の専決処分については、配付しておりますとおりですので、御承知願います。」とされた（議題としての報告や質疑は無い）。",
+          "content": "## 出典\n\n- [gian0524.pdf#page=2](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=2)\n- [060603_hou6gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060603_hou6gou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        }
+      }
+    },
+    {
+      "id": "9a92433e-1cdd-5542-9cfb-3de13483799d",
+      "session_slug": "reiwa6-06-teireikai",
+      "bill_number": "報第7号",
+      "name": "継続費繰越計算書（一般会計）について",
+      "category": "報告",
+      "status": "reported",
+      "status_note": "上程 2024年5月30日／付託 なし／結果 報告終了",
+      "publish_status": "published",
+      "published_at": "2024-05-30T09:00:00+09:00",
+      "pdf_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060604_hou7gou.pdf",
+      "contents": {
+        "normal": {
+          "title": "ごみ処理施設の建設など9つの事業で、使い切らなかった継続費を令和6年度に繰り越した報告",
+          "summary": "何年かにわたる事業の費用（継続費）のうち、令和5年度に使い切らなかった分を令和6年度に繰り越したことの報告です。ごみ処理施設建設事業（2,878,486,000円）、高根多目的センター整備事業（54,050,901円）、東山中学校屋内運動場長寿命化改修事業（50,957,000円）など、9つの事業があります。",
+          "content": "## 出典\n\n- [gian0524.pdf#page=2](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=2)\n- [060604_hou7gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060604_hou7gou.pdf)\n- [060605_hou7gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060605_hou7gou_siryou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        },
+        "hard": {
+          "title": "継続費繰越計算書（一般会計）について",
+          "summary": "【提出議案の概要から】継続費を設定している9つの事業の令和5年度の執行残額を令和6年度に繰り越したことに伴い、継続費繰越計算書を調製したので報告する。⑴高根多目的センター整備事業（令和5年度～令和6年度）、⑵荘川保育園整備事業（令和5年度～令和6年度）、⑶ごみ処理施設建設事業（令和4年度～令和7年度）、⑷街路松之木千島線（松之木工区）整備事業（令和5年度～令和7年度）、⑸荘川義務教育学校整備事業（令和5年度～令和6年度）、⑹東山中学校屋内運動場長寿命化改修事業（令和4年度～令和6年度）、⑺サッカー競技場整備事業（令和5年度～令和6年度）、⑻市民プール整備事業（令和5年度～令和6年度）、⑼荘川給食センター整備事業（令和5年度～令和6年度）。【議案書から】令和6年5月29日調製。地方自治法施行令第145条第1項による報告。計算書の翌年度逓次繰越額は、⑴54,050,901円、⑵3,581,000円、⑶2,878,486,000円、⑷13,219,600円、⑸11,167,000円、⑹50,957,000円、⑺3,270,680円、⑻23,959,890円、⑼1,442,000円。【上程議案一覧から】上程は5月30日、付託なし、結果は報告終了。【会議録 第1号（令和6年5月30日）から】報第7号から報第16号までの10件は、5月30日の日程第3から第12として1件ずつ議題となり、どれも財務部長が報告した。報第7号は日程第3。高根多目的センター整備事業は「令和５年度の予算現額５,８００万円に対し、３９４万９,０９９円を支出いたしましたので、その残額の５,４０５万９０１円を令和６年度に繰り越すものであります。」ごみ処理施設建設事業は「令和５年度の予算現額３４億３,７８２万２,０００円に対し、５億５,９３３万６,０００円を支出いたしましたので、その残額の２８億７,８４８万６,０００円を令和６年度に繰り越すものであります。」東山中学校屋内運動場長寿命化改修事業は「令和５年度の予算現額５億３,０００万円に対し、４億７,９０４万３,０００円を支出いたしましたので、その残額の５,０９５万７,０００円を令和６年度に繰り越すものであります。」質疑は行われず、「以上で報第７号についての報告を終わります。」",
+          "content": "## 出典\n\n- [gian0524.pdf#page=2](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=2)\n- [060604_hou7gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060604_hou7gou.pdf)\n- [060605_hou7gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060605_hou7gou_siryou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        }
+      }
+    },
+    {
+      "id": "7b57da69-6496-5d4f-b47d-07ab274995a3",
+      "session_slug": "reiwa6-06-teireikai",
+      "bill_number": "報第8号",
+      "name": "継続費繰越計算書（国民健康保険事業特別会計）について",
+      "category": "報告",
+      "status": "reported",
+      "status_note": "上程 2024年5月30日／付託 なし／結果 報告終了",
+      "publish_status": "published",
+      "published_at": "2024-05-30T09:00:00+09:00",
+      "pdf_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060606_hou8gou.pdf",
+      "contents": {
+        "normal": {
+          "title": "南高山と高根の診療施設の整備で、使い切らなかった継続費を令和6年度に繰り越した報告",
+          "summary": "国民健康保険事業特別会計の、何年かにわたる事業の費用（継続費）のうち、令和5年度に使い切らなかった分を令和6年度に繰り越したことの報告です。南高山診療施設整備事業（15,935,494円）と高根診療施設整備事業（9,111,299円）の2つです。",
+          "content": "## 出典\n\n- [gian0524.pdf#page=2](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=2)\n- [060606_hou8gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060606_hou8gou.pdf)\n- [060607_hou8gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060607_hou8gou_siryou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        },
+        "hard": {
+          "title": "継続費繰越計算書（国民健康保険事業特別会計）について",
+          "summary": "【提出議案の概要から】継続費を設定している⑴南高山診療施設整備事業（令和5年度～令和6年度）、⑵高根診療施設整備事業（令和5年度～令和6年度）の令和5年度の執行残額を令和6年度に繰り越したことに伴い、継続費繰越計算書を調製したので報告する。【議案書から】令和6年5月29日調製。地方自治法施行令第145条第1項による報告。翌年度逓次繰越額は、⑴15,935,494円（継続費の総額534,000,000円）、⑵9,111,299円（継続費の総額130,000,000円）。どちらも工事請負費。【上程議案一覧から】上程は5月30日、付託なし、結果は報告終了。【会議録 第1号（令和6年5月30日）から】日程第4。南高山診療施設整備事業は「令和５年度の予算額２,８００万円に対し、１,２０６万４,５０６円を支出いたしましたので、その残額の１,５９３万５,４９４円を令和６年度に繰り越すものであります。」高根診療施設整備事業は「令和５年度の予算現額１,０００万円に対し、８８万８,７０１円を支出いたしましたので、その残額の９１１万１,２９９円を令和６年度に繰り越すものであります。」質疑は行われず、「以上で報第８号についての報告を終わります。」",
+          "content": "## 出典\n\n- [gian0524.pdf#page=2](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=2)\n- [060606_hou8gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060606_hou8gou.pdf)\n- [060607_hou8gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060607_hou8gou_siryou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        }
+      }
+    },
+    {
+      "id": "65e9caf4-5c98-5a5b-a67d-4f7277c0a0d1",
+      "session_slug": "reiwa6-06-teireikai",
+      "bill_number": "報第9号",
+      "name": "継続費繰越計算書（地方卸売市場事業特別会計）について",
+      "category": "報告",
+      "status": "reported",
+      "status_note": "上程 2024年5月30日／付託 なし／結果 報告終了",
+      "publish_status": "published",
+      "published_at": "2024-05-30T09:00:00+09:00",
+      "pdf_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060608_hou9gou.pdf",
+      "contents": {
+        "normal": {
+          "title": "地方卸売市場の整備で、49,615,400円を令和6年度に繰り越した報告",
+          "summary": "地方卸売市場事業特別会計の地方卸売市場整備事業（令和5年度～令和6年度）の費用（継続費）のうち、令和5年度に使い切らなかった49,615,400円を令和6年度に繰り越したことの報告です。",
+          "content": "## 出典\n\n- [gian0524.pdf#page=2](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=2)\n- [060608_hou9gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060608_hou9gou.pdf)\n- [060609_hou9gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060609_hou9gou_siryou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        },
+        "hard": {
+          "title": "継続費繰越計算書（地方卸売市場事業特別会計）について",
+          "summary": "【提出議案の概要から】継続費を設定している地方卸売市場整備事業（令和5年度～令和6年度）の令和5年度の執行残額を令和6年度に繰り越したことに伴い、継続費繰越計算書を調製したので報告する。【議案書から】令和6年5月29日調製。地方自治法施行令第145条第1項による報告。継続費の総額1,525,000,000円、令和5年度の予算計上額285,000,000円、支出済額及び支出見込額235,384,600円、翌年度逓次繰越額49,615,400円（工事請負費）。【上程議案一覧から】上程は5月30日、付託なし、結果は報告終了。【会議録 第1号（令和6年5月30日）から】日程第5。地方卸売市場整備事業は「令和５年度の予算現額２億８,５００万円に対し、２億３,５３８万４,６００円を支出いたしましたので、その残額の４,９６１万５,４００円を令和６年度に繰り越すものであります。」質疑は行われず、「以上で報第９号についての報告を終わります。」",
+          "content": "## 出典\n\n- [gian0524.pdf#page=2](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=2)\n- [060608_hou9gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060608_hou9gou.pdf)\n- [060609_hou9gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060609_hou9gou_siryou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        }
+      }
+    },
+    {
+      "id": "7f5aabf5-ccf5-5304-b932-671de9a17eca",
+      "session_slug": "reiwa6-06-teireikai",
+      "bill_number": "報第10号",
+      "name": "継続費繰越計算書（水道事業会計）について",
+      "category": "報告",
+      "status": "reported",
+      "status_note": "上程 2024年5月30日／付託 なし／結果 報告終了",
+      "publish_status": "published",
+      "published_at": "2024-05-30T09:00:00+09:00",
+      "pdf_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060610_hou10gou.pdf",
+      "contents": {
+        "normal": {
+          "title": "宮水源の紫外線処理施設の整備で、56,500,000円を令和6年度に繰り越した報告",
+          "summary": "水道事業の宮水源紫外線処理施設整備事業（令和5年度～令和7年度）の費用（継続費）のうち、令和5年度に使い切らなかった56,500,000円を令和6年度に繰り越したことの報告です。",
+          "content": "## 出典\n\n- [gian0524.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=3)\n- [060610_hou10gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060610_hou10gou.pdf)\n- [060611_hou10gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060611_hou10gou_siryou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        },
+        "hard": {
+          "title": "継続費繰越計算書（水道事業会計）について",
+          "summary": "【提出議案の概要から】継続費を設定している宮水源紫外線処理施設整備事業（令和5年度～令和7年度）の令和5年度の執行残額を令和6年度に繰り越したことに伴い、継続費繰越計算書を調製したので報告する。【議案書から】地方公営企業法施行令第18条の2第1項による報告。継続費の総額985,000,000円、令和5年度の予算計上額61,500,000円、支払義務発生（見込）額5,000,000円、翌年度逓次繰越額56,500,000円（委託料1,500,000円、工事請負費55,000,000円）。【上程議案一覧から】上程は5月30日、付託なし、結果は報告終了。【会議録 第1号（令和6年5月30日）から】日程第6。宮水源紫外線処理施設整備事業は「令和５年度の予算現額６,１５０万円に対し、５００万円の支払義務が発生しましたので、その残額の５,６５０万円を令和６年度に繰り越すものであります。」「財源は損益勘定留保資金であります。」質疑は行われず、「以上で報第１０号についての報告を終わります。」",
+          "content": "## 出典\n\n- [gian0524.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=3)\n- [060610_hou10gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060610_hou10gou.pdf)\n- [060611_hou10gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060611_hou10gou_siryou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        }
+      }
+    },
+    {
+      "id": "e1e73151-63a1-52c2-8183-6f793420be04",
+      "session_slug": "reiwa6-06-teireikai",
+      "bill_number": "報第11号",
+      "name": "繰越明許費繰越計算書（一般会計）について",
+      "category": "報告",
+      "status": "reported",
+      "status_note": "上程 2024年5月30日／付託 なし／結果 報告終了",
+      "publish_status": "published",
+      "published_at": "2024-05-30T09:00:00+09:00",
+      "pdf_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060612_hou11gou.pdf",
+      "contents": {
+        "normal": {
+          "title": "街路松之木千島線の整備や旅行村線の道路新設など18の事業の予算を、令和6年度に繰り越した報告",
+          "summary": "年度内に終わらない見込みで、あらかじめ議会の議決を得て繰り越せるようにしていた（繰越明許費）18の事業の予算を、令和6年度に繰り越したことの報告です。大きいものは、街路松之木千島線整備事業（158,000,000円）、旅行村線道路新設事業（84,000,000円）、現年農業施設災害復旧事業（82,174,000円）などです。本会議では、新型コロナウイルスワクチン接種事業の繰越しについて質疑がありました。",
+          "content": "## 出典\n\n- [gian0524.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=3)\n- [060612_hou11gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060612_hou11gou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        },
+        "hard": {
+          "title": "繰越明許費繰越計算書（一般会計）について",
+          "summary": "【提出議案の概要から】繰越明許費を設定している次の18の事業に係る予算を令和6年度に繰り越したことに伴い、繰越明許費繰越計算書を調製したので報告する。⑴災害対策事業、⑵デジタル推進事業、⑶地籍調査事業、⑷物価高騰対応重点支援給付金給付事業、⑸物価高騰対応重点支援給付金（令和5年度住民税均等割のみ課税世帯・こども加算）給付事業、⑹子育て世帯負担軽減給付金給付事業、⑺新型コロナウイルスワクチン接種事業、⑻農業施設等整備費助成事業、⑼100年先の森林づくり推進事業、⑽自然公園等管理事業、⑾旅行村線道路新設事業、⑿道路新設改良事業、⒀除雪車両整備事業、⒁街路松之木千島線整備事業、⒂中学校大規模改修事業、⒃市民スキー場運営事業、⒄現年農業施設災害復旧事業、⒅現年林業施設災害復旧事業。【議案書から】令和6年5月29日調製。地方自治法施行令第146条第2項による報告。計算書の翌年度繰越額は、⑴8,000,000円、⑵18,300,000円、⑶800,000円、⑷17,500,000円、⑸28,583,247円、⑹810,000円、⑺1,100,000円、⑻4,000,000円、⑼18,334,000円、⑽34,977,000円、⑾84,000,000円、⑿3,000,000円、⒀28,075,340円、⒁158,000,000円、⒂1,000,000円、⒃20,000,000円、⒄82,174,000円、⒅38,312,000円。【上程議案一覧から】上程は5月30日、付託なし、結果は報告終了。【会議録 第1号（令和6年5月30日）から】日程第7。財務部長は「令和５年度の災害対策事業を始め、記載しております１８事業に係る繰越明許費繰越計算書を本年５月２９日別紙のとおり調製いたしましたので、地方自治法施行令第１４６条第２項の規定により報告するものであります。」と述べ、新型コロナウイルスワクチン接種事業は「本年３月議会において、繰越明許費の議決をいただいたもので、議決と同額の１１０万円を令和６年度に繰り越すものであります。」街路松之木千島線整備事業は「本年３月議会において繰越明許費の議決をいただいたもので、事業の執行状況を踏まえ、１億５,８００万円を令和６年度に繰り越すものであります。」と報告した。7番 片野晶子議員が質疑した。「４款衛生費、１項保健衛生費の新型コロナワクチンの接種事業についてですが、この１１０万円というのは秋からの接種に使われるということで理解、合っていますでしょうか。」医療保健部長は「秋冬接種の分でございます。議員仰せのとおりでございます。」と答えた。「御質疑は尽きたようでありますから、以上をもって質疑を終結します。」「以上で報第１１号についての報告を終わります。」",
+          "content": "## 出典\n\n- [gian0524.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=3)\n- [060612_hou11gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060612_hou11gou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        }
+      }
+    },
+    {
+      "id": "51cd7e55-ed48-5dcc-8366-a78aa4e6cb4c",
+      "session_slug": "reiwa6-06-teireikai",
+      "bill_number": "報第12号",
+      "name": "繰越明許費繰越計算書（地方卸売市場事業特別会計）について",
+      "category": "報告",
+      "status": "reported",
+      "status_note": "上程 2024年5月30日／付託 なし／結果 報告終了",
+      "publish_status": "published",
+      "published_at": "2024-05-30T09:00:00+09:00",
+      "pdf_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060613_hou12gou.pdf",
+      "contents": {
+        "normal": {
+          "title": "地方卸売市場の整備の予算340,000,000円を、令和6年度に繰り越した報告",
+          "summary": "地方卸売市場事業特別会計の地方卸売市場整備事業の予算のうち、あらかじめ議会の議決を得て繰り越せるようにしていた（繰越明許費）340,000,000円を、令和6年度に繰り越したことの報告です。",
+          "content": "## 出典\n\n- [gian0524.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=3)\n- [060613_hou12gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060613_hou12gou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        },
+        "hard": {
+          "title": "繰越明許費繰越計算書（地方卸売市場事業特別会計）について",
+          "summary": "【提出議案の概要から】繰越明許費を設定している地方卸売市場整備事業に係る予算を令和6年度に繰り越したことに伴い、繰越明許費繰越計算書を調製したので報告する。【議案書から】令和6年5月29日調製。地方自治法施行令第146条第2項による報告。金額340,000,000円、翌年度繰越額340,000,000円（工事請負費）。【上程議案一覧から】上程は5月30日、付託なし、結果は報告終了。【会議録 第1号（令和6年5月30日）から】日程第8。地方卸売市場整備事業は「本年３月議会において繰越明許費の議決をいただいたもので、議決額と同額の３億４,０００万円を令和６年度に繰り越すものであります。」「財源内訳欄の未収入特定財源、国県支出金は県補助金、地方債は市場事業債であります。」質疑は行われず、「以上で報第１２号についての報告を終わります。」",
+          "content": "## 出典\n\n- [gian0524.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=3)\n- [060613_hou12gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060613_hou12gou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        }
+      }
+    },
+    {
+      "id": "f4458a3e-8f34-5908-aaf7-29cdf6a0dd2a",
+      "session_slug": "reiwa6-06-teireikai",
+      "bill_number": "報第13号",
+      "name": "繰越明許費繰越計算書（観光施設事業特別会計）について",
+      "category": "報告",
+      "status": "reported",
+      "status_note": "上程 2024年5月30日／付託 なし／結果 報告終了",
+      "publish_status": "published",
+      "published_at": "2024-05-30T09:00:00+09:00",
+      "pdf_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060614_hou13gou.pdf",
+      "contents": {
+        "normal": {
+          "title": "平湯バスターミナルの周辺整備の予算15,400,000円を、令和6年度に繰り越した報告",
+          "summary": "観光施設事業特別会計の平湯バスターミナル周辺整備事業の予算のうち、あらかじめ議会の議決を得て繰り越せるようにしていた（繰越明許費）15,400,000円を、令和6年度に繰り越したことの報告です。",
+          "content": "## 出典\n\n- [gian0524.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=3)\n- [060614_hou13gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060614_hou13gou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        },
+        "hard": {
+          "title": "繰越明許費繰越計算書（観光施設事業特別会計）について",
+          "summary": "【提出議案の概要から】繰越明許費を設定している平湯バスターミナル周辺整備事業に係る予算を令和6年度に繰り越したことに伴い、繰越明許費繰越計算書を調製したので報告する。【議案書から】令和6年5月29日調製。地方自治法施行令第146条第2項による報告。金額15,400,000円、翌年度繰越額15,400,000円（委託料）。【上程議案一覧から】上程は5月30日、付託なし、結果は報告終了。【会議録 第1号（令和6年5月30日）から】日程第9。平湯バスターミナル周辺整備事業は「本年３月議会において繰越明許費の議決をいただいたもので、議決額と同額の１,５４０万円を令和６年度に繰り越すものであります。」質疑は行われず、「以上で報第１３号についての報告を終わります。」",
+          "content": "## 出典\n\n- [gian0524.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=3)\n- [060614_hou13gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060614_hou13gou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        }
+      }
+    },
+    {
+      "id": "ad4c8286-2ff7-56da-94e2-99e87479e22b",
+      "session_slug": "reiwa6-06-teireikai",
+      "bill_number": "報第14号",
+      "name": "事故繰越し繰越計算書（一般会計）について",
+      "category": "報告",
+      "status": "reported",
+      "status_note": "上程 2024年5月30日／付託 なし／結果 報告終了",
+      "publish_status": "published",
+      "published_at": "2024-05-30T09:00:00+09:00",
+      "pdf_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060615_hou14gou.pdf",
+      "contents": {
+        "normal": {
+          "title": "街路松之木千島線の整備で、物件の移転に思わぬ時間がかかり、28,440,356円を令和6年度に繰り越した報告",
+          "summary": "街路松之木千島線整備事業で、物件の移転補償の契約の相手方の移転の手続に思わぬ時間がかかり、年度内に支払えなかった28,440,356円を令和6年度に繰り越したこと（事故繰越し）の報告です。",
+          "content": "## 出典\n\n- [gian0524.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=4)\n- [060615_hou14gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060615_hou14gou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        },
+        "hard": {
+          "title": "事故繰越し繰越計算書（一般会計）について",
+          "summary": "【提出議案の概要から】令和5年度に執行できなかった街路松之木千島線整備事業に係る予算を令和6年度に繰り越したことに伴い、事故繰越し繰越計算書を調製したので報告する。【議案書から】令和6年5月29日調製。地方自治法施行令第150条第3項による報告。支出負担行為額94,795,356円、支出済額66,355,000円、支出未済額28,440,356円、翌年度繰越額28,440,356円（公有財産購入費3,704,755円、補償、補填及び賠償金24,735,601円）。説明は「物件移転補償契約において、契約相手方の移転手続きに不測の期間を要したため」。【上程議案一覧から】上程は5月30日、付託なし、結果は報告終了。【会議録 第1号（令和6年5月30日）から】日程第10。街路松之木千島線整備事業は「表中説明欄に記載しておりますように、物件移転補償契約におきまして、契約相手方の移転手続に不測の期間を要したため、事業の執行状況を踏まえ、２,８４４万３５６円を令和６年度に繰り越すものであります。」質疑は行われず、「以上で報第１４号についての報告を終わります。」",
+          "content": "## 出典\n\n- [gian0524.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=4)\n- [060615_hou14gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060615_hou14gou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        }
+      }
+    },
+    {
+      "id": "4ba516cf-d83f-5023-8087-bd8962f9cc23",
+      "session_slug": "reiwa6-06-teireikai",
+      "bill_number": "報第15号",
+      "name": "繰越計算書（水道事業会計）について",
+      "category": "報告",
+      "status": "reported",
+      "status_note": "上程 2024年5月30日／付託 なし／結果 報告終了",
+      "publish_status": "published",
+      "published_at": "2024-05-30T09:00:00+09:00",
+      "pdf_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060616_hou15gou.pdf",
+      "contents": {
+        "normal": {
+          "title": "水道の5つの事業が年度内に終わらず、414,000,000円を令和6年度に繰り越した報告",
+          "summary": "水道事業で、基幹管路の耐震化（260,000,000円）や浄水場・取水場の制御盤の更新、県の河川改修に合わせた配水管の布設替えなど5つの事業が、機器の納入の遅れや県の工事の工期の延長、県の補助金の交付決定の時期などで年度内にできなかったため、合わせて414,000,000円を令和6年度に繰り越したことの報告です。",
+          "content": "## 出典\n\n- [gian0524.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=4)\n- [060616_hou15gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060616_hou15gou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        },
+        "hard": {
+          "title": "繰越計算書（水道事業会計）について",
+          "summary": "【提出議案の概要から】令和5年度に執行できなかった⑴蔵柱浄水場制御盤更新事業、⑵下切取水場制御盤更新事業、⑶苔川河川改修に伴う配水管布設替事業、⑷市道天満上岡本線配水管布設替事業、⑸基幹管路耐震化整備事業に係る予算を令和6年度に繰り越したことに伴い、繰越計算書を報告する。【議案書から】地方公営企業法第26条第3項による報告。翌年度繰越額は、⑴42,000,000円、⑵55,000,000円、⑶30,000,000円、⑷27,000,000円、⑸260,000,000円で、合計414,000,000円（予算計上額の合計417,000,000円）。財源は県補助金60,000,000円、企業債41,200,000円、損益勘定留保資金等312,800,000円。どれも工事請負費。【上程議案一覧から】上程は5月30日、付託なし、結果は報告終了。【会議録 第1号（令和6年5月30日）から】日程第11。蔵柱浄水場制御盤更新事業は「説明欄に記載のとおり、電線ケーブル類の需要増により機器の納入に不測の期間を要したため、予算計上額のうち、４,２００万円を令和６年度に繰り越すもので、その財源内訳は、企業債４,１２０万円、損益勘定留保資金８０万円であります。」基幹管路耐震化整備事業は「説明欄の記載のとおり、県補助金の交付決定（３月）に合わせて翌年度に事業を実施するため、当初予算額を含めた予算計上額２億６,０００万円の全額を令和６年度に繰り越すもので、その財源内訳は、県補助金６,０００万円、損益勘定留保資金２億円であります。」質疑は行われず、「以上で報第１５号についての報告を終わります。」",
+          "content": "## 出典\n\n- [gian0524.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=4)\n- [060616_hou15gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060616_hou15gou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        }
+      }
+    },
+    {
+      "id": "b84b8cd2-18be-5e0f-80dc-6838d7131b9b",
+      "session_slug": "reiwa6-06-teireikai",
+      "bill_number": "報第16号",
+      "name": "繰越計算書（下水道事業会計）について",
+      "category": "報告",
+      "status": "reported",
+      "status_note": "上程 2024年5月30日／付託 なし／結果 報告終了",
+      "publish_status": "published",
+      "published_at": "2024-05-30T09:00:00+09:00",
+      "pdf_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060617_hou16gou.pdf",
+      "contents": {
+        "normal": {
+          "title": "下水の処理場の設計が遅れ、42,000,000円を令和6年度に繰り越した報告",
+          "summary": "下水道事業の処理場建設事業で、設計を頼んだ相手が、ほかの自治体の災害査定（令和5年7月の豪雨災害）を急いで行うことになり、技術者が足りずに設計が遅れたため、予算42,000,000円の全額を令和6年度に繰り越したことの報告です。",
+          "content": "## 出典\n\n- [gian0524.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=4)\n- [060617_hou16gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060617_hou16gou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        },
+        "hard": {
+          "title": "繰越計算書（下水道事業会計）について",
+          "summary": "【提出議案の概要から】令和5年度に執行できなかった処理場建設事業に係る予算を令和6年度に繰り越したことに伴い、繰越計算書を報告する。【議案書から】地方公営企業法第26条第3項による報告。予算計上額42,000,000円、翌年度繰越額42,000,000円（委託料）。財源は国庫補助金20,500,000円、損益勘定留保資金21,500,000円。【上程議案一覧から】上程は5月30日、付託なし、結果は報告終了。【会議録 第1号（令和6年5月30日）から】日程第12。処理場建設事業は「説明欄に記載のとおり、受託者が緊急的に他自治体の災害査定、こちらは令和５年７月豪雨災害でございますが、それを行うことに伴い、技術者不足により設計業務の履行に不測の期間を要したため、予算計上額４,２００万円の全額を令和６年度に繰り越すもので、その財源内訳は国庫補助金２,０５０万円、損益勘定留保資金２,１５０万円であります。」質疑は行われず、「以上で報第１６号についての報告を終わります。」",
+          "content": "## 出典\n\n- [gian0524.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=4)\n- [060617_hou16gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060617_hou16gou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        }
+      }
+    },
+    {
+      "id": "d18ccc6d-91de-54db-b393-74e86d95fb7b",
+      "session_slug": "reiwa6-06-teireikai",
+      "bill_number": "議第69号",
+      "name": "高山市行政手続における特定の個人を識別するための番号の利用等に関する法律に基づく個人番号の利用に関する条例の一部を改正する条例について",
+      "category": "条例",
+      "status": "approved",
+      "status_note": "上程 2024年5月30日／付託 福祉文教／結果 原案可決",
+      "publish_status": "published",
+      "published_at": "2024-05-30T09:00:00+09:00",
+      "pdf_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060618_gi69gou.pdf",
+      "contents": {
+        "normal": {
+          "title": "マイナンバー法の改正に合わせて、「進学準備給付金」を「進学・就職準備給付金」に改める",
+          "summary": "生活保護法の改正で、生活保護世帯の子どもが高校などを出て就職するときにも給付金が出るようになり、マイナンバー法の「進学準備給付金」が「進学・就職準備給付金」に改められました。それを引いている市の条例の言葉を同じように直します。公布の日から施行します。",
+          "content": "## 出典\n\n- [gian0524.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=4)\n- [060618_gi69gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060618_gi69gou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        },
+        "hard": {
+          "title": "高山市行政手続における特定の個人を識別するための番号の利用等に関する法律に基づく個人番号の利用に関する条例の一部を改正する条例について",
+          "summary": "【提出議案の概要から】行政手続における特定の個人を識別するための番号の利用等に関する法律の改正に伴い改正するもの。進学準備給付金→進学・就職準備給付金。施行期日は公布の日。【上程議案一覧から】上程は5月30日、福祉文教委員会に付託、結果は原案可決。【会議録 第1号（令和6年5月30日）から】日程第13。市民福祉部長が説明した。「これにより、高校等を卒業する生活保護世帯の人が、就職により新たな生活を立ち上げる場合に、必要な費用をサポートすることができるようになったものであります。」質疑は無かった。「ただいま議題となっております本案につきましては、福祉文教委員会に付託しますので、御審査願います。」【会議録 第5号（令和6年6月20日）から】福祉文教委員会は6月14日に審査した（榎隆司委員長の報告、「ただいま議題となりました条例案件４件、事件案件２件について、去る６月１４日、福祉文教委員会を開催し、審査いたしました。」）。審査で、「生活困窮する外国人の現状はどのように把握しているのかとの質疑に対し、生活保護受給世帯数は、令和６年３月末現在で４世帯８人が生活保護を受給している。」などの答弁があった。委員会の結果は「以上のような審査の結果、議第６９号については、全員一致で原案のとおり可決すべきものと決しました。」本会議では、議第76号を先に起立で採決したあと、残りの5件をまとめて「それでは、ただいま議決されました議第７６号を除く議第６９号から議第７４号までの５件について、委員長報告のとおり決することに御異議ありませんか。」とし、「異議なしと認めます。よって、議第６９号から議第７４号までの５件については、委員長報告のとおり決しました。」",
+          "content": "## 出典\n\n- [gian0524.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=4)\n- [060618_gi69gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060618_gi69gou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        }
+      }
+    },
+    {
+      "id": "6af71610-b311-592b-9a53-a1d38a574a34",
+      "session_slug": "reiwa6-06-teireikai",
+      "bill_number": "議第70号",
+      "name": "高山市税条例の一部を改正する条例について",
+      "category": "条例",
+      "status": "approved",
+      "status_note": "上程 2024年5月30日／付託 総務環境／結果 原案可決",
+      "publish_status": "published",
+      "published_at": "2024-05-30T09:00:00+09:00",
+      "pdf_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060619_gi70gou.pdf",
+      "contents": {
+        "normal": {
+          "title": "地方税法の改正に合わせて、給与支払報告書の提出のしかたと、公益信託への寄附金の税額控除を直す",
+          "summary": "地方税法の改正に合わせて、市税条例を直します。給与支払報告書などを光ディスクなどで出すときの市長の承認をいらなくし、新しい公益信託の制度ができるのに合わせて、公益信託への寄附金を個人市民税の寄附金税額控除の対象にします。公布の日、令和7年4月1日、公益信託に関する法律の施行の日の属する年の翌年の1月1日から、それぞれ施行します。",
+          "content": "## 出典\n\n- [gian0524.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=4)\n- [060619_gi70gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060619_gi70gou.pdf)\n- [060620_gi70gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060620_gi70gou_siryou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        },
+        "hard": {
+          "title": "高山市税条例の一部を改正する条例について",
+          "summary": "【提出議案の概要から】地方税法の改正に伴い改正するもの。個人市民税関係で、給与支払報告書等の提出義務の見直し、公益信託に係る寄附金税額控除の見直し。施行期日は公布の日、令和7年4月1日、公益信託に関する法律の施行の日の属する年の翌年の1月1日。【附属資料から】給与支払報告書等（給与支払報告書、公的年金等支払報告書）の提出義務者のうち、ｅＬＴＡＸ又は光ディスク等による提出義務の対象とならないものについて、書面による提出に代えて、光ディスク等により提出する場合の市長の承認を不要とする（第31条）。新たな公益信託制度の創設に伴い、公益信託の信託財産とするために支出された当該公益信託に係る信託事務に関連する寄附金を寄附金税額控除の対象とする（第36条の4）。【上程議案一覧から】上程は5月30日、総務環境委員会に付託、結果は原案可決。【会議録 第1号（令和6年5月30日）から】日程第14。財務部長が説明した。「この改正は、手続を簡素化し、電子的方法による提出をしやすくするため、事前承認を不要とすることとされたものでございます。」「そのほかの改正として、私立学校法の改正による条文整理、地方税法等に同様の規定がある、公益法人等に係る市民税の課税の特例の規定の削除がございます。」質疑は無かった。「ただいま議題となっております本案につきましては、総務環境委員会に付託しますので、御審査願います。」【会議録 第5号（令和6年6月20日）から】総務環境委員会は6月13日に審査した（石原正裕委員長の報告、「ただいま議題となりました条例案件１件、事件案件１件について、去る６月１３日、総務環境委員会を開催し、審査いたしました。」）。審査で、「給与支払報告書等の提出義務が見直される中で、給与支払報告書等は書面提出できなくなるのかとの質疑に対し、改正前は市長の承認を受けた場合に光ディスク等で給与支払報告書が提出できるものであったが、改正後は市長の承認が不要となり、光ディスク等でも書面でも提出できるようになる。」などの答弁があった。委員会の結果は「以上のような審査の結果、議第７０号については、全員一致で可決すべきものと決しました。」本会議では議第70号と議第75号の2件をまとめて「異議なしと認めます。よって、議第７０号及び議第７５号の２件については、委員長報告のとおり決しました。」",
+          "content": "## 出典\n\n- [gian0524.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=4)\n- [060619_gi70gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060619_gi70gou.pdf)\n- [060620_gi70gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060620_gi70gou_siryou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        }
+      }
+    },
+    {
+      "id": "6337826d-fc30-5664-8217-05908ace58f8",
+      "session_slug": "reiwa6-06-teireikai",
+      "bill_number": "議第71号",
+      "name": "高山市認可外保育施設の設備及び運営に関する基準を定める条例の一部を改正する条例について",
+      "category": "条例",
+      "status": "approved",
+      "status_note": "上程 2024年5月30日／付託 福祉文教／結果 原案可決",
+      "publish_status": "published",
+      "published_at": "2024-05-30T09:00:00+09:00",
+      "pdf_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060621_gi71gou.pdf",
+      "contents": {
+        "normal": {
+          "title": "送迎の車に子どもの置き去りを防ぐ装置を付け、それを使って所在を確かめる決まりを、認可外保育施設の基準に加える",
+          "summary": "国の子ども・子育て支援法施行規則の改正に合わせて、認可外保育施設が送迎のために車を走らせるときに、子どもの見落としを防ぐ安全装置を付け、それを使って子どもの所在を確かめる義務を、市の基準の条例に加えます。公布の日から施行します。",
+          "content": "## 出典\n\n- [gian0524.pdf#page=5](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=5)\n- [060621_gi71gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060621_gi71gou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        },
+        "hard": {
+          "title": "高山市認可外保育施設の設備及び運営に関する基準を定める条例の一部を改正する条例について",
+          "summary": "【提出議案の概要から】子ども・子育て支援法施行規則の改正に伴い改正するもの。送迎を目的とした自動車運行時の安全装置の装備及び所在確認に関する義務規定の追加。施行期日は公布の日。【上程議案一覧から】上程は5月30日、福祉文教委員会に付託、結果は原案可決。【会議録 第1号（令和6年5月30日）から】日程第15。こども未来部長が説明した。「令和６年４月に、その経過措置の期限を迎え、認可外保育施設につきましても、送迎を目的とした自動車運行時の安全装置の装備及び、これを用いた所在確認に関する規定が追加され、子ども・子育て支援法施行規則が改正されたため、市の条例においても同様の改正をしようとするものです。」「なお、現在市内に認可外保育施設は８施設ございますが、幼稚園併設の認可外保育施設においては、安全装置を設置済みでございまして、その他の認可外保育施設は送迎を行っていないため、特段影響はございません。」質疑は無かった。「ただいま議題となっております本案につきましては、福祉文教委員会に付託しますので、御審査願います。」【会議録 第5号（令和6年6月20日）から】福祉文教委員会は6月14日に審査した（榎隆司委員長の報告、「ただいま議題となりました条例案件４件、事件案件２件について、去る６月１４日、福祉文教委員会を開催し、審査いたしました。」）。審査で、「現在の送迎の状況はとの質疑に対し、条例の対象である認可外保育施設は８施設あり、そのうち、１施設が通園バスを送迎に使用しているとの答弁」などがあった。委員会の結果は「以上の審査の結果、議第７１号については、全員一致で原案のとおり可決すべきものと決しました。」本会議では、議第76号を先に起立で採決したあと、残りの5件をまとめて「それでは、ただいま議決されました議第７６号を除く議第６９号から議第７４号までの５件について、委員長報告のとおり決することに御異議ありませんか。」とし、「異議なしと認めます。よって、議第６９号から議第７４号までの５件については、委員長報告のとおり決しました。」",
+          "content": "## 出典\n\n- [gian0524.pdf#page=5](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=5)\n- [060621_gi71gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060621_gi71gou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        }
+      }
+    },
+    {
+      "id": "77fc0eae-9ef9-5ea2-9948-351b5ab7deef",
+      "session_slug": "reiwa6-06-teireikai",
+      "bill_number": "議第72号",
+      "name": "高山市家庭的保育事業等の設備及び運営に関する基準を定める条例の一部を改正する条例について",
+      "category": "条例",
+      "status": "approved",
+      "status_note": "上程 2024年5月30日／付託 福祉文教／結果 原案可決",
+      "publish_status": "published",
+      "published_at": "2024-05-30T09:00:00+09:00",
+      "pdf_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060622_gi72gou.pdf",
+      "contents": {
+        "normal": {
+          "title": "家庭的保育事業などで、3歳と4歳以上の子どもに付く保育士などの数の基準を手厚くする",
+          "summary": "国の基準の改正に合わせて、家庭的保育事業などの職員の配置の基準を強めます。満3歳以上満4歳未満の子どもはおおむね20人に1人からおおむね15人に1人に、満4歳以上の子どもはおおむね30人に1人からおおむね25人に1人にします。公布の日から施行します。",
+          "content": "## 出典\n\n- [gian0524.pdf#page=5](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=5)\n- [060622_gi72gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060622_gi72gou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        },
+        "hard": {
+          "title": "高山市家庭的保育事業等の設備及び運営に関する基準を定める条例の一部を改正する条例について",
+          "summary": "【提出議案の概要から】家庭的保育事業等の設備及び運営に関する基準の改正に伴い改正するもの。家庭的保育事業等における職員の配置基準の強化。満3歳以上から満4歳未満の児童はおおむね20人に1人→おおむね15人に1人、満4歳以上の児童はおおむね30人に1人→おおむね25人に1人。施行期日は公布の日。【上程議案一覧から】上程は5月30日、福祉文教委員会に付託、結果は原案可決。【会議録 第1号（令和6年5月30日）から】日程第16。こども未来部長が説明した。「現在、市内に家庭的保育事業等に該当する小規模保育事業所は２施設ございますが、いずれも満３歳未満の児童を対象に受け入れている施設であるため、改正による影響はございません。」質疑は無かった。「ただいま議題となっております本案につきましては、福祉文教委員会に付託しますので、御審査願います。」【会議録 第5号（令和6年6月20日）から】福祉文教委員会は6月14日に審査した（榎隆司委員長の報告、「ただいま議題となりました条例案件４件、事件案件２件について、去る６月１４日、福祉文教委員会を開催し、審査いたしました。」）。審査で、「保育士の人材確保に向け市はどのように取り組んでいるのかとの質疑に対し、保育士の処遇改善を進めるほか、保育支援システムの活用など、働き方の改革、中高生向けのバスツアーや保育現場の見学会の開催などにより、将来の担い手の確保に努めているとの答弁がありました。」委員会の結果は「以上のような審査の結果、議第７２号については、全員一致で原案のとおり可決すべきものと決しました。」本会議では、議第76号を先に起立で採決したあと、残りの5件をまとめて「それでは、ただいま議決されました議第７６号を除く議第６９号から議第７４号までの５件について、委員長報告のとおり決することに御異議ありませんか。」とし、「異議なしと認めます。よって、議第６９号から議第７４号までの５件については、委員長報告のとおり決しました。」",
+          "content": "## 出典\n\n- [gian0524.pdf#page=5](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=5)\n- [060622_gi72gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060622_gi72gou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        }
+      }
+    },
+    {
+      "id": "dd95abd7-25f3-5e2c-8399-9e0738a497d6",
+      "session_slug": "reiwa6-06-teireikai",
+      "bill_number": "議第73号",
+      "name": "高山市指定介護予防支援等の事業の人員及び運営等に関する基準を定める条例及び高山市地域包括支援センターの人員及び運営に関する基準を定める条例の一部を改正する条例について",
+      "category": "条例",
+      "status": "approved",
+      "status_note": "上程 2024年5月30日／付託 福祉文教／結果 原案可決",
+      "publish_status": "published",
+      "published_at": "2024-05-30T09:00:00+09:00",
+      "pdf_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060623_gi73gou.pdf",
+      "contents": {
+        "normal": {
+          "title": "地域包括支援センターの職員の配置で、短い時間の職員の勤務時間を合わせて常勤の人数に数えられるようにする",
+          "summary": "国の基準の改正に合わせて、地域包括支援センターの人員の配置の基準をゆるめ、地域包括支援センター運営協議会が必要と認めるときは、常勤より勤務時間の短い職員の勤務時間を合わせて常勤の人数に数える方法（常勤換算）で基準を満たせるようにします。関係する2つの条例を直します。公布の日から施行します。",
+          "content": "## 出典\n\n- [gian0524.pdf#page=5](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=5)\n- [060623_gi73gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060623_gi73gou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        },
+        "hard": {
+          "title": "高山市指定介護予防支援等の事業の人員及び運営等に関する基準を定める条例及び高山市地域包括支援センターの人員及び運営に関する基準を定める条例の一部を改正する条例について",
+          "summary": "【提出議案の概要から】指定介護予防支援等の事業の人員及び運営並びに指定介護予防支援等に係る介護予防のための効果的な支援の方法に関する基準及び介護保険法施行規則の改正に伴い改正するもの。地域包括支援センターにおける人員の配置基準の柔軟化。施行期日は公布の日。【上程議案一覧から】上程は5月30日、福祉文教委員会に付託、結果は原案可決。【会議録 第1号（令和6年5月30日）から】日程第17。市民福祉部長が説明した。「柔軟な人員配置の内容ですが、常勤職員よりも勤務時間の短い非常勤職員の勤務時間を合算し、常勤職員の勤務すべき時間で除した数を常勤職員の人数とする、常勤換算方法を適用し、配置基準を満たすことを認めるものであります。」質疑は無かった。「ただいま議題となっております本案につきましては、福祉文教委員会に付託しますので、御審査願います。」【会議録 第5号（令和6年6月20日）から】福祉文教委員会は6月14日に審査した（榎隆司委員長の報告、「ただいま議題となりました条例案件４件、事件案件２件について、去る６月１４日、福祉文教委員会を開催し、審査いたしました。」）。審査で、「柔軟な人材配置ということで、非常勤を常勤換算するということに関して現場の声はどう伝わっているのかとの質疑に対し、当市の場合、地域包括支援センターは社会福祉協議会に委託しており、現在、全て常勤職員を雇っている。」などの答弁があった。委員会の結果は「以上のような審査の結果、議第７３号については、全員一致で原案のとおり可決すべきものと決しました。」本会議では、議第76号を先に起立で採決したあと、残りの5件をまとめて「それでは、ただいま議決されました議第７６号を除く議第６９号から議第７４号までの５件について、委員長報告のとおり決することに御異議ありませんか。」とし、「異議なしと認めます。よって、議第６９号から議第７４号までの５件については、委員長報告のとおり決しました。」",
+          "content": "## 出典\n\n- [gian0524.pdf#page=5](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=5)\n- [060623_gi73gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060623_gi73gou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        }
+      }
+    },
+    {
+      "id": "af0f453f-7420-59c5-980f-830793cac363",
+      "session_slug": "reiwa6-06-teireikai",
+      "bill_number": "議第74号",
+      "name": "東山中学校屋内運動場長寿命化改修工事（建築）請負契約の変更について",
+      "category": "事件",
+      "status": "approved",
+      "status_note": "上程 2024年5月30日／付託 福祉文教／結果 原案可決",
+      "publish_status": "published",
+      "published_at": "2024-05-30T09:00:00+09:00",
+      "pdf_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060624_gi74gou.pdf",
+      "contents": {
+        "normal": {
+          "title": "東山中学校の体育館の改修工事で、補修や舗装の工事を足し、契約金額を440,688,600円に増やす",
+          "summary": "東山中学校の屋内運動場（体育館）の長寿命化改修工事（建築）で、建物の骨組みの補修のときに欠けやひび割れが思ったより多く見つかったことや、舗装の工事を足したことなどで、契約金額を433,400,000円から440,688,600円に変えます。",
+          "content": "## 出典\n\n- [gian0524.pdf#page=5](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=5)\n- [060624_gi74gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060624_gi74gou.pdf)\n- [060625_gi74gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060625_gi74gou_siryou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        },
+        "hard": {
+          "title": "東山中学校屋内運動場長寿命化改修工事（建築）請負契約の変更について",
+          "summary": "【提出議案の概要から】東山中学校屋内運動場長寿命化改修工事（建築）請負契約を変更するもの。【議案書から】地方自治法第96条第1項第5号により議決を求めるもの。変更前の契約金額433,400,000円、変更後の契約金額440,688,600円。契約の相手方は大山・奥原特定建設工事共同企業体。変更の理由は「躯体補修工事において、欠損等が発見されたため、補修工事を追加したこと等による。」【附属資料から】主な変更内容は、躯体の劣化に伴う補修工事の追加と、外構工事部分における舗装工事の追加。【上程議案一覧から】上程は5月30日、福祉文教委員会に付託、結果は原案可決。【会議録 第1号（令和6年5月30日）から】日程第18。教育委員会事務局長が説明した。「変更の理由は、躯体の劣化に伴う補修工事におきまして、欠損、ひび割れが当初より多く発見されたため、補修工事を追加したことや、舗装工事を追加したことなどによるものでございます。」質疑は無かった。「ただいま議題となっております本案につきましては、福祉文教委員会に付託しますので、御審査願います。」【会議録 第5号（令和6年6月20日）から】福祉文教委員会は6月14日に審査した（榎隆司委員長の報告、「ただいま議題となりました条例案件４件、事件案件２件について、去る６月１４日、福祉文教委員会を開催し、審査いたしました。」）。審査で、「いつ頃、どういった経緯で契約内容の変更が必要と分かったのかとの質疑に対し、躯体の劣化については、当初設計時、外部足場などがない状態で地上などから目視調査を行っており、高所などについては十分に見きれなかった部分があった。」などの答弁があった。委員会の結果は「以上のような審査の結果、議第７４号については、全員一致で原案のとおり可決すべきものと決しました。」本会議では、議第76号を先に起立で採決したあと、残りの5件をまとめて「それでは、ただいま議決されました議第７６号を除く議第６９号から議第７４号までの５件について、委員長報告のとおり決することに御異議ありませんか。」とし、「異議なしと認めます。よって、議第６９号から議第７４号までの５件については、委員長報告のとおり決しました。」",
+          "content": "## 出典\n\n- [gian0524.pdf#page=5](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=5)\n- [060624_gi74gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060624_gi74gou.pdf)\n- [060625_gi74gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060625_gi74gou_siryou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        }
+      }
+    },
+    {
+      "id": "793e019e-74b9-54f6-b8b4-ec48e1e658fa",
+      "session_slug": "reiwa6-06-teireikai",
+      "bill_number": "議第75号",
+      "name": "高機能消防指令システム及び消防救急デジタル無線システム総合整備事業請負契約の締結について",
+      "category": "事件",
+      "status": "approved",
+      "status_note": "上程 2024年5月30日／付託 総務環境／結果 原案可決",
+      "publish_status": "published",
+      "published_at": "2024-05-30T09:00:00+09:00",
+      "pdf_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060626_gi75gou.pdf",
+      "contents": {
+        "normal": {
+          "title": "119番の受付や出動指令のシステムと消防救急のデジタル無線を新しくする契約を、1,485,000,000円で結ぶ",
+          "summary": "平成27年度に整備した高機能消防指令システム（119番通報の受付や出動指令などのシステム）と消防救急デジタル無線システムが古くなり、10年間の保守の契約が令和7年度で終わるため、2つをまとめて新しくする契約を、株式会社富士通ゼネラルと1,485,000,000円の随意契約で結びます。運用開始は令和8年4月1日です。",
+          "content": "## 出典\n\n- [gian0524.pdf#page=5](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=5)\n- [060626_gi75gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060626_gi75gou.pdf)\n- [060627_gi75gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060627_gi75gou_siryou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        },
+        "hard": {
+          "title": "高機能消防指令システム及び消防救急デジタル無線システム総合整備事業請負契約の締結について",
+          "summary": "【提出議案の概要から】高機能消防指令システム及び消防救急デジタル無線システム総合整備事業請負契約を締結するもの。運用開始日は令和8年4月1日。【議案書から】地方自治法第96条第1項第5号により議決を求めるもの。契約の方法は随意契約、契約の金額は1,485,000,000円、契約の相手方は株式会社富士通ゼネラル。【附属資料から】高機能消防指令システムは、各種災害発生時の119番通報の受付をはじめ、火災・救急・救助等の出動指令、車両運用管理、消防団との連携、病院連絡等の救急業務の運用、各種消防業務に関する情報処理などを迅速に処理し効果的に消防活動の運用を図るシステムで、今回の更新ではヒューマンエラー防止を図った簡単操作での部隊編成及び出動指令が可能となる。消防救急デジタル無線システムは、今回の更新で光ケーブル網で各基地局を接続することによりバックアップ回線を確保する。【上程議案一覧から】上程は5月30日、総務環境委員会に付託、結果は原案可決。【会議録 第1号（令和6年5月30日）から】日程第19。消防長が説明した。「契約の目的は、平成２７年度に整備し、現在運用している高機能消防指令システム及び消防救急デジタル無線システムが経年により老朽化し、令和７年度をもって１０年間の保守契約が終了することから、２つのシステムを総合整備事業として更新しようとするものです。」「契約の方法は、随意契約で、令和５年度に実施した公募型プロポーザル方式に基づく審査により選定された契約候補者を相手方とするものです。」「下段のイメージ図にある、新指令室を別途契約による庁舎改修工事により整えることとしており、運用開始は、令和８年４月１日としております。」質疑は無かった。「ただいま議題となっております本案につきましては、総務環境委員会に付託しますので、御審査願います。」【会議録 第5号（令和6年6月20日）から】総務環境委員会は6月13日に審査した（石原正裕委員長の報告、「ただいま議題となりました条例案件１件、事件案件１件について、去る６月１３日、総務環境委員会を開催し、審査いたしました。」）。審査で、「少しずつ更新していくようだが、年間に係る更新費用の見込みはとの質疑に対し、五、六年など、機器の耐用年数に応じて部分的な更新を繰り返していくもので、その費用はおおむね１０年で３億円と見込んでいるとの答弁」や、「現システムでは瑕疵担保期間を除いた９年間、年間保守料として５,７００万円程度を支出している。」などの答弁があった。委員会の結果は「以上のような審査結果、議第７５号については、全員一致で可決すべきものと決しました。」本会議では議第70号と議第75号の2件をまとめて「異議なしと認めます。よって、議第７０号及び議第７５号の２件については、委員長報告のとおり決しました。」",
+          "content": "## 出典\n\n- [gian0524.pdf#page=5](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=5)\n- [060626_gi75gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060626_gi75gou.pdf)\n- [060627_gi75gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060627_gi75gou_siryou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        }
+      }
+    },
+    {
+      "id": "b02d60fc-127d-56d4-9f0e-d44c8723b056",
+      "session_slug": "reiwa6-06-teireikai",
+      "bill_number": "議第76号",
+      "name": "岐阜県後期高齢者医療広域連合の処理する事務及び規約の変更について",
+      "category": "事件",
+      "status": "approved",
+      "status_note": "上程 2024年5月30日／付託 福祉文教／結果 原案可決",
+      "publish_status": "published",
+      "published_at": "2024-05-30T09:00:00+09:00",
+      "pdf_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060628_gi76gou.pdf",
+      "contents": {
+        "normal": {
+          "title": "保険証がなくなるのに合わせて、岐阜県後期高齢者医療広域連合の規約の「被保険者証」を「資格確認書等」に改める",
+          "summary": "マイナンバーカードを健康保険証として使うようになり、令和6年12月2日から後期高齢者医療の保険証（被保険者証）がなくなるのに合わせて、岐阜県後期高齢者医療広域連合の規約で市町村が行う事務とされている「被保険者証及び資格証明書の引渡し」「返還の受付」を、「資格確認書等の引渡し」「返還の受付」に改めることに、関係する市町村として議決します。本会議では反対の討論のあと起立採決で可決されました（賛成20人・反対3人）。",
+          "content": "## 出典\n\n- [gian0524.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=6)\n- [060628_gi76gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060628_gi76gou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n- [56-5.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/577/56-5.pdf)\n"
+        },
+        "hard": {
+          "title": "岐阜県後期高齢者医療広域連合の処理する事務及び規約の変更について",
+          "summary": "【提出議案の概要から】マイナンバーカードの健康保険証等利用の開始による被保険者証の廃止に伴い、岐阜県後期高齢者医療広域連合の処理する事務及び規約の変更について、関係市町村において議決を求めるもの。【議案書から】地方自治法第291条の3第1項により広域連合の処理する事務及び規約を変更するため、同法第291条の11により議決を求めるもの。提案理由は高齢者の医療の確保に関する法律の改正。規約の別表第1の「被保険者証及び資格証明書の引渡し」を「資格確認書等の引渡し」に、「被保険者証及び資格証明書の返還の受付」を「資格確認書等の返還の受付」に改める。附則で、令和6年12月2日から施行する。【上程議案一覧から】上程は5月30日、福祉文教委員会に付託、結果は原案可決。【会議録 第1号（令和6年5月30日）から】日程第20。医療保健部長が説明した。「この被保険者証等が法改正により、令和６年１２月２日以降廃止され、新たに資格確認書等の交付等を市町村が行うこととなります。」「この改正につきましては、令和６年１２月２日からの施行を予定しておりますが、地方自治法第２９１条の３及び第２９１条の１１に基づき、関係地方公共団体の議決を経た上で、都道府県知事の許可を得る必要があり、事務処理期間が必要となるために、今議会に上程するものでございます。」質疑は無かった。「ただいま議題となっております本案につきましては、福祉文教委員会に付託しますので、御審査願います。」【会議録 第5号（令和6年6月20日）から】福祉文教委員会は6月14日に審査した（榎隆司委員長の報告、「ただいま議題となりました条例案件４件、事件案件２件について、去る６月１４日、福祉文教委員会を開催し、審査いたしました。」）。審査で、「マイナ保険証の利用状況や医療機関等の対応はとの質疑に対し、３月の利用率は２.９６％で、国からは、今年度の１１月までに５０％に引き上げることを目標とするよう通知が出されている。」などの答弁があった。委員間討議では、「マイナ保険証を取得しにくい高齢者や障がい者は、医療を受ける権利が奪われることになりかねない不安があることから、市民が納得してから向かう必要があるとの意見があり、」一方で、「導入のメリットが大きいのであれば、何らかの施策を講じながら利用率を増やすことが行政としてよい方向と考えるといった意見、」などが出された。委員会の結果は「以上のような審査の結果、議第７６号については、賛成多数により原案のとおり可決すべきものと決しました。」本会議では討論があり、5番 坂下美千代議員が「議第７６号　岐阜県後期高齢者医療広域連合の処理する事務及び規約の変更について、日本共産党高山市議団を代表して、反対討論を行います。」とし、「２つの点から反対理由を述べます。」1つ目として「まず、１つは、１４日の福祉文教委員会で、現在、市の後期高齢者医療被保険者のマイナ保険証利用率は、３月のレセプトの枚数から２.９６％であり、国からは１１月までに５０％に引き上げるよう通知が出ていると伺いました。」「利用率を上げる前に、どうして進まないのかを立ち止まって検証するべきです。」「もしそうなるのであれば、現行の健康保険証の仕組みを残すことこそが最も確実で、かつ、簡素な対応と考えます。」2つ目として「２つ目は、頻繁に医療機関を利用する高齢者、障がい者、難病患者への配慮に欠けていると考えます。」「マイナ保険証のトラブルは命に関わる問題であることからも、マイナ保険証の利用押しつけ、保険証廃止は、撤回すべきと考えます。」「高山市が、今、やらなければならないのは、規約の変更ではなく、緊急に国や関係機関に紙の保険証を残せと強く働きかけることと考えます。」と述べた（賛成の討論は無い）。採決は起立で、「議第７６号について、委員長報告のとおり決することに賛成の議員の起立を求めます。」「起立多数であります。」「よって、議第７６号については、委員長報告のとおり決しました。」【ぎかいだより第56号（5ページ）から】本会議の採決は、賛成20人、反対3人。反対したのは、坂下美千代議員、片野晶子議員、上嶋希代子議員。賛成したのは、丸山純平、中村匠郎、戸田柳平、益田大輔、平戸芳文、水野千惠子、石原正裕、西本泰輝、伊東寿充、西田稔、沼津光夫、榎隆司、山腰恵一、岩垣和彦、中筬博之、倉田博之、松山篤夫、車戸明良、水門義昭、小井戸真人の各議員。渡辺甚一議長は採決に加わらない。",
+          "content": "## 出典\n\n- [gian0524.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=6)\n- [060628_gi76gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060628_gi76gou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n- [56-5.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/577/56-5.pdf)\n"
+        }
+      }
+    },
+    {
+      "id": "3deb9dc9-5d26-5baf-97ff-7e0bc3b222ea",
+      "session_slug": "reiwa6-06-teireikai",
+      "bill_number": "議第77号",
+      "name": "高山市土地開発公社の解散について",
+      "category": "事件",
+      "status": "approved",
+      "status_note": "上程 2024年5月30日／付託 総務環境／結果 原案可決",
+      "publish_status": "published",
+      "published_at": "2024-05-30T09:00:00+09:00",
+      "pdf_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060629_gi77gou.pdf",
+      "contents": {
+        "normal": {
+          "title": "役目を終えた高山市土地開発公社を解散する",
+          "summary": "公共用の土地を先に買っておくために昭和48年に市が全額を出してつくった高山市土地開発公社を、社会の情勢が変わって、つくった目的が薄れたため、解散することに議会の議決を求めるものです。公社の借入金574,994千円は、市が債務を保証しているため市が代わりに返し（代位弁済）、公社の土地を代わりに受け取り、足りない分は市議会の議決を経て債権を放棄します。",
+          "content": "## 出典\n\n- [gian0524.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=6)\n- [gian0524.pdf#page=7](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=7)\n- [060629_gi77gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060629_gi77gou.pdf)\n- [060630_gi77gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060630_gi77gou_siryou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        },
+        "hard": {
+          "title": "高山市土地開発公社の解散について",
+          "summary": "【提出議案の概要から】社会情勢の変化等により、団体の設立・出資目的が希薄化しているため解散の議決を求めるもの。別紙では、公社は公有地の拡大の推進に関する法律に基づき、公共用地の先行取得等のために昭和48年に市が全額出資して設立した特別法人で、令和6年度中に解散する予定。経緯は、令和6年3月に公社理事会が解散方針を決定、7月に市が公社の借入金を弁済、8月に公社が市に保有土地を譲渡、10月に岐阜県知事による解散認可。補正予算額は575,000千円（議第78号）。【議案書から】公有地の拡大の推進に関する法律第22条第1項により議決を求めるもの。【附属資料から】令和6年3月26日開催の公社理事会にて、公社を解散する方針を決定した。公社の借入金574,994千円については、市は公社に対し債務の保証をしているため、公社に代わって借入金を弁済（代位弁済）する。市が代位弁済によって得た公社に対する債権について、公社は市に金銭に代えて保有している土地を譲渡（代物弁済）するが、それだけでは債権額に不足するため、市は不足分を、市議会の議決を経て債権放棄することにより、公社の債務を解消する。【上程議案一覧から】上程は5月30日、総務環境委員会に付託、結果は原案可決。【会議録 第1号（令和6年5月30日）から】日程第21。議長が「地方自治法第１１７条の規定により、益田議員、坂下議員、片野議員、西本議員、沼津議員、榎議員、中筬議員、倉田議員及び松山議員の退席を求めます。」とし、9人の議員が退席したあと、財務部長が説明した。「近年では、高山駅周辺区画整理事業の終了など、業務量が減少したことや、安価なときに土地を取得しておくという先行取得の経済的メリットが地価の下落・低迷により薄れたこと、また、今まで公社が国に協力して行ってきた国道用地の取得は市が代替できる状況であることから、公社を存続させる意義が乏しくなってきました。」「解散に当たって、公社の借入金５億７,４９９万４,０００円につきましては、市は公社に対し債務の保証をしているため、公社に代わって借入金を代位弁済いたします。」質疑は無かった。「ただいま議題となっております本案につきましては、総務環境委員会に付託しますので、御審査願います。」【会議録 第5号（令和6年6月20日）から】日程第4として、ほかの総務環境委員会の2件とは別に議題となり、6月20日も議長が「地方自治法第１１７条の規定により、益田議員、坂下議員、片野議員、西本議員、沼津議員、榎議員、中筬議員、倉田議員及び松山議員の退席を求めます。」とし、同じ9人の議員が退席した。総務環境委員会は6月13日に審査した（石原正裕委員長の報告、「ただいま議題となりました事件案件１件について、去る６月１３日、総務環境委員会を開催し、審査いたしました。」）。審査で、債権放棄の見込みについて「債権放棄の金額は、２月に報告したものと変わらず、代位弁済する借入金が約５億７,０００万円で、譲り受ける土地の価格が約４億３,０００万円と調査中であり、債権放棄するのは概算で１億４,０００万円と見込んでいるとの答弁」が、公社の必要性について「基本的には、土地開発公社を使っての公有地拡大の役目は終えたと考えているとの答弁がありました。」委員会の結果は「以上のような審査の結果、議第７７号については、全員一致で可決すべきものと決しました。」本会議では「異議なしと認めます。よって、議第７７号については、委員長報告のとおり決しました。」",
+          "content": "## 出典\n\n- [gian0524.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=6)\n- [gian0524.pdf#page=7](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=7)\n- [060629_gi77gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060629_gi77gou.pdf)\n- [060630_gi77gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060630_gi77gou_siryou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        }
+      }
+    },
+    {
+      "id": "a144634d-76ad-5754-981d-00ae4dfa2d3c",
+      "session_slug": "reiwa6-06-teireikai",
+      "bill_number": "議第78号",
+      "name": "令和6年度高山市一般会計補正予算（第3号）",
+      "category": "予算",
+      "status": "approved",
+      "status_note": "上程 2024年5月30日／付託 予算決算特別／結果 原案可決",
+      "publish_status": "published",
+      "published_at": "2024-05-30T09:00:00+09:00",
+      "pdf_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060631_gi78gou.pdf",
+      "contents": {
+        "normal": {
+          "title": "一般会計に9億5,330万円を追加する（土地開発公社の解散に伴う借入金の代位弁済、コロナワクチンの定期接種、がん医療のネットワークづくりなど）",
+          "summary": "一般会計に9億5,330万円を追加します。高山市土地開発公社の解散に伴い公社の借入金を市が代わりに返すお金（575,000千円）、新型コロナワクチンの定期接種のワクチンの価格が決まったことに伴う委託料などの増額（128,700千円）、がん医療対策ネットワーク形成事業（108,000千円）、令和6年3月の雪で被害を受けた農業用施設の災害対策の補助金の増額（57,000千円）、ローカル10,000プロジェクトによる地域活性化事業への助成（31,800千円）、日枝中学校・東山中学校のエレベーターの設計などに充てます。",
+          "content": "## 出典\n\n- [gian0524.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=6)\n- [gian0524.pdf#page=7](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=7)\n- [gian0524.pdf#page=8](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=8)\n- [gian0524.pdf#page=9](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=9)\n- [gian0524.pdf#page=10](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=10)\n- [060631_gi78gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060631_gi78gou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        },
+        "hard": {
+          "title": "令和6年度高山市一般会計補正予算（第3号）",
+          "summary": "【提出議案の概要から】補正額は953,300千円（補正後63,635,700千円、当初予算に対し3.1%増）。内容は、高山市土地開発公社の解散に伴う借入金の代位弁済575,000千円、児童手当制度の改正に伴うシステム改修等5,600千円、新型コロナワクチン定期接種のワクチン価格確定に伴う委託料等の増額128,700千円、がん医療対策ネットワーク形成事業の実施108,000千円、新型コロナワクチン定期接種のワクチン価格確定に伴う国保診療所接種分に係る繰出金14,000千円、農業用施設災害対策事業補助金の増額（令和6年3月降雪）57,000千円、ローカル10,000プロジェクトによる地域活性化事業に対する助成31,800千円、道の駅飛騨街道なぎさの改修に向けた調査等の実施12,000千円、中学校校舎の改修（日枝中学校・東山中学校）12,000千円、高山市民スキー場（位山交流広場）のペアリフト改修9,200千円。別紙では、農業用施設の雪害の助成は、農業用パイプハウス74戸259棟、補助対象事業費（被害額）170,000千円、補助率1／3以内、補正予算額57,000千円（県補助金51,000千円）。ローカル10,000プロジェクトは、市内事業者が行うジビエの処理加工のための地域雇用や鳥獣捕獲技術の担い手確保事業を支援するもので、補正予算額31,800千円（国補助1／2）。中学校校舎の改修は、日枝中学校と東山中学校にエレベーター棟（鉄骨4階建て）とエレベーター（1基11人乗り）を整備するもので、令和6年度は設計委託料12,000千円、監理委託料は債務負担行為3,000千円、工事は令和7年度（令和8年3月完成予定）。【上程議案一覧から】上程は5月30日、予算決算特別委員会に付託、結果は原案可決。【会議録 第1号（令和6年5月30日）から】日程第22。財務部長が説明した。「今回の補正につきましては、歳入歳出予算の総額に歳入歳出それぞれ９億５,３３０万円を追加し、歳入歳出予算の総額を歳入歳出それぞれ６３６億３,５７０万円とするものであります。」「なお、日枝中学校、東山中学校校舎エレベーター設置工事については、その工事を令和７年に実施予定としているため、工事監理費の債務負担行為も設定するものでございます。」「歳入につきましては、事業実施に伴う国庫支出金、県支出金のほか、前年度繰越金等を計上しております。」質疑は無かった。議長は「ただいま議題となっております本案につきましては、全員をもって構成する予算決算特別委員会を設置し、これに付託の上、審査を行いたいと思います。」とし、「御異議なしと認めます。よって、本案については、予算決算特別委員会を設置し、これに付託の上、審査することに決しました。」【会議録 第5号（令和6年6月20日）から】予算決算特別委員会（議員全員で構成）は、6月18日に審査した（「ただいま議題となりました議第７８号、議第７９号及び議第８０号の３件については、去る６月１８日、全員をもって構成する予算決算特別委員会を開催し、審査いたしました。」）。委員長の報告は、委員長を兼ねる議長が議長席から行った（「本来、委員長報告は登壇して行うべきでありますが、本席より報告しますので御了承願います。」）。委員長報告によると、議第78号は「主に土地開発公社に関する債権放棄額の確定や、がん医療対策ネットワークの構築による効果の見込み、農業用施設の雪害に対する支援の状況、ローカル１０,０００プロジェクト活用の考え方、学校におけるエレベーター設置の今後の方向性などを論点に質疑がなされたところであります。」委員会の結果は「以上のような審査の結果、全員一致で原案どおり可決すべきものと決しました。」本会議では3件をまとめて「ただいま委員長報告のありました議第７８号から議第８０号までの３件について、委員長報告のとおり決することに御異議ありませんか。」とし、「異議なしと認めます。よって、議第７８号から議第８０号までの３件については、委員長報告のとおり決しました。」",
+          "content": "## 出典\n\n- [gian0524.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=6)\n- [gian0524.pdf#page=7](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=7)\n- [gian0524.pdf#page=8](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=8)\n- [gian0524.pdf#page=9](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=9)\n- [gian0524.pdf#page=10](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=10)\n- [060631_gi78gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060631_gi78gou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        }
+      }
+    },
+    {
+      "id": "19695185-6f0b-5240-8168-0da86ef46b8b",
+      "session_slug": "reiwa6-06-teireikai",
+      "bill_number": "議第79号",
+      "name": "令和6年度高山市国民健康保険事業特別会計補正予算（第2号）",
+      "category": "予算",
+      "status": "approved",
+      "status_note": "上程 2024年5月30日／付託 予算決算特別／結果 原案可決",
+      "publish_status": "published",
+      "published_at": "2024-05-30T09:00:00+09:00",
+      "pdf_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060632_gi79gou.pdf",
+      "contents": {
+        "normal": {
+          "title": "国民健康保険の診療所の会計に1,400万円を追加し、コロナワクチンの値段が決まったのに合わせて医薬材料費を増やす",
+          "summary": "国民健康保険事業特別会計の直営診療施設勘定（国保の診療所）に1,400万円を追加します。新型コロナワクチンの定期接種のワクチンの値段が決まったのに合わせて、医薬材料費を増やします。財源は一般会計からの繰入金です。",
+          "content": "## 出典\n\n- [gian0524.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=6)\n- [060632_gi79gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060632_gi79gou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        },
+        "hard": {
+          "title": "令和6年度高山市国民健康保険事業特別会計補正予算（第2号）",
+          "summary": "【提出議案の概要から】直診勘定の補正額は14,000千円（補正後1,253,500千円、当初予算に対し3.4%増）。内容は新型コロナワクチン定期接種のワクチン価格確定に伴う医薬材料費の増額。【上程議案一覧から】上程は5月30日、予算決算特別委員会に付託、結果は原案可決。【会議録 第1号（令和6年5月30日）から】日程第23。財務部長が説明した。「補正の内容といたしましては、新型コロナワクチン接種のワクチン価格の確定に伴う医薬材料費の増額です。歳入につきましては、一般会計繰入金を計上しております。」説明のあと、部長は「失礼しました。説明が不足をしてございましたので、説明を修正させてもらいます。」とし、「今回の補正につきましては、直営診療施設勘定の総額に歳入歳出それぞれ１,４００万円を追加するものでございます。」と言い直した。質疑は無かった。「御異議なしと認めます。よって、本案は、予算決算特別委員会に付託の上、審査することに決しました。」【会議録 第5号（令和6年6月20日）から】予算決算特別委員会（議員全員で構成）は、6月18日に審査した（「ただいま議題となりました議第７８号、議第７９号及び議第８０号の３件については、去る６月１８日、全員をもって構成する予算決算特別委員会を開催し、審査いたしました。」）。委員長の報告は、委員長を兼ねる議長が議長席から行った（「本来、委員長報告は登壇して行うべきでありますが、本席より報告しますので御了承願います。」）。「次に、議第７９号　令和６年度高山市国民健康保険事業特別会計補正予算（第２号）については、新型コロナワクチン定期接種のワクチン価格確定に伴う医薬材料費として１,４００万円を増額するもので、一般会計から繰入れのルールなどを論点に質疑がなされたところであります。」委員会の結果は「以上のような審査の結果、全員一致で原案どおり可決すべきものと決しました。」本会議では3件をまとめて「ただいま委員長報告のありました議第７８号から議第８０号までの３件について、委員長報告のとおり決することに御異議ありませんか。」とし、「異議なしと認めます。よって、議第７８号から議第８０号までの３件については、委員長報告のとおり決しました。」",
+          "content": "## 出典\n\n- [gian0524.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0524.pdf#page=6)\n- [060632_gi79gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060632_gi79gou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        }
+      }
+    },
+    {
+      "id": "c045ed14-1a9a-5b85-8267-9c66ec9b41a2",
+      "session_slug": "reiwa6-06-teireikai",
+      "bill_number": "議第80号",
+      "name": "令和6年度高山市一般会計補正予算（第4号）",
+      "category": "予算",
+      "status": "approved",
+      "status_note": "上程 2024年6月10日／付託 予算決算特別／結果 原案可決",
+      "publish_status": "published",
+      "published_at": "2024-06-10T09:00:00+09:00",
+      "pdf_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060633_gi80gou.pdf",
+      "contents": {
+        "normal": {
+          "title": "5月28日の大雨で被災した農地や林業施設、道路などの復旧に、一般会計に2億6,300万円を追加する",
+          "summary": "令和6年5月28日の大雨で被災した農地、農業施設、林業施設、土木施設の復旧のため、一般会計に2億6,300万円を追加します。規模の小さい災害（小災害）の復旧工事の費用と、予備費の追加です。規模の大きい災害（公共災害）の復旧工事の費用は、測量設計のあとに改めて補正予算で出す予定です。財源は前の年度からの繰越金です。6月10日に追加で出された議案です。",
+          "content": "## 出典\n\n- [060633_gi80gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060633_gi80gou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        },
+        "hard": {
+          "title": "令和6年度高山市一般会計補正予算（第4号）",
+          "summary": "【上程議案一覧から】上程は6月10日、予算決算特別委員会に付託、結果は原案可決。【会議録 第4号（令和6年6月10日）から】一般質問のあとの日程第3として追加で上程された。財務部長が説明した。「この補正につきましては、歳入歳出予算の総額に歳入歳出それぞれ２億６,３００万円を追加し、歳入歳出予算の総額を歳入歳出それぞれ６３８億９,８７０万円とするものであります。」「この補正予算は、本年５月２８日の大雨により被災した農地、農業施設、林業施設及び土木施設の復旧に要する経費について、必要な予算措置及び予備費の追加を行うものであります。」「こうしたことから、この補正予算は、小災害と取り扱われる災害復旧工事を実施する経費を計上するものです。」「被害規模の大きい公共災害として取り扱われる災害復旧工事に係る経費につきましては、先ほど説明した測量設計実施後に予算の補正対応をする予定としております。」「歳入につきましては、前年度繰越金を計上しております。」質疑は無かった。「異議なしと認めます。よって、本案については、予算決算特別委員会に付託の上、審査することに決しました。」【会議録 第5号（令和6年6月20日）から】予算決算特別委員会（議員全員で構成）は、6月18日に審査した（「ただいま議題となりました議第７８号、議第７９号及び議第８０号の３件については、去る６月１８日、全員をもって構成する予算決算特別委員会を開催し、審査いたしました。」）。委員長の報告は、委員長を兼ねる議長が議長席から行った（「本来、委員長報告は登壇して行うべきでありますが、本席より報告しますので御了承願います。」）。「次に、議第８０号　令和６年度高山市一般会計補正予算（第４号）については、去る５月２８日に発生しました大雨により被災した農林業施設等の災害復旧工事に係る工事請負費など２億６,３００万円を増額するもので、予備費の活用や次年度以降の予備費計上の考え方を論点に質疑がなされたところであります。」委員会の結果は「以上のような審査の結果、全員一致で原案どおり可決すべきものと決しました。」本会議では3件をまとめて「ただいま委員長報告のありました議第７８号から議第８０号までの３件について、委員長報告のとおり決することに御異議ありませんか。」とし、「異議なしと認めます。よって、議第７８号から議第８０号までの３件については、委員長報告のとおり決しました。」",
+          "content": "## 出典\n\n- [060633_gi80gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/346/060633_gi80gou.pdf)\n- [202406mokuroku0620.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406mokuroku0620.pdf)\n"
+        }
+      }
+    },
+    {
       "id": "a8b606c6-7a85-56bb-b434-bbd245132fc3",
       "session_slug": "reiwa6-09-teireikai",
       "bill_number": "報第17号",
@@ -415,7 +975,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "dd0d80dd-d798-568c-a8ad-7baf5db6d83a",
       "session_slug": "reiwa6-09-teireikai",
       "bill_number": "認第1号",
-      "name": "令和５年度高山市一般会計歳入歳出決算について",
+      "name": "令和5年度高山市一般会計歳入歳出決算について",
       "category": "認定",
       "status": "approved",
       "status_note": "上程 2024年9月2日／付託 予算決算特別／結果 認定",
@@ -429,7 +989,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gian0826.pdf#page=2](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=2)\n- [gian0826.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=3)\n- [060906_nin01gou_01.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060906_nin01gou_01.pdf)\n- [060907_nin01gou_02.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060907_nin01gou_02.pdf)\n- [060908_nin01gou_03.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060908_nin01gou_03.pdf)\n- [060909_nin01gou_04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060909_nin01gou_04.pdf)\n- [060910_nin01gou_05.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060910_nin01gou_05.pdf)\n- [2024gian5.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/441/2024gian5.pdf)\n"
         },
         "hard": {
-          "title": "令和５年度高山市一般会計歳入歳出決算について",
+          "title": "令和5年度高山市一般会計歳入歳出決算について",
           "summary": "【提出議案の概要から】令和5年度一般会計及び特別会計（6会計）の決算について監査委員の意見を付けて認定を求める。一般会計は、歳入56,058,161千円（前年度比△1,873,133千円、3.2%減）、歳出52,296,519千円（前年度比△354,328千円、0.7%減）、差引3,761,642千円（前年度比△1,518,805千円、28.8%減）、実質収支3,431,843千円（前年度比△682,655千円、16.6%減）。【上程議案一覧から】上程は9月2日、予算決算特別委員会に付託、結果は認定。【会議録 第1号（令和6年9月2日）から】認第1号から認第9号までの9件は一括して議題となり、市長が説明した。市長は、9件は「監査委員に審査をいただき、その意見を付して提出をいたしております。」とした。決算の中身として、「歳入決算額は５６０億５,８１６万１,０００円、歳出決算額は５２２億９,６５１万９,０００円で、歳入歳出差引残額は３７億６,１６４万２,０００円であり、このうち、継続費逓次繰越、繰越明許費及び事故繰越として翌年度に繰り越すべき財源が３億２,９７９万９,０００円となるため、実質収支は３４億３,１８４万３,０００円でございます。」「なお、地方自治法第２３３条の２の規定により、１８億円を財政調整基金に繰り入れておりますので、純繰越額は１６億３,１８４万３,０００円でございます。」歳入のうち市税は「１４３億８,２３９万２,０００円の収入で、前年度と比較しますと、１億１,７８８万７,０００円、０.８％の増となりました。」「調定額に対する収入率は、前年度より０.１ポイント増加し、９６.１％でございました。」地方交付税は「合計１３１億７,３８３万６,０００円で、内訳は、普通交付税が１１２億３,７６５万４,０００円、特別交付税が１９億３,６１８万２,０００円であります。」「前年度と比較しますと、普通交付税が４億６,３３６万４,０００円、４.３％の増加、特別交付税が８,７０２万２,０００円、４.３％の減少でございます。」歳出は「最小の経費で最大の効果が上がるよう、効率的な執行に努めたところでございまして、」とした。続けて監査委員が、一般会計と特別会計の審査の結果を報告した。「結果は、いずれも関係法令の示すところに従って作成されており、その計数は正確かつ適正であることを確認いたしました。」「なお、審査を通じて留意を要する点として、１つ、市長公約事業について、１つ、債権管理に対する取組について、この２項目について、意見を付させていただいております。」「また、審査に付された令和５年度健全化判断比率及び資金不足比率については、その算定の基礎となる事項を記載した書類は適正に作成されており、いずれの数値も国が示す基準内であること、また、資金不足額はないことを確認いたしました。」質疑は行われず、議長が「ただいま議題となっております認第１号から認第９号までの９件については、予算決算特別委員会を設置し、これに付託の上、審査を行いたいと思います。」とし、「御異議なしと認めます。よって、認第１号から認第９号までの９件については、予算決算特別委員会を設置し、これに付託の上、審査することに決しました。」（議長は質疑の前に、9件は「議会運営委員会において確認されたとおり、全員をもって構成する予算決算特別委員会で審査を行う予定ですが、御質疑はありませんか。」と述べている）【会議録 第5号（令和6年9月26日）から】予算決算特別委員会（議員全員で構成）は、9月19日から24日までの3日間に審査した。委員長の報告は、委員長を兼ねる議長が議長席から行った（「本来、委員長報告は、登壇して行うべきでありますが、本席より報告しますので、御了承を願います。」）。委員長報告によると、認第1号は「田中市長が初めて予算を編成され、また、新型コロナウイルス感染症が５類に移行となり、様々なことが本格的に始動される中で、市長公約を踏まえ、どのように事業の目的達成に向けた取組が進められてきたのか、どのように課題を捉え、今後の取組に反映させようとしているのかといった視点を中心に審査いたしました。」委員からは、「ＳＮＳによる情報発信、結婚支援、若者支援、移住・定住の施策、関係人口の創出、大学連携の成果、子連れ出勤やテレワークの効果、障がい者の就労支援、介護人材等の確保、鳥獣害防止対策、新規就農者支援、インキュベーションセンターや大政の活用状況、事業継承支援、教育旅行支援、市営駐車場の管理運営、消防団員の確保策、小中学校におけるタブレット端末の管理、文化財施設の利用状況、市民スキー場の管理・運営のほか、市長公約の実現と不用額の状況など多くの質疑が行われたところです。」「また、歳入の面からは収入未済額とその対応、寄附金の補正予算算定の考え方、財産の売払い収入の状況、地方交付税の推移と今後の財政運営などについて質疑がなされました。」委員間討議については、「なお、認第１号　令和５年度高山市一般会計歳入歳出決算の審査において、市長公約と不用額について、ふるさと納税に関する補正予算の積算について、また、議第９１号　高山市一般会計補正予算（第６号）の審査において、街路松之木千島線整備事業の当初予算の積算と、継続費補正の積算の在り方などについて、委員間討議を行い、当初予算、補正予算の算定に当たっては、根拠に基づく精度の高い積算を行い、市民にしっかり説明されたいといった意見が出され、これらの意見を踏まえた対応を理事者に求めたところであります。」委員会の結果は、「こうした審査の結果、認第２号　令和５年度高山市国民健康保険事業特別会計歳入歳出決算の１件は起立多数で、認第１号　令和５年度高山市一般会計歳入歳出決算及び認第３号　令和５年度高山市地方卸売市場事業特別会計歳入歳出決算から、認第９号　令和５年度高山市下水道事業会計決算までの８件については、全員一致で原案どおり認定すべきものと決しました。」本会議では、認第2号を先に起立で採決したあと、残りの10件をまとめて「それでは、ただいま議決されました認第２号を除く認第１号から認第９号までの決算８件並びに議第９１号及び議第９２号の予算２件について、委員長報告のとおり決することに、御異議ありませんか。」とし、「よって、認第２号を除く認第１号から認第９号までの決算８件並びに議第９１号及び議第９２号の予算２件については、委員長報告のとおり決しました。」",
           "content": "## 出典\n\n- [gian0826.pdf#page=2](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=2)\n- [gian0826.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=3)\n- [060906_nin01gou_01.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060906_nin01gou_01.pdf)\n- [060907_nin01gou_02.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060907_nin01gou_02.pdf)\n- [060908_nin01gou_03.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060908_nin01gou_03.pdf)\n- [060909_nin01gou_04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060909_nin01gou_04.pdf)\n- [060910_nin01gou_05.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060910_nin01gou_05.pdf)\n- [2024gian5.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/441/2024gian5.pdf)\n"
         }
@@ -439,7 +999,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "f1912974-5c39-5c60-bd1c-93be820d00dc",
       "session_slug": "reiwa6-09-teireikai",
       "bill_number": "認第2号",
-      "name": "令和５年度高山市国民健康保険事業特別会計歳入歳出決算について",
+      "name": "令和5年度高山市国民健康保険事業特別会計歳入歳出決算について",
       "category": "認定",
       "status": "approved",
       "status_note": "上程 2024年9月2日／付託 予算決算特別／結果 認定",
@@ -453,7 +1013,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gian0826.pdf#page=2](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=2)\n- [gian0826.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=3)\n- [060911_nin02gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060911_nin02gou.pdf)\n- [060920_nin01-07gou_04.pdf#page=60](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060920_nin01-07gou_04.pdf#page=60)\n- [2024gian5.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/441/2024gian5.pdf)\n- [57-10.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/157/57-10.pdf)\n"
         },
         "hard": {
-          "title": "令和５年度高山市国民健康保険事業特別会計歳入歳出決算について",
+          "title": "令和5年度高山市国民健康保険事業特別会計歳入歳出決算について",
           "summary": "【提出議案の概要から】令和5年度一般会計及び特別会計（6会計）の決算について監査委員の意見を付けて認定を求める。特別会計（6会計合計）は、歳入21,384,610千円（前年度比337,582千円、1.6%増）、歳出20,272,359千円（前年度比161,154千円、0.8%増）、差引1,112,251千円（前年度比176,428千円、18.9%増）、実質収支1,023,719千円（前年度比87,896千円、9.4%増）。（会計ごとの額は概要に無い）【決算審査意見書から】別表1（令和5年度一般会計及び特別会計歳入歳出決算総括表、単位は円）では、「国民健康保険事業（事業）」の行は、歳入8,755,174,693円、歳出8,197,415,706円、歳入歳出差引残額557,758,987円、「国民健康保険事業（直診）」の行は、歳入476,894,841円、歳出428,014,402円、歳入歳出差引残額48,880,439円。【上程議案一覧から】上程は9月2日、予算決算特別委員会に付託、結果は認定。【会議録 第1号（令和6年9月2日）から】認第1号から認第9号までの9件は一括して議題となり、市長が説明した。市長は、9件は「監査委員に審査をいただき、その意見を付して提出をいたしております。」とした。認第2号から認第7号までの6会計については、「６会計の歳入決算額は２１３億８,４６１万円で、歳出決算額は２０２億７,２３５万９,０００円でございます。」「実質収支額は１０億２,３７１万９,０００円で、６会計とも黒字ということでございます。」続けて監査委員が、一般会計と特別会計の審査の結果を報告した。「結果は、いずれも関係法令の示すところに従って作成されており、その計数は正確かつ適正であることを確認いたしました。」「なお、審査を通じて留意を要する点として、１つ、市長公約事業について、１つ、債権管理に対する取組について、この２項目について、意見を付させていただいております。」「また、審査に付された令和５年度健全化判断比率及び資金不足比率については、その算定の基礎となる事項を記載した書類は適正に作成されており、いずれの数値も国が示す基準内であること、また、資金不足額はないことを確認いたしました。」質疑は行われず、議長が「ただいま議題となっております認第１号から認第９号までの９件については、予算決算特別委員会を設置し、これに付託の上、審査を行いたいと思います。」とし、「御異議なしと認めます。よって、認第１号から認第９号までの９件については、予算決算特別委員会を設置し、これに付託の上、審査することに決しました。」（議長は質疑の前に、9件は「議会運営委員会において確認されたとおり、全員をもって構成する予算決算特別委員会で審査を行う予定ですが、御質疑はありませんか。」と述べている）【会議録 第5号（令和6年9月26日）から】予算決算特別委員会（議員全員で構成）は、9月19日から24日までの3日間に審査した。委員長の報告は、委員長を兼ねる議長が議長席から行った（「本来、委員長報告は、登壇して行うべきでありますが、本席より報告しますので、御了承を願います。」）。特別会計・企業会計の8件は、「主に、国民健康保険の保険料や保険給付の状況、卸売市場での取扱量の推移に対するその分析と課題、学校給食における安全・安心な食の確保、介護認定における関係機関の連携、スキー場の経営実態と今後の方向性、下水道の企業経営から見た適正な料金設定の考え方などを論点に審査をいたしました。」委員会の結果は、「こうした審査の結果、認第２号　令和５年度高山市国民健康保険事業特別会計歳入歳出決算の１件は起立多数で、認第１号　令和５年度高山市一般会計歳入歳出決算及び認第３号　令和５年度高山市地方卸売市場事業特別会計歳入歳出決算から、認第９号　令和５年度高山市下水道事業会計決算までの８件については、全員一致で原案どおり認定すべきものと決しました。」委員会では起立多数だった。本会議では討論があり、5番 坂下美千代議員が「認第２号　令和５年度高山市国民健康保険事業特別会計歳入歳出決算について、日本共産党高山市議団を代表して反対討論を行います。」とし、「まず、１点は、令和５年度の国民健康保険県下２１市の保険給付費の状況を見ますと、高山市の１人当たりの保険給付費は３１万７,２７７円で一番安い状況でした。」「保険料はどうだったかといえば、家族の人数や年齢等の構成や、所得によっても違いがあるため、４つのモデル世帯での比較が出されていましたが、どのモデルでも高いほうになっていました。」「しかし、適切な保険料であれば、ほとんどの方が払える金額になっていると考えますが、保険料が払えなかった方が５８４人もみえたのです。」「特に、物価高騰等で生活が大変だった令和５年度は適切な保険料になっていなかったと判断しました。」「２つ目は、そもそも高い保険料が市民にとって大きな負担になっていると考えています。」「高山市でも５億円も黒字になったわけですから、途中からでも、仙台市のような子育て軽減に取り組むべきだったと考えます。」「来年度からの県の保険料統一化に向かう際は、子どもの均等割の独自軽減等につきましても、前向きに検討すべきと考えます。」と述べた（賛成の討論は無い）。採決は起立で、「認第２号について、委員長報告のとおり決することに賛成の議員の起立を求めます。」「起立多数であります。」「よって認第２号については、委員長報告のとおり決しました。」【ぎかいだより第57号（10ページ）から】本会議の採決は、賛成21人、反対2人。反対したのは、坂下美千代議員、上嶋希代子議員。賛成したのは、丸山純平、中村匠郎、戸田柳平、益田大輔、平戸芳文、片野晶子、水野千惠子、石原正裕、西本泰輝、伊東寿充、西田稔、沼津光夫、榎隆司、山腰恵一、岩垣和彦、中筬博之、倉田博之、松山篤夫、車戸明良、水門義昭、小井戸真人の各議員。渡辺甚一議長は採決に加わらない。",
           "content": "## 出典\n\n- [gian0826.pdf#page=2](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=2)\n- [gian0826.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=3)\n- [060911_nin02gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060911_nin02gou.pdf)\n- [060920_nin01-07gou_04.pdf#page=60](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060920_nin01-07gou_04.pdf#page=60)\n- [2024gian5.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/441/2024gian5.pdf)\n- [57-10.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/157/57-10.pdf)\n"
         }
@@ -463,7 +1023,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "c3a4df82-e764-505e-89f0-7f50543d49c1",
       "session_slug": "reiwa6-09-teireikai",
       "bill_number": "認第3号",
-      "name": "令和５年度高山市地方卸売市場事業特別会計歳入歳出決算について",
+      "name": "令和5年度高山市地方卸売市場事業特別会計歳入歳出決算について",
       "category": "認定",
       "status": "approved",
       "status_note": "上程 2024年9月2日／付託 予算決算特別／結果 認定",
@@ -477,7 +1037,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gian0826.pdf#page=2](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=2)\n- [gian0826.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=3)\n- [060912_nin03gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060912_nin03gou.pdf)\n- [060920_nin01-07gou_04.pdf#page=60](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060920_nin01-07gou_04.pdf#page=60)\n- [2024gian5.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/441/2024gian5.pdf)\n"
         },
         "hard": {
-          "title": "令和５年度高山市地方卸売市場事業特別会計歳入歳出決算について",
+          "title": "令和5年度高山市地方卸売市場事業特別会計歳入歳出決算について",
           "summary": "【提出議案の概要から】令和5年度一般会計及び特別会計（6会計）の決算について監査委員の意見を付けて認定を求める。特別会計（6会計合計）は、歳入21,384,610千円（前年度比337,582千円、1.6%増）、歳出20,272,359千円（前年度比161,154千円、0.8%増）、差引1,112,251千円（前年度比176,428千円、18.9%増）、実質収支1,023,719千円（前年度比87,896千円、9.4%増）。（会計ごとの額は概要に無い）【決算審査意見書から】別表1（令和5年度一般会計及び特別会計歳入歳出決算総括表、単位は円）では、「地方卸売市場事業」の行は、歳入339,196,204円、歳出267,322,126円、歳入歳出差引残額71,874,078円。【上程議案一覧から】上程は9月2日、予算決算特別委員会に付託、結果は認定。【会議録 第1号（令和6年9月2日）から】認第1号から認第9号までの9件は一括して議題となり、市長が説明した。市長は、9件は「監査委員に審査をいただき、その意見を付して提出をいたしております。」とした。認第2号から認第7号までの6会計については、「６会計の歳入決算額は２１３億８,４６１万円で、歳出決算額は２０２億７,２３５万９,０００円でございます。」「実質収支額は１０億２,３７１万９,０００円で、６会計とも黒字ということでございます。」続けて監査委員が、一般会計と特別会計の審査の結果を報告した。「結果は、いずれも関係法令の示すところに従って作成されており、その計数は正確かつ適正であることを確認いたしました。」「なお、審査を通じて留意を要する点として、１つ、市長公約事業について、１つ、債権管理に対する取組について、この２項目について、意見を付させていただいております。」「また、審査に付された令和５年度健全化判断比率及び資金不足比率については、その算定の基礎となる事項を記載した書類は適正に作成されており、いずれの数値も国が示す基準内であること、また、資金不足額はないことを確認いたしました。」質疑は行われず、議長が「ただいま議題となっております認第１号から認第９号までの９件については、予算決算特別委員会を設置し、これに付託の上、審査を行いたいと思います。」とし、「御異議なしと認めます。よって、認第１号から認第９号までの９件については、予算決算特別委員会を設置し、これに付託の上、審査することに決しました。」（議長は質疑の前に、9件は「議会運営委員会において確認されたとおり、全員をもって構成する予算決算特別委員会で審査を行う予定ですが、御質疑はありませんか。」と述べている）【会議録 第5号（令和6年9月26日）から】予算決算特別委員会（議員全員で構成）は、9月19日から24日までの3日間に審査した。委員長の報告は、委員長を兼ねる議長が議長席から行った（「本来、委員長報告は、登壇して行うべきでありますが、本席より報告しますので、御了承を願います。」）。特別会計・企業会計の8件は、「主に、国民健康保険の保険料や保険給付の状況、卸売市場での取扱量の推移に対するその分析と課題、学校給食における安全・安心な食の確保、介護認定における関係機関の連携、スキー場の経営実態と今後の方向性、下水道の企業経営から見た適正な料金設定の考え方などを論点に審査をいたしました。」委員会の結果は、「こうした審査の結果、認第２号　令和５年度高山市国民健康保険事業特別会計歳入歳出決算の１件は起立多数で、認第１号　令和５年度高山市一般会計歳入歳出決算及び認第３号　令和５年度高山市地方卸売市場事業特別会計歳入歳出決算から、認第９号　令和５年度高山市下水道事業会計決算までの８件については、全員一致で原案どおり認定すべきものと決しました。」本会議では、認第2号を先に起立で採決したあと、残りの10件をまとめて「それでは、ただいま議決されました認第２号を除く認第１号から認第９号までの決算８件並びに議第９１号及び議第９２号の予算２件について、委員長報告のとおり決することに、御異議ありませんか。」とし、「よって、認第２号を除く認第１号から認第９号までの決算８件並びに議第９１号及び議第９２号の予算２件については、委員長報告のとおり決しました。」",
           "content": "## 出典\n\n- [gian0826.pdf#page=2](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=2)\n- [gian0826.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=3)\n- [060912_nin03gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060912_nin03gou.pdf)\n- [060920_nin01-07gou_04.pdf#page=60](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060920_nin01-07gou_04.pdf#page=60)\n- [2024gian5.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/441/2024gian5.pdf)\n"
         }
@@ -487,7 +1047,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "6cc9e90a-5613-56e5-ba57-2c809e576f7e",
       "session_slug": "reiwa6-09-teireikai",
       "bill_number": "認第4号",
-      "name": "令和５年度高山市学校給食費特別会計歳入歳出決算について",
+      "name": "令和5年度高山市学校給食費特別会計歳入歳出決算について",
       "category": "認定",
       "status": "approved",
       "status_note": "上程 2024年9月2日／付託 予算決算特別／結果 認定",
@@ -501,7 +1061,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gian0826.pdf#page=2](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=2)\n- [gian0826.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=3)\n- [060913_nin04gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060913_nin04gou.pdf)\n- [060920_nin01-07gou_04.pdf#page=60](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060920_nin01-07gou_04.pdf#page=60)\n- [2024gian5.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/441/2024gian5.pdf)\n"
         },
         "hard": {
-          "title": "令和５年度高山市学校給食費特別会計歳入歳出決算について",
+          "title": "令和5年度高山市学校給食費特別会計歳入歳出決算について",
           "summary": "【提出議案の概要から】令和5年度一般会計及び特別会計（6会計）の決算について監査委員の意見を付けて認定を求める。特別会計（6会計合計）は、歳入21,384,610千円（前年度比337,582千円、1.6%増）、歳出20,272,359千円（前年度比161,154千円、0.8%増）、差引1,112,251千円（前年度比176,428千円、18.9%増）、実質収支1,023,719千円（前年度比87,896千円、9.4%増）。（会計ごとの額は概要に無い）【決算審査意見書から】別表1（令和5年度一般会計及び特別会計歳入歳出決算総括表、単位は円）では、「学校給食費」の行は、歳入415,153,952円、歳出414,663,312円、歳入歳出差引残額490,640円。【上程議案一覧から】上程は9月2日、予算決算特別委員会に付託、結果は認定。【会議録 第1号（令和6年9月2日）から】認第1号から認第9号までの9件は一括して議題となり、市長が説明した。市長は、9件は「監査委員に審査をいただき、その意見を付して提出をいたしております。」とした。認第2号から認第7号までの6会計については、「６会計の歳入決算額は２１３億８,４６１万円で、歳出決算額は２０２億７,２３５万９,０００円でございます。」「実質収支額は１０億２,３７１万９,０００円で、６会計とも黒字ということでございます。」続けて監査委員が、一般会計と特別会計の審査の結果を報告した。「結果は、いずれも関係法令の示すところに従って作成されており、その計数は正確かつ適正であることを確認いたしました。」「なお、審査を通じて留意を要する点として、１つ、市長公約事業について、１つ、債権管理に対する取組について、この２項目について、意見を付させていただいております。」「また、審査に付された令和５年度健全化判断比率及び資金不足比率については、その算定の基礎となる事項を記載した書類は適正に作成されており、いずれの数値も国が示す基準内であること、また、資金不足額はないことを確認いたしました。」質疑は行われず、議長が「ただいま議題となっております認第１号から認第９号までの９件については、予算決算特別委員会を設置し、これに付託の上、審査を行いたいと思います。」とし、「御異議なしと認めます。よって、認第１号から認第９号までの９件については、予算決算特別委員会を設置し、これに付託の上、審査することに決しました。」（議長は質疑の前に、9件は「議会運営委員会において確認されたとおり、全員をもって構成する予算決算特別委員会で審査を行う予定ですが、御質疑はありませんか。」と述べている）【会議録 第5号（令和6年9月26日）から】予算決算特別委員会（議員全員で構成）は、9月19日から24日までの3日間に審査した。委員長の報告は、委員長を兼ねる議長が議長席から行った（「本来、委員長報告は、登壇して行うべきでありますが、本席より報告しますので、御了承を願います。」）。特別会計・企業会計の8件は、「主に、国民健康保険の保険料や保険給付の状況、卸売市場での取扱量の推移に対するその分析と課題、学校給食における安全・安心な食の確保、介護認定における関係機関の連携、スキー場の経営実態と今後の方向性、下水道の企業経営から見た適正な料金設定の考え方などを論点に審査をいたしました。」委員会の結果は、「こうした審査の結果、認第２号　令和５年度高山市国民健康保険事業特別会計歳入歳出決算の１件は起立多数で、認第１号　令和５年度高山市一般会計歳入歳出決算及び認第３号　令和５年度高山市地方卸売市場事業特別会計歳入歳出決算から、認第９号　令和５年度高山市下水道事業会計決算までの８件については、全員一致で原案どおり認定すべきものと決しました。」本会議では、認第2号を先に起立で採決したあと、残りの10件をまとめて「それでは、ただいま議決されました認第２号を除く認第１号から認第９号までの決算８件並びに議第９１号及び議第９２号の予算２件について、委員長報告のとおり決することに、御異議ありませんか。」とし、「よって、認第２号を除く認第１号から認第９号までの決算８件並びに議第９１号及び議第９２号の予算２件については、委員長報告のとおり決しました。」",
           "content": "## 出典\n\n- [gian0826.pdf#page=2](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=2)\n- [gian0826.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=3)\n- [060913_nin04gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060913_nin04gou.pdf)\n- [060920_nin01-07gou_04.pdf#page=60](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060920_nin01-07gou_04.pdf#page=60)\n- [2024gian5.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/441/2024gian5.pdf)\n"
         }
@@ -511,7 +1071,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "e315dd8b-e54d-5aa7-a59e-455f929f3d5d",
       "session_slug": "reiwa6-09-teireikai",
       "bill_number": "認第5号",
-      "name": "令和５年度高山市介護保険事業特別会計歳入歳出決算について",
+      "name": "令和5年度高山市介護保険事業特別会計歳入歳出決算について",
       "category": "認定",
       "status": "approved",
       "status_note": "上程 2024年9月2日／付託 予算決算特別／結果 認定",
@@ -525,7 +1085,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gian0826.pdf#page=2](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=2)\n- [gian0826.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=3)\n- [060914_nin05gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060914_nin05gou.pdf)\n- [060920_nin01-07gou_04.pdf#page=60](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060920_nin01-07gou_04.pdf#page=60)\n- [2024gian5.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/441/2024gian5.pdf)\n"
         },
         "hard": {
-          "title": "令和５年度高山市介護保険事業特別会計歳入歳出決算について",
+          "title": "令和5年度高山市介護保険事業特別会計歳入歳出決算について",
           "summary": "【提出議案の概要から】令和5年度一般会計及び特別会計（6会計）の決算について監査委員の意見を付けて認定を求める。特別会計（6会計合計）は、歳入21,384,610千円（前年度比337,582千円、1.6%増）、歳出20,272,359千円（前年度比161,154千円、0.8%増）、差引1,112,251千円（前年度比176,428千円、18.9%増）、実質収支1,023,719千円（前年度比87,896千円、9.4%増）。（会計ごとの額は概要に無い）【決算審査意見書から】別表1（令和5年度一般会計及び特別会計歳入歳出決算総括表、単位は円）では、「介護保険事業」の行は、歳入9,684,348,680円、歳出9,356,566,620円、歳入歳出差引残額327,782,060円。【上程議案一覧から】上程は9月2日、予算決算特別委員会に付託、結果は認定。【会議録 第1号（令和6年9月2日）から】認第1号から認第9号までの9件は一括して議題となり、市長が説明した。市長は、9件は「監査委員に審査をいただき、その意見を付して提出をいたしております。」とした。認第2号から認第7号までの6会計については、「６会計の歳入決算額は２１３億８,４６１万円で、歳出決算額は２０２億７,２３５万９,０００円でございます。」「実質収支額は１０億２,３７１万９,０００円で、６会計とも黒字ということでございます。」続けて監査委員が、一般会計と特別会計の審査の結果を報告した。「結果は、いずれも関係法令の示すところに従って作成されており、その計数は正確かつ適正であることを確認いたしました。」「なお、審査を通じて留意を要する点として、１つ、市長公約事業について、１つ、債権管理に対する取組について、この２項目について、意見を付させていただいております。」「また、審査に付された令和５年度健全化判断比率及び資金不足比率については、その算定の基礎となる事項を記載した書類は適正に作成されており、いずれの数値も国が示す基準内であること、また、資金不足額はないことを確認いたしました。」質疑は行われず、議長が「ただいま議題となっております認第１号から認第９号までの９件については、予算決算特別委員会を設置し、これに付託の上、審査を行いたいと思います。」とし、「御異議なしと認めます。よって、認第１号から認第９号までの９件については、予算決算特別委員会を設置し、これに付託の上、審査することに決しました。」（議長は質疑の前に、9件は「議会運営委員会において確認されたとおり、全員をもって構成する予算決算特別委員会で審査を行う予定ですが、御質疑はありませんか。」と述べている）【会議録 第5号（令和6年9月26日）から】予算決算特別委員会（議員全員で構成）は、9月19日から24日までの3日間に審査した。委員長の報告は、委員長を兼ねる議長が議長席から行った（「本来、委員長報告は、登壇して行うべきでありますが、本席より報告しますので、御了承を願います。」）。特別会計・企業会計の8件は、「主に、国民健康保険の保険料や保険給付の状況、卸売市場での取扱量の推移に対するその分析と課題、学校給食における安全・安心な食の確保、介護認定における関係機関の連携、スキー場の経営実態と今後の方向性、下水道の企業経営から見た適正な料金設定の考え方などを論点に審査をいたしました。」委員会の結果は、「こうした審査の結果、認第２号　令和５年度高山市国民健康保険事業特別会計歳入歳出決算の１件は起立多数で、認第１号　令和５年度高山市一般会計歳入歳出決算及び認第３号　令和５年度高山市地方卸売市場事業特別会計歳入歳出決算から、認第９号　令和５年度高山市下水道事業会計決算までの８件については、全員一致で原案どおり認定すべきものと決しました。」本会議では、認第2号を先に起立で採決したあと、残りの10件をまとめて「それでは、ただいま議決されました認第２号を除く認第１号から認第９号までの決算８件並びに議第９１号及び議第９２号の予算２件について、委員長報告のとおり決することに、御異議ありませんか。」とし、「よって、認第２号を除く認第１号から認第９号までの決算８件並びに議第９１号及び議第９２号の予算２件については、委員長報告のとおり決しました。」",
           "content": "## 出典\n\n- [gian0826.pdf#page=2](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=2)\n- [gian0826.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=3)\n- [060914_nin05gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060914_nin05gou.pdf)\n- [060920_nin01-07gou_04.pdf#page=60](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060920_nin01-07gou_04.pdf#page=60)\n- [2024gian5.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/441/2024gian5.pdf)\n"
         }
@@ -535,7 +1095,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "44ac9536-6ad2-5108-b351-33093abdaa3f",
       "session_slug": "reiwa6-09-teireikai",
       "bill_number": "認第6号",
-      "name": "令和５年度高山市観光施設事業特別会計歳入歳出決算について",
+      "name": "令和5年度高山市観光施設事業特別会計歳入歳出決算について",
       "category": "認定",
       "status": "approved",
       "status_note": "上程 2024年9月2日／付託 予算決算特別／結果 認定",
@@ -549,7 +1109,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gian0826.pdf#page=2](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=2)\n- [gian0826.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=3)\n- [060915_nin06gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060915_nin06gou.pdf)\n- [060920_nin01-07gou_04.pdf#page=60](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060920_nin01-07gou_04.pdf#page=60)\n- [2024gian5.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/441/2024gian5.pdf)\n"
         },
         "hard": {
-          "title": "令和５年度高山市観光施設事業特別会計歳入歳出決算について",
+          "title": "令和5年度高山市観光施設事業特別会計歳入歳出決算について",
           "summary": "【提出議案の概要から】令和5年度一般会計及び特別会計（6会計）の決算について監査委員の意見を付けて認定を求める。特別会計（6会計合計）は、歳入21,384,610千円（前年度比337,582千円、1.6%増）、歳出20,272,359千円（前年度比161,154千円、0.8%増）、差引1,112,251千円（前年度比176,428千円、18.9%増）、実質収支1,023,719千円（前年度比87,896千円、9.4%増）。（会計ごとの額は概要に無い）【決算審査意見書から】別表1（令和5年度一般会計及び特別会計歳入歳出決算総括表、単位は円）では、「観光施設事業」の行は、歳入153,589,071円、歳出120,102,629円、歳入歳出差引残額33,486,442円。【上程議案一覧から】上程は9月2日、予算決算特別委員会に付託、結果は認定。【会議録 第1号（令和6年9月2日）から】認第1号から認第9号までの9件は一括して議題となり、市長が説明した。市長は、9件は「監査委員に審査をいただき、その意見を付して提出をいたしております。」とした。認第2号から認第7号までの6会計については、「６会計の歳入決算額は２１３億８,４６１万円で、歳出決算額は２０２億７,２３５万９,０００円でございます。」「実質収支額は１０億２,３７１万９,０００円で、６会計とも黒字ということでございます。」続けて監査委員が、一般会計と特別会計の審査の結果を報告した。「結果は、いずれも関係法令の示すところに従って作成されており、その計数は正確かつ適正であることを確認いたしました。」「なお、審査を通じて留意を要する点として、１つ、市長公約事業について、１つ、債権管理に対する取組について、この２項目について、意見を付させていただいております。」「また、審査に付された令和５年度健全化判断比率及び資金不足比率については、その算定の基礎となる事項を記載した書類は適正に作成されており、いずれの数値も国が示す基準内であること、また、資金不足額はないことを確認いたしました。」質疑は行われず、議長が「ただいま議題となっております認第１号から認第９号までの９件については、予算決算特別委員会を設置し、これに付託の上、審査を行いたいと思います。」とし、「御異議なしと認めます。よって、認第１号から認第９号までの９件については、予算決算特別委員会を設置し、これに付託の上、審査することに決しました。」（議長は質疑の前に、9件は「議会運営委員会において確認されたとおり、全員をもって構成する予算決算特別委員会で審査を行う予定ですが、御質疑はありませんか。」と述べている）【会議録 第5号（令和6年9月26日）から】予算決算特別委員会（議員全員で構成）は、9月19日から24日までの3日間に審査した。委員長の報告は、委員長を兼ねる議長が議長席から行った（「本来、委員長報告は、登壇して行うべきでありますが、本席より報告しますので、御了承を願います。」）。特別会計・企業会計の8件は、「主に、国民健康保険の保険料や保険給付の状況、卸売市場での取扱量の推移に対するその分析と課題、学校給食における安全・安心な食の確保、介護認定における関係機関の連携、スキー場の経営実態と今後の方向性、下水道の企業経営から見た適正な料金設定の考え方などを論点に審査をいたしました。」委員会の結果は、「こうした審査の結果、認第２号　令和５年度高山市国民健康保険事業特別会計歳入歳出決算の１件は起立多数で、認第１号　令和５年度高山市一般会計歳入歳出決算及び認第３号　令和５年度高山市地方卸売市場事業特別会計歳入歳出決算から、認第９号　令和５年度高山市下水道事業会計決算までの８件については、全員一致で原案どおり認定すべきものと決しました。」本会議では、認第2号を先に起立で採決したあと、残りの10件をまとめて「それでは、ただいま議決されました認第２号を除く認第１号から認第９号までの決算８件並びに議第９１号及び議第９２号の予算２件について、委員長報告のとおり決することに、御異議ありませんか。」とし、「よって、認第２号を除く認第１号から認第９号までの決算８件並びに議第９１号及び議第９２号の予算２件については、委員長報告のとおり決しました。」",
           "content": "## 出典\n\n- [gian0826.pdf#page=2](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=2)\n- [gian0826.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=3)\n- [060915_nin06gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060915_nin06gou.pdf)\n- [060920_nin01-07gou_04.pdf#page=60](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060920_nin01-07gou_04.pdf#page=60)\n- [2024gian5.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/441/2024gian5.pdf)\n"
         }
@@ -559,7 +1119,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "f9addf75-345b-5d4a-b8b3-7d78f35a08cd",
       "session_slug": "reiwa6-09-teireikai",
       "bill_number": "認第7号",
-      "name": "令和５年度高山市後期高齢者医療事業特別会計歳入歳出決算について",
+      "name": "令和5年度高山市後期高齢者医療事業特別会計歳入歳出決算について",
       "category": "認定",
       "status": "approved",
       "status_note": "上程 2024年9月2日／付託 予算決算特別／結果 認定",
@@ -573,7 +1133,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gian0826.pdf#page=2](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=2)\n- [gian0826.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=3)\n- [060916_nin07gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060916_nin07gou.pdf)\n- [060920_nin01-07gou_04.pdf#page=60](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060920_nin01-07gou_04.pdf#page=60)\n- [2024gian5.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/441/2024gian5.pdf)\n"
         },
         "hard": {
-          "title": "令和５年度高山市後期高齢者医療事業特別会計歳入歳出決算について",
+          "title": "令和5年度高山市後期高齢者医療事業特別会計歳入歳出決算について",
           "summary": "【提出議案の概要から】令和5年度一般会計及び特別会計（6会計）の決算について監査委員の意見を付けて認定を求める。特別会計（6会計合計）は、歳入21,384,610千円（前年度比337,582千円、1.6%増）、歳出20,272,359千円（前年度比161,154千円、0.8%増）、差引1,112,251千円（前年度比176,428千円、18.9%増）、実質収支1,023,719千円（前年度比87,896千円、9.4%増）。（会計ごとの額は概要に無い）【決算審査意見書から】別表1（令和5年度一般会計及び特別会計歳入歳出決算総括表、単位は円）では、「後期高齢者医療事業」の行は、歳入1,560,252,100円、歳出1,488,273,811円、歳入歳出差引残額71,978,289円。【上程議案一覧から】上程は9月2日、予算決算特別委員会に付託、結果は認定。【会議録 第1号（令和6年9月2日）から】認第1号から認第9号までの9件は一括して議題となり、市長が説明した。市長は、9件は「監査委員に審査をいただき、その意見を付して提出をいたしております。」とした。認第2号から認第7号までの6会計については、「６会計の歳入決算額は２１３億８,４６１万円で、歳出決算額は２０２億７,２３５万９,０００円でございます。」「実質収支額は１０億２,３７１万９,０００円で、６会計とも黒字ということでございます。」続けて監査委員が、一般会計と特別会計の審査の結果を報告した。「結果は、いずれも関係法令の示すところに従って作成されており、その計数は正確かつ適正であることを確認いたしました。」「なお、審査を通じて留意を要する点として、１つ、市長公約事業について、１つ、債権管理に対する取組について、この２項目について、意見を付させていただいております。」「また、審査に付された令和５年度健全化判断比率及び資金不足比率については、その算定の基礎となる事項を記載した書類は適正に作成されており、いずれの数値も国が示す基準内であること、また、資金不足額はないことを確認いたしました。」質疑は行われず、議長が「ただいま議題となっております認第１号から認第９号までの９件については、予算決算特別委員会を設置し、これに付託の上、審査を行いたいと思います。」とし、「御異議なしと認めます。よって、認第１号から認第９号までの９件については、予算決算特別委員会を設置し、これに付託の上、審査することに決しました。」（議長は質疑の前に、9件は「議会運営委員会において確認されたとおり、全員をもって構成する予算決算特別委員会で審査を行う予定ですが、御質疑はありませんか。」と述べている）【会議録 第5号（令和6年9月26日）から】予算決算特別委員会（議員全員で構成）は、9月19日から24日までの3日間に審査した。委員長の報告は、委員長を兼ねる議長が議長席から行った（「本来、委員長報告は、登壇して行うべきでありますが、本席より報告しますので、御了承を願います。」）。特別会計・企業会計の8件は、「主に、国民健康保険の保険料や保険給付の状況、卸売市場での取扱量の推移に対するその分析と課題、学校給食における安全・安心な食の確保、介護認定における関係機関の連携、スキー場の経営実態と今後の方向性、下水道の企業経営から見た適正な料金設定の考え方などを論点に審査をいたしました。」委員会の結果は、「こうした審査の結果、認第２号　令和５年度高山市国民健康保険事業特別会計歳入歳出決算の１件は起立多数で、認第１号　令和５年度高山市一般会計歳入歳出決算及び認第３号　令和５年度高山市地方卸売市場事業特別会計歳入歳出決算から、認第９号　令和５年度高山市下水道事業会計決算までの８件については、全員一致で原案どおり認定すべきものと決しました。」本会議では、認第2号を先に起立で採決したあと、残りの10件をまとめて「それでは、ただいま議決されました認第２号を除く認第１号から認第９号までの決算８件並びに議第９１号及び議第９２号の予算２件について、委員長報告のとおり決することに、御異議ありませんか。」とし、「よって、認第２号を除く認第１号から認第９号までの決算８件並びに議第９１号及び議第９２号の予算２件については、委員長報告のとおり決しました。」",
           "content": "## 出典\n\n- [gian0826.pdf#page=2](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=2)\n- [gian0826.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=3)\n- [060916_nin07gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060916_nin07gou.pdf)\n- [060920_nin01-07gou_04.pdf#page=60](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060920_nin01-07gou_04.pdf#page=60)\n- [2024gian5.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/441/2024gian5.pdf)\n"
         }
@@ -583,7 +1143,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "2cae7f51-1751-594d-9648-361366bcbad1",
       "session_slug": "reiwa6-09-teireikai",
       "bill_number": "認第8号",
-      "name": "令和５年度高山市水道事業会計利益の処分及び決算について",
+      "name": "令和5年度高山市水道事業会計利益の処分及び決算について",
       "category": "認定",
       "status": "approved",
       "status_note": "上程 2024年9月2日／付託 予算決算特別／結果 認定",
@@ -597,7 +1157,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gian0826.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=3)\n- [060923_nin08gou_01.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060923_nin08gou_01.pdf)\n- [060924_nin08gou_02.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060924_nin08gou_02.pdf)\n- [060929_nin08-09gou_03.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060929_nin08-09gou_03.pdf)\n- [2024gian5.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/441/2024gian5.pdf)\n"
         },
         "hard": {
-          "title": "令和５年度高山市水道事業会計利益の処分及び決算について",
+          "title": "令和5年度高山市水道事業会計利益の処分及び決算について",
           "summary": "【提出議案の概要から】令和5年度水道事業会計の利益の処分及び決算について監査委員の意見を付けて認定を求める。経営状況は、総収益1,912,821千円（前年度比△5,206千円、0.3%減）、総費用1,801,151千円（前年度比9,031千円、0.5%増）、差引（純利益）111,670千円（前年度比△14,237千円、11.3%減）。給水件数33,793件（前年度比52件、0.2%増）、年間有収水量978万3千㎥（前年度比2万6千㎥、0.3%増）。【上程議案一覧から】上程は9月2日、予算決算特別委員会に付託、結果は認定。【会議録 第1号（令和6年9月2日）から】認第1号から認第9号までの9件は一括して議題となり、市長が説明した。市長は、9件は「監査委員に審査をいただき、その意見を付して提出をいたしております。」とした。利益の処分について、「利益の処分につきましては、未処分利益剰余金３億７,９５７万７,０００円のうち、減債積立金へ１億１,１６７万円を積み立て、資本金へ２億６,７９０万７,０００円を組み入れるものでございます。」「この結果、純利益は、前年度比１１.３％減の１億１,１６７万円となりました。」「収入支出差引で８億３,２３３万６,０００円の不足を生じましたが、その措置として、当年度分損益勘定保留資金等の財源をもって補填をいたしました。」続けて監査委員が、公営企業会計の審査の結果を報告した。「結果は、いずれも関係法令の示すところに従って作成されており、その計数は正確かつ適正であることを認めました。」「なお、審査を通じて留意を要する点として、水道事業会計では、１つ、料金回収率及び有収率等の改善について、１つ、適切な債権管理についての２項目について、」意見を付けたとした。質疑は行われず、議長が「ただいま議題となっております認第１号から認第９号までの９件については、予算決算特別委員会を設置し、これに付託の上、審査を行いたいと思います。」とし、「御異議なしと認めます。よって、認第１号から認第９号までの９件については、予算決算特別委員会を設置し、これに付託の上、審査することに決しました。」（議長は質疑の前に、9件は「議会運営委員会において確認されたとおり、全員をもって構成する予算決算特別委員会で審査を行う予定ですが、御質疑はありませんか。」と述べている）【会議録 第5号（令和6年9月26日）から】予算決算特別委員会（議員全員で構成）は、9月19日から24日までの3日間に審査した。委員長の報告は、委員長を兼ねる議長が議長席から行った（「本来、委員長報告は、登壇して行うべきでありますが、本席より報告しますので、御了承を願います。」）。委員長報告は、「また、国民健康保険事業特別会計から後期高齢者医療事業特別会計までの特別会計６会計については、各会計とも黒字、水道事業会計については、純利益１億１,１００万円、下水道事業会計については、純利益ゼロ円となっております。」特別会計・企業会計の8件は、「主に、国民健康保険の保険料や保険給付の状況、卸売市場での取扱量の推移に対するその分析と課題、学校給食における安全・安心な食の確保、介護認定における関係機関の連携、スキー場の経営実態と今後の方向性、下水道の企業経営から見た適正な料金設定の考え方などを論点に審査をいたしました。」委員会の結果は、「こうした審査の結果、認第２号　令和５年度高山市国民健康保険事業特別会計歳入歳出決算の１件は起立多数で、認第１号　令和５年度高山市一般会計歳入歳出決算及び認第３号　令和５年度高山市地方卸売市場事業特別会計歳入歳出決算から、認第９号　令和５年度高山市下水道事業会計決算までの８件については、全員一致で原案どおり認定すべきものと決しました。」本会議では、認第2号を先に起立で採決したあと、残りの10件をまとめて「それでは、ただいま議決されました認第２号を除く認第１号から認第９号までの決算８件並びに議第９１号及び議第９２号の予算２件について、委員長報告のとおり決することに、御異議ありませんか。」とし、「よって、認第２号を除く認第１号から認第９号までの決算８件並びに議第９１号及び議第９２号の予算２件については、委員長報告のとおり決しました。」",
           "content": "## 出典\n\n- [gian0826.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=3)\n- [060923_nin08gou_01.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060923_nin08gou_01.pdf)\n- [060924_nin08gou_02.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060924_nin08gou_02.pdf)\n- [060929_nin08-09gou_03.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060929_nin08-09gou_03.pdf)\n- [2024gian5.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/441/2024gian5.pdf)\n"
         }
@@ -607,7 +1167,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "3ab787ed-ab5a-590d-b57a-6a9622292a7d",
       "session_slug": "reiwa6-09-teireikai",
       "bill_number": "認第9号",
-      "name": "令和５年度高山市下水道事業会計決算について",
+      "name": "令和5年度高山市下水道事業会計決算について",
       "category": "認定",
       "status": "approved",
       "status_note": "上程 2024年9月2日／付託 予算決算特別／結果 認定",
@@ -621,7 +1181,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gian0826.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=3)\n- [060925_nin09gou_01.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060925_nin09gou_01.pdf)\n- [060926_nin09gou_02.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060926_nin09gou_02.pdf)\n- [060929_nin08-09gou_03.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060929_nin08-09gou_03.pdf)\n- [2024gian5.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/441/2024gian5.pdf)\n"
         },
         "hard": {
-          "title": "令和５年度高山市下水道事業会計決算について",
+          "title": "令和5年度高山市下水道事業会計決算について",
           "summary": "【提出議案の概要から】令和5年度下水道事業会計の決算について監査委員の意見を付けて認定を求める。経営状況は、総収益3,315,533千円（前年度比△134,543千円、3.9%減）、総費用3,315,533千円（前年度比△134,543千円、3.9%減）、差引（純利益）0円。接続件数29,202件（前年度比166件、0.6%増）、年間有収水量952万㎥（前年度比12万9千㎥、1.4%増）。【上程議案一覧から】上程は9月2日、予算決算特別委員会に付託、結果は認定。【会議録 第1号（令和6年9月2日）から】認第1号から認第9号までの9件は一括して議題となり、市長が説明した。市長は、9件は「監査委員に審査をいただき、その意見を付して提出をいたしております。」とした。「収益的収支につきましては、消費税抜きの数値となっておりますが、営業収益が前年度比２.０％の増の１５億２６３万４,０００円、営業外収益は前年度比８％減の１８億１,２３２万２,０００円、特別利益が５７万６,０００円となりました。」「この結果、純利益はゼロ円となりました。」「収入支出差引で１３億８,６６５万２,０００円の不足を生じましたが、不足額につきましては、この措置として、当年度分損益勘定保留資金等の財源をもって補填いたしました。」続けて監査委員が、公営企業会計の審査の結果を報告した。「結果は、いずれも関係法令の示すところに従って作成されており、その計数は正確かつ適正であることを認めました。」下水道事業会計については「下水道事業会計では、１つ、財源不足への対応について、１つ、適切な債権管理についての２項目について、それぞれ意見を付させていただいております。」質疑は行われず、議長が「ただいま議題となっております認第１号から認第９号までの９件については、予算決算特別委員会を設置し、これに付託の上、審査を行いたいと思います。」とし、「御異議なしと認めます。よって、認第１号から認第９号までの９件については、予算決算特別委員会を設置し、これに付託の上、審査することに決しました。」（議長は質疑の前に、9件は「議会運営委員会において確認されたとおり、全員をもって構成する予算決算特別委員会で審査を行う予定ですが、御質疑はありませんか。」と述べている）【会議録 第5号（令和6年9月26日）から】予算決算特別委員会（議員全員で構成）は、9月19日から24日までの3日間に審査した。委員長の報告は、委員長を兼ねる議長が議長席から行った（「本来、委員長報告は、登壇して行うべきでありますが、本席より報告しますので、御了承を願います。」）。委員長報告は、「また、国民健康保険事業特別会計から後期高齢者医療事業特別会計までの特別会計６会計については、各会計とも黒字、水道事業会計については、純利益１億１,１００万円、下水道事業会計については、純利益ゼロ円となっております。」特別会計・企業会計の8件は、「主に、国民健康保険の保険料や保険給付の状況、卸売市場での取扱量の推移に対するその分析と課題、学校給食における安全・安心な食の確保、介護認定における関係機関の連携、スキー場の経営実態と今後の方向性、下水道の企業経営から見た適正な料金設定の考え方などを論点に審査をいたしました。」委員会の結果は、「こうした審査の結果、認第２号　令和５年度高山市国民健康保険事業特別会計歳入歳出決算の１件は起立多数で、認第１号　令和５年度高山市一般会計歳入歳出決算及び認第３号　令和５年度高山市地方卸売市場事業特別会計歳入歳出決算から、認第９号　令和５年度高山市下水道事業会計決算までの８件については、全員一致で原案どおり認定すべきものと決しました。」本会議では、認第2号を先に起立で採決したあと、残りの10件をまとめて「それでは、ただいま議決されました認第２号を除く認第１号から認第９号までの決算８件並びに議第９１号及び議第９２号の予算２件について、委員長報告のとおり決することに、御異議ありませんか。」とし、「よって、認第２号を除く認第１号から認第９号までの決算８件並びに議第９１号及び議第９２号の予算２件については、委員長報告のとおり決しました。」",
           "content": "## 出典\n\n- [gian0826.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=3)\n- [060925_nin09gou_01.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060925_nin09gou_01.pdf)\n- [060926_nin09gou_02.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060926_nin09gou_02.pdf)\n- [060929_nin08-09gou_03.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060929_nin08-09gou_03.pdf)\n- [2024gian5.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/441/2024gian5.pdf)\n"
         }
@@ -871,7 +1431,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "1a1f85f5-9f00-5d32-947b-ec69ee9e78c9",
       "session_slug": "reiwa6-09-teireikai",
       "bill_number": "議第91号",
-      "name": "令和６年度高山市一般会計補正予算（第６号）",
+      "name": "令和6年度高山市一般会計補正予算（第6号）",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2024年9月2日／付託 予算決算特別／結果 原案可決",
@@ -885,7 +1445,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gian0826.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=6)\n- [gian0826.pdf#page=7](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=7)\n- [gian0826.pdf#page=8](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=8)\n- [gian0826.pdf#page=9](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=9)\n- [gian0826.pdf#page=11](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=11)\n- [gian0826.pdf#page=13](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=13)\n- [gian0826.pdf#page=14](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=14)\n- [060947_gi91gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060947_gi91gou.pdf)\n- [2024gian5.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/441/2024gian5.pdf)\n"
         },
         "hard": {
-          "title": "令和６年度高山市一般会計補正予算（第６号）",
+          "title": "令和6年度高山市一般会計補正予算（第6号）",
           "summary": "【提出議案の概要から】補正額は1,215,411千円（補正後65,158,614千円、当初予算に対し5.6%増）。主な内容は、大学等のゼミ合宿に対する補助金の増額1,500千円、新火葬場建設基本計画の策定に向けた調査等の実施77,704千円、観光課題対策事業の実施23,180千円、中部縦貫自動車道 高山東道路（平湯～久手）の地権者調査の実施2,200千円、高山城跡の保存活用に向けた調査の実施3,900千円、地域要望等への対応350,000千円（農業用施設修繕30,000千円、道路等維持修繕320,000千円）、令和6年5月豪雨等による被災箇所の災害復旧費396,000千円（農地・農業用施設災害復旧工事39,000千円、林業施設災害復旧工事17,000千円、土木施設災害復旧工事340,000千円）。別紙では、ゼミ合宿は市内の宿泊施設で延べ10人泊以上するものに1人1泊1千円（1組の上限20万円）を（一財）飛騨高山大学連携センターを窓口に助成。新火葬場は、建設地が最終決定したことを受け、ＰＰＰ手法の導入に関する調査、周辺環境への影響や地質の調査、周辺市道の拡幅等の測量・設計等を行い、新火葬場建設基本計画を策定。地域要望等は農業用施設14箇所、土木施設（道路・河川・交通安全施設）90箇所。災害復旧は農地7箇所、農業用施設5箇所、林業施設3箇所、土木施設12箇所で、実施時期は令和6年10月～令和8年3月（国の災害査定後）、債務負担行為68,000千円（令和6年度から令和7年度まで）。【上程議案一覧から】上程は9月2日、予算決算特別委員会に付託、結果は原案可決。【会議録 第1号（令和6年9月2日）から】財務部長が説明した。「今回の補正につきましては、歳入歳出予算の総額に歳入歳出それぞれ１２億１,５４１万１,０００円を追加し、歳入歳出予算の総額を歳入歳出それぞれ６５１億５,８６１万４,０００円とするものであります。」「補正の内容といたしましては、大学等のゼミ合宿に対する補助金の増額、新火葬場建設基本計画の策定に向けた調査等の実施、国の補助金を活用した観光課題対策事業の実施、中部縦貫自動車道、高山東道路、平湯～久手間の地権者調査の実施、高山城跡の保存活用に向けた調査の実施、地域の要望に対応する農業用施設及び土木施設の修繕工事費の増額、本年の大雨で被災した農林業施設及び土木施設の災害復旧工事費の増額、街路松之木千島線、松之木～江名子工区の継続費の増額ほかであります。」質疑は無かった。「ただいま議題となっております本案につきましては、予算決算特別委員会に付託の上、審査を行いたいと思います。」とされ、「御異議なしと認めます。よって、本案は、予算決算特別委員会に付託の上、審査することに決しました。」【会議録 第5号（令和6年9月26日）から】予算決算特別委員会（議員全員で構成）は、9月19日から24日までの3日間に審査した。委員長の報告は、委員長を兼ねる議長が議長席から行った（「本来、委員長報告は、登壇して行うべきでありますが、本席より報告しますので、御了承を願います。」）。委員長報告によると、議第91号は「主に、街路松之木千島線の継続費増額の理由と予算編成時の積算方法、新火葬場建設におけるＰＰＰなどの手法の検討状況、観光課題対策事業の実施により見込まれる効果を論点に審査した結果、全会一致で原案どおり可決すべきものと決しました。」委員間討議については、「なお、認第１号　令和５年度高山市一般会計歳入歳出決算の審査において、市長公約と不用額について、ふるさと納税に関する補正予算の積算について、また、議第９１号　高山市一般会計補正予算（第６号）の審査において、街路松之木千島線整備事業の当初予算の積算と、継続費補正の積算の在り方などについて、委員間討議を行い、当初予算、補正予算の算定に当たっては、根拠に基づく精度の高い積算を行い、市民にしっかり説明されたいといった意見が出され、これらの意見を踏まえた対応を理事者に求めたところであります。」本会議では、認第2号を先に起立で採決したあと、残りの10件をまとめて「それでは、ただいま議決されました認第２号を除く認第１号から認第９号までの決算８件並びに議第９１号及び議第９２号の予算２件について、委員長報告のとおり決することに、御異議ありませんか。」とし、「よって、認第２号を除く認第１号から認第９号までの決算８件並びに議第９１号及び議第９２号の予算２件については、委員長報告のとおり決しました。」",
           "content": "## 出典\n\n- [gian0826.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=6)\n- [gian0826.pdf#page=7](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=7)\n- [gian0826.pdf#page=8](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=8)\n- [gian0826.pdf#page=9](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=9)\n- [gian0826.pdf#page=11](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=11)\n- [gian0826.pdf#page=13](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=13)\n- [gian0826.pdf#page=14](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=14)\n- [060947_gi91gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060947_gi91gou.pdf)\n- [2024gian5.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/441/2024gian5.pdf)\n"
         }
@@ -895,7 +1455,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "1fb2b269-d6aa-5128-ac68-874c89ba37b2",
       "session_slug": "reiwa6-09-teireikai",
       "bill_number": "議第92号",
-      "name": "令和６年度高山市国民健康保険事業特別会計補正予算（第３号）",
+      "name": "令和6年度高山市国民健康保険事業特別会計補正予算（第3号）",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2024年9月2日／付託 予算決算特別／結果 原案可決",
@@ -909,7 +1469,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gian0826.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=6)\n- [060948_gi92gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060948_gi92gou.pdf)\n- [2024gian5.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/441/2024gian5.pdf)\n"
         },
         "hard": {
-          "title": "令和６年度高山市国民健康保険事業特別会計補正予算（第３号）",
+          "title": "令和6年度高山市国民健康保険事業特別会計補正予算（第3号）",
           "summary": "【提出議案の概要から】事業勘定の補正額は32,793千円（補正後8,439,793千円、当初予算に対し0.4%増）。内容は保険給付費等交付金等の返還。【上程議案一覧から】上程は9月2日、予算決算特別委員会に付託、結果は原案可決。【会議録 第1号（令和6年9月2日）から】財務部長が説明した。「今回の補正につきましては、事業勘定の歳入歳出予算の総額に歳入歳出それぞれ３,２７９万３,０００円を追加し、歳入歳出予算の総額を歳入歳出それぞれ８４億３,９７９万３,０００円とするものであります。」「補正の内容といたしましては、令和５年度分の保険給付費等交付金等の精算に伴う返還金の増額補正であります。」「歳入につきましては、前年度繰越金を計上しております。」質疑は無かった。「御異議なしと認めます。よって、本案は、予算決算特別委員会に付託の上、審査することに決しました。」【会議録 第5号（令和6年9月26日）から】予算決算特別委員会（議員全員で構成）は、9月19日から24日までの3日間に審査した。委員長の報告は、委員長を兼ねる議長が議長席から行った（「本来、委員長報告は、登壇して行うべきでありますが、本席より報告しますので、御了承を願います。」）。「議第９２号　令和６年度高山市国民健康保険事業特別会計補正予算（第３号）については、保険給付費等交付金の返還に３,２００万円余りを追加しようとするもので、委員からは特段の質疑もなく、原案のとおり可決すべきものと決しました。」本会議では、認第2号を先に起立で採決したあと、残りの10件をまとめて「それでは、ただいま議決されました認第２号を除く認第１号から認第９号までの決算８件並びに議第９１号及び議第９２号の予算２件について、委員長報告のとおり決することに、御異議ありませんか。」とし、「よって、認第２号を除く認第１号から認第９号までの決算８件並びに議第９１号及び議第９２号の予算２件については、委員長報告のとおり決しました。」",
           "content": "## 出典\n\n- [gian0826.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian0826.pdf#page=6)\n- [060948_gi92gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/839/060948_gi92gou.pdf)\n- [2024gian5.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/441/2024gian5.pdf)\n"
         }
@@ -1327,7 +1887,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "727a0e20-c1e7-53d9-b203-1a59db268751",
       "session_slug": "reiwa6-12-teireikai",
       "bill_number": "議第107号",
-      "name": "指定管理者の指定について（丹生川文化ホール　ほか５施設）",
+      "name": "指定管理者の指定について（丹生川文化ホール　ほか5施設）",
       "category": "事件",
       "status": "approved",
       "status_note": "上程 2024年12月2日／付託 福祉文教／結果 原案可決",
@@ -1341,7 +1901,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gian1125.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian1125.pdf#page=4)\n- [061216_gi106-120gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/207/061216_gi106-120gou.pdf)\n- [061217_gi106-120gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/207/061217_gi106-120gou_siryou.pdf)\n- [gian2412-6.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/048/gian2412-6.pdf)\n"
         },
         "hard": {
-          "title": "指定管理者の指定について（丹生川文化ホール　ほか５施設）",
+          "title": "指定管理者の指定について（丹生川文化ホール　ほか5施設）",
           "summary": "【提出議案の概要から】議第106号から議第120号まで指定管理者の指定について。対象施設は78施設（全て更新施設）。指定期間は令和7年4月1日から令和12年3月31日まで（5年間）。ただし、高山市国府児童館については、令和7年4月1日から令和11年3月31日まで（4年間）。【議案書から】地方自治法第244条の2第6項により議決を求めるもの。施設は丹生川文化ホール、丹生川体育館、丹生川中央屋内体育ふれあい施設、丹生川運動公園グラウンド、丹生川運動公園管理休憩棟、丹生川運動公園テニスコート。指定管理者は丹生川まちづくり協議会。指定期間は令和7年4月1日から令和12年3月31日まで。【上程議案一覧から】上程は12月2日、福祉文教委員会に付託、結果は原案可決。【会議録 第1号（令和6年12月2日）から】議第106〜120号の15件は一括議題とされ、総務部長が説明した。「今回対象の７８施設は１３のグループとなっております。全て更新施設であり、新規に指定管理者を指定する施設はございません。」「募集方針の募集方法は、７８施設のうち、公募が６グループ６１施設、非公募が７グループ１７施設でございます。」「なお、公募となっていました６グループにつきましては、全て１団体のみの応募であり、競合はございませんでした。」質疑は無く、議第106号は総務環境委員会、議第107〜113号は福祉文教委員会、議第114〜120号は産業建設委員会に付託された（517行）。【会議録 第5号（令和6年12月20日）から】福祉文教委員会は12月16日に審査した（榎隆司委員長の報告、「去る１２月１６日、福祉文教委員会を開催し、審査いたしました。」）。「福祉文教委員会が所管する７グループ２４施設の指定管理者を指定しようとするもので、これらの議案を一括議題とし、審査を行いました。」委員会の結果は「議第１０７号から議第１１３号までの指定管理者の指定についての７件については、全会一致で原案のとおり可決すべきものと決しました。」本会議では10件をまとめて「御異議なしと認めます。よって、議第９９号から議第１１３号までの１０件については委員長報告のとおり決しました。」",
           "content": "## 出典\n\n- [gian1125.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian1125.pdf#page=4)\n- [061216_gi106-120gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/207/061216_gi106-120gou.pdf)\n- [061217_gi106-120gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/207/061217_gi106-120gou_siryou.pdf)\n- [gian2412-6.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/048/gian2412-6.pdf)\n"
         }
@@ -1351,7 +1911,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "9b91e002-82f6-592a-8833-90711235c5d5",
       "session_slug": "reiwa6-12-teireikai",
       "bill_number": "議第108号",
-      "name": "指定管理者の指定について（一之宮公民館　ほか２施設）",
+      "name": "指定管理者の指定について（一之宮公民館　ほか2施設）",
       "category": "事件",
       "status": "approved",
       "status_note": "上程 2024年12月2日／付託 福祉文教／結果 原案可決",
@@ -1365,7 +1925,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gian1125.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian1125.pdf#page=4)\n- [061216_gi106-120gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/207/061216_gi106-120gou.pdf)\n- [061217_gi106-120gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/207/061217_gi106-120gou_siryou.pdf)\n- [gian2412-6.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/048/gian2412-6.pdf)\n"
         },
         "hard": {
-          "title": "指定管理者の指定について（一之宮公民館　ほか２施設）",
+          "title": "指定管理者の指定について（一之宮公民館　ほか2施設）",
           "summary": "【提出議案の概要から】議第106号から議第120号まで指定管理者の指定について。対象施設は78施設（全て更新施設）。指定期間は令和7年4月1日から令和12年3月31日まで（5年間）。ただし、高山市国府児童館については、令和7年4月1日から令和11年3月31日まで（4年間）。【議案書から】地方自治法第244条の2第6項により議決を求めるもの。施設は一之宮公民館、高山市一之宮老人福祉センター、飛騨位山文化交流館。指定管理者は一之宮町まちづくり協議会。指定期間は令和7年4月1日から令和12年3月31日まで。【上程議案一覧から】上程は12月2日、福祉文教委員会に付託、結果は原案可決。【会議録 第1号（令和6年12月2日）から】議第106〜120号の15件は一括議題とされ、総務部長が説明した。「今回対象の７８施設は１３のグループとなっております。全て更新施設であり、新規に指定管理者を指定する施設はございません。」「募集方針の募集方法は、７８施設のうち、公募が６グループ６１施設、非公募が７グループ１７施設でございます。」「なお、公募となっていました６グループにつきましては、全て１団体のみの応募であり、競合はございませんでした。」質疑は無く、議第106号は総務環境委員会、議第107〜113号は福祉文教委員会、議第114〜120号は産業建設委員会に付託された（517行）。【会議録 第5号（令和6年12月20日）から】福祉文教委員会は12月16日に審査した（榎隆司委員長の報告、「去る１２月１６日、福祉文教委員会を開催し、審査いたしました。」）。「福祉文教委員会が所管する７グループ２４施設の指定管理者を指定しようとするもので、これらの議案を一括議題とし、審査を行いました。」委員会の結果は「議第１０７号から議第１１３号までの指定管理者の指定についての７件については、全会一致で原案のとおり可決すべきものと決しました。」本会議では10件をまとめて「御異議なしと認めます。よって、議第９９号から議第１１３号までの１０件については委員長報告のとおり決しました。」",
           "content": "## 出典\n\n- [gian1125.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian1125.pdf#page=4)\n- [061216_gi106-120gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/207/061216_gi106-120gou.pdf)\n- [061217_gi106-120gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/207/061217_gi106-120gou_siryou.pdf)\n- [gian2412-6.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/048/gian2412-6.pdf)\n"
         }
@@ -1375,7 +1935,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "9e547089-fc96-53a6-a0ca-3f0c3c204293",
       "session_slug": "reiwa6-12-teireikai",
       "bill_number": "議第109号",
-      "name": "指定管理者の指定について（久々野公民館　ほか５施設）",
+      "name": "指定管理者の指定について（久々野公民館　ほか5施設）",
       "category": "事件",
       "status": "approved",
       "status_note": "上程 2024年12月2日／付託 福祉文教／結果 原案可決",
@@ -1389,7 +1949,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gian1125.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian1125.pdf#page=4)\n- [061216_gi106-120gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/207/061216_gi106-120gou.pdf)\n- [061217_gi106-120gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/207/061217_gi106-120gou_siryou.pdf)\n- [gian2412-6.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/048/gian2412-6.pdf)\n"
         },
         "hard": {
-          "title": "指定管理者の指定について（久々野公民館　ほか５施設）",
+          "title": "指定管理者の指定について（久々野公民館　ほか5施設）",
           "summary": "【提出議案の概要から】議第106号から議第120号まで指定管理者の指定について。対象施設は78施設（全て更新施設）。指定期間は令和7年4月1日から令和12年3月31日まで（5年間）。ただし、高山市国府児童館については、令和7年4月1日から令和11年3月31日まで（4年間）。【議案書から】地方自治法第244条の2第6項により議決を求めるもの。施設は久々野公民館、久々野体育館、大西体育館、渚体育館、久々野総合運動公園グラウンド、久々野総合運動公園テニスコート。指定管理者は特定非営利活動法人ふるさと。指定期間は令和7年4月1日から令和12年3月31日まで。【上程議案一覧から】上程は12月2日、福祉文教委員会に付託、結果は原案可決。【会議録 第1号（令和6年12月2日）から】議第106〜120号の15件は一括議題とされ、総務部長が説明した。「今回対象の７８施設は１３のグループとなっております。全て更新施設であり、新規に指定管理者を指定する施設はございません。」「募集方針の募集方法は、７８施設のうち、公募が６グループ６１施設、非公募が７グループ１７施設でございます。」「なお、公募となっていました６グループにつきましては、全て１団体のみの応募であり、競合はございませんでした。」質疑は無く、議第106号は総務環境委員会、議第107〜113号は福祉文教委員会、議第114〜120号は産業建設委員会に付託された（517行）。【会議録 第5号（令和6年12月20日）から】福祉文教委員会は12月16日に審査した（榎隆司委員長の報告、「去る１２月１６日、福祉文教委員会を開催し、審査いたしました。」）。「福祉文教委員会が所管する７グループ２４施設の指定管理者を指定しようとするもので、これらの議案を一括議題とし、審査を行いました。」委員会の結果は「議第１０７号から議第１１３号までの指定管理者の指定についての７件については、全会一致で原案のとおり可決すべきものと決しました。」本会議では10件をまとめて「御異議なしと認めます。よって、議第９９号から議第１１３号までの１０件については委員長報告のとおり決しました。」",
           "content": "## 出典\n\n- [gian1125.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian1125.pdf#page=4)\n- [061216_gi106-120gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/207/061216_gi106-120gou.pdf)\n- [061217_gi106-120gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/207/061217_gi106-120gou_siryou.pdf)\n- [gian2412-6.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/048/gian2412-6.pdf)\n"
         }
@@ -1399,7 +1959,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "f1d5b21f-b929-554e-a848-24547c364cce",
       "session_slug": "reiwa6-12-teireikai",
       "bill_number": "議第110号",
-      "name": "指定管理者の指定について（奥飛騨総合文化センター　ほか３施設）",
+      "name": "指定管理者の指定について（奥飛騨総合文化センター　ほか3施設）",
       "category": "事件",
       "status": "approved",
       "status_note": "上程 2024年12月2日／付託 福祉文教／結果 原案可決",
@@ -1413,7 +1973,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gian1125.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian1125.pdf#page=4)\n- [061216_gi106-120gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/207/061216_gi106-120gou.pdf)\n- [061217_gi106-120gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/207/061217_gi106-120gou_siryou.pdf)\n- [gian2412-6.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/048/gian2412-6.pdf)\n"
         },
         "hard": {
-          "title": "指定管理者の指定について（奥飛騨総合文化センター　ほか３施設）",
+          "title": "指定管理者の指定について（奥飛騨総合文化センター　ほか3施設）",
           "summary": "【提出議案の概要から】議第106号から議第120号まで指定管理者の指定について。対象施設は78施設（全て更新施設）。指定期間は令和7年4月1日から令和12年3月31日まで（5年間）。ただし、高山市国府児童館については、令和7年4月1日から令和11年3月31日まで（4年間）。【議案書から】地方自治法第244条の2第6項により議決を求めるもの。施設は奥飛騨総合文化センター、奥飛騨栃尾屋内運動場、奥飛騨村上総合グラウンド、奥飛騨トレーニングセンタープール。指定管理者は一般社団法人奥飛騨温泉郷観光協会。指定期間は令和7年4月1日から令和12年3月31日まで。【上程議案一覧から】上程は12月2日、福祉文教委員会に付託、結果は原案可決。【会議録 第1号（令和6年12月2日）から】議第106〜120号の15件は一括議題とされ、総務部長が説明した。「今回対象の７８施設は１３のグループとなっております。全て更新施設であり、新規に指定管理者を指定する施設はございません。」「募集方針の募集方法は、７８施設のうち、公募が６グループ６１施設、非公募が７グループ１７施設でございます。」「なお、公募となっていました６グループにつきましては、全て１団体のみの応募であり、競合はございませんでした。」質疑は無く、議第106号は総務環境委員会、議第107〜113号は福祉文教委員会、議第114〜120号は産業建設委員会に付託された（517行）。【会議録 第5号（令和6年12月20日）から】福祉文教委員会は12月16日に審査した（榎隆司委員長の報告、「去る１２月１６日、福祉文教委員会を開催し、審査いたしました。」）。「福祉文教委員会が所管する７グループ２４施設の指定管理者を指定しようとするもので、これらの議案を一括議題とし、審査を行いました。」委員会の結果は「議第１０７号から議第１１３号までの指定管理者の指定についての７件については、全会一致で原案のとおり可決すべきものと決しました。」本会議では10件をまとめて「御異議なしと認めます。よって、議第９９号から議第１１３号までの１０件については委員長報告のとおり決しました。」",
           "content": "## 出典\n\n- [gian1125.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian1125.pdf#page=4)\n- [061216_gi106-120gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/207/061216_gi106-120gou.pdf)\n- [061217_gi106-120gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/207/061217_gi106-120gou_siryou.pdf)\n- [gian2412-6.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/048/gian2412-6.pdf)\n"
         }
@@ -1423,7 +1983,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "3ab238b9-8225-5a28-a7ac-3c52a65578fe",
       "session_slug": "reiwa6-12-teireikai",
       "bill_number": "議第111号",
-      "name": "指定管理者の指定について（本郷屋内運動場　ほか２施設）",
+      "name": "指定管理者の指定について（本郷屋内運動場　ほか2施設）",
       "category": "事件",
       "status": "approved",
       "status_note": "上程 2024年12月2日／付託 福祉文教／結果 原案可決",
@@ -1437,7 +1997,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gian1125.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian1125.pdf#page=4)\n- [061216_gi106-120gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/207/061216_gi106-120gou.pdf)\n- [061217_gi106-120gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/207/061217_gi106-120gou_siryou.pdf)\n- [gian2412-6.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/048/gian2412-6.pdf)\n"
         },
         "hard": {
-          "title": "指定管理者の指定について（本郷屋内運動場　ほか２施設）",
+          "title": "指定管理者の指定について（本郷屋内運動場　ほか2施設）",
           "summary": "【提出議案の概要から】議第106号から議第120号まで指定管理者の指定について。対象施設は78施設（全て更新施設）。指定期間は令和7年4月1日から令和12年3月31日まで（5年間）。ただし、高山市国府児童館については、令和7年4月1日から令和11年3月31日まで（4年間）。【議案書から】地方自治法第244条の2第6項により議決を求めるもの。施設は本郷屋内運動場、本郷多目的グラウンド、上宝ふるさと歴史館。指定管理者は上宝文教施設振興会。指定期間は令和7年4月1日から令和12年3月31日まで。【上程議案一覧から】上程は12月2日、福祉文教委員会に付託、結果は原案可決。【会議録 第1号（令和6年12月2日）から】議第106〜120号の15件は一括議題とされ、総務部長が説明した。「今回対象の７８施設は１３のグループとなっております。全て更新施設であり、新規に指定管理者を指定する施設はございません。」「募集方針の募集方法は、７８施設のうち、公募が６グループ６１施設、非公募が７グループ１７施設でございます。」「なお、公募となっていました６グループにつきましては、全て１団体のみの応募であり、競合はございませんでした。」質疑は無く、議第106号は総務環境委員会、議第107〜113号は福祉文教委員会、議第114〜120号は産業建設委員会に付託された（517行）。【会議録 第5号（令和6年12月20日）から】福祉文教委員会は12月16日に審査した（榎隆司委員長の報告、「去る１２月１６日、福祉文教委員会を開催し、審査いたしました。」）。「福祉文教委員会が所管する７グループ２４施設の指定管理者を指定しようとするもので、これらの議案を一括議題とし、審査を行いました。」委員会の結果は「議第１０７号から議第１１３号までの指定管理者の指定についての７件については、全会一致で原案のとおり可決すべきものと決しました。」本会議では10件をまとめて「御異議なしと認めます。よって、議第９９号から議第１１３号までの１０件については委員長報告のとおり決しました。」",
           "content": "## 出典\n\n- [gian1125.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian1125.pdf#page=4)\n- [061216_gi106-120gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/207/061216_gi106-120gou.pdf)\n- [061217_gi106-120gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/207/061217_gi106-120gou_siryou.pdf)\n- [gian2412-6.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/048/gian2412-6.pdf)\n"
         }
@@ -1495,7 +2055,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "7a6dd26e-2b29-5e92-8787-030529a0c9dd",
       "session_slug": "reiwa6-12-teireikai",
       "bill_number": "議第114号",
-      "name": "指定管理者の指定について（おっぱら自然体験センター　ほか１施設）",
+      "name": "指定管理者の指定について（おっぱら自然体験センター　ほか1施設）",
       "category": "事件",
       "status": "approved",
       "status_note": "上程 2024年12月2日／付託 産業建設／結果 原案可決",
@@ -1509,7 +2069,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gian1125.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian1125.pdf#page=4)\n- [061216_gi106-120gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/207/061216_gi106-120gou.pdf)\n- [061217_gi106-120gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/207/061217_gi106-120gou_siryou.pdf)\n- [gian2412-6.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/048/gian2412-6.pdf)\n"
         },
         "hard": {
-          "title": "指定管理者の指定について（おっぱら自然体験センター　ほか１施設）",
+          "title": "指定管理者の指定について（おっぱら自然体験センター　ほか1施設）",
           "summary": "【提出議案の概要から】議第106号から議第120号まで指定管理者の指定について。対象施設は78施設（全て更新施設）。指定期間は令和7年4月1日から令和12年3月31日まで（5年間）。ただし、高山市国府児童館については、令和7年4月1日から令和11年3月31日まで（4年間）。【議案書から】地方自治法第244条の2第6項により議決を求めるもの。施設はおっぱら自然体験センター、パスカル清見(観光施設)。指定管理者は一般社団法人おっぱら夢組合。指定期間は令和7年4月1日から令和12年3月31日まで。【上程議案一覧から】上程は12月2日、産業建設委員会に付託、結果は原案可決。【会議録 第1号（令和6年12月2日）から】議第106〜120号の15件は一括議題とされ、総務部長が説明した。「今回対象の７８施設は１３のグループとなっております。全て更新施設であり、新規に指定管理者を指定する施設はございません。」「募集方針の募集方法は、７８施設のうち、公募が６グループ６１施設、非公募が７グループ１７施設でございます。」「なお、公募となっていました６グループにつきましては、全て１団体のみの応募であり、競合はございませんでした。」質疑は無く、議第106号は総務環境委員会、議第107〜113号は福祉文教委員会、議第114〜120号は産業建設委員会に付託された（517行）。【会議録 第5号（令和6年12月20日）から】産業建設委員会は12月17日に審査した（西本泰輝委員長の報告、「去る１２月１７日、産業建設委員会を開催し、審査いたしました。」）。「産業建設委員会が所管する７グループ５３施設の指定管理者を指定しようとするもので、これらの議案を一括議題として審査を行いました。」委員会の結果は「議第１１４号から議第１２０号までの指定管理者の指定についての７件については、全員一致で原案のとおり可決すべきものと決しました。」本会議では、議第100号を除く9件をまとめて「異議なしと認めます。よって、議第１００号を除く議第１０２号から議第１２０号までの９件については、委員長報告のとおり決しました。」",
           "content": "## 出典\n\n- [gian1125.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian1125.pdf#page=4)\n- [061216_gi106-120gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/207/061216_gi106-120gou.pdf)\n- [061217_gi106-120gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/207/061217_gi106-120gou_siryou.pdf)\n- [gian2412-6.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/048/gian2412-6.pdf)\n"
         }
@@ -1543,7 +2103,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "71ba48c1-39e5-520a-88c7-eb5cab7df4d8",
       "session_slug": "reiwa6-12-teireikai",
       "bill_number": "議第116号",
-      "name": "指定管理者の指定について（見学の丘　ほか１施設）",
+      "name": "指定管理者の指定について（見学の丘　ほか1施設）",
       "category": "事件",
       "status": "approved",
       "status_note": "上程 2024年12月2日／付託 産業建設／結果 原案可決",
@@ -1557,7 +2117,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gian1125.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian1125.pdf#page=4)\n- [061216_gi106-120gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/207/061216_gi106-120gou.pdf)\n- [061217_gi106-120gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/207/061217_gi106-120gou_siryou.pdf)\n- [gian2412-6.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/048/gian2412-6.pdf)\n"
         },
         "hard": {
-          "title": "指定管理者の指定について（見学の丘　ほか１施設）",
+          "title": "指定管理者の指定について（見学の丘　ほか1施設）",
           "summary": "【提出議案の概要から】議第106号から議第120号まで指定管理者の指定について。対象施設は78施設（全て更新施設）。指定期間は令和7年4月1日から令和12年3月31日まで（5年間）。ただし、高山市国府児童館については、令和7年4月1日から令和11年3月31日まで（4年間）。【議案書から】地方自治法第244条の2第6項により議決を求めるもの。施設は見学の丘、みはらし広場。指定管理者は丹生川まちづくり協議会。指定期間は令和7年4月1日から令和12年3月31日まで。【上程議案一覧から】上程は12月2日、産業建設委員会に付託、結果は原案可決。【会議録 第1号（令和6年12月2日）から】議第106〜120号の15件は一括議題とされ、総務部長が説明した。「今回対象の７８施設は１３のグループとなっております。全て更新施設であり、新規に指定管理者を指定する施設はございません。」「募集方針の募集方法は、７８施設のうち、公募が６グループ６１施設、非公募が７グループ１７施設でございます。」「なお、公募となっていました６グループにつきましては、全て１団体のみの応募であり、競合はございませんでした。」質疑は無く、議第106号は総務環境委員会、議第107〜113号は福祉文教委員会、議第114〜120号は産業建設委員会に付託された（517行）。【会議録 第5号（令和6年12月20日）から】産業建設委員会は12月17日に審査した（西本泰輝委員長の報告、「去る１２月１７日、産業建設委員会を開催し、審査いたしました。」）。「産業建設委員会が所管する７グループ５３施設の指定管理者を指定しようとするもので、これらの議案を一括議題として審査を行いました。」委員会の結果は「議第１１４号から議第１２０号までの指定管理者の指定についての７件については、全員一致で原案のとおり可決すべきものと決しました。」本会議では、議第100号を除く9件をまとめて「異議なしと認めます。よって、議第１００号を除く議第１０２号から議第１２０号までの９件については、委員長報告のとおり決しました。」",
           "content": "## 出典\n\n- [gian1125.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian1125.pdf#page=4)\n- [061216_gi106-120gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/207/061216_gi106-120gou.pdf)\n- [061217_gi106-120gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/207/061217_gi106-120gou_siryou.pdf)\n- [gian2412-6.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/048/gian2412-6.pdf)\n"
         }
@@ -1639,7 +2199,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "061cc797-7880-5a41-983b-1acc14586c2d",
       "session_slug": "reiwa6-12-teireikai",
       "bill_number": "議第120号",
-      "name": "指定管理者の指定について（片野第１団地　ほか４４施設）",
+      "name": "指定管理者の指定について（片野第1団地　ほか44施設）",
       "category": "事件",
       "status": "approved",
       "status_note": "上程 2024年12月2日／付託 産業建設／結果 原案可決",
@@ -1653,7 +2213,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gian1125.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian1125.pdf#page=4)\n- [061216_gi106-120gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/207/061216_gi106-120gou.pdf)\n- [061217_gi106-120gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/207/061217_gi106-120gou_siryou.pdf)\n- [gian2412-6.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/048/gian2412-6.pdf)\n"
         },
         "hard": {
-          "title": "指定管理者の指定について（片野第１団地　ほか４４施設）",
+          "title": "指定管理者の指定について（片野第1団地　ほか44施設）",
           "summary": "【提出議案の概要から】議第106号から議第120号まで指定管理者の指定について。対象施設は78施設（全て更新施設）。指定期間は令和7年4月1日から令和12年3月31日まで（5年間）。ただし、高山市国府児童館については、令和7年4月1日から令和11年3月31日まで（4年間）。【議案書から】地方自治法第244条の2第6項により議決を求めるもの。施設は片野第１団地ほか市営住宅など45施設。指定管理者はすみれリビング株式会社。指定期間は令和7年4月1日から令和12年3月31日まで。【上程議案一覧から】上程は12月2日、産業建設委員会に付託、結果は原案可決。【会議録 第1号（令和6年12月2日）から】議第106〜120号の15件は一括議題とされ、総務部長が説明した。「今回対象の７８施設は１３のグループとなっております。全て更新施設であり、新規に指定管理者を指定する施設はございません。」「募集方針の募集方法は、７８施設のうち、公募が６グループ６１施設、非公募が７グループ１７施設でございます。」「なお、公募となっていました６グループにつきましては、全て１団体のみの応募であり、競合はございませんでした。」質疑は無く、議第106号は総務環境委員会、議第107〜113号は福祉文教委員会、議第114〜120号は産業建設委員会に付託された（517行）。【会議録 第5号（令和6年12月20日）から】産業建設委員会は12月17日に審査した（西本泰輝委員長の報告、「去る１２月１７日、産業建設委員会を開催し、審査いたしました。」）。「産業建設委員会が所管する７グループ５３施設の指定管理者を指定しようとするもので、これらの議案を一括議題として審査を行いました。」委員会の結果は「議第１１４号から議第１２０号までの指定管理者の指定についての７件については、全員一致で原案のとおり可決すべきものと決しました。」本会議では、議第100号を除く9件をまとめて「異議なしと認めます。よって、議第１００号を除く議第１０２号から議第１２０号までの９件については、委員長報告のとおり決しました。」",
           "content": "## 出典\n\n- [gian1125.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/gian1125.pdf#page=4)\n- [061216_gi106-120gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/207/061216_gi106-120gou.pdf)\n- [061217_gi106-120gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/207/061217_gi106-120gou_siryou.pdf)\n- [gian2412-6.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/048/gian2412-6.pdf)\n"
         }
@@ -2071,7 +2631,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "432c360c-7c43-564d-bcb7-06cdcd716958",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第2号",
-      "name": "令和６年度高山市一般会計補正予算（第１３号）の専決処分について",
+      "name": "令和6年度高山市一般会計補正予算（第13号）の専決処分について",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2025年2月26日／付託 なし／結果 承認",
@@ -2085,7 +2645,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [0702gian.pdf#page=2](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702gian.pdf#page=2)\n- [gian250307.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/439/gian250307.pdf)\n- [070304_gi2gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070304_gi2gou.pdf)\n"
         },
         "hard": {
-          "title": "令和６年度高山市一般会計補正予算（第１３号）の専決処分について",
+          "title": "令和6年度高山市一般会計補正予算（第13号）の専決処分について",
           "summary": "【市長記者会見の資料（提出議案について）から】大雪に伴う除雪委託料等の補正予算の専決処分について報告し、承認を求めるもの。専決年月日は令和7年1月20日。補正額400,000千円（補正後67,497,243千円、当初予算に対し9.4%増）。内容は大雪に伴う除雪委託料等の増額。【会議録 第1号（令和7年2月26日）から】財務部長が説明し、この補正は「降雪により除雪費用が不足する見込みとなったため、専決処分を行ったもの」。歳入は「第１９款繰入金、第１項基金繰入金、第１目財政調整基金繰入金において、４億円を計上」、歳出は「第７款土木費、第２項道路橋りょう費、第５目除雪対策費に、融雪剤の購入費として８００万円を、道路及び歩道に係る除雪委託料として３億９,２００万円を、合計４億円を追加する」。市長は諸般の報告で「１月２０日以降３回にわたり、計１３億円を増額する補正予算を専決いたしました。」「今回の補正予算と予備費からの充用を含めた除雪関連費用の総予算は２０億円でございます。」と述べた。質疑は無く、委員会に付託せずに採決し、議長は「異議なしと認めます。よって、本案は原案どおり承認されました。」とした。",
           "content": "## 出典\n\n- [0702gian.pdf#page=2](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702gian.pdf#page=2)\n- [gian250307.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/439/gian250307.pdf)\n- [070304_gi2gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070304_gi2gou.pdf)\n"
         }
@@ -2095,7 +2655,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "e87b37d2-b3b5-5bc8-9b68-0ef3dcc1135f",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第3号",
-      "name": "令和６年度高山市一般会計補正予算（第１４号）の専決処分について",
+      "name": "令和6年度高山市一般会計補正予算（第14号）の専決処分について",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2025年2月26日／付託 なし／結果 承認",
@@ -2109,7 +2669,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [0702gian.pdf#page=2](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702gian.pdf#page=2)\n- [gian250307.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/439/gian250307.pdf)\n- [070305_gi3gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070305_gi3gou.pdf)\n"
         },
         "hard": {
-          "title": "令和６年度高山市一般会計補正予算（第１４号）の専決処分について",
+          "title": "令和6年度高山市一般会計補正予算（第14号）の専決処分について",
           "summary": "【市長記者会見の資料（提出議案について）から】大雪に伴う除雪委託料等の補正予算の専決処分について報告し、承認を求めるもの。専決年月日は令和7年2月7日。補正額600,000千円（補正後68,097,243千円、当初予算に対し10.4%増）。内容は大雪に伴う除雪委託料等の増額。【会議録 第1号（令和7年2月26日）から】財務部長が説明し、この補正は「降雪により除雪費用が不足する見込みとなったため、専決処分を行ったもの」。歳入は「第１９款繰入金、第１項基金繰入金、第１目財政調整基金繰入金において６億円を計上」、歳出は「第７款土木費、第２項道路橋りょう費、第５目除雪対策費に融雪剤の購入費として７００万円を、道路及び歩道に係る除雪委託料として５億９,３００万円を、合計６億円を追加する」。市長は諸般の報告で「１月２０日以降３回にわたり、計１３億円を増額する補正予算を専決いたしました。」と述べた。質疑は無く、委員会に付託せずに採決し、議長は「異議なしと認めます。よって、本案は原案どおり承認されました。」とした。",
           "content": "## 出典\n\n- [0702gian.pdf#page=2](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702gian.pdf#page=2)\n- [gian250307.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/439/gian250307.pdf)\n- [070305_gi3gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070305_gi3gou.pdf)\n"
         }
@@ -2935,7 +3495,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "9ec43961-4ecd-57b6-ac93-816ecd65fa0c",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第38号",
-      "name": "令和６年度高山市一般会計補正予算（第１６号）",
+      "name": "令和6年度高山市一般会計補正予算（第16号）",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2025年2月26日／付託 予算決算特別／結果 原案可決",
@@ -2949,7 +3509,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [070302_kisyakaiken_tuika.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070302_kisyakaiken_tuika.pdf)\n- [gian250307.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/439/gian250307.pdf)\n- [070357_gi38gou_.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070357_gi38gou_.pdf)\n- [0702gian.pdf#page=9](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702gian.pdf#page=9)\n"
         },
         "hard": {
-          "title": "令和６年度高山市一般会計補正予算（第１６号）",
+          "title": "令和6年度高山市一般会計補正予算（第16号）",
           "summary": "【市長記者会見の資料（追加提出議案の概要）から】追加提出（議第51号）に伴い、号数が第15号から第16号に変わり、補正前の予算額が議第51号による増額を反映した数値に変わった。変更後の概要：補正額533,961千円（補正後68,931,204千円、当初予算に対し11.7%増）。主な内容は、減債基金積立金187,362千円、障がい者福祉サービス給付費の増額150,000千円、障がい児通所支援給付費等の増額16,300千円、施設介護サービス給付費等の増額に係る介護保険事業特別会計への繰出金16,625千円、県営土木事業負担金の増額6,000千円、交通安全対策工事の実施27,000千円、白川村からの派遣消防職員受入負担金の増額5,326千円、文化財等公有振興基金で取得した文化財の購入3,200千円。【市長記者会見の資料（提出議案について）から】第15号として、補正額533,961千円（補正後68,631,204千円、当初予算に対し11.2%増）と、同じ主な内容が載っている。【会議録 第1号（令和7年2月26日）から】財務部長が、歳入は「事業実施に伴う国庫支出金、県支出金のほか、地方交付税や市債の補正、寄附金に係る財源振替を行うとともに、財政調整基金繰入金の減額を計上しております」と説明し、「事業実施に当たっての必要な予算措置として繰越明許費、債務負担行為、地方債について、追加や変更の補正を行うこととしております」とした。議長は、全員で構成する予算決算特別委員会を設置して付託することを諮り、異議なしとした。【会議録 第5号（令和7年3月21日）から】予算決算特別委員会（議員全員で構成）は3月14日、17日、18日に審査した。「全員をもって構成する予算決算特別委員会を開催し、審査いたしました」。委員長の報告は、議長が議長席から行った。議第38号は「特段の質疑もなく、全員一致で原案どおり可決すべきものと決しました」。3月21日の本会議で、委員長報告のとおり決した（異議なし。ほかの7件とまとめて採決）。",
           "content": "## 出典\n\n- [070302_kisyakaiken_tuika.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070302_kisyakaiken_tuika.pdf)\n- [gian250307.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/439/gian250307.pdf)\n- [070357_gi38gou_.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070357_gi38gou_.pdf)\n- [0702gian.pdf#page=9](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702gian.pdf#page=9)\n"
         }
@@ -2959,7 +3519,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "852e1796-5fad-58dc-98c6-a3e0992c4fc7",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第39号",
-      "name": "令和６年度高山市介護保険事業特別会計補正予算（第２号）",
+      "name": "令和6年度高山市介護保険事業特別会計補正予算（第2号）",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2025年2月26日／付託 予算決算特別／結果 原案可決",
@@ -2973,7 +3533,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [0702gian.pdf#page=9](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702gian.pdf#page=9)\n- [gian250307.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/439/gian250307.pdf)\n- [070360_gi39gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070360_gi39gou.pdf)\n"
         },
         "hard": {
-          "title": "令和６年度高山市介護保険事業特別会計補正予算（第２号）",
+          "title": "令和6年度高山市介護保険事業特別会計補正予算（第2号）",
           "summary": "【市長記者会見の資料（提出議案について）から】補正額133,000千円（補正後9,852,923千円、当初予算に対し3.0%増）。内容は施設介護サービス給付費及び介護予防サービス給付費の増額。【会議録 第1号（令和7年2月26日）から】財務部長が、歳入は「介護給付費等の負担割合に基づき、国庫支出金、支払基金交付金、県支出金、繰入金等を計上しております」と説明した。【会議録 第5号（令和7年3月21日）から】予算決算特別委員会（議員全員で構成）は3月14日、17日、18日に審査した。「全員をもって構成する予算決算特別委員会を開催し、審査いたしました」。委員長の報告は、議長が議長席から行った。議第39号は「主に対象となる施設を論点に審査した結果、全員一致で原案どおり可決すべきものと決しました」。3月21日の本会議で、委員長報告のとおり決した（異議なし。ほかの7件とまとめて採決）。",
           "content": "## 出典\n\n- [0702gian.pdf#page=9](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702gian.pdf#page=9)\n- [gian250307.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/439/gian250307.pdf)\n- [070360_gi39gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070360_gi39gou.pdf)\n"
         }
@@ -2983,7 +3543,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "14e8c0f3-045b-51ea-8866-548ee8676dd1",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第40号",
-      "name": "令和７年度高山市一般会計予算",
+      "name": "令和7年度高山市一般会計予算",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2025年2月26日／付託 予算決算特別／結果 原案可決",
@@ -2997,7 +3557,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [0702gian.pdf#page=9](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702gian.pdf#page=9)\n- [gian250307.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/439/gian250307.pdf)\n- [070361_gi40gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070361_gi40gou.pdf)\n- [070362_gi40gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070362_gi40gou_siryou.pdf)\n- [070363_gi40gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070363_gi40gou_siryou.pdf)\n- [0702yosangaiyou2.pdf#page=1](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702yosangaiyou2.pdf#page=1)\n- [0702yosangaiyou2.pdf#page=2](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702yosangaiyou2.pdf#page=2)\n- [0702yosangaiyou2.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702yosangaiyou2.pdf#page=4)\n- [0702yosangaiyou2.pdf#page=5](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702yosangaiyou2.pdf#page=5)\n- [59-10.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/274/59-10.pdf)\n"
         },
         "hard": {
-          "title": "令和７年度高山市一般会計予算",
+          "title": "令和7年度高山市一般会計予算",
           "summary": "【市長記者会見の資料（提出議案について）から】議案書は別冊。議第40号から議第48号までの新年度予算は、別添「令和7年度高山市当初予算の概要」を見るよう書かれている。【市の提出議案のページから】議第40号の予算書（070361_gi40gou.pdf）に載っている。【令和7年度当初予算の概要から】一般会計の予算額は60,500,000千円で、令和6年度の61,700,000千円に比べ△1,200,000千円（△1.9%）。令和6年度（617億円）に次ぐ2番目の規模。歳入（区分ごと、百万円）：市税14,806、地方譲与税等3,459、地方交付税12,200、負担金・使用料等827、国庫支出金9,236、県支出金3,794、繰入金7,939、繰越金100、市債3,233、その他4,906、計60,500。市税のうち宿泊税（令和7年10月から）は1.9億円。繰入金は、財政調整基金から29億円、飛騨高山ふるさと基金から16.8億円、ごみ処理施設整備基金から15億円など。臨時財政対策債は、制度創設（平成13年）以来初めて計上していない。歳出（目的別、百万円）：議会費313、総務費10,307、民生費15,734、衛生費9,558、農林水産業費2,795、商工費3,291、土木費7,303、消防費2,524、教育費5,645、災害復旧費71、公債費2,759、予備費200、計60,500。前年度より大きく減ったのは教育費（△2,735。荘川義務教育学校の整備と、市民プール・サッカー競技場の整備の完了）と消防費（△774。高機能消防指令システム等）、増えたのは土木費（1,885。街路松之木千島線整備事業や除雪対策事業）と民生費（750。児童手当給付金、私立保育所への委託料など）。主な取り組み（概要1ページの「第九次総合計画の重点戦略としてスタートする主な取り組み」の順）：ア こどもが健やかに育つための支援、若者が活躍できる環境づくり（妊婦の健診・出産に係る交通費等に対する助成、5歳児健康診査及び事後指導、こどもの居場所づくりに対する支援、朝日・高根地域における義務教育学校の整備、高校生の主体的な活動に対する助成など）。イ 地域活動や産業、福祉など様々な分野における人への投資（地域コミュニティにおけるデジタル技術の活用に対する助成、主任介護支援専門員の育成等に対する助成、手術支援ロボットの導入に対する助成、森の担い手マッチング事業、伝統的工芸品産業等後継者育成やインターンシップに対する助成の拡充、副業・兼業人材活用に対する支援など）。ウ 人づくりを支える環境整備（高山駅西地区複合・多機能施設の整備、多文化共生の推進、生涯学習情報プラットフォームの構築・運用、こどものスポーツ活動支援事業、飛騨高山ビッグアリーナの空調整備、野球場の整備、公園施設長寿命化整備計画の策定など）。宿泊税の市税収入は1億9,444万円で、観光振興事業、環境保全事業、文化振興事業、危機管理事業、組織運営事業及び賦課徴収に係る経費に活用する。【会議録 第1号（令和7年2月26日）から】市長が9件をまとめて説明し、財政運営の考え方として「安定の視点」「柔軟の視点」「持続の視点」を挙げた。また「個別の主要事業としておたふくかぜの予防接種に対する助成、農業機械の更新や牛舎改修など小規模な農家への支援、市産材を利用した住宅建築などへの助成の拡充、中橋周辺での車両流入抑制、バスの一方通行になりますけれどもその試行などに取り組みます。」とした。【会議録 第5号（令和7年3月21日）から】予算決算特別委員会（議員全員で構成）は3月14日、17日、18日に審査した。「全員をもって構成する予算決算特別委員会を開催し、審査いたしました」。委員長の報告は、議長が議長席から行った。議第40号は、委員から各分野の施策について「施策立案の背景や経緯、市民意見の反映、市民生活への影響、既存事業の実施状況を踏まえた予算措置の妥当性といった論点から数多くの質疑がなされたところであります」。委員間討議では「委員からは、困っている市民への支援を手厚く見直すべきではといった意見がありました」。委員会の結果は「起立多数で」原案どおり可決すべきものと決した。3月21日の本会議で討論があった。21番 上嶋希代子議員が反対の討論を行い、「市の財政経営は、住民の福祉のため社会保障が重視されなければならないと考えます。」「子育て支援、教育は無償という立場からも、学校給食費は値上げでなく無償化にかじを切ることこそ必要なことだったと考えます。」「また、高山市の中小零細企業への大きな支援が考えられてもよかったのではないかと考えます。」「県下でトップクラスの財政調整基金は、何かあったときのためにということを言われていますが、今この物価高の市民の暮らしを支えるために使うことが必要だと考えます。」「以上の点から、今回の提案されました予算案については、反対の立場を表明して終わります。」と述べた。11番 伊東寿充議員が「ただいま議題となりました議第４０号　令和７年度高山市一般会計予算について、新政たかやまを代表し、賛成の立場から討論いたします。」とし、「１０か年の計画初年度として、それにふさわしい幅広い世代と分野を補完する予算編成であると感じております。」「トピックとしては、駅西複合施設がいよいよ設計のフェーズに入ることや、長年の要望であったビッグアリーナの空調や野球場の整備、市民活動への多岐にわたる支援等、今後の幅広い世代の市民生活をより充実させるための施策が盛り込まれました。」と述べ、課題として「施設更新自体の規模やランニングコストも含め、人口減少著しい将来世代への負担をどう軽減していくのか」などを挙げた。採決は起立で行い、議長は「起立多数であります。よって、議第４０号については委員長報告のとおり決しました。」とした。【ぎかいだより第59号（10ページ）から】本会議の採決は、賛成21人、反対2人。反対したのは、坂下美千代議員、上嶋希代子議員。賛成したのは、丸山純平、中村匠郎、戸田柳平、益田大輔、平戸芳文、片野晶子、水野千惠子、石原正裕、西本泰輝、伊東寿充、西田稔、沼津光夫、榎隆司、山腰恵一、岩垣和彦、中筬博之、倉田博之、松山篤夫、車戸明良、水門義昭、小井戸真人の各議員。渡辺甚一議長は採決に加わらない。この定例会で賛否が分かれたのは、議第14号、議第40号、議第41号、議第43号の4件で、4件とも同じ賛否。ほかの議案は全員一致。",
           "content": "## 出典\n\n- [0702gian.pdf#page=9](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702gian.pdf#page=9)\n- [gian250307.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/439/gian250307.pdf)\n- [070361_gi40gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070361_gi40gou.pdf)\n- [070362_gi40gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070362_gi40gou_siryou.pdf)\n- [070363_gi40gou_siryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070363_gi40gou_siryou.pdf)\n- [0702yosangaiyou2.pdf#page=1](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702yosangaiyou2.pdf#page=1)\n- [0702yosangaiyou2.pdf#page=2](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702yosangaiyou2.pdf#page=2)\n- [0702yosangaiyou2.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702yosangaiyou2.pdf#page=4)\n- [0702yosangaiyou2.pdf#page=5](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702yosangaiyou2.pdf#page=5)\n- [59-10.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/274/59-10.pdf)\n"
         }
@@ -3007,7 +3567,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "6965c95b-9b45-5467-881b-f9723ffa47a6",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第41号",
-      "name": "令和７年度高山市国民健康保険事業特別会計予算",
+      "name": "令和7年度高山市国民健康保険事業特別会計予算",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2025年2月26日／付託 予算決算特別／結果 原案可決",
@@ -3021,7 +3581,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [0702gian.pdf#page=9](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702gian.pdf#page=9)\n- [gian250307.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/439/gian250307.pdf)\n- [070364_gi41-46gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070364_gi41-46gou.pdf)\n- [0702yosangaiyou2.pdf#page=10](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702yosangaiyou2.pdf#page=10)\n- [59-10.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/274/59-10.pdf)\n"
         },
         "hard": {
-          "title": "令和７年度高山市国民健康保険事業特別会計予算",
+          "title": "令和7年度高山市国民健康保険事業特別会計予算",
           "summary": "【市長記者会見の資料（提出議案について）から】議案書は別冊。議第40号から議第48号までの新年度予算は、別添「令和7年度高山市当初予算の概要」を見るよう書かれている。【市の提出議案のページから】議第41〜46号の特別会計予算書（070364_gi41-46gou.pdf）に載っている。【令和7年度当初予算の概要から】国民健康保険事業特別会計は、事業勘定が8,371,000千円（令和6年度8,407,000千円、△36,000千円、△0.4%）、直営診療施設勘定が650,500千円（令和6年度1,211,900千円、△561,400千円、△46.3%）。概要によると、事業勘定は被保険者数の減少などにより83.7億円、直営診療施設勘定は南高山地域医療センター及び高根診療所の整備完了により6.5億円を計上。特別会計の計（概要の表）は21,490,700千円（令和6年度22,777,400千円、△1,286,700千円、△5.6%）。款ごとの額と主な事業は、概要には無い。【会議録 第1号（令和7年2月26日）から】市長が9件をまとめて説明し、「特別会計、６会計ございますが、合計が２１４億９,０７０万円、特別会計では今年度の当初と比較しまして１２億８,６７０万円の減５.６％の減となります。」とした。【会議録 第5号（令和7年3月21日）から】予算決算特別委員会（議員全員で構成）は3月14日、17日、18日に審査した。「全員をもって構成する予算決算特別委員会を開催し、審査いたしました」。委員長の報告は、議長が議長席から行った。特別会計・企業会計の8件は、「予算総額３０７億１,０００万円余り」で、「主に国民健康保険の県単位化による保険料への影響と基金を取り崩しての対応、血糖値の見える化、さわやか口腔健診受診率の向上に向けた取組、新地方卸売市場の運営方針、給食の質の維持向上と食材高騰への対応、介護人材の確保、乗鞍高原飛騨高山スキー場の位置づけと在り方、ＡＩを活用した漏水リスク調査結果の今後の活用、下水道管きょの老朽化・耐震化対策と経営の健全性などを論点に審査いたしました」。委員間討議では、「県単位化により保険料は統一に向かっているが、医療費水準の県内格差は解消されていない。国の支援が見込まれない今、市として公費で支援すべきではないかといった意見があり」、一方で「繰入れのルールがある中において、ルールを越えてまで繰入金を増やしていくことは、他の社会保険の加入者からしてみると非常に不公平な感じがするといった意見がありました」。委員会の結果は「起立多数で」原案どおり可決すべきものと決した。3月21日の本会議で、5番 坂下美千代議員が「ただいま議題となっております議第４１号　令和７年度高山市国民健康保険事業特別会計予算について、日本共産党高山市議団を代表して反対討論を行います。」とし、反対の理由を述べた。「理由は、令和７年度の保険料は、１人当たりの平均で４,０００円も上がります。」「世帯平均では約６,０００円上がります。」「これは同一都道府県内において、同じ所得水準、同じ世帯構成であれば同じ保険料とする県の完全統一化を国が決めたからです。」「医療供給体制が均衡でない下で、保険料の統一化というのは、あまりにも乱暴過ぎる決め方と言えます。」「高山市は、そこに独自で市民の負担を減らす対応策を取るべきと考えます。」「そのためには、先ほどの議第１４号の反対討論でも申し上げましたが、市費の投入をすべきと考えます。」。採決は起立で行い、議長は「起立多数であります。よって、議第４１号については委員長報告のとおり決しました。」とした。【ぎかいだより第59号（10ページ）から】本会議の採決は、賛成21人、反対2人。反対したのは、坂下美千代議員、上嶋希代子議員。賛成したのは、丸山純平、中村匠郎、戸田柳平、益田大輔、平戸芳文、片野晶子、水野千惠子、石原正裕、西本泰輝、伊東寿充、西田稔、沼津光夫、榎隆司、山腰恵一、岩垣和彦、中筬博之、倉田博之、松山篤夫、車戸明良、水門義昭、小井戸真人の各議員。渡辺甚一議長は採決に加わらない。この定例会で賛否が分かれたのは、議第14号、議第40号、議第41号、議第43号の4件で、4件とも同じ賛否。ほかの議案は全員一致。",
           "content": "## 出典\n\n- [0702gian.pdf#page=9](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702gian.pdf#page=9)\n- [gian250307.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/439/gian250307.pdf)\n- [070364_gi41-46gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070364_gi41-46gou.pdf)\n- [0702yosangaiyou2.pdf#page=10](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702yosangaiyou2.pdf#page=10)\n- [59-10.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/274/59-10.pdf)\n"
         }
@@ -3031,7 +3591,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "a733b088-002f-53fd-b674-e7c82173e7f9",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第42号",
-      "name": "令和７年度高山市地方卸売市場事業特別会計予算",
+      "name": "令和7年度高山市地方卸売市場事業特別会計予算",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2025年2月26日／付託 予算決算特別／結果 原案可決",
@@ -3045,7 +3605,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [0702gian.pdf#page=9](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702gian.pdf#page=9)\n- [gian250307.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/439/gian250307.pdf)\n- [070364_gi41-46gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070364_gi41-46gou.pdf)\n- [0702yosangaiyou2.pdf#page=10](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702yosangaiyou2.pdf#page=10)\n"
         },
         "hard": {
-          "title": "令和７年度高山市地方卸売市場事業特別会計予算",
+          "title": "令和7年度高山市地方卸売市場事業特別会計予算",
           "summary": "【市長記者会見の資料（提出議案について）から】議案書は別冊。議第40号から議第48号までの新年度予算は、別添「令和7年度高山市当初予算の概要」を見るよう書かれている。【市の提出議案のページから】議第41〜46号の特別会計予算書（070364_gi41-46gou.pdf）に載っている。【令和7年度当初予算の概要から】地方卸売市場事業特別会計の予算額は341,600千円（令和6年度1,293,600千円、△952,000千円、△73.6%）。概要によると、新地方卸売市場の整備完了により3.4億円を計上。特別会計の計（概要の表）は21,490,700千円（令和6年度22,777,400千円、△1,286,700千円、△5.6%）。款ごとの額と主な事業は、概要には無い。【会議録 第1号（令和7年2月26日）から】市長が9件をまとめて説明し、「特別会計、６会計ございますが、合計が２１４億９,０７０万円、特別会計では今年度の当初と比較しまして１２億８,６７０万円の減５.６％の減となります。」とした。【会議録 第5号（令和7年3月21日）から】予算決算特別委員会（議員全員で構成）は3月14日、17日、18日に審査した。「全員をもって構成する予算決算特別委員会を開催し、審査いたしました」。委員長の報告は、議長が議長席から行った。特別会計・企業会計の8件は、「予算総額３０７億１,０００万円余り」で、「主に国民健康保険の県単位化による保険料への影響と基金を取り崩しての対応、血糖値の見える化、さわやか口腔健診受診率の向上に向けた取組、新地方卸売市場の運営方針、給食の質の維持向上と食材高騰への対応、介護人材の確保、乗鞍高原飛騨高山スキー場の位置づけと在り方、ＡＩを活用した漏水リスク調査結果の今後の活用、下水道管きょの老朽化・耐震化対策と経営の健全性などを論点に審査いたしました」。委員会の結果は「全員一致で原案どおり可決すべきものと決しました」。3月21日の本会議で、委員長報告のとおり決した（異議なし。ほかの7件とまとめて採決）。",
           "content": "## 出典\n\n- [0702gian.pdf#page=9](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702gian.pdf#page=9)\n- [gian250307.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/439/gian250307.pdf)\n- [070364_gi41-46gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070364_gi41-46gou.pdf)\n- [0702yosangaiyou2.pdf#page=10](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702yosangaiyou2.pdf#page=10)\n"
         }
@@ -3055,7 +3615,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "6ee74a02-b7fd-55b4-b475-f6e579dbde8e",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第43号",
-      "name": "令和７年度高山市学校給食費特別会計予算",
+      "name": "令和7年度高山市学校給食費特別会計予算",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2025年2月26日／付託 予算決算特別／結果 原案可決",
@@ -3069,7 +3629,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [0702gian.pdf#page=9](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702gian.pdf#page=9)\n- [gian250307.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/439/gian250307.pdf)\n- [070364_gi41-46gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070364_gi41-46gou.pdf)\n- [0702yosangaiyou2.pdf#page=10](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702yosangaiyou2.pdf#page=10)\n- [59-10.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/274/59-10.pdf)\n"
         },
         "hard": {
-          "title": "令和７年度高山市学校給食費特別会計予算",
+          "title": "令和7年度高山市学校給食費特別会計予算",
           "summary": "【市長記者会見の資料（提出議案について）から】議案書は別冊。議第40号から議第48号までの新年度予算は、別添「令和7年度高山市当初予算の概要」を見るよう書かれている。【市の提出議案のページから】議第41〜46号の特別会計予算書（070364_gi41-46gou.pdf）に載っている。【令和7年度当初予算の概要から】学校給食費特別会計の予算額は458,000千円（令和6年度443,300千円、14,700千円、3.3%）。概要によると、賄材料費の高騰などにより4.6億円を計上。特別会計の計（概要の表）は21,490,700千円（令和6年度22,777,400千円、△1,286,700千円、△5.6%）。款ごとの額と主な事業は、概要には無い。【会議録 第1号（令和7年2月26日）から】市長が9件をまとめて説明し、「特別会計、６会計ございますが、合計が２１４億９,０７０万円、特別会計では今年度の当初と比較しまして１２億８,６７０万円の減５.６％の減となります。」とした。【会議録 第5号（令和7年3月21日）から】予算決算特別委員会（議員全員で構成）は3月14日、17日、18日に審査した。「全員をもって構成する予算決算特別委員会を開催し、審査いたしました」。委員長の報告は、議長が議長席から行った。特別会計・企業会計の8件は、「予算総額３０７億１,０００万円余り」で、「主に国民健康保険の県単位化による保険料への影響と基金を取り崩しての対応、血糖値の見える化、さわやか口腔健診受診率の向上に向けた取組、新地方卸売市場の運営方針、給食の質の維持向上と食材高騰への対応、介護人材の確保、乗鞍高原飛騨高山スキー場の位置づけと在り方、ＡＩを活用した漏水リスク調査結果の今後の活用、下水道管きょの老朽化・耐震化対策と経営の健全性などを論点に審査いたしました」。委員間討議では、「市議会では国に給食無償化の意見書を出しているが、国の支援を待たず市が支援すべきではといった意見があり、一方で、無償化に合わせて財源や公平性についても論じる必要がある。ただ、市が丸抱えするべきものなのかといった意見がありました」。委員会の結果は「起立多数で」原案どおり可決すべきものと決した。3月21日の本会議で、5番 坂下美千代議員が「ただいま議題となっております議第４３号　令和７年度高山市学校給食費特別会計予算について、日本共産党高山市議団を代表して反対討論を行います。」とし、反対の理由を述べた。「今回の予算は、主食と牛乳代価格の上昇率約６％を給食費に上乗せすることで、給食費を値上げするというものです。」「この物価高騰で生活が苦しくなっている中、２年連続の保護者負担分の値上げは家計を直撃するものと言えます。」「子育て支援の観点から、思い切って無償化の検討をしていただきたい。」「それが難しいのであれば、３分の１の負担を２分の１に、それも難しいのであれば、値上げ分だけでも市が負担すべきと考えます。」「無償化に必要な金額は４億５,８００万円とお聞きしました。」。採決は起立で行い、議長は「起立多数であります。よって、議第４３号については委員長報告のとおり決しました。」とした。【ぎかいだより第59号（10ページ）から】本会議の採決は、賛成21人、反対2人。反対したのは、坂下美千代議員、上嶋希代子議員。賛成したのは、丸山純平、中村匠郎、戸田柳平、益田大輔、平戸芳文、片野晶子、水野千惠子、石原正裕、西本泰輝、伊東寿充、西田稔、沼津光夫、榎隆司、山腰恵一、岩垣和彦、中筬博之、倉田博之、松山篤夫、車戸明良、水門義昭、小井戸真人の各議員。渡辺甚一議長は採決に加わらない。この定例会で賛否が分かれたのは、議第14号、議第40号、議第41号、議第43号の4件で、4件とも同じ賛否。ほかの議案は全員一致。",
           "content": "## 出典\n\n- [0702gian.pdf#page=9](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702gian.pdf#page=9)\n- [gian250307.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/439/gian250307.pdf)\n- [070364_gi41-46gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070364_gi41-46gou.pdf)\n- [0702yosangaiyou2.pdf#page=10](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702yosangaiyou2.pdf#page=10)\n- [59-10.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/274/59-10.pdf)\n"
         }
@@ -3079,7 +3639,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "2d6b769e-b013-5afc-b7cb-b0b0de2add66",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第44号",
-      "name": "令和７年度高山市介護保険事業特別会計予算",
+      "name": "令和7年度高山市介護保険事業特別会計予算",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2025年2月26日／付託 予算決算特別／結果 原案可決",
@@ -3093,7 +3653,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [0702gian.pdf#page=9](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702gian.pdf#page=9)\n- [gian250307.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/439/gian250307.pdf)\n- [070364_gi41-46gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070364_gi41-46gou.pdf)\n- [0702yosangaiyou2.pdf#page=10](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702yosangaiyou2.pdf#page=10)\n"
         },
         "hard": {
-          "title": "令和７年度高山市介護保険事業特別会計予算",
+          "title": "令和7年度高山市介護保険事業特別会計予算",
           "summary": "【市長記者会見の資料（提出議案について）から】議案書は別冊。議第40号から議第48号までの新年度予算は、別添「令和7年度高山市当初予算の概要」を見るよう書かれている。【市の提出議案のページから】議第41〜46号の特別会計予算書（070364_gi41-46gou.pdf）に載っている。【令和7年度当初予算の概要から】介護保険事業特別会計の予算額は9,753,000千円（令和6年度9,563,000千円、190,000千円、2.0%）。概要によると、保険給付費の増加などにより97.5億円を計上。特別会計の計（概要の表）は21,490,700千円（令和6年度22,777,400千円、△1,286,700千円、△5.6%）。款ごとの額と主な事業は、概要には無い。【会議録 第1号（令和7年2月26日）から】市長が9件をまとめて説明し、「特別会計、６会計ございますが、合計が２１４億９,０７０万円、特別会計では今年度の当初と比較しまして１２億８,６７０万円の減５.６％の減となります。」とした。【会議録 第5号（令和7年3月21日）から】予算決算特別委員会（議員全員で構成）は3月14日、17日、18日に審査した。「全員をもって構成する予算決算特別委員会を開催し、審査いたしました」。委員長の報告は、議長が議長席から行った。特別会計・企業会計の8件は、「予算総額３０７億１,０００万円余り」で、「主に国民健康保険の県単位化による保険料への影響と基金を取り崩しての対応、血糖値の見える化、さわやか口腔健診受診率の向上に向けた取組、新地方卸売市場の運営方針、給食の質の維持向上と食材高騰への対応、介護人材の確保、乗鞍高原飛騨高山スキー場の位置づけと在り方、ＡＩを活用した漏水リスク調査結果の今後の活用、下水道管きょの老朽化・耐震化対策と経営の健全性などを論点に審査いたしました」。委員会の結果は「全員一致で原案どおり可決すべきものと決しました」。3月21日の本会議で、委員長報告のとおり決した（異議なし。ほかの7件とまとめて採決）。",
           "content": "## 出典\n\n- [0702gian.pdf#page=9](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702gian.pdf#page=9)\n- [gian250307.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/439/gian250307.pdf)\n- [070364_gi41-46gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070364_gi41-46gou.pdf)\n- [0702yosangaiyou2.pdf#page=10](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702yosangaiyou2.pdf#page=10)\n"
         }
@@ -3103,7 +3663,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "5737cf88-fe8d-5646-8704-ac508ea3a9bc",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第45号",
-      "name": "令和７年度高山市観光施設事業特別会計予算",
+      "name": "令和7年度高山市観光施設事業特別会計予算",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2025年2月26日／付託 予算決算特別／結果 原案可決",
@@ -3117,7 +3677,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [0702gian.pdf#page=9](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702gian.pdf#page=9)\n- [gian250307.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/439/gian250307.pdf)\n- [070364_gi41-46gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070364_gi41-46gou.pdf)\n- [0702yosangaiyou2.pdf#page=10](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702yosangaiyou2.pdf#page=10)\n"
         },
         "hard": {
-          "title": "令和７年度高山市観光施設事業特別会計予算",
+          "title": "令和7年度高山市観光施設事業特別会計予算",
           "summary": "【市長記者会見の資料（提出議案について）から】議案書は別冊。議第40号から議第48号までの新年度予算は、別添「令和7年度高山市当初予算の概要」を見るよう書かれている。【市の提出議案のページから】議第41〜46号の特別会計予算書（070364_gi41-46gou.pdf）に載っている。【令和7年度当初予算の概要から】観光施設事業特別会計の予算額は147,600千円（令和6年度148,600千円、△1,000千円、△0.7%）。概要によると、あかんだな駐車場設備更新の減少などにより1.5億円を計上。特別会計の計（概要の表）は21,490,700千円（令和6年度22,777,400千円、△1,286,700千円、△5.6%）。款ごとの額と主な事業は、概要には無い。【会議録 第1号（令和7年2月26日）から】市長が9件をまとめて説明し、「特別会計、６会計ございますが、合計が２１４億９,０７０万円、特別会計では今年度の当初と比較しまして１２億８,６７０万円の減５.６％の減となります。」とした。【会議録 第5号（令和7年3月21日）から】予算決算特別委員会（議員全員で構成）は3月14日、17日、18日に審査した。「全員をもって構成する予算決算特別委員会を開催し、審査いたしました」。委員長の報告は、議長が議長席から行った。特別会計・企業会計の8件は、「予算総額３０７億１,０００万円余り」で、「主に国民健康保険の県単位化による保険料への影響と基金を取り崩しての対応、血糖値の見える化、さわやか口腔健診受診率の向上に向けた取組、新地方卸売市場の運営方針、給食の質の維持向上と食材高騰への対応、介護人材の確保、乗鞍高原飛騨高山スキー場の位置づけと在り方、ＡＩを活用した漏水リスク調査結果の今後の活用、下水道管きょの老朽化・耐震化対策と経営の健全性などを論点に審査いたしました」。委員会の結果は「全員一致で原案どおり可決すべきものと決しました」。3月21日の本会議で、委員長報告のとおり決した（異議なし。ほかの7件とまとめて採決）。",
           "content": "## 出典\n\n- [0702gian.pdf#page=9](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702gian.pdf#page=9)\n- [gian250307.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/439/gian250307.pdf)\n- [070364_gi41-46gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070364_gi41-46gou.pdf)\n- [0702yosangaiyou2.pdf#page=10](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702yosangaiyou2.pdf#page=10)\n"
         }
@@ -3127,7 +3687,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "018161b2-3404-575a-a5de-9497fad4d5fb",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第46号",
-      "name": "令和７年度高山市後期高齢者医療事業特別会計予算",
+      "name": "令和7年度高山市後期高齢者医療事業特別会計予算",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2025年2月26日／付託 予算決算特別／結果 原案可決",
@@ -3141,7 +3701,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [0702gian.pdf#page=9](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702gian.pdf#page=9)\n- [gian250307.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/439/gian250307.pdf)\n- [070364_gi41-46gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070364_gi41-46gou.pdf)\n- [0702yosangaiyou2.pdf#page=10](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702yosangaiyou2.pdf#page=10)\n"
         },
         "hard": {
-          "title": "令和７年度高山市後期高齢者医療事業特別会計予算",
+          "title": "令和7年度高山市後期高齢者医療事業特別会計予算",
           "summary": "【市長記者会見の資料（提出議案について）から】議案書は別冊。議第40号から議第48号までの新年度予算は、別添「令和7年度高山市当初予算の概要」を見るよう書かれている。【市の提出議案のページから】議第41〜46号の特別会計予算書（070364_gi41-46gou.pdf）に載っている。【令和7年度当初予算の概要から】後期高齢者医療事業特別会計の予算額は1,769,000千円（令和6年度1,710,000千円、59,000千円、3.5%）。概要によると、被保険者数の増加に伴う県広域連合納付金の増加などにより17.7億円を計上。特別会計の計（概要の表）は21,490,700千円（令和6年度22,777,400千円、△1,286,700千円、△5.6%）。款ごとの額と主な事業は、概要には無い。【会議録 第1号（令和7年2月26日）から】市長が9件をまとめて説明し、「特別会計、６会計ございますが、合計が２１４億９,０７０万円、特別会計では今年度の当初と比較しまして１２億８,６７０万円の減５.６％の減となります。」とした。【会議録 第5号（令和7年3月21日）から】予算決算特別委員会（議員全員で構成）は3月14日、17日、18日に審査した。「全員をもって構成する予算決算特別委員会を開催し、審査いたしました」。委員長の報告は、議長が議長席から行った。特別会計・企業会計の8件は、「予算総額３０７億１,０００万円余り」で、「主に国民健康保険の県単位化による保険料への影響と基金を取り崩しての対応、血糖値の見える化、さわやか口腔健診受診率の向上に向けた取組、新地方卸売市場の運営方針、給食の質の維持向上と食材高騰への対応、介護人材の確保、乗鞍高原飛騨高山スキー場の位置づけと在り方、ＡＩを活用した漏水リスク調査結果の今後の活用、下水道管きょの老朽化・耐震化対策と経営の健全性などを論点に審査いたしました」。委員会の結果は「全員一致で原案どおり可決すべきものと決しました」。3月21日の本会議で、委員長報告のとおり決した（異議なし。ほかの7件とまとめて採決）。",
           "content": "## 出典\n\n- [0702gian.pdf#page=9](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702gian.pdf#page=9)\n- [gian250307.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/439/gian250307.pdf)\n- [070364_gi41-46gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070364_gi41-46gou.pdf)\n- [0702yosangaiyou2.pdf#page=10](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702yosangaiyou2.pdf#page=10)\n"
         }
@@ -3151,7 +3711,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "db0b0e2f-777b-5e09-9445-7e6a03819b9e",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第47号",
-      "name": "令和７年度高山市水道事業会計予算",
+      "name": "令和7年度高山市水道事業会計予算",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2025年2月26日／付託 予算決算特別／結果 原案可決",
@@ -3165,7 +3725,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [0702gian.pdf#page=9](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702gian.pdf#page=9)\n- [gian250307.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/439/gian250307.pdf)\n- [070365_gi47-48gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070365_gi47-48gou.pdf)\n- [0702yosangaiyou2.pdf#page=11](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702yosangaiyou2.pdf#page=11)\n"
         },
         "hard": {
-          "title": "令和７年度高山市水道事業会計予算",
+          "title": "令和7年度高山市水道事業会計予算",
           "summary": "【市長記者会見の資料（提出議案について）から】議案書は別冊。議第40号から議第48号までの新年度予算は、別添「令和7年度高山市当初予算の概要」を見るよう書かれている。【市の提出議案のページから】議第47〜48号の企業会計予算書（070365_gi47-48gou.pdf）に載っている。【令和7年度当初予算の概要から】水道事業会計は、収益的収入2,055,900千円・収益的支出1,986,100千円（差引69,800千円）、資本的収入426,000千円・資本的支出1,404,000千円（差引△978,000千円）。計は収入2,481,900千円・支出3,390,100千円（差引△908,200千円）で、支出は令和6年度の3,933,000千円から△542,900千円（△13.8%）。概要によると、紫外線処理施設整備事業（継続費R5〜R7）などにより、支出額全体で33.9億円（前年度比5.4億円の減）を計上。企業会計の計（概要の表）は9,223,800千円（令和6年度9,566,300千円、△342,500千円、△3.6%）。主な事業は、概要には無い。【会議録 第1号（令和7年2月26日）から】市長が9件をまとめて説明し、「企業会計、２会計ございますが、９２億２,３８０万円、今年度当初と比較しまして３億４,２５０万円の減、３.６％の減」とした。【会議録 第5号（令和7年3月21日）から】予算決算特別委員会（議員全員で構成）は3月14日、17日、18日に審査した。「全員をもって構成する予算決算特別委員会を開催し、審査いたしました」。委員長の報告は、議長が議長席から行った。特別会計・企業会計の8件は、「予算総額３０７億１,０００万円余り」で、「主に国民健康保険の県単位化による保険料への影響と基金を取り崩しての対応、血糖値の見える化、さわやか口腔健診受診率の向上に向けた取組、新地方卸売市場の運営方針、給食の質の維持向上と食材高騰への対応、介護人材の確保、乗鞍高原飛騨高山スキー場の位置づけと在り方、ＡＩを活用した漏水リスク調査結果の今後の活用、下水道管きょの老朽化・耐震化対策と経営の健全性などを論点に審査いたしました」。委員会の結果は「全員一致で原案どおり可決すべきものと決しました」。3月21日の本会議で、委員長報告のとおり決した（異議なし。ほかの7件とまとめて採決）。",
           "content": "## 出典\n\n- [0702gian.pdf#page=9](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702gian.pdf#page=9)\n- [gian250307.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/439/gian250307.pdf)\n- [070365_gi47-48gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070365_gi47-48gou.pdf)\n- [0702yosangaiyou2.pdf#page=11](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702yosangaiyou2.pdf#page=11)\n"
         }
@@ -3175,7 +3735,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "fd656631-0872-5f45-83ea-c1f7328510ee",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第48号",
-      "name": "令和７年度高山市下水道事業会計予算",
+      "name": "令和7年度高山市下水道事業会計予算",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2025年2月26日／付託 予算決算特別／結果 原案可決",
@@ -3189,7 +3749,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [0702gian.pdf#page=9](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702gian.pdf#page=9)\n- [gian250307.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/439/gian250307.pdf)\n- [070365_gi47-48gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070365_gi47-48gou.pdf)\n- [0702yosangaiyou2.pdf#page=11](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702yosangaiyou2.pdf#page=11)\n"
         },
         "hard": {
-          "title": "令和７年度高山市下水道事業会計予算",
+          "title": "令和7年度高山市下水道事業会計予算",
           "summary": "【市長記者会見の資料（提出議案について）から】議案書は別冊。議第40号から議第48号までの新年度予算は、別添「令和7年度高山市当初予算の概要」を見るよう書かれている。【市の提出議案のページから】議第47〜48号の企業会計予算書（070365_gi47-48gou.pdf）に載っている。【令和7年度当初予算の概要から】下水道事業会計は、収益的収入3,705,000千円・収益的支出3,690,000千円（差引15,000千円）、資本的収入720,000千円・資本的支出2,143,700千円（差引△1,423,700千円）。計は収入4,425,000千円・支出5,833,700千円（差引△1,408,700千円）で、支出は令和6年度の5,633,300千円から200,400千円（3.6%）。概要によると、下水道GIS整備事業（継続費R6〜R8）などにより、支出額全体で58.3億円（前年度比2億円の増）を計上。企業会計の計（概要の表）は9,223,800千円（令和6年度9,566,300千円、△342,500千円、△3.6%）。主な事業は、概要には無い。【会議録 第1号（令和7年2月26日）から】市長が9件をまとめて説明し、「企業会計、２会計ございますが、９２億２,３８０万円、今年度当初と比較しまして３億４,２５０万円の減、３.６％の減」とした。【会議録 第5号（令和7年3月21日）から】予算決算特別委員会（議員全員で構成）は3月14日、17日、18日に審査した。「全員をもって構成する予算決算特別委員会を開催し、審査いたしました」。委員長の報告は、議長が議長席から行った。特別会計・企業会計の8件は、「予算総額３０７億１,０００万円余り」で、「主に国民健康保険の県単位化による保険料への影響と基金を取り崩しての対応、血糖値の見える化、さわやか口腔健診受診率の向上に向けた取組、新地方卸売市場の運営方針、給食の質の維持向上と食材高騰への対応、介護人材の確保、乗鞍高原飛騨高山スキー場の位置づけと在り方、ＡＩを活用した漏水リスク調査結果の今後の活用、下水道管きょの老朽化・耐震化対策と経営の健全性などを論点に審査いたしました」。委員会の結果は「全員一致で原案どおり可決すべきものと決しました」。3月21日の本会議で、委員長報告のとおり決した（異議なし。ほかの7件とまとめて採決）。",
           "content": "## 出典\n\n- [0702gian.pdf#page=9](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702gian.pdf#page=9)\n- [gian250307.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/439/gian250307.pdf)\n- [070365_gi47-48gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070365_gi47-48gou.pdf)\n- [0702yosangaiyou2.pdf#page=11](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/020/091/0702yosangaiyou2.pdf#page=11)\n"
         }
@@ -3247,7 +3807,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "43da80fa-b349-53cc-a7cc-e885bf8e7eb6",
       "session_slug": "reiwa7-03-teireikai",
       "bill_number": "議第51号",
-      "name": "令和６年度高山市一般会計補正予算（第１５号）の専決処分について",
+      "name": "令和6年度高山市一般会計補正予算（第15号）の専決処分について",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2025年2月26日／付託 なし／結果 承認",
@@ -3261,7 +3821,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [070302_kisyakaiken_tuika.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070302_kisyakaiken_tuika.pdf)\n- [gian250307.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/439/gian250307.pdf)\n- [070351_gi51gou_.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070351_gi51gou_.pdf)\n"
         },
         "hard": {
-          "title": "令和６年度高山市一般会計補正予算（第１５号）の専決処分について",
+          "title": "令和6年度高山市一般会計補正予算（第15号）の専決処分について",
           "summary": "【市長記者会見の資料（追加提出議案の概要）から】大雪に伴う除雪委託料の補正予算の専決処分について報告し、承認を求めるもの。専決年月日は令和7年2月21日。補正額300,000千円（補正後68,397,243千円、当初予算に対し10.9%増）。内容は大雪に伴う除雪委託料の増額。この追加提出に伴い、議第38号の号数が第15号から第16号に変わった。【会議録 第1号（令和7年2月26日）から】財務部長が説明し、この補正は「降雪により除雪費用が不足する見込みとなったため、専決処分を行ったもの」。歳入は「第１９款繰入金、第１項基金繰入金、第１目財政調整基金繰入金において３億円を計上」、歳出は「第７款土木費、第２項道路橋りょう費、第５目除雪対策費に、道路及び歩道に係る除雪委託料として３億円を追加する」。市長は諸般の報告で「１月２０日以降３回にわたり、計１３億円を増額する補正予算を専決いたしました。」と述べた。質疑は無く、委員会に付託せずに採決し、議長は「異議なしと認めます。よって、本案は原案どおり承認されました。」とした。",
           "content": "## 出典\n\n- [070302_kisyakaiken_tuika.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070302_kisyakaiken_tuika.pdf)\n- [gian250307.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/439/gian250307.pdf)\n- [070351_gi51gou_.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/593/070351_gi51gou_.pdf)\n"
         }
@@ -3775,7 +4335,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "9dceeedc-dff3-53f8-8841-622c87bcfe91",
       "session_slug": "reiwa7-06-teireikai",
       "bill_number": "報第12号",
-      "name": "令和７年度高山市一般会計補正予算（第２号）の専決処分について",
+      "name": "令和7年度高山市一般会計補正予算（第2号）の専決処分について",
       "category": "報告",
       "status": "reported",
       "status_note": "上程 2025年6月11日／付託 なし／結果 報告終了",
@@ -3789,7 +4349,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [hou12gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/351/hou12gou.pdf)\n- [gian250604.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/717/gian250604.pdf)\n- [1021717.html](https://www.city.takayama.lg.jp/gikai/1002218/1002219/1021433/1021717.html)\n- [tsuikateisyutugian_mokuji.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/351/tsuikateisyutugian_mokuji.pdf)\n"
         },
         "hard": {
-          "title": "令和７年度高山市一般会計補正予算（第２号）の専決処分について",
+          "title": "令和7年度高山市一般会計補正予算（第2号）の専決処分について",
           "summary": "【議会のページから】「令和7年6月5日に専決処分された報第12号を先議したことに伴い、報第12号及び議第66号に係る計数整理は議案の議決により議長に委任されたため、議長において報第12号を令和7年度高山市一般会計補正予算（第2号）に、議第66号を令和7年度高山市一般会計補正予算（第3号）の議決の順に計数整理を行いました。」【上程議案一覧から】上程は6月11日。結果は報告終了。【追加提出議案の目次から】追加提出議案。【補正予算書から】第1条で、歳入歳出予算の総額に歳入歳出それぞれ204,000千円を追加し、総額を60,863,000千円とする（補正前60,659,000千円）。令和7年6月5日専決。第1表の款ごとの補正額は、歳入が国庫支出金204,000千円、歳出が民生費204,000千円。繰越明許費・債務負担行為・地方債の補正は無い。【会議録 第4号（令和7年6月11日）から】財務部長が報告し、この補正は「本年４月２１日に専決補正し、５月の臨時会で報告した定額減税不足額給付金及び給付に係る事務経費を追加するもの」（報第4号の続き）。給付金の対象者や算定方法は「制度の変更はございませんが、」6月2日を基準に算定したところ予算に不足が生じた。4月は「国の示した算定において算出した８,０００人に係る給付額としておりましたが、給付の基準となる本年６月２日で算定したところ、対象者が１万１,０００人の３,０００人増となったことに対応するもの」。歳入は国庫補助金で、「補助率は１０分の１０でございます。」質疑は行われず、「以上で報第１２号についての報告を終わります。」続けて議長が、予算決算特別委員会に付託されている議第66号について、「計数整理の必要がありますので、補正予算の号数や金額を、次のとおり議長において整理させていただきました。」とし、歳入歳出予算の総額を「６１０億８,３５７万２,０００円を６１２億８,７５７万２,０００円に」改めた。",
           "content": "## 出典\n\n- [hou12gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/351/hou12gou.pdf)\n- [gian250604.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/717/gian250604.pdf)\n- [1021717.html](https://www.city.takayama.lg.jp/gikai/1002218/1002219/1021433/1021717.html)\n- [tsuikateisyutugian_mokuji.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/351/tsuikateisyutugian_mokuji.pdf)\n"
         }
@@ -3919,7 +4479,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "b00e0f11-a219-5841-9625-7229bf3fe7d7",
       "session_slug": "reiwa7-06-teireikai",
       "bill_number": "議第66号",
-      "name": "令和７年度高山市一般会計補正予算（第３号）",
+      "name": "令和7年度高山市一般会計補正予算（第3号）",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2025年6月2日／付託 予算決算特別／結果 原案可決",
@@ -3933,7 +4493,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gaiyou.pdf#page=5](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/351/gaiyou.pdf#page=5)\n- [gian250604.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/717/gian250604.pdf)\n- [0706_gi66gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/351/0706_gi66gou.pdf)\n- [gi66-2.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/717/gi66-2.pdf)\n- [1021717.html](https://www.city.takayama.lg.jp/gikai/1002218/1002219/1021433/1021717.html)\n- [60-05.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/594/60-05.pdf)\n"
         },
         "hard": {
-          "title": "令和７年度高山市一般会計補正予算（第３号）",
+          "title": "令和7年度高山市一般会計補正予算（第3号）",
           "summary": "【提出議案の概要から】補正額424,572千円（補正後61,083,572千円、当初予算に対し1.0%増）。主な内容は、防災行政無線荘川ダナ中継局の落雷被害に伴う修繕13,000千円、ライフライン保全対策事業の増額20,600千円、道の駅飛騨街道なぎさの擁壁補強工事のための設計委託の実施4,400千円、中部縦貫自動車道中間インターチェンジ周辺の地域活性化検討調査の実施16,000千円、校務支援システムの更新6,570千円、土地開発基金で取得した土地の購入320,900千円、物価高騰に伴う学校給食賄材料費の公費負担に係る繰出金43,000千円。提出したときの件名は「令和７年度高山市一般会計補正予算（第２号）」。【議会のページから】6月5日に専決処分された報第12号を先議したため、議長が計数整理を行い、報第12号を補正予算（第2号）、議第66号を補正予算（第3号）とした。計数整理後の議第66号の PDF（gi66-2.pdf）がある。【ぎかいだより第60号（5ページ）から】文化会館用地の購入費などで「約４億２千４百万円余りの追加」。【上程議案一覧から】上程6月2日、付託 予算決算特別、結果 原案可決。【補正予算書から】提出時（第2号、0706_gi66gou.pdf）は、第1条で歳入歳出予算の総額に歳入歳出それぞれ424,572千円を追加し、総額を61,083,572千円とする（補正前60,659,000千円）。計数整理後（第3号、gi66-2.pdf）は、追加の額は同じ424,572千円で、総額は61,287,572千円（補正前60,863,000千円）。第1表の款ごとの補正額は2つとも同じで、歳入が分担金及び負担金10,300千円、国庫支出金9,947千円、県支出金5,150千円、寄附金419千円、繰入金88,356千円、繰越金300,000千円、諸収入10,400千円、歳出が総務費33,702千円、商工費4,400千円、土木費16,000千円、教育費370,470千円。計数整理で変わったのは、国庫支出金の補正前の額と、歳入・歳出の合計の補正前と補正後。第2条で債務負担行為の補正（追加）が2件ある。繰越明許費・地方債の補正は無い。【会議録 第1号（令和7年6月2日）から】財務部長が説明し、補正の内容は、防災行政無線荘川ダナ中継局の落雷被害に伴う修繕費の増額などのほか、「土地開発基金で取得した土地の購入、食材価格高騰に伴う学校給食賄い材料費の増額に係る繰出金ほか」。歳入は、国庫支出金・県支出金などのほか「財政調整基金からの繰入れ及び前年度繰越金を計上いたしております。」質疑は行われず、議長が「全員をもって構成する予算決算特別委員会を設置し、これに付託の上、審査を行いたいと思います。」とし、異議なしで設置・付託した。【会議録 第4号（令和7年6月11日）から】報第12号の報告のあと、議長が計数整理として「令和７年度高山市一般会計補正予算の号数、第２号を３号に、」改め、歳入歳出予算の総額を「６１０億８,３５７万２,０００円を６１２億８,７５７万２,０００円に」改めた。【会議録 第5号（令和7年6月20日）から】予算決算特別委員会（議員全員で構成）は6月18日に審査した。委員長の報告は、議長が議長席から行った（「本来、委員長報告は登壇して行うべきでありますが、本席より報告しますので、御了承を願います。」）。委員長報告では、「土地開発基金で取得した文化会館の土地の購入」などに「４億２,４００万円余りを追加するもの」で、「主に、防災行政無線更新の検討状況、中部縦貫自動車道中間インターチェンジの周辺整備に向けた取組とその進捗、校務支援システムの活用による業務効率化と負担の軽減、物価高騰による食材調達への影響などを論点に質疑がなされたところであります。」委員会の結果は「全員一致で原案のとおり可決すべきものと決しました。」6月20日の本会議で、議第67号とあわせて、「議第６６号及び議第６７号の２件については委員長報告のとおり決しました。」（異議なし）",
           "content": "## 出典\n\n- [gaiyou.pdf#page=5](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/351/gaiyou.pdf#page=5)\n- [gian250604.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/717/gian250604.pdf)\n- [0706_gi66gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/351/0706_gi66gou.pdf)\n- [gi66-2.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/717/gi66-2.pdf)\n- [1021717.html](https://www.city.takayama.lg.jp/gikai/1002218/1002219/1021433/1021717.html)\n- [60-05.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/594/60-05.pdf)\n"
         }
@@ -3943,7 +4503,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "11bbcfec-fa61-547f-b5e3-4fc137bf852d",
       "session_slug": "reiwa7-06-teireikai",
       "bill_number": "議第67号",
-      "name": "令和７年度高山市学校給食費特別会計補正予算（第１号）",
+      "name": "令和7年度高山市学校給食費特別会計補正予算（第1号）",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2025年6月2日／付託 予算決算特別／結果 原案可決",
@@ -3957,7 +4517,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gaiyou.pdf#page=5](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/351/gaiyou.pdf#page=5)\n- [gian250604.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/717/gian250604.pdf)\n- [gi67gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/351/gi67gou.pdf)\n- [60-05.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/594/60-05.pdf)\n"
         },
         "hard": {
-          "title": "令和７年度高山市学校給食費特別会計補正予算（第１号）",
+          "title": "令和7年度高山市学校給食費特別会計補正予算（第1号）",
           "summary": "【提出議案の概要から】補正額43,000千円（補正後501,000千円、当初予算に対し9.4%増）。内容は物価高騰に伴う学校給食賄材料費の増額。議第66号（一般会計）に、物価高騰に伴う学校給食賄材料費の公費負担に係る繰出金43,000千円がある。【ぎかいだより第60号（5ページ）から】「物価上昇に伴う賄い材料費の高騰に対応するため、４千３百万円の追加。」「小学校で1食あたり33円、中学校で39円分を公費で負担。」【上程議案一覧から】上程6月2日、付託 予算決算特別、結果 原案可決。【補正予算書から】第1条で、歳入歳出予算の総額に歳入歳出それぞれ43,000千円を追加し、総額を501,000千円とする（補正前458,000千円）。第1表の款ごとの補正額は、歳入が繰入金（一般会計繰入金）43,000千円、歳出が学校給食費43,000千円。繰越明許費・債務負担行為・地方債の補正は無い。【会議録 第1号（令和7年6月2日）から】財務部長が説明し、補正は「学校給食に係る食材価格の高騰を踏まえ、賄い材料費の追加を行うもの」。歳入は「一般会計繰入金を計上しております。」質疑は行われず、予算決算特別委員会に付託された。【会議録 第5号（令和7年6月20日）から】予算決算特別委員会は6月18日に審査した。委員長報告では、「特段の質疑もなく、全員一致で原案のとおり可決すべきものと決しました。」6月20日の本会議で、議第66号とあわせて、「議第６６号及び議第６７号の２件については委員長報告のとおり決しました。」（異議なし）【予算決算特別委員会記録（令和7年6月18日）から】議第66号の繰出金の説明の中で、財務部長は、「今年度保護者に御負担いただく給食費につきましては、令和５年度と６年度の賄い材料費の主食と牛乳の単価の変動率を勘案し決定し、保護者への説明、令和７年度予算への計上を行っております。」とし、年度の途中の価格上昇については「必要に応じ公費負担による対応を検討するとしております。」と説明した。今回は、「最近の米を中心とした賄い材料費が高騰しているため、この高騰分を公費負担により対応することとしており、」「小学校で１食３３円、中学校で１食３９円の食材購入に影響が及ぶため、市の一般会計から給食費特別会計に繰り出して対応するもの」。令和8年度の学校給食費の保護者負担は、小学校で1食22円、中学校で1食26円の増加見込みとし、「この辺りを分析、勘案し、令和８年度の給食費を算定する必要があるというふうに考えてございます。」と述べた。",
           "content": "## 出典\n\n- [gaiyou.pdf#page=5](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/351/gaiyou.pdf#page=5)\n- [gian250604.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/717/gian250604.pdf)\n- [gi67gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/351/gi67gou.pdf)\n- [60-05.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/594/60-05.pdf)\n"
         }
@@ -4015,7 +4575,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "e4bc1fdd-44ac-5086-ad97-60bd9159e3a7",
       "session_slug": "reiwa7-06-teireikai",
       "bill_number": "議第70号",
-      "name": "高山本線飛騨一ノ宮・高山間１３４ｋ９３８ｍ付近第１松倉踏切道歩道設置工事の施行に関する協定の締結について",
+      "name": "高山本線飛騨一ノ宮・高山間134ｋ938ｍ付近第1松倉踏切道歩道設置工事の施行に関する協定の締結について",
       "category": "事件",
       "status": "approved",
       "status_note": "上程 2025年6月11日／付託 産業建設／結果 原案可決",
@@ -4029,7 +4589,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gian250604.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/717/gian250604.pdf)\n- [gi70gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/351/gi70gou.pdf)\n- [tsuikateisyutugian_mokuji.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/351/tsuikateisyutugian_mokuji.pdf)\n"
         },
         "hard": {
-          "title": "高山本線飛騨一ノ宮・高山間１３４ｋ９３８ｍ付近第１松倉踏切道歩道設置工事の施行に関する協定の締結について",
+          "title": "高山本線飛騨一ノ宮・高山間134ｋ938ｍ付近第1松倉踏切道歩道設置工事の施行に関する協定の締結について",
           "summary": "【議案書から】契約の目的は高山本線飛騨一ノ宮・高山間134k938m付近第1松倉踏切道歩道設置工事。契約の方法は随意契約。契約の金額164,850,000円。契約の相手方は東海旅客鉄道株式会社。地方自治法第96条第1項第5号による議決。令和7年6月11日提出（追加提出議案）。【附属資料から】工事の内容は歩道設置工事。延長6.6ｍ、幅員14.0ｍ（現況9.0ｍ）：車道3.0ｍ×2、路側0.5ｍ×2、歩道2.0ｍ×2、分離帯1.5ｍ×2。工事費総額164,850,000円。随意契約の理由は「工事期間中における列車の安全運行管理を図るため、軌道敷を管理する東海旅客鉄道株式会社と工事協定を締結する」。工期は令和9年3月29日まで。位置図には国道41号、県道石浦陣屋下切線、ＪＲ高山本線、高山工業高校、宮川が描かれている。【上程議案一覧から】上程6月11日、付託 産業建設、結果 原案可決。【会議録 第4号（令和7年6月11日）から】建設部長が説明した。この協定は「都市計画道路松之木千島線の千島工区、高山工業高校附近の県道から国道４１号間にあるＪＲ高山本線の第１松倉踏切に歩道を新設する工事を、東海旅客鉄道株式会社、いわゆるＪＲ東海に委託するもの」。「令和２年度よりＪＲ東海と踏切改良の計画について協議を行い、」設計などを進めてきた。協定の仮締結が6月3日になったため追加で出した。工事は「車両、歩行者も含め、全面通行止めで工事を実施いたします。」市が行う残りの車道部の工事もあわせて行い、「令和８年１２月頃には当工区の通行が可能となるよう事業を進めてまいります。」工期は令和9年3月29日までの648日間。質疑は行われず、産業建設委員会に付託された。【会議録 第5号（令和7年6月20日）から】産業建設委員会は6月17日に審査した。委員長報告によると、費用負担の割合について「踏切改良の原因となる原因者である市が全額負担することとなる。」、「今回はＪＲの費用負担はないとの答弁」、全面通行止めの期間について「令和８年２月から１２月の初旬くらいを予定している。」、「おおむね１１か月が通行止め期間と考えているとの答弁」があった。委員会の結果は「全員一致で可決すべきものと決しました」。6月20日の本会議で、議第63・65・68・69号とあわせて、「議第６３号から議第７０号の５件については委員長報告のとおり決しました。」（異議なし）",
           "content": "## 出典\n\n- [gian250604.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/021/717/gian250604.pdf)\n- [gi70gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/351/gi70gou.pdf)\n- [tsuikateisyutugian_mokuji.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/351/tsuikateisyutugian_mokuji.pdf)\n"
         }
@@ -4159,7 +4719,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "53248393-01ac-5d0d-9885-e9da9ee52c16",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "認第1号",
-      "name": "令和６年度高山市一般会計歳入歳出決算について",
+      "name": "令和6年度高山市一般会計歳入歳出決算について",
       "category": "認定",
       "status": "approved",
       "status_note": "上程 2025年9月1日／付託 予算決算特別／結果 認定",
@@ -4173,7 +4733,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gaiyou_r7.9.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gaiyou_r7.9.pdf#page=3)\n- [gian2509-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/425/gian2509-04.pdf)\n- [nin1gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/nin1gou.pdf)\n- [61-10.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/840/61-10.pdf)\n"
         },
         "hard": {
-          "title": "令和６年度高山市一般会計歳入歳出決算について",
+          "title": "令和6年度高山市一般会計歳入歳出決算について",
           "summary": "【提出議案の概要から】令和6年度一般会計及び特別会計（6会計）の決算について監査委員の意見を付けて認定を求める。一般会計は、歳入64,057,673千円（前年度比7,999,512千円、14.3％増）、歳出61,393,618千円（前年度比9,097,099千円、17.4％増）、差引2,664,055千円（前年度比△1,097,587千円、29.2％減）、実質収支1,006,464千円（前年度比△2,425,379千円、70.7％減）。【上程議案一覧から】上程は9月1日、予算決算特別委員会に付託、結果は認定。【会議録 第1号（令和7年9月1日）から】認第1号から認第9号までの9件は一括して議題となり、市長が説明した。市長は、9件は「監査委員に審査をいただき、その意見を付して提出をいたしております。」とした。決算の中身として、「このうち、継続費逓次繰越、繰越明許費及び事故繰越として翌年度に繰り越すべき財源が１６億５,７５９万１,０００円となるため、実質収支は１０億６４６万４,０００円であります。」「なお、地方自治法第２３３条の２の規定により、６億円を財政調整基金に繰り入れているため、純繰越額は４億６４６万４,０００円であります。」歳入のうち市税は「１４４億１,７２８万９,０００円の収入で、前年度と比較しますと、３,４８９万７,０００円、０.２％の増となりました。」「調定額に対する収入率は、前年度より０.６％増加し、９６.７％でありました。」地方交付税は「合計１３８億９,９１４万９,０００円で、内訳は、普通交付税が１１４億９,８５０万３,０００円、特別交付税が２４億６４万６,０００円であります。」「前年度と比較しますと、普通交付税が２億６,０８４万９,０００円、２.３％の増加、特別交付税が４億６,４４６万４,０００円、２４％の増加であります。」歳出は「最少の経費で最大の効果が上がるよう、効率的な執行に努めた」とした。続けて監査委員が、一般会計と特別会計の審査の結果を報告した。「結果は、いずれも関係法令の示すところに従って作成されており、その計数は正確かつ適正であることを確認しました。」「なお、審査を通じて留意を要する点として、１つ、著作権の管理について、１つ、適正な事務執行について、１つ、持続可能な事業運営についての３項目について、意見を付させていただいております。」「また、審査に付されました令和６年度健全化判断比率及び資金不足比率については、その算定の基礎となる事項を記載した書類は適正に作成されており、いずれの数値も国が示す基準内であること、また、資金不足額はないことを確認しました。」質疑は行われず、議長が「全員をもって構成する予算決算特別委員会を設置し、これに付託の上、審査を行いたいと思います。」とし、異議なしで設置・付託した。【会議録 第5号（令和7年9月25日）から】予算決算特別委員会（議員全員で構成）は、9月18日と19日に審査した。委員長の報告は、議長が議長席から行った（「本来、委員長報告は登壇して行うべきでありますが、本席より報告しますので、御了承を願います。」）。委員長報告によると、認第1号は「第八次総合計画における最終年度に当たり、計画の目標達成に向け、どのように事業の取組が進められてきたのか、どのように課題を捉え、どのように総括されたのかといった視点を中心に審査いたしました。」委員からは、「地域力創造アドバイザーの活用、外国人相談窓口での対応状況、地域おこし協力隊の活用、ガバメントクラウド標準化への進捗、福祉サービス相談支援センターの運営状況、保育・介護の人材確保、地域医療体制維持のための医師などの育成・確保、農業施設整備への支援、企業への新技術導入支援、観光課題解決の方策と今後の対応、管理不全空家に対する措置、山岳救助の対応、高機能消防指令システム更新の進捗状況、通学支援の現状、文化財施設の運営と利活用のほか、不用額の状況、審査意見書に記載の特に留意する点、財源確保など、多くの質疑が行われたところであります。」「また、歳入の面からは、債権の運用状況等リスク管理、不納欠損とその対応、定額減税による市税への影響、寄附金の補正予算算定の考え方、今後の財政運営などについて質疑がなされました。」「これらの質疑の後、財政調整基金の在り方について委員間討議が行われました。」委員会の結果は「起立多数で原案のとおり認定すべきものと決しました。」9月25日の本会議で討論があった。21番 上嶋希代子議員が「認第１号　令和６年度高山市一般会計歳入歳出決算について、日本共産党高山市議団として反対討論をいたします。」とし、「こうした結果から、３点について評価をいたしました。」「国からの支出だけでなく、市は何らかの手当が必要だったと私は考えます。」「ここにも温かい手当が、生活が成り立つような支援が必要だったと考えます。」「３に、中小企業の方への手当はどうだったでしょうか。」「不用額は約５０億円、財政調整基金は約２００億円となっています。もっと市民の暮らしを応援する財政の在り方を追求すべきだったと考え、令和６年度高山市一般会計歳入歳出決算に日本共産党高山市議団としての反対の討論といたします。」と述べた。9番 石原正裕議員が「ただいま議題となりました認第１号、令和６年度高山市一般会計歳入歳出決算につきまして、新政たかやまを代表し、賛成の立場から討論いたします。」とし、「翌年度繰り越すべき財源を控除した実質収支は１０億６４６万円の黒字で決算を結ばれ、将来の財政需要に備える堅実な行財政運営の証左であります。」「特に、健全化判断比率においては、実質公債費比率が４.６％と、早期健全化基準を大幅に下回り、将来負担比率に至っては、将来負担を上回る財源確保が見受けられることから、将来負担なしという全国的にも誇れる極めて健全な状態を維持されていることは、本市の財政規律の高さを示します。」「単年度収支におきましては、赤字と示されておりますものの、これは前年度からの貴重な財源を未来への布石となる著大事業等へと戦略的に振り向けたことによるところでもあり、将来を見据えた積極的な財政運営の結果として前向きに捉えております。」「一方で、監査意見にもありました新規拡充事業の一部において、執行率が低調であった点は、今後の課題として真摯に受け止め、さらなる改善に期待するところであり、多額の不用額が生じた事業につきましては、その要因を十分に分析、検証し、次年度以降、より一層効果的かつ効率的な事業執行がなされますよう強く要望します。」「結びに、令和６年度決算は、厳しい財政状況の中にあっても、市民福祉の向上と持続的な発展に向けた施策が着実に実行され、財政健全性も維持されたものと高く評価いたします。」と述べた。採決は起立で行い、議長は「起立多数であります。よって、認第１号については、委員長報告のとおり決しました。」とした。【ぎかいだより第61号（10ページ）から】本会議の採決は、賛成21人、反対2人。反対したのは、坂下美千代議員、上嶋希代子議員。賛成したのは、丸山純平、中村匠郎、戸田柳平、益田大輔、平戸芳文、片野晶子、水野千惠子、石原正裕、西本泰輝、西田稔、沼津光夫、榎隆司、山腰恵一、渡辺甚一、岩垣和彦、中筬博之、倉田博之、松山篤夫、車戸明良、水門義昭、小井戸真人の各議員。伊東寿充議長は採決に加わらない。",
           "content": "## 出典\n\n- [gaiyou_r7.9.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gaiyou_r7.9.pdf#page=3)\n- [gian2509-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/425/gian2509-04.pdf)\n- [nin1gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/nin1gou.pdf)\n- [61-10.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/840/61-10.pdf)\n"
         }
@@ -4183,7 +4743,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "3e1621f7-1c85-5bc2-b89b-a8dc3c13829a",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "認第2号",
-      "name": "令和６年度高山市国民健康保険事業特別会計歳入歳出決算について",
+      "name": "令和6年度高山市国民健康保険事業特別会計歳入歳出決算について",
       "category": "認定",
       "status": "approved",
       "status_note": "上程 2025年9月1日／付託 予算決算特別／結果 認定",
@@ -4197,7 +4757,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gaiyou_r7.9.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gaiyou_r7.9.pdf#page=3)\n- [gian2509-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/425/gian2509-04.pdf)\n- [nin2gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/nin2gou.pdf)\n- [nin1-7gouikensyo_kansa.pdf#page=53](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/nin1-7gouikensyo_kansa.pdf#page=53)\n- [61-10.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/840/61-10.pdf)\n"
         },
         "hard": {
-          "title": "令和６年度高山市国民健康保険事業特別会計歳入歳出決算について",
+          "title": "令和6年度高山市国民健康保険事業特別会計歳入歳出決算について",
           "summary": "【提出議案の概要から】特別会計6会計（認第2号〜認第7号）の合計で、歳入23,223,695千円（前年度比1,839,085千円、8.6％増）、歳出22,123,964千円（前年度比1,851,605千円、9.1％増）、差引1,099,731千円（前年度比△12,520千円、1.1％減）、実質収支1,099,731千円（前年度比76,012千円、7.4％増）。この会計だけの金額は、概要には記載がない。【決算審査意見書から】別表1（令和6年度一般会計及び特別会計歳入歳出決算総括表、単位：円）では、国民健康保険事業（事業）は歳入8,386,634,317円、歳出7,756,321,075円、歳入歳出差引残額630,313,242円、国民健康保険事業（直診）は歳入1,252,934,437円、歳出1,196,137,210円、歳入歳出差引残額56,797,227円。【上程議案一覧から】上程は9月1日、予算決算特別委員会に付託、結果は認定。【会議録 第1号（令和7年9月1日）から】認第1号から認第9号までの9件は一括して議題となり、市長が説明した。市長は、9件は「監査委員に審査をいただき、その意見を付して提出をいたしております。」とした。特別会計6会計（認第2号〜認第7号）は一括して説明され、「６会計の歳入決算額は２３２億２,３６９万５,０００円、歳出決算額は２２１億２,３９６万４,０００円であります。歳入歳出差引額は１０億９,９７３万１,０００円で、それぞれ令和７年度へ繰越しいたしました。」「実質収支額は１０億９,９７３万１,０００円で、６会計とも黒字ということになりました。」「前年度と比較しますと、歳入決算額が１８億３,９０８万５,０００円、８.６％の増加となり、歳出決算額は１８億５,１６０万５,０００円、９.１％の増加となりました。」（この会計だけの額の説明は無い）。続けて監査委員が、一般会計と特別会計の審査の結果を報告した。「結果は、いずれも関係法令の示すところに従って作成されており、その計数は正確かつ適正であることを確認しました。」「なお、審査を通じて留意を要する点として、１つ、著作権の管理について、１つ、適正な事務執行について、１つ、持続可能な事業運営についての３項目について、意見を付させていただいております。」質疑は行われず、議長が「全員をもって構成する予算決算特別委員会を設置し、これに付託の上、審査を行いたいと思います。」とし、異議なしで設置・付託した。【会議録 第5号（令和7年9月25日）から】予算決算特別委員会（議員全員で構成）は、9月22日に審査した。委員長の報告は、議長が議長席から行った（「本来、委員長報告は登壇して行うべきでありますが、本席より報告しますので、御了承を願います。」）。委員長報告によると、認第2号から認第9号までの8件は、主に、「国保診療所の経営状況、移動診療車の運用状況と見えてきた課題、卸売市場での取扱量の推移に対するその分析と今後の取組、学校給食における地域食材の使用、要介護・要支援認定者数の推移と今後の取組、乗鞍高原飛騨高山スキー場の経営実態と今後の方向性、水道会計における消費税の取扱いなどを論点に審査をいたしました。」「認第２号、令和６年度高山市国民健康保険事業特別会計においては、質疑の後、低額所得者に対する保険料の減額について、また、認第４号、令和６年度高山市学校給食費特別会計においては、物価高騰下における給食費の改定について委員間討議が行われました。」委員会の結果は、認第2号と認第4号の2件が「起立多数で」、ほかの6件は全員一致で、原案のとおり認定すべきものと決した。9月25日の本会議で討論があった。5番 坂下美千代議員が「認第２号　令和６年度高山市国民健康保険事業特別会計歳入歳出決算について、日本共産党高山市議団を代表して、反対討論を行います。」とし、「私たちは、国民健康保険料は被用者保険の保険料に比べそもそも高いため、何とか市の財政で対応し、市民の暮らしを守るべきと訴えてまいりました。」「まず、１つは、そもそもの保険料の設定が高かったと考えます。」「基金の繰入れをしなくても、これだけの黒字が出たということは、もともとの保険料が高かったと考えます。」「２つ目は、給付費等で保険料の減額の検討をすべきだったと考えます。」「年度途中で保険料を下げることは難しいのであれば、給付という形でも実施できたのではないかと考えます。」「３つ目は、高過ぎる保険料の負担軽減へ何らかの検討をすべきだったと考えます。」「財源には、国保の基金、約３億３,０００万円の一部を充てていくことが可能だと考えます。」「以上のことから、令和６年度高山市国民健康保険事業特別会計歳入歳出決算について、日本共産党高山市議団を代表しての反対討論といたします。」と述べた。採決は起立で行い、議長は「起立多数であります。よって、認第２号については、委員長報告のとおり決しました。」とした。【ぎかいだより第61号（10ページ）から】本会議の採決は、賛成21人、反対2人。反対したのは、坂下美千代議員、上嶋希代子議員。賛成したのは、丸山純平、中村匠郎、戸田柳平、益田大輔、平戸芳文、片野晶子、水野千惠子、石原正裕、西本泰輝、西田稔、沼津光夫、榎隆司、山腰恵一、渡辺甚一、岩垣和彦、中筬博之、倉田博之、松山篤夫、車戸明良、水門義昭、小井戸真人の各議員。伊東寿充議長は採決に加わらない。",
           "content": "## 出典\n\n- [gaiyou_r7.9.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gaiyou_r7.9.pdf#page=3)\n- [gian2509-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/425/gian2509-04.pdf)\n- [nin2gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/nin2gou.pdf)\n- [nin1-7gouikensyo_kansa.pdf#page=53](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/nin1-7gouikensyo_kansa.pdf#page=53)\n- [61-10.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/840/61-10.pdf)\n"
         }
@@ -4207,7 +4767,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "81ec995f-f135-50af-9c9c-4c06cd325f92",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "認第3号",
-      "name": "令和６年度高山市地方卸売市場事業特別会計歳入歳出決算について",
+      "name": "令和6年度高山市地方卸売市場事業特別会計歳入歳出決算について",
       "category": "認定",
       "status": "approved",
       "status_note": "上程 2025年9月1日／付託 予算決算特別／結果 認定",
@@ -4221,7 +4781,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gaiyou_r7.9.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gaiyou_r7.9.pdf#page=3)\n- [gian2509-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/425/gian2509-04.pdf)\n- [nin3gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/nin3gou.pdf)\n- [nin1-7gouikensyo_kansa.pdf#page=53](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/nin1-7gouikensyo_kansa.pdf#page=53)\n"
         },
         "hard": {
-          "title": "令和６年度高山市地方卸売市場事業特別会計歳入歳出決算について",
+          "title": "令和6年度高山市地方卸売市場事業特別会計歳入歳出決算について",
           "summary": "【提出議案の概要から】特別会計6会計（認第2号〜認第7号）の合計で、歳入23,223,695千円（前年度比1,839,085千円、8.6％増）、歳出22,123,964千円（前年度比1,851,605千円、9.1％増）、差引1,099,731千円（前年度比△12,520千円、1.1％減）、実質収支1,099,731千円（前年度比76,012千円、7.4％増）。この会計だけの金額は、概要には記載がない。【決算審査意見書から】別表1（令和6年度一般会計及び特別会計歳入歳出決算総括表、単位：円）では、地方卸売市場事業は歳入1,570,968,166円、歳出1,570,968,166円、歳入歳出差引残額0円。【上程議案一覧から】上程は9月1日、予算決算特別委員会に付託、結果は認定。【会議録 第1号（令和7年9月1日）から】認第1号から認第9号までの9件は一括して議題となり、市長が説明した。市長は、9件は「監査委員に審査をいただき、その意見を付して提出をいたしております。」とした。特別会計6会計（認第2号〜認第7号）は一括して説明され、「６会計の歳入決算額は２３２億２,３６９万５,０００円、歳出決算額は２２１億２,３９６万４,０００円であります。歳入歳出差引額は１０億９,９７３万１,０００円で、それぞれ令和７年度へ繰越しいたしました。」「実質収支額は１０億９,９７３万１,０００円で、６会計とも黒字ということになりました。」「前年度と比較しますと、歳入決算額が１８億３,９０８万５,０００円、８.６％の増加となり、歳出決算額は１８億５,１６０万５,０００円、９.１％の増加となりました。」（この会計だけの額の説明は無い）。続けて監査委員が、一般会計と特別会計の審査の結果を報告した。「結果は、いずれも関係法令の示すところに従って作成されており、その計数は正確かつ適正であることを確認しました。」「なお、審査を通じて留意を要する点として、１つ、著作権の管理について、１つ、適正な事務執行について、１つ、持続可能な事業運営についての３項目について、意見を付させていただいております。」質疑は行われず、議長が「全員をもって構成する予算決算特別委員会を設置し、これに付託の上、審査を行いたいと思います。」とし、異議なしで設置・付託した。【会議録 第5号（令和7年9月25日）から】予算決算特別委員会（議員全員で構成）は、9月22日に審査した。委員長の報告は、議長が議長席から行った（「本来、委員長報告は登壇して行うべきでありますが、本席より報告しますので、御了承を願います。」）。委員長報告によると、認第2号から認第9号までの8件は、主に、「国保診療所の経営状況、移動診療車の運用状況と見えてきた課題、卸売市場での取扱量の推移に対するその分析と今後の取組、学校給食における地域食材の使用、要介護・要支援認定者数の推移と今後の取組、乗鞍高原飛騨高山スキー場の経営実態と今後の方向性、水道会計における消費税の取扱いなどを論点に審査をいたしました。」委員会の結果は、認第2号と認第4号を除く6件が「全員一致で原案のとおり認定すべきものと決しました。」9月25日の本会議では討論は無く、認第1・2・4号を除く決算6件と、予算5件（議第81〜85号）をまとめて、「認第１号、認第２号及び認第４号の３件を除く認第３号から認第９号までの決算６件並びに議第８１号から議第８５号までの予算５件については、委員長報告のとおり決しました。」（異議なし）",
           "content": "## 出典\n\n- [gaiyou_r7.9.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gaiyou_r7.9.pdf#page=3)\n- [gian2509-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/425/gian2509-04.pdf)\n- [nin3gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/nin3gou.pdf)\n- [nin1-7gouikensyo_kansa.pdf#page=53](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/nin1-7gouikensyo_kansa.pdf#page=53)\n"
         }
@@ -4231,7 +4791,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "276d880f-ce93-5787-beb1-238036213441",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "認第4号",
-      "name": "令和６年度高山市学校給食費特別会計歳入歳出決算について",
+      "name": "令和6年度高山市学校給食費特別会計歳入歳出決算について",
       "category": "認定",
       "status": "approved",
       "status_note": "上程 2025年9月1日／付託 予算決算特別／結果 認定",
@@ -4245,7 +4805,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gaiyou_r7.9.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gaiyou_r7.9.pdf#page=3)\n- [gian2509-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/425/gian2509-04.pdf)\n- [nin4gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/nin4gou.pdf)\n- [nin1-7gouikensyo_kansa.pdf#page=53](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/nin1-7gouikensyo_kansa.pdf#page=53)\n- [61-10.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/840/61-10.pdf)\n"
         },
         "hard": {
-          "title": "令和６年度高山市学校給食費特別会計歳入歳出決算について",
+          "title": "令和6年度高山市学校給食費特別会計歳入歳出決算について",
           "summary": "【提出議案の概要から】特別会計6会計（認第2号〜認第7号）の合計で、歳入23,223,695千円（前年度比1,839,085千円、8.6％増）、歳出22,123,964千円（前年度比1,851,605千円、9.1％増）、差引1,099,731千円（前年度比△12,520千円、1.1％減）、実質収支1,099,731千円（前年度比76,012千円、7.4％増）。この会計だけの金額は、概要には記載がない。【決算審査意見書から】別表1（令和6年度一般会計及び特別会計歳入歳出決算総括表、単位：円）では、学校給食費は歳入435,827,062円、歳出435,247,238円、歳入歳出差引残額579,824円。【上程議案一覧から】上程は9月1日、予算決算特別委員会に付託、結果は認定。【会議録 第1号（令和7年9月1日）から】認第1号から認第9号までの9件は一括して議題となり、市長が説明した。市長は、9件は「監査委員に審査をいただき、その意見を付して提出をいたしております。」とした。特別会計6会計（認第2号〜認第7号）は一括して説明され、「６会計の歳入決算額は２３２億２,３６９万５,０００円、歳出決算額は２２１億２,３９６万４,０００円であります。歳入歳出差引額は１０億９,９７３万１,０００円で、それぞれ令和７年度へ繰越しいたしました。」「実質収支額は１０億９,９７３万１,０００円で、６会計とも黒字ということになりました。」「前年度と比較しますと、歳入決算額が１８億３,９０８万５,０００円、８.６％の増加となり、歳出決算額は１８億５,１６０万５,０００円、９.１％の増加となりました。」（この会計だけの額の説明は無い）。続けて監査委員が、一般会計と特別会計の審査の結果を報告した。「結果は、いずれも関係法令の示すところに従って作成されており、その計数は正確かつ適正であることを確認しました。」「なお、審査を通じて留意を要する点として、１つ、著作権の管理について、１つ、適正な事務執行について、１つ、持続可能な事業運営についての３項目について、意見を付させていただいております。」質疑は行われず、議長が「全員をもって構成する予算決算特別委員会を設置し、これに付託の上、審査を行いたいと思います。」とし、異議なしで設置・付託した。【会議録 第5号（令和7年9月25日）から】予算決算特別委員会（議員全員で構成）は、9月22日に審査した。委員長の報告は、議長が議長席から行った（「本来、委員長報告は登壇して行うべきでありますが、本席より報告しますので、御了承を願います。」）。委員長報告によると、認第2号から認第9号までの8件は、主に、「国保診療所の経営状況、移動診療車の運用状況と見えてきた課題、卸売市場での取扱量の推移に対するその分析と今後の取組、学校給食における地域食材の使用、要介護・要支援認定者数の推移と今後の取組、乗鞍高原飛騨高山スキー場の経営実態と今後の方向性、水道会計における消費税の取扱いなどを論点に審査をいたしました。」「認第２号、令和６年度高山市国民健康保険事業特別会計においては、質疑の後、低額所得者に対する保険料の減額について、また、認第４号、令和６年度高山市学校給食費特別会計においては、物価高騰下における給食費の改定について委員間討議が行われました。」委員会の結果は、認第2号と認第4号の2件が「起立多数で」、ほかの6件は全員一致で、原案のとおり認定すべきものと決した。9月25日の本会議で討論があった。5番 坂下美千代議員が「認第４号　令和６年度高山市学校給食費特別会計歳入歳出決算について、日本共産党高山市議団を代表して、反対討論を行います。」とし、「令和６年度は、主食と牛乳代価格の上昇率１５％を給食費に上乗せすることで、給食費が値上げされました。その検証を含めて、今回の決算を見ました。」「まず、１つは、賄い材料費は余らせるものではなく、こどもたちに還元すべきだったと考えます。」「一般会計繰入金が約６２０万円、調定額で減らしてありますが、保護者負担については、返金等の措置はされていませんでした。」「本来、賄い材料費は、こどもたちの給食の質の向上に使い切るべきだったと考えます。」「２つ目は、残食率は高山センターのみの調査で、その他の支所地域のセンターは算定されていないことです。」「以上のことから、令和６年度高山市学校給食費特別会計歳入歳出決算について、日本共産党高山市議団を代表して、反対討論といたします。」と述べた。続けて「最後に少し時間をいただきます。」とし、「もし無償化が実現していれば、このようなことにはならなかったのだと考えました。」などと述べたところで、議長が「坂下議員、討論だと思うのですが、その趣旨を守っていただいて、御討論いただければありがたいと思います。よろしくお願いいたします。」と述べた。坂下議員は「申し訳ありませんでした。余分なことを言ってしまいました。」「ぜひ、国の無償化に先駆けて、市も無償化に向けて決断していただきたいと思います。」「それをお願いして発言を終わります。」と述べた。採決は起立で行い、議長は「起立多数であります。よって、認第４号については、委員長報告のとおり決しました。」とした。【ぎかいだより第61号（10ページ）から】本会議の採決は、賛成21人、反対2人。反対したのは、坂下美千代議員、上嶋希代子議員。賛成したのは、丸山純平、中村匠郎、戸田柳平、益田大輔、平戸芳文、片野晶子、水野千惠子、石原正裕、西本泰輝、西田稔、沼津光夫、榎隆司、山腰恵一、渡辺甚一、岩垣和彦、中筬博之、倉田博之、松山篤夫、車戸明良、水門義昭、小井戸真人の各議員。伊東寿充議長は採決に加わらない。",
           "content": "## 出典\n\n- [gaiyou_r7.9.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gaiyou_r7.9.pdf#page=3)\n- [gian2509-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/425/gian2509-04.pdf)\n- [nin4gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/nin4gou.pdf)\n- [nin1-7gouikensyo_kansa.pdf#page=53](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/nin1-7gouikensyo_kansa.pdf#page=53)\n- [61-10.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/840/61-10.pdf)\n"
         }
@@ -4255,7 +4815,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "5cd491c8-3128-56b7-830d-c732fb630432",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "認第5号",
-      "name": "令和６年度高山市介護保険事業特別会計歳入歳出決算について",
+      "name": "令和6年度高山市介護保険事業特別会計歳入歳出決算について",
       "category": "認定",
       "status": "approved",
       "status_note": "上程 2025年9月1日／付託 予算決算特別／結果 認定",
@@ -4269,7 +4829,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gaiyou_r7.9.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gaiyou_r7.9.pdf#page=3)\n- [gian2509-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/425/gian2509-04.pdf)\n- [nin5gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/nin5gou.pdf)\n- [nin1-7gouikensyo_kansa.pdf#page=53](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/nin1-7gouikensyo_kansa.pdf#page=53)\n"
         },
         "hard": {
-          "title": "令和６年度高山市介護保険事業特別会計歳入歳出決算について",
+          "title": "令和6年度高山市介護保険事業特別会計歳入歳出決算について",
           "summary": "【提出議案の概要から】特別会計6会計（認第2号〜認第7号）の合計で、歳入23,223,695千円（前年度比1,839,085千円、8.6％増）、歳出22,123,964千円（前年度比1,851,605千円、9.1％増）、差引1,099,731千円（前年度比△12,520千円、1.1％減）、実質収支1,099,731千円（前年度比76,012千円、7.4％増）。この会計だけの金額は、概要には記載がない。【決算審査意見書から】別表1（令和6年度一般会計及び特別会計歳入歳出決算総括表、単位：円）では、介護保険事業は歳入9,676,740,285円、歳出9,355,733,760円、歳入歳出差引残額321,006,525円。【上程議案一覧から】上程は9月1日、予算決算特別委員会に付託、結果は認定。【会議録 第1号（令和7年9月1日）から】認第1号から認第9号までの9件は一括して議題となり、市長が説明した。市長は、9件は「監査委員に審査をいただき、その意見を付して提出をいたしております。」とした。特別会計6会計（認第2号〜認第7号）は一括して説明され、「６会計の歳入決算額は２３２億２,３６９万５,０００円、歳出決算額は２２１億２,３９６万４,０００円であります。歳入歳出差引額は１０億９,９７３万１,０００円で、それぞれ令和７年度へ繰越しいたしました。」「実質収支額は１０億９,９７３万１,０００円で、６会計とも黒字ということになりました。」「前年度と比較しますと、歳入決算額が１８億３,９０８万５,０００円、８.６％の増加となり、歳出決算額は１８億５,１６０万５,０００円、９.１％の増加となりました。」（この会計だけの額の説明は無い）。続けて監査委員が、一般会計と特別会計の審査の結果を報告した。「結果は、いずれも関係法令の示すところに従って作成されており、その計数は正確かつ適正であることを確認しました。」「なお、審査を通じて留意を要する点として、１つ、著作権の管理について、１つ、適正な事務執行について、１つ、持続可能な事業運営についての３項目について、意見を付させていただいております。」質疑は行われず、議長が「全員をもって構成する予算決算特別委員会を設置し、これに付託の上、審査を行いたいと思います。」とし、異議なしで設置・付託した。【会議録 第5号（令和7年9月25日）から】予算決算特別委員会（議員全員で構成）は、9月22日に審査した。委員長の報告は、議長が議長席から行った（「本来、委員長報告は登壇して行うべきでありますが、本席より報告しますので、御了承を願います。」）。委員長報告によると、認第2号から認第9号までの8件は、主に、「国保診療所の経営状況、移動診療車の運用状況と見えてきた課題、卸売市場での取扱量の推移に対するその分析と今後の取組、学校給食における地域食材の使用、要介護・要支援認定者数の推移と今後の取組、乗鞍高原飛騨高山スキー場の経営実態と今後の方向性、水道会計における消費税の取扱いなどを論点に審査をいたしました。」委員会の結果は、認第2号と認第4号を除く6件が「全員一致で原案のとおり認定すべきものと決しました。」9月25日の本会議では討論は無く、認第1・2・4号を除く決算6件と、予算5件（議第81〜85号）をまとめて、「認第１号、認第２号及び認第４号の３件を除く認第３号から認第９号までの決算６件並びに議第８１号から議第８５号までの予算５件については、委員長報告のとおり決しました。」（異議なし）",
           "content": "## 出典\n\n- [gaiyou_r7.9.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gaiyou_r7.9.pdf#page=3)\n- [gian2509-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/425/gian2509-04.pdf)\n- [nin5gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/nin5gou.pdf)\n- [nin1-7gouikensyo_kansa.pdf#page=53](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/nin1-7gouikensyo_kansa.pdf#page=53)\n"
         }
@@ -4279,7 +4839,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "8655406f-64e8-5413-8e4a-88686c176f8b",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "認第6号",
-      "name": "令和６年度高山市観光施設事業特別会計歳入歳出決算について",
+      "name": "令和6年度高山市観光施設事業特別会計歳入歳出決算について",
       "category": "認定",
       "status": "approved",
       "status_note": "上程 2025年9月1日／付託 予算決算特別／結果 認定",
@@ -4293,7 +4853,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gaiyou_r7.9.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gaiyou_r7.9.pdf#page=3)\n- [gian2509-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/425/gian2509-04.pdf)\n- [nin6gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/nin6gou.pdf)\n- [nin1-7gouikensyo_kansa.pdf#page=53](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/nin1-7gouikensyo_kansa.pdf#page=53)\n"
         },
         "hard": {
-          "title": "令和６年度高山市観光施設事業特別会計歳入歳出決算について",
+          "title": "令和6年度高山市観光施設事業特別会計歳入歳出決算について",
           "summary": "【提出議案の概要から】特別会計6会計（認第2号〜認第7号）の合計で、歳入23,223,695千円（前年度比1,839,085千円、8.6％増）、歳出22,123,964千円（前年度比1,851,605千円、9.1％増）、差引1,099,731千円（前年度比△12,520千円、1.1％減）、実質収支1,099,731千円（前年度比76,012千円、7.4％増）。この会計だけの金額は、概要には記載がない。【決算審査意見書から】別表1（令和6年度一般会計及び特別会計歳入歳出決算総括表、単位：円）では、観光施設事業は歳入153,990,845円、歳出139,645,010円、歳入歳出差引残額14,345,835円。【上程議案一覧から】上程は9月1日、予算決算特別委員会に付託、結果は認定。【会議録 第1号（令和7年9月1日）から】認第1号から認第9号までの9件は一括して議題となり、市長が説明した。市長は、9件は「監査委員に審査をいただき、その意見を付して提出をいたしております。」とした。特別会計6会計（認第2号〜認第7号）は一括して説明され、「６会計の歳入決算額は２３２億２,３６９万５,０００円、歳出決算額は２２１億２,３９６万４,０００円であります。歳入歳出差引額は１０億９,９７３万１,０００円で、それぞれ令和７年度へ繰越しいたしました。」「実質収支額は１０億９,９７３万１,０００円で、６会計とも黒字ということになりました。」「前年度と比較しますと、歳入決算額が１８億３,９０８万５,０００円、８.６％の増加となり、歳出決算額は１８億５,１６０万５,０００円、９.１％の増加となりました。」（この会計だけの額の説明は無い）。続けて監査委員が、一般会計と特別会計の審査の結果を報告した。「結果は、いずれも関係法令の示すところに従って作成されており、その計数は正確かつ適正であることを確認しました。」「なお、審査を通じて留意を要する点として、１つ、著作権の管理について、１つ、適正な事務執行について、１つ、持続可能な事業運営についての３項目について、意見を付させていただいております。」質疑は行われず、議長が「全員をもって構成する予算決算特別委員会を設置し、これに付託の上、審査を行いたいと思います。」とし、異議なしで設置・付託した。【会議録 第5号（令和7年9月25日）から】予算決算特別委員会（議員全員で構成）は、9月22日に審査した。委員長の報告は、議長が議長席から行った（「本来、委員長報告は登壇して行うべきでありますが、本席より報告しますので、御了承を願います。」）。委員長報告によると、認第2号から認第9号までの8件は、主に、「国保診療所の経営状況、移動診療車の運用状況と見えてきた課題、卸売市場での取扱量の推移に対するその分析と今後の取組、学校給食における地域食材の使用、要介護・要支援認定者数の推移と今後の取組、乗鞍高原飛騨高山スキー場の経営実態と今後の方向性、水道会計における消費税の取扱いなどを論点に審査をいたしました。」委員会の結果は、認第2号と認第4号を除く6件が「全員一致で原案のとおり認定すべきものと決しました。」9月25日の本会議では討論は無く、認第1・2・4号を除く決算6件と、予算5件（議第81〜85号）をまとめて、「認第１号、認第２号及び認第４号の３件を除く認第３号から認第９号までの決算６件並びに議第８１号から議第８５号までの予算５件については、委員長報告のとおり決しました。」（異議なし）",
           "content": "## 出典\n\n- [gaiyou_r7.9.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gaiyou_r7.9.pdf#page=3)\n- [gian2509-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/425/gian2509-04.pdf)\n- [nin6gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/nin6gou.pdf)\n- [nin1-7gouikensyo_kansa.pdf#page=53](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/nin1-7gouikensyo_kansa.pdf#page=53)\n"
         }
@@ -4303,7 +4863,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "6bb0fa57-e92b-581d-96fd-37102e35fb8e",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "認第7号",
-      "name": "令和６年度高山市後期高齢者医療事業特別会計歳入歳出決算について",
+      "name": "令和6年度高山市後期高齢者医療事業特別会計歳入歳出決算について",
       "category": "認定",
       "status": "approved",
       "status_note": "上程 2025年9月1日／付託 予算決算特別／結果 認定",
@@ -4317,7 +4877,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gaiyou_r7.9.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gaiyou_r7.9.pdf#page=3)\n- [gian2509-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/425/gian2509-04.pdf)\n- [nin7gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/nin7gou.pdf)\n- [nin1-7gouikensyo_kansa.pdf#page=53](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/nin1-7gouikensyo_kansa.pdf#page=53)\n"
         },
         "hard": {
-          "title": "令和６年度高山市後期高齢者医療事業特別会計歳入歳出決算について",
+          "title": "令和6年度高山市後期高齢者医療事業特別会計歳入歳出決算について",
           "summary": "【提出議案の概要から】特別会計6会計（認第2号〜認第7号）の合計で、歳入23,223,695千円（前年度比1,839,085千円、8.6％増）、歳出22,123,964千円（前年度比1,851,605千円、9.1％増）、差引1,099,731千円（前年度比△12,520千円、1.1％減）、実質収支1,099,731千円（前年度比76,012千円、7.4％増）。この会計だけの金額は、概要には記載がない。【決算審査意見書から】別表1（令和6年度一般会計及び特別会計歳入歳出決算総括表、単位：円）では、後期高齢者医療事業は歳入1,746,601,302円、歳出1,669,912,326円、歳入歳出差引残額76,688,976円。【上程議案一覧から】上程は9月1日、予算決算特別委員会に付託、結果は認定。【会議録 第1号（令和7年9月1日）から】認第1号から認第9号までの9件は一括して議題となり、市長が説明した。市長は、9件は「監査委員に審査をいただき、その意見を付して提出をいたしております。」とした。特別会計6会計（認第2号〜認第7号）は一括して説明され、「６会計の歳入決算額は２３２億２,３６９万５,０００円、歳出決算額は２２１億２,３９６万４,０００円であります。歳入歳出差引額は１０億９,９７３万１,０００円で、それぞれ令和７年度へ繰越しいたしました。」「実質収支額は１０億９,９７３万１,０００円で、６会計とも黒字ということになりました。」「前年度と比較しますと、歳入決算額が１８億３,９０８万５,０００円、８.６％の増加となり、歳出決算額は１８億５,１６０万５,０００円、９.１％の増加となりました。」（この会計だけの額の説明は無い）。続けて監査委員が、一般会計と特別会計の審査の結果を報告した。「結果は、いずれも関係法令の示すところに従って作成されており、その計数は正確かつ適正であることを確認しました。」「なお、審査を通じて留意を要する点として、１つ、著作権の管理について、１つ、適正な事務執行について、１つ、持続可能な事業運営についての３項目について、意見を付させていただいております。」質疑は行われず、議長が「全員をもって構成する予算決算特別委員会を設置し、これに付託の上、審査を行いたいと思います。」とし、異議なしで設置・付託した。【会議録 第5号（令和7年9月25日）から】予算決算特別委員会（議員全員で構成）は、9月22日に審査した。委員長の報告は、議長が議長席から行った（「本来、委員長報告は登壇して行うべきでありますが、本席より報告しますので、御了承を願います。」）。委員長報告によると、認第2号から認第9号までの8件は、主に、「国保診療所の経営状況、移動診療車の運用状況と見えてきた課題、卸売市場での取扱量の推移に対するその分析と今後の取組、学校給食における地域食材の使用、要介護・要支援認定者数の推移と今後の取組、乗鞍高原飛騨高山スキー場の経営実態と今後の方向性、水道会計における消費税の取扱いなどを論点に審査をいたしました。」委員会の結果は、認第2号と認第4号を除く6件が「全員一致で原案のとおり認定すべきものと決しました。」9月25日の本会議では討論は無く、認第1・2・4号を除く決算6件と、予算5件（議第81〜85号）をまとめて、「認第１号、認第２号及び認第４号の３件を除く認第３号から認第９号までの決算６件並びに議第８１号から議第８５号までの予算５件については、委員長報告のとおり決しました。」（異議なし）",
           "content": "## 出典\n\n- [gaiyou_r7.9.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gaiyou_r7.9.pdf#page=3)\n- [gian2509-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/425/gian2509-04.pdf)\n- [nin7gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/nin7gou.pdf)\n- [nin1-7gouikensyo_kansa.pdf#page=53](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/nin1-7gouikensyo_kansa.pdf#page=53)\n"
         }
@@ -4327,7 +4887,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "21cabea3-dcf5-5791-8d6a-d54187dd6ab5",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "認第8号",
-      "name": "令和６年度高山市水道事業会計利益の処分及び決算について",
+      "name": "令和6年度高山市水道事業会計利益の処分及び決算について",
       "category": "認定",
       "status": "approved",
       "status_note": "上程 2025年9月1日／付託 予算決算特別／結果 認定",
@@ -4341,7 +4901,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gaiyou_r7.9.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gaiyou_r7.9.pdf#page=3)\n- [gian2509-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/425/gian2509-04.pdf)\n- [nin8gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/nin8gou.pdf)\n"
         },
         "hard": {
-          "title": "令和６年度高山市水道事業会計利益の処分及び決算について",
+          "title": "令和6年度高山市水道事業会計利益の処分及び決算について",
           "summary": "【提出議案の概要から】令和6年度水道事業会計の利益の処分及び決算について監査委員の意見を付けて認定を求める。経営状況は、総収益1,908,893千円（前年度比△3,928千円、0.2％減）、総費用1,833,168千円（前年度比32,017千円、1.8％増）、差引（純利益）75,725千円（前年度比△35,945千円、32.2％減）。給水件数33,904件（前年度比111件、0.3％増）。年間有収水量984万8千㎥（前年度比6万5千㎥、0.7％増）。【上程議案一覧から】上程は9月1日、予算決算特別委員会に付託、結果は認定。【会議録 第1号（令和7年9月1日）から】認第1号から認第9号までの9件は一括して議題となり、市長が説明した。市長は、9件は「監査委員に審査をいただき、その意見を付して提出をいたしております。」とした。「利益の処分につきましては、未処分利益剰余金２億３,１３２万８,０００円のうち、減債積立金へ７,５７２万５,０００円を積み立て、資本金へ１億５,５６０万３,０００円を組み入れるものであります。」「収益的収支につきましては、消費税抜きの数値でありますけれども、営業収益が前年度比１.１％増の１６億１,０８１万４,０００円、営業外収益は前年度比６.５％減の２億９,８０７万８,０００円となりました。」「一方、事業費用は、営業費用が前年度比２.４％増の１７億５,１３３万３,０００円、営業外費用は前年度比５.９％減の８,１８３万５,０００円となりました。」「この結果、純利益は、前年度比３２.２％減の７,５７２万５,０００円となりました。」「また、資本的収支につきましては、資本的収入が前年度比５３.８％増の７億５４７万６,０００円、資本的支出は前年度比４２.８％増の１８億４,３７９万４,０００円となりました。収入支出差引で１１億３,８３１万７,０００円の不足を生じましたが、その措置として、当年度分損益勘定留保資金等の財源をもって補填をいたしました。」続けて監査委員が、公営企業会計の審査の結果を報告した。「結果は、いずれも関係法令の示すところに従って作成されており、その計数は正確かつ適正であることを認めました。」留意を要する点として、「水道事業会計では、１つ、料金改定に向けた対応について、１つ、適切な債権管理についての２項目」について意見を付した。質疑は行われず、議長が「全員をもって構成する予算決算特別委員会を設置し、これに付託の上、審査を行いたいと思います。」とし、異議なしで設置・付託した。【会議録 第5号（令和7年9月25日）から】予算決算特別委員会（議員全員で構成）は、9月22日に審査した。委員長の報告は、議長が議長席から行った（「本来、委員長報告は登壇して行うべきでありますが、本席より報告しますので、御了承を願います。」）。委員長報告によると、認第2号から認第9号までの8件は、主に、「国保診療所の経営状況、移動診療車の運用状況と見えてきた課題、卸売市場での取扱量の推移に対するその分析と今後の取組、学校給食における地域食材の使用、要介護・要支援認定者数の推移と今後の取組、乗鞍高原飛騨高山スキー場の経営実態と今後の方向性、水道会計における消費税の取扱いなどを論点に審査をいたしました。」委員会の結果は、認第2号と認第4号を除く6件が「全員一致で原案のとおり認定すべきものと決しました。」9月25日の本会議では討論は無く、認第1・2・4号を除く決算6件と、予算5件（議第81〜85号）をまとめて、「認第１号、認第２号及び認第４号の３件を除く認第３号から認第９号までの決算６件並びに議第８１号から議第８５号までの予算５件については、委員長報告のとおり決しました。」（異議なし）",
           "content": "## 出典\n\n- [gaiyou_r7.9.pdf#page=3](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gaiyou_r7.9.pdf#page=3)\n- [gian2509-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/425/gian2509-04.pdf)\n- [nin8gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/nin8gou.pdf)\n"
         }
@@ -4351,7 +4911,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "a9a7cd16-3b17-544b-adb4-0766f62e5804",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "認第9号",
-      "name": "令和６年度高山市下水道事業会計決算について",
+      "name": "令和6年度高山市下水道事業会計決算について",
       "category": "認定",
       "status": "approved",
       "status_note": "上程 2025年9月1日／付託 予算決算特別／結果 認定",
@@ -4365,7 +4925,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gaiyou_r7.9.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gaiyou_r7.9.pdf#page=4)\n- [gian2509-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/425/gian2509-04.pdf)\n- [nin9gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/nin9gou.pdf)\n"
         },
         "hard": {
-          "title": "令和６年度高山市下水道事業会計決算について",
+          "title": "令和6年度高山市下水道事業会計決算について",
           "summary": "【提出議案の概要から】令和6年度下水道事業会計の決算について監査委員の意見を付けて認定を求める。経営状況は、総収益3,355,145千円（前年度比39,612千円、1.2％増）、総費用3,355,145千円（前年度比39,612千円、1.2％増）、差引（純利益）0円。接続件数29,425件（前年度比223件、0.8％増）。年間有収水量972万1千㎥（前年度比20万1千㎥、2.1％増）。【上程議案一覧から】上程は9月1日、予算決算特別委員会に付託、結果は認定。【会議録 第1号（令和7年9月1日）から】認第1号から認第9号までの9件は一括して議題となり、市長が説明した。市長は、9件は「監査委員に審査をいただき、その意見を付して提出をいたしております。」とした。「収益的収支につきましては、消費税抜きの数値となっておりますが、営業収益が前年度比２.７％増の１５億４,３７６万４,０００円、営業外収益は前年度比０.１％減の１８億１,１３８万円となりました。」「一方、事業費用は、営業費用が前年度比２.３％増の３１億４,２９１万３,０００円、営業外費用は、前年度比１２.５％減の２億１,２０５万１,０００円、特別損失が１８万円となりました。」「この結果、純利益はゼロ円となりました。」「資本的収支につきましては、資本的収入が前年度比１７.１％減の５億９,７７３万５,０００円、資本的支出は前年度比６.２％減の１９億７,７４７万３,０００円となりました。収入支出差引で１３億７,９７３万７,０００円の不足を生じましたが、不足額につきましては、その措置として、当年度分損益勘定留保資金等の財源をもって補填いたしました。」（純利益が0円になる理由の説明は無い）。続けて監査委員が、公営企業会計の審査の結果を報告した。「結果は、いずれも関係法令の示すところに従って作成されており、その計数は正確かつ適正であることを認めました。」留意を要する点として、「下水道事業会計では、１つ、財源不足等への対応について、１つ、適切な債権管理についての２項目」について意見を付した。質疑は行われず、議長が「全員をもって構成する予算決算特別委員会を設置し、これに付託の上、審査を行いたいと思います。」とし、異議なしで設置・付託した。【会議録 第5号（令和7年9月25日）から】予算決算特別委員会（議員全員で構成）は、9月22日に審査した。委員長の報告は、議長が議長席から行った（「本来、委員長報告は登壇して行うべきでありますが、本席より報告しますので、御了承を願います。」）。委員長報告によると、認第2号から認第9号までの8件は、主に、「国保診療所の経営状況、移動診療車の運用状況と見えてきた課題、卸売市場での取扱量の推移に対するその分析と今後の取組、学校給食における地域食材の使用、要介護・要支援認定者数の推移と今後の取組、乗鞍高原飛騨高山スキー場の経営実態と今後の方向性、水道会計における消費税の取扱いなどを論点に審査をいたしました。」委員会の結果は、認第2号と認第4号を除く6件が「全員一致で原案のとおり認定すべきものと決しました。」9月25日の本会議では討論は無く、認第1・2・4号を除く決算6件と、予算5件（議第81〜85号）をまとめて、「認第１号、認第２号及び認第４号の３件を除く認第３号から認第９号までの決算６件並びに議第８１号から議第８５号までの予算５件については、委員長報告のとおり決しました。」（異議なし）",
           "content": "## 出典\n\n- [gaiyou_r7.9.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gaiyou_r7.9.pdf#page=4)\n- [gian2509-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/425/gian2509-04.pdf)\n- [nin9gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/nin9gou.pdf)\n"
         }
@@ -4375,7 +4935,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "5c758c1e-6599-5536-bd61-2d8ba03f0332",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第71号",
-      "name": "令和７年度高山市一般会計補正予算（第４号）の専決処分について",
+      "name": "令和7年度高山市一般会計補正予算（第4号）の専決処分について",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2025年9月1日／付託 なし／結果 承認",
@@ -4389,7 +4949,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gaiyou_r7.9.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gaiyou_r7.9.pdf#page=4)\n- [gi71gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gi71gou.pdf)\n- [gian2509-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/425/gian2509-04.pdf)\n"
         },
         "hard": {
-          "title": "令和７年度高山市一般会計補正予算（第４号）の専決処分について",
+          "title": "令和7年度高山市一般会計補正予算（第4号）の専決処分について",
           "summary": "【提出議案の概要から】令和7年6月豪雨により被災した農地・農業用施設、林業施設及び土木施設の応急復旧のために行った補正予算の専決処分について報告し、承認を求めるもの。専決年月日は令和7年6月23日。補正額178,000千円（補正後61,465,572千円、当初予算に対し1.6％増）。内容は令和7年6月豪雨による被災箇所の応急復旧費178,000千円（農地・農業用施設応急復旧等（土砂撤去等）56,000千円、林業施設応急復旧等（土砂撤去等）40,000千円、道路・河川応急復旧等（土砂撤去等）82,000千円）。【上程議案一覧から】上程は9月1日、付託なし、結果は承認。【会議録 第1号（令和7年9月1日）から】議第71号と議第72号は関連があるため一括して議題となり、財務部長が説明した。この補正は「令和７年６月豪雨災害に伴う災害復旧費として、６月２３日に応急復旧として実施した土砂流出場所の養生や土砂除去等に要する経費について専決処分を行ったもの及び、６月３０日以降、国の災害復旧事業の対象となる復旧工事に向けた測量設計及びそれ以外の施設の復旧工事費等について、専決処分を行ったものであります。」議第71号は6月23日の応急復旧の経費で、「今回の補正により必要となる一般財源は１億７,８００万円となりましたので、第１９款繰入金、第１項基金繰入金、第１目財政調整基金繰入金において１億７,１５３万６,０００円を、第２０款、第１項、第１目繰越金において前年度繰越金６４６万４,０００円を計上しております。」「各目における第１０節需用費の追加につきましては、現場養生のためのブルーシート、土のう等の購入経費、第１２節委託料の追加につきましては、土砂除去等委託料であります。」「なお、応急復旧の箇所は、第１項、第３目現年農業施設災害復旧費及び第４目現年林業施設災害復旧費においてを合わせて約１００か所、第２項、第２目現年土木施設災害復旧費においては約８０か所となっております。」質疑は行われず、議長は「議員間討議の申出がないようですので、これを省略いたします。」とした。委員会には付託せず、議長が「議第７１号及び議第７２号の２件を、原案のとおり承認することに御異議ありませんか。」とし、異議なしで「よって、議第７１号及び議第７２号の２件は原案のとおり承認することに決しました。」",
           "content": "## 出典\n\n- [gaiyou_r7.9.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gaiyou_r7.9.pdf#page=4)\n- [gi71gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gi71gou.pdf)\n- [gian2509-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/425/gian2509-04.pdf)\n"
         }
@@ -4399,7 +4959,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "fce7411d-d7d8-5f44-964c-3d389f17fa8f",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第72号",
-      "name": "令和７年度高山市一般会計補正予算（第５号）の専決処分について",
+      "name": "令和7年度高山市一般会計補正予算（第5号）の専決処分について",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2025年9月1日／付託 なし／結果 承認",
@@ -4413,7 +4973,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gaiyou_r7.9.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gaiyou_r7.9.pdf#page=4)\n- [gi72gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gi72gou.pdf)\n- [gian2509-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/425/gian2509-04.pdf)\n"
         },
         "hard": {
-          "title": "令和７年度高山市一般会計補正予算（第５号）の専決処分について",
+          "title": "令和7年度高山市一般会計補正予算（第5号）の専決処分について",
           "summary": "【提出議案の概要から】令和7年6月豪雨により被災した農地・農業用施設、林業施設、土木施設及びその他公共施設の災害復旧のために行った補正予算の専決処分について報告し、承認を求めるもの。専決年月日は令和7年6月30日。補正額339,000千円（補正後61,804,572千円、当初予算に対し2.2％増）。内容は令和7年6月豪雨による被災箇所の災害復旧費339,000千円（農地・農業用施設復旧工事等（測量・設計、復旧工事）95,000千円、林業施設復旧工事等（復旧工事）90,000千円、道路・河川復旧工事等（測量・設計、復旧工事）110,000千円、その他公共施設復旧工事費等（測量・設計、復旧工事）44,000千円）。【上程議案一覧から】上程は9月1日、付託なし、結果は承認。【会議録 第1号（令和7年9月1日）から】議第71号と議第72号は関連があるため一括して議題となり、財務部長が説明した。この補正は「令和７年６月豪雨災害に伴う災害復旧費として、６月２３日に応急復旧として実施した土砂流出場所の養生や土砂除去等に要する経費について専決処分を行ったもの及び、６月３０日以降、国の災害復旧事業の対象となる復旧工事に向けた測量設計及びそれ以外の施設の復旧工事費等について、専決処分を行ったものであります。」議第72号は6月30日以降の災害復旧の経費で、「第２条は地方債の補正で、地方債の変更は、第２表地方債補正によるものであります。」「今回の補正により必要となる一般財源は３億６１６万円となりますので、第１９款繰入金、第１項基金繰入金、第１目財政調整基金繰入金において、３億６１６万円を計上しております。」「第１０款災害復旧費、第１項農林水産業施設災害復旧費、第３目現年農業施設災害復旧費につきましては、測量委託料７,５００万円、３５か所の災害復旧工事費２,０００万円、合わせて９,５００万円を追加するものであります。」「第４目現年林業施設災害復旧費につきましては、約２３０か所の災害復旧工事費９,０００万円を追加するものであります。」「第２項土木施設災害復旧費、第２目現年土木施設災害復旧費につきましては、測量等委託料６,０００万円、約８０か所の災害復旧工事費５,０００万円、合わせて１億１,０００万円を追加するものであります。」「第３項その他公共施設災害復旧費、第１目現年その他公共施設災害復旧費につきましては、測量等委託料６００万円、災害復旧工事費３,８００万円を追加するもので、宮川水辺ふれあい公園の応急復旧工事費８００万円と東小学校北側斜面の復旧工事費３,０００万円であります。」「財源内訳欄の国庫支出金２,０００万円は災害復旧費国庫負担金、現年補助災害復旧費学校で、負担率３分の２、地方債１,０００万円は、災害復旧債、学校施設災害復旧事業であります。」質疑は行われず、議長は「議員間討議の申出がないようですので、これを省略いたします。」とした。委員会には付託せず、議長が「議第７１号及び議第７２号の２件を、原案のとおり承認することに御異議ありませんか。」とし、異議なしで「よって、議第７１号及び議第７２号の２件は原案のとおり承認することに決しました。」",
           "content": "## 出典\n\n- [gaiyou_r7.9.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gaiyou_r7.9.pdf#page=4)\n- [gi72gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gi72gou.pdf)\n- [gian2509-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/425/gian2509-04.pdf)\n"
         }
@@ -4615,7 +5175,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "0436efb9-faa8-50d6-a8ff-b056858e2fe9",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第81号",
-      "name": "令和７年度高山市一般会計補正予算（第６号）",
+      "name": "令和7年度高山市一般会計補正予算（第6号）",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2025年9月1日／付託 予算決算特別／結果 原案可決",
@@ -4629,7 +5189,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gaiyou_r7.9.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gaiyou_r7.9.pdf#page=6)\n- [gi81gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gi81gou.pdf)\n- [gian2509-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/425/gian2509-04.pdf)\n"
         },
         "hard": {
-          "title": "令和７年度高山市一般会計補正予算（第６号）",
+          "title": "令和7年度高山市一般会計補正予算（第6号）",
           "summary": "【提出議案の概要から】補正額2,029,779千円（補正後63,834,351千円、当初予算に対し5.5％増）。主な内容：物価高騰対策関係95,000千円（ほかほか暖房費助成事業の実施95,000千円）、地域周産期医学講座の開設に伴う寄附金の増額9,195千円、青年就農者支援事業補助金の増額13,700千円、管理不全空家の解体工事費の増額12,000千円、令和7年6月豪雨等による被災箇所の災害復旧費1,130,000千円（農地・農業用施設災害復旧工事492,000千円、土木施設災害復旧工事595,000千円、その他公共施設災害復旧工事43,000千円）。【上程議案一覧から】上程は9月1日、予算決算特別委員会に付託、結果は原案可決。【会議録 第1号（令和7年9月1日）から】財務部長が説明した。補正の内容は「低所得世帯等の経済的負担の軽減を目的とした、ほかほか暖房費助成事業の実施、飛騨地域の周産期医療体制の維持向上を目的とした岐阜大学寄附講座地域周産期医学講座の開設、ごみ処理施設建設事業のインフレスライド等の対応に伴う工事請負費の増額、親元就農者などの円滑な農業経営継承、経営発展に向けた取組の支援、松之木町地内の管理者のいない危険な空き家の解体撤去工事の実施、野球場整備事業の入札不調を踏まえた設計額見直しに伴う工事請負費の増額及び国庫補助金の採択に伴う財源振替、令和７年６月豪雨災害に伴う農業土木施設、土木施設、公園施設の災害復旧工事の実施、寄附金の基金への積立て、令和６年度の都市計画事業の決算額確定及び出納整理期間中に収入された令和６年度分の都市計画税の都市計画事業基金への積立て、企業版ふるさと納税による財源振替ほかであります。」「歳入につきましては、事業実施に伴う国庫支出金、県支出金、地方債などのほか、財政調整基金からの繰入れを計上しております。」「また、事業実施に当たっての必要な予算措置として、継続費、繰越明許費、債務負担行為、地方債について、変更追加の補正を行うこととしております。」質疑は行われず、議長が付託を諮り、異議なしで「予算決算特別委員会に付託の上、審査することに決しました。」【会議録 第5号（令和7年9月25日）から】予算決算特別委員会（議員全員で構成）は、9月22日に審査した。委員長の報告は、議長が議長席から行った（「本来、委員長報告は登壇して行うべきでありますが、本席より報告しますので、御了承を願います。」）。委員長報告によると、「ほかほか暖房費助成事業による物価高騰対策の実施、管理不全空家の解体、令和７年６月豪雨等による被災箇所の災害復旧費などに、合わせて２０億２,９００万円余りを追加しようとするもので、主に、岐阜大学寄附講座、地域周産期医学講座の開催に向けた検討状況、野球場整備工事における予算の積算手法の妥当性を論点に審査した結果、全員一致で原案のとおり可決すべきものと決しました。」9月25日の本会議で、認第1・2・4号を除く決算6件とあわせて、「認第１号、認第２号及び認第４号の３件を除く認第３号から認第９号までの決算６件並びに議第８１号から議第８５号までの予算５件については、委員長報告のとおり決しました。」（異議なし）",
           "content": "## 出典\n\n- [gaiyou_r7.9.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gaiyou_r7.9.pdf#page=6)\n- [gi81gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gi81gou.pdf)\n- [gian2509-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/425/gian2509-04.pdf)\n"
         }
@@ -4639,7 +5199,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "8a6b4832-236b-53b3-b967-3b6b5194ea85",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第82号",
-      "name": "令和７年度高山市国民健康保険事業特別会計補正予算（第１号）",
+      "name": "令和7年度高山市国民健康保険事業特別会計補正予算（第1号）",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2025年9月1日／付託 予算決算特別／結果 原案可決",
@@ -4653,7 +5213,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gaiyou_r7.9.pdf#page=7](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gaiyou_r7.9.pdf#page=7)\n- [gi82gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gi82gou.pdf)\n- [gian2509-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/425/gian2509-04.pdf)\n"
         },
         "hard": {
-          "title": "令和７年度高山市国民健康保険事業特別会計補正予算（第１号）",
+          "title": "令和7年度高山市国民健康保険事業特別会計補正予算（第1号）",
           "summary": "【提出議案の概要から】事業勘定。補正額49,090千円（補正後8,420,090千円、当初予算に対し0.6％増）。内容は、子ども・子育て支援金制度施行に伴うシステム改修の増額9,260千円、保険給付費等交付金等の返還39,830千円。【上程議案一覧から】上程は9月1日、予算決算特別委員会に付託、結果は原案可決。【会議録 第1号（令和7年9月1日）から】財務部長が説明した。「補正の内容といたしましては、令和８年度に新設される子ども・子育て支援金制度の施行に伴うシステム改修費及び令和６年度分の保険給付費等交付金等の精算に伴う返還金の増額補正であります。」「歳入につきましては、国庫支出金、前年度繰越金を計上しております。」質疑は行われず、議長が付託を諮り、異議なしで「予算決算特別委員会に付託の上、審査することに決しました。」【会議録 第5号（令和7年9月25日）から】予算決算特別委員会（議員全員で構成）は、9月22日に審査した。委員長の報告は、議長が議長席から行った（「本来、委員長報告は登壇して行うべきでありますが、本席より報告しますので、御了承を願います。」）。委員長報告によると、「こども・子育て支援金制度施行に伴うシステム改修などに４,９００万円余りを追加しようとするもので、委員からは特段の質疑もなく、原案のとおり可決すべきものと決しました。」9月25日の本会議で、認第1・2・4号を除く決算6件とあわせて、「認第１号、認第２号及び認第４号の３件を除く認第３号から認第９号までの決算６件並びに議第８１号から議第８５号までの予算５件については、委員長報告のとおり決しました。」（異議なし）",
           "content": "## 出典\n\n- [gaiyou_r7.9.pdf#page=7](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gaiyou_r7.9.pdf#page=7)\n- [gi82gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gi82gou.pdf)\n- [gian2509-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/425/gian2509-04.pdf)\n"
         }
@@ -4663,7 +5223,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "6b3f8696-070a-5741-bf8c-82856a3ab3a6",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第83号",
-      "name": "令和７年度高山市観光施設事業特別会計補正予算（第１号）",
+      "name": "令和7年度高山市観光施設事業特別会計補正予算（第1号）",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2025年9月1日／付託 予算決算特別／結果 原案可決",
@@ -4677,7 +5237,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gaiyou_r7.9.pdf#page=7](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gaiyou_r7.9.pdf#page=7)\n- [gi83gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gi83gou.pdf)\n- [gian2509-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/425/gian2509-04.pdf)\n"
         },
         "hard": {
-          "title": "令和７年度高山市観光施設事業特別会計補正予算（第１号）",
+          "title": "令和7年度高山市観光施設事業特別会計補正予算（第1号）",
           "summary": "【提出議案の概要から】補正額3,000千円（補正後150,600千円、当初予算に対し2.0％増）。内容は令和7年6月豪雨による被災箇所の災害復旧費。【上程議案一覧から】上程は9月1日、予算決算特別委員会に付託、結果は原案可決。【会議録 第1号（令和7年9月1日）から】財務部長が説明した。「補正の内容といたしましては、令和７年６月豪雨災害により、飛騨高山スキー場のゲレンデ及び管理道路の一部が洗掘されたことによる災害復旧工事費の増額であります。」「歳入につきましては、前年度からの繰越金を計上しております。」質疑は行われず、議長が付託を諮り、異議なしで「予算決算特別委員会に付託の上、審査することに決しました。」【会議録 第5号（令和7年9月25日）から】予算決算特別委員会（議員全員で構成）は、9月22日に審査した。委員長の報告は、議長が議長席から行った（「本来、委員長報告は登壇して行うべきでありますが、本席より報告しますので、御了承を願います。」）。委員長報告によると、「被災箇所の災害復旧費に３００万円を追加しようとするもので、委員からは特段の質疑もなく、原案のとおり可決すべきものと決しました。」9月25日の本会議で、認第1・2・4号を除く決算6件とあわせて、「認第１号、認第２号及び認第４号の３件を除く認第３号から認第９号までの決算６件並びに議第８１号から議第８５号までの予算５件については、委員長報告のとおり決しました。」（異議なし）",
           "content": "## 出典\n\n- [gaiyou_r7.9.pdf#page=7](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gaiyou_r7.9.pdf#page=7)\n- [gi83gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gi83gou.pdf)\n- [gian2509-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/425/gian2509-04.pdf)\n"
         }
@@ -4687,7 +5247,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "ffd4ea22-473d-5f14-976d-83c00b2403ec",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第84号",
-      "name": "令和７年度高山市後期高齢者医療事業特別会計補正予算（第１号）",
+      "name": "令和7年度高山市後期高齢者医療事業特別会計補正予算（第1号）",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2025年9月1日／付託 予算決算特別／結果 原案可決",
@@ -4701,7 +5261,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gaiyou_r7.9.pdf#page=7](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gaiyou_r7.9.pdf#page=7)\n- [gi84gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gi84gou.pdf)\n- [gian2509-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/425/gian2509-04.pdf)\n"
         },
         "hard": {
-          "title": "令和７年度高山市後期高齢者医療事業特別会計補正予算（第１号）",
+          "title": "令和7年度高山市後期高齢者医療事業特別会計補正予算（第1号）",
           "summary": "【提出議案の概要から】補正額5,000千円（補正後1,774,000千円、当初予算に対し0.3％増）。内容は子ども・子育て支援金制度施行に伴うシステム改修の増額。【上程議案一覧から】上程は9月1日、予算決算特別委員会に付託、結果は原案可決。【会議録 第1号（令和7年9月1日）から】財務部長が説明した。「補正の内容といたしましては、令和８年度に新設される子ども・子育て支援金制度施行に伴うシステム改修費の増額であります。」「歳入につきましては、国庫支出金を計上しております。」質疑は行われず、議長が付託を諮り、異議なしで「予算決算特別委員会に付託の上、審査することに決しました。」【会議録 第5号（令和7年9月25日）から】予算決算特別委員会（議員全員で構成）は、9月22日に審査した。委員長の報告は、議長が議長席から行った（「本来、委員長報告は登壇して行うべきでありますが、本席より報告しますので、御了承を願います。」）。委員長報告によると、「こども・子育て支援金制度施行に伴うシステム改修に５００万円を追加しようとするもので、委員からは特段の質疑もなく、原案のとおり可決すべきものと決しました。」9月25日の本会議で、認第1・2・4号を除く決算6件とあわせて、「認第１号、認第２号及び認第４号の３件を除く認第３号から認第９号までの決算６件並びに議第８１号から議第８５号までの予算５件については、委員長報告のとおり決しました。」（異議なし）",
           "content": "## 出典\n\n- [gaiyou_r7.9.pdf#page=7](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gaiyou_r7.9.pdf#page=7)\n- [gi84gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gi84gou.pdf)\n- [gian2509-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/425/gian2509-04.pdf)\n"
         }
@@ -4711,7 +5271,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "747bcfcc-2c1a-538d-8bc4-20cf09f23bb8",
       "session_slug": "reiwa7-09-teireikai",
       "bill_number": "議第85号",
-      "name": "令和７年度高山市水道事業会計補正予算（第１号）",
+      "name": "令和7年度高山市水道事業会計補正予算（第1号）",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2025年9月1日／付託 予算決算特別／結果 原案可決",
@@ -4725,7 +5285,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gaiyou_r7.9.pdf#page=7](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gaiyou_r7.9.pdf#page=7)\n- [gi85gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gi85gou.pdf)\n- [gian2509-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/425/gian2509-04.pdf)\n"
         },
         "hard": {
-          "title": "令和７年度高山市水道事業会計補正予算（第１号）",
+          "title": "令和7年度高山市水道事業会計補正予算（第1号）",
           "summary": "【提出議案の概要から】補正額35,000千円（補正後1,439,000千円、当初予算に対し2.5％増）。内容は、水源浸水対策工事費等の増額23,000千円、災害復旧工事関連に伴う工事費の増額12,000千円。【上程議案一覧から】上程は9月1日、予算決算特別委員会に付託、結果は原案可決。【会議録 第1号（令和7年9月1日）から】財務部長が説明した。「今回の補正につきましては、令和７年６月の豪雨に被災した宮第２水源への浸水防止堤の設置、下切取水場の排砂ポンプの更新及び常泉寺川護岸の災害復旧に伴う水管橋の布設替えのために工事請負費を増額するもので、収益的支出の予定額から営業外費用として消費税３１８万２,０００円を減額。」「また、資本的支出の予定額に、建設改良費に３,５００万円を追加するものであります。」「なお、これにより資本的収入額が資本的支出額に対し不足する額が３,５００万円増額となりますので、過年度分消費税資本的収支調整額で補填する額を７０３万７,０００円、当年度分消費税資本的収支調整額で補填する額を３１８万２,０００円、減債積立金で補填する額を２,４７８万１,０００円、それぞれ増額することとしております。」質疑は行われず、議長が付託を諮り、異議なしで「予算決算特別委員会に付託の上、審査することに決しました。」【会議録 第5号（令和7年9月25日）から】予算決算特別委員会（議員全員で構成）は、9月22日に審査した。委員長の報告は、議長が議長席から行った（「本来、委員長報告は登壇して行うべきでありますが、本席より報告しますので、御了承を願います。」）。委員長報告によると、「水源浸水対策工事費等に３,５００万円を追加しようとするもので、主に豪雨時における水源の浸水対策などを論点に審査した結果、全員一致で原案のとおり可決すべきものと決しました。」9月25日の本会議で、認第1・2・4号を除く決算6件とあわせて、「認第１号、認第２号及び認第４号の３件を除く認第３号から認第９号までの決算６件並びに議第８１号から議第８５号までの予算５件については、委員長報告のとおり決しました。」（異議なし）",
           "content": "## 出典\n\n- [gaiyou_r7.9.pdf#page=7](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gaiyou_r7.9.pdf#page=7)\n- [gi85gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/673/gi85gou.pdf)\n- [gian2509-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/425/gian2509-04.pdf)\n"
         }
@@ -5383,7 +5943,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "b32f7785-61a3-5ea9-8470-798c8535b31c",
       "session_slug": "reiwa7-12-teireikai",
       "bill_number": "議第112号",
-      "name": "土地（一般国道４１号（石浦バイパス）改築工事用地）の取得について",
+      "name": "土地（一般国道41号（石浦バイパス）改築工事用地）の取得について",
       "category": "事件",
       "status": "approved",
       "status_note": "上程 2025年12月1日／付託 産業建設／結果 原案可決",
@@ -5397,7 +5957,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gaiyou_r7.12.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gaiyou_r7.12.pdf#page=4)\n- [gi112.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gi112.pdf)\n- [gian2512-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/732/gian2512-04.pdf)\n- [62-5.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/173/62-5.pdf)\n"
         },
         "hard": {
-          "title": "土地（一般国道４１号（石浦バイパス）改築工事用地）の取得について",
+          "title": "土地（一般国道41号（石浦バイパス）改築工事用地）の取得について",
           "summary": "【提出議案の概要から】一般国道41号（石浦バイパス）改築工事用地（12,215.62㎡）を取得するもの。取得予定価格31,516,296円。【議案書から】地方自治法第96条第1項第8号の規定により議決を求める。地目は山林、面積12,215.62㎡、取得予定価格31,516,296円、取得の相手方は株式会社飛驒庭石、取得の時期は令和7年度。取得物件明細は高山市石浦町の山林9筆（合計12,215.62㎡）。【上程議案一覧から】上程は12月1日、産業建設委員会に付託、結果は原案可決。【会議録 第1号（令和7年12月1日）から】建設部長が説明した。ルートは「一之宮町の温泉施設付近から、山側にルートを変え、トンネル及び石浦町地内の山裾を通り、千島町交差点付近に合流するルートとなります。」「昨年度より国の用地国債を受託し、国と協力して、一日も早い事業用地の取得に努めているところでございます。」「今年度は２億円の用地国債を受託しております。」「市は、国から役割分担された土地を高山市土地開発基金で取得し、国は自らも用地の取得を行うとともに、市が取得した土地を翌年度から４か年に分けて、事務費や利息も含めて買戻しをいたします。」質疑は行われず、「産業建設委員会に付託しますので、御審査願います。」【会議録 第5号（令和7年12月19日）から】産業建設委員会は12月16日に審査した。委員長報告によると、予定価格の妥当性について「土地の価格については、高山国道事務所から示された単価を用いており、不動産鑑定士に依頼して調査、鑑定された単価と高山国道事務所から聞いている。」、国による買戻しと市の財政について「利息なども含めての買戻しという約束をしていただいているので、市に損失はないとの答弁」などがあった。「質疑の後、当事業の必要性を論点として委員間討議を行い、」委員から「当工事は当初の計画から長期間経過し、渋滞の状況も変化していることや、自然環境への影響などを含め、再検討が必要なのではとの意見」、「災害が多い今の時代、２桁国道はダブルネットワーク体制であることが非常に重要なことではないか。」、「道路は生活の生命線であり、ストップしたら大変な混乱が発生してしまう。リスクマネジメントの意味からも、これは必要な道路であり、進めていただきたいといった意見」などが出された。委員会の結果は「賛成多数により原案のとおり可決すべきものと決しました。」12月19日の本会議で討論があった。21番 上嶋希代子議員が「議第１１２号　土地（一般国道４１号（石浦バイパス）改築工事用地）の取得について、日本共産党高山市議団として反対の討論をいたします。」とし、「今回反対の立場を表明するに至った理由については、３点を基本にしています。」「１つには、住民の方や土地所有者の方々の理解を得られていないこと。そして２つ目には、住民の理解を得られていないことの中には、自然を大切にする住民意識と合致しないこと。３つ目には、公共のお金の使い方についてです。」「現在長引いている物価高騰、景気が悪い中、市民の皆さんの暮らしを重視するために使うことを優先すべきではないでしょうか。」「しかし、宮トンネルも開通しました。一時に比べると車の量も減少しているとの結果もあります。ほかに利用できる道路もあり、バイパス建設ありきではないと考えます。」「例えば、老朽化した水道工事や市民の暮らし応援への資金の必要性は急がれています。」「今回提案されました石浦バイパスの用地の取得とされている議第１１２号については、反対の立場を表明し、日本共産党高山市議団として、反対の表明といたします。」と述べた。賛成の討論は無い。採決は起立で行い、議長は「起立多数であります。よって、議第１１２号については、委員長報告のとおり決しました。」とした。【ぎかいだより第62号（5ページ）から】本会議の採決は、賛成21人、反対2人。反対したのは、坂下美千代議員、上嶋希代子議員。賛成したのは、丸山純平、中村匠郎、戸田柳平、益田大輔、平戸芳文、片野晶子、水野千惠子、石原正裕、西本泰輝、西田稔、沼津光夫、榎隆司、山腰恵一、渡辺甚一、岩垣和彦、中筬博之、倉田博之、松山篤夫、車戸明良、水門義昭、小井戸真人の各議員。伊東寿充議長は採決に加わらない。",
           "content": "## 出典\n\n- [gaiyou_r7.12.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gaiyou_r7.12.pdf#page=4)\n- [gi112.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gi112.pdf)\n- [gian2512-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/732/gian2512-04.pdf)\n- [62-5.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/173/62-5.pdf)\n"
         }
@@ -5431,7 +5991,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "374e3147-23c3-5366-8a4a-f46158dfc265",
       "session_slug": "reiwa7-12-teireikai",
       "bill_number": "議第114号",
-      "name": "指定管理者の指定について（国府文化ホール　ほか１施設）",
+      "name": "指定管理者の指定について（国府文化ホール　ほか1施設）",
       "category": "事件",
       "status": "approved",
       "status_note": "上程 2025年12月1日／付託 福祉文教／結果 原案可決",
@@ -5445,7 +6005,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gaiyou_r7.12.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gaiyou_r7.12.pdf#page=4)\n- [gi114-116.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gi114-116.pdf)\n- [gi114-116_shiryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gi114-116_shiryou.pdf)\n- [gian2512-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/732/gian2512-04.pdf)\n"
         },
         "hard": {
-          "title": "指定管理者の指定について（国府文化ホール　ほか１施設）",
+          "title": "指定管理者の指定について（国府文化ホール　ほか1施設）",
           "summary": "【提出議案の概要から】議第114号から議第116号まで指定管理者の指定について。対象施設は6施設（全て更新施設）、指定期間は令和8年4月1日から令和13年3月31日まで（5年間）。【議案書から】地方自治法第244条の2第6項の規定により議決を求める。施設は国府文化ホール、国府公民館。指定管理者は国府町まちづくり協議会。指定期間は令和8年4月1日から令和13年3月31日まで。【附属資料から】募集方法は公募、指定期間5年間、募集範囲は市内。指定管理料（納入金。精算項目（修繕費、除雪費）除く。千円）は、国府文化ホールが現行15,503・協議結果17,761、国府公民館が現行1,691・協議結果1,944。【上程議案一覧から】上程は12月1日、福祉文教委員会に付託、結果は原案可決。【会議録 第1号（令和7年12月1日）から】議第114・115号は一括して議題になり、市民活動部長が説明した。「令和７年度末で指定管理期間が満了となる５施設」の指定管理者の議決を求めるもの。議第114号は国府地域の2施設のグループで、「市内を募集範囲として公募を行い、１団体の応募で、指定管理料は１,９７０万５,０００円でございます。」質疑は行われず、福祉文教委員会に付託された。【会議録 第5号（令和7年12月19日）から】福祉文教委員会は12月15日に審査した（議第114・115号は一括議題）。委員長報告によると、指定管理料が増えた要因について、議第114号は「主に燃料費や電気使用料における近年の物価高騰等による上昇分、また、条例規則改正に基づく令和６年度からの使用形態変更に伴う利用の増加分及び人件費の増加分となっている。」。委員会の結果は「全員一致で原案のとおり可決すべきものと決しました。」12月19日の本会議で、福祉文教委員会の5件をまとめて、「議第１０６号から議第１１５号までの５件については委員長報告のとおり決しました。」（異議なし）",
           "content": "## 出典\n\n- [gaiyou_r7.12.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gaiyou_r7.12.pdf#page=4)\n- [gi114-116.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gi114-116.pdf)\n- [gi114-116_shiryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gi114-116_shiryou.pdf)\n- [gian2512-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/732/gian2512-04.pdf)\n"
         }
@@ -5455,7 +6015,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "74b60cbf-1d45-5125-9808-edcb2c767283",
       "session_slug": "reiwa7-12-teireikai",
       "bill_number": "議第115号",
-      "name": "指定管理者の指定について（荘川体育館　ほか２施設）",
+      "name": "指定管理者の指定について（荘川体育館　ほか2施設）",
       "category": "事件",
       "status": "approved",
       "status_note": "上程 2025年12月1日／付託 福祉文教／結果 原案可決",
@@ -5469,7 +6029,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gaiyou_r7.12.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gaiyou_r7.12.pdf#page=4)\n- [gi114-116.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gi114-116.pdf)\n- [gi114-116_shiryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gi114-116_shiryou.pdf)\n- [gian2512-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/732/gian2512-04.pdf)\n"
         },
         "hard": {
-          "title": "指定管理者の指定について（荘川体育館　ほか２施設）",
+          "title": "指定管理者の指定について（荘川体育館　ほか2施設）",
           "summary": "【提出議案の概要から】議第114号から議第116号まで指定管理者の指定について。対象施設は6施設（全て更新施設）、指定期間は令和8年4月1日から令和13年3月31日まで（5年間）。【議案書から】地方自治法第244条の2第6項の規定により議決を求める。施設は荘川体育館、活性化施設荘川ドーム、荘川グラウンド。指定管理者は荘川町まちづくり協議会。指定期間は令和8年4月1日から令和13年3月31日まで。【附属資料から】募集方法は非公募、指定期間5年間。指定管理料（納入金。精算項目（修繕費、除雪費）除く。千円）は、荘川体育館が現行2,892・協議結果4,181、活性化施設荘川ドームが現行1,167・協議結果1,575、荘川グラウンドが現行967・協議結果1,244。【上程議案一覧から】上程は12月1日、福祉文教委員会に付託、結果は原案可決。【会議録 第1号（令和7年12月1日）から】議第114・115号は一括して議題になり、市民活動部長が説明した。「令和７年度末で指定管理期間が満了となる５施設」の指定管理者の議決を求めるもの。議第115号は荘川地域の3施設のグループで、「非公募として候補者を選定し、指定管理料は７００万円です。」質疑は行われず、福祉文教委員会に付託された。【会議録 第5号（令和7年12月19日）から】福祉文教委員会は12月15日に審査した（議第114・115号は一括議題）。委員長報告によると、指定管理料が増えた要因について、議第115号は「委託料、施設の老朽化に伴う修繕が挙げられるが、主要因は人件費の増加であるとの答弁」。委員会の結果は「全員一致で原案のとおり可決すべきものと決しました。」12月19日の本会議で、福祉文教委員会の5件をまとめて、「議第１０６号から議第１１５号までの５件については委員長報告のとおり決しました。」（異議なし）",
           "content": "## 出典\n\n- [gaiyou_r7.12.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gaiyou_r7.12.pdf#page=4)\n- [gi114-116.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gi114-116.pdf)\n- [gi114-116_shiryou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gi114-116_shiryou.pdf)\n- [gian2512-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/732/gian2512-04.pdf)\n"
         }
@@ -5503,7 +6063,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "d372785a-82a6-5269-a1e6-2f8e58850903",
       "session_slug": "reiwa7-12-teireikai",
       "bill_number": "議第117号",
-      "name": "令和７年度高山市一般会計補正予算（第７号）",
+      "name": "令和7年度高山市一般会計補正予算（第7号）",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2025年12月1日／付託 予算決算特別／結果 原案可決",
@@ -5517,7 +6077,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gaiyou_r7.12.pdf#page=5](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gaiyou_r7.12.pdf#page=5)\n- [gi117.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gi117.pdf)\n- [gian2512-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/732/gian2512-04.pdf)\n"
         },
         "hard": {
-          "title": "令和７年度高山市一般会計補正予算（第７号）",
+          "title": "令和7年度高山市一般会計補正予算（第7号）",
           "summary": "【提出議案の概要から】補正額420,361千円（補正後64,254,712千円、当初予算に対し6.2％増）。主な内容：ふるさと納税の寄附額増加に伴う関連経費の増額100,000千円、ふるさと納税の寄附額増加に伴う積立金の増額100,000千円、宿泊税対応システム整備費補助金の増額46,000千円、荘川産業廃棄物最終処分場計画の対策関連費用の増額500千円、荘川産業廃棄物最終処分場計画調査等委託費の債務負担7,000千円、道の駅飛騨街道なぎさの擁壁補強工事の増額59,000千円、建築物耐震診断・耐震補強工事補助金の増額10,100千円、原山市民公園隣接地の土地購入20,935千円、人事院勧告を踏まえた給与費の増額32,219千円、人事院勧告を踏まえた指定管理料の人件費分の増額39,570千円。【上程議案一覧から】上程は12月1日、予算決算特別委員会に付託、結果は原案可決。【会議録 第1号（令和7年12月1日）から】財務部長が説明した。補正の内容は「ふるさと納税の寄附額増加に伴う関連経費及び積立金の増額、宿泊税対応システム整備費補助金の増額、旧久々野保健センター解体工事費の増額、荘川産業廃棄物最終処分場計画に対する調査費用等の増額、道の駅飛騨街道なぎさの擁壁補強工事費の増額、建築物耐震診断耐震補強工事補助金の増額、原山市民公園隣接地の土地購入、人事院勧告を踏まえた給与費の増額及び指定管理料の人件費分の増額、寄附金の基金への積み立て、企業版ふるさと納税の財源振替、ほかであります。」「歳入につきましては、事業実施に伴う国庫支出金、県支出金、寄附金、地方債などのほか、財政調整基金からの繰入れを計上しております。」「また、事業実施に当たっての必要な予算措置として、繰越明許費、債務負担行為、地方債について追加、変更の補正も行うこととしております。」質疑は行われず、議長が「全員をもって構成する予算決算特別委員会を設置し、これに付託の上、審査を行いたいと思います。」と諮り、異議なしで「予算決算特別委員会を設置し、これに付託の上、審査することに決しました。」【会議録 第5号（令和7年12月19日）から】予算決算特別委員会（議員全員で構成）は、「去る１２月１７日、全員をもって構成する予算決算特別委員会を開催し、審査いたしました。」委員長の報告は、議長が議長席から行った（「本来、委員長報告は登壇して行うべきでありますが、本席より報告しますので、御了承を願います。」）。委員長報告によると、「ふるさと納税における寄附額の見通しの妥当性、荘川産業廃棄物最終処分場計画への対策の内容とそのスケジュール、原山市民公園隣接地の土地の取得の必要性、宿泊税対応システム整備費補助金の増額の根拠、人事院勧告を踏まえた人件費分の増額の指定管理者への対応などを論点に審査した結果、全員一致で原案のとおり可決すべきものと決しました。」12月19日の本会議で、予算7件をまとめて、「御異議なしと認めます。よって、議第１１７号から議第１２３号までの７件については委員長報告のとおり決しました。」",
           "content": "## 出典\n\n- [gaiyou_r7.12.pdf#page=5](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gaiyou_r7.12.pdf#page=5)\n- [gi117.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gi117.pdf)\n- [gian2512-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/732/gian2512-04.pdf)\n"
         }
@@ -5527,7 +6087,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "e134ae19-3a6b-531a-806f-d40a535b118a",
       "session_slug": "reiwa7-12-teireikai",
       "bill_number": "議第118号",
-      "name": "令和７年度高山市国民健康保険事業特別会計補正予算（第２号）",
+      "name": "令和7年度高山市国民健康保険事業特別会計補正予算（第2号）",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2025年12月1日／付託 予算決算特別／結果 原案可決",
@@ -5541,7 +6101,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gaiyou_r7.12.pdf#page=5](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gaiyou_r7.12.pdf#page=5)\n- [gi118.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gi118.pdf)\n- [gian2512-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/732/gian2512-04.pdf)\n"
         },
         "hard": {
-          "title": "令和７年度高山市国民健康保険事業特別会計補正予算（第２号）",
+          "title": "令和7年度高山市国民健康保険事業特別会計補正予算（第2号）",
           "summary": "【提出議案の概要から】直診勘定。補正額30,021千円（補正後680,521千円、当初予算に対し4.6％増）。内容：旧久々野診療所等の解体工事費の増額24,000千円、人事院勧告を踏まえた給与費の増額6,021千円。【上程議案一覧から】上程は12月1日、予算決算特別委員会に付託、結果は原案可決。【会議録 第1号（令和7年12月1日）から】財務部長が説明した。直営診療施設勘定の補正で、「旧久々野診療所解体工事においてアスベストが含まれていることが判明したことによるアスベスト除去工事費の追加及び今年度の人事院勧告を踏まえた給与費等の増額であります。」「歳入につきましては、前年度からの繰越金を計上しております。」「また、事業実施に当たっての必要な予算措置として、繰越明許費を設定します。」質疑は行われず、「予算決算特別委員会に付託の上、審査することに決しました。」【会議録 第5号（令和7年12月19日）から】予算決算特別委員会（議員全員で構成）は、「去る１２月１７日、全員をもって構成する予算決算特別委員会を開催し、審査いたしました。」委員長の報告は、議長が議長席から行った（「本来、委員長報告は登壇して行うべきでありますが、本席より報告しますので、御了承を願います。」）。委員長報告によると、「アスベスト使用の把握の時期を論点に審査した結果、全員一致で原案のとおり可決すべきものと決しました。」12月19日の本会議で、予算7件をまとめて、「御異議なしと認めます。よって、議第１１７号から議第１２３号までの７件については委員長報告のとおり決しました。」",
           "content": "## 出典\n\n- [gaiyou_r7.12.pdf#page=5](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gaiyou_r7.12.pdf#page=5)\n- [gi118.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gi118.pdf)\n- [gian2512-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/732/gian2512-04.pdf)\n"
         }
@@ -5551,7 +6111,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "9a32bd4f-426d-5fdc-a9ce-a6cf4170a9ea",
       "session_slug": "reiwa7-12-teireikai",
       "bill_number": "議第119号",
-      "name": "令和７年度高山市地方卸売市場事業特別会計補正予算（第１号）",
+      "name": "令和7年度高山市地方卸売市場事業特別会計補正予算（第1号）",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2025年12月1日／付託 予算決算特別／結果 原案可決",
@@ -5565,7 +6125,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gaiyou_r7.12.pdf#page=5](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gaiyou_r7.12.pdf#page=5)\n- [gi119.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gi119.pdf)\n- [gian2512-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/732/gian2512-04.pdf)\n"
         },
         "hard": {
-          "title": "令和７年度高山市地方卸売市場事業特別会計補正予算（第１号）",
+          "title": "令和7年度高山市地方卸売市場事業特別会計補正予算（第1号）",
           "summary": "【提出議案の概要から】補正額108,553千円（補正後450,153千円、当初予算に対し31.8％増）。内容：消費税還付に伴う積立金の増額。【上程議案一覧から】上程は12月1日、予算決算特別委員会に付託、結果は原案可決。【会議録 第1号（令和7年12月1日）から】財務部長が説明した。補正の内容は「令和６年度決算による消費税還付に伴う地方卸売市場基金への積立金の増額であります。」「歳入につきましては、諸収入を計上しております。」質疑は行われず、「予算決算特別委員会に付託の上、審査することに決しました。」【会議録 第5号（令和7年12月19日）から】予算決算特別委員会（議員全員で構成）は、「去る１２月１７日、全員をもって構成する予算決算特別委員会を開催し、審査いたしました。」委員長の報告は、議長が議長席から行った（「本来、委員長報告は登壇して行うべきでありますが、本席より報告しますので、御了承を願います。」）。委員長報告によると、「委員からは特段の質疑もなく、全員一致で原案のとおり可決すべきものと決しました。」12月19日の本会議で、予算7件をまとめて、「御異議なしと認めます。よって、議第１１７号から議第１２３号までの７件については委員長報告のとおり決しました。」",
           "content": "## 出典\n\n- [gaiyou_r7.12.pdf#page=5](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gaiyou_r7.12.pdf#page=5)\n- [gi119.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gi119.pdf)\n- [gian2512-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/732/gian2512-04.pdf)\n"
         }
@@ -5575,7 +6135,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "8e613bb2-65ea-5771-ab93-2e5ba2040c8e",
       "session_slug": "reiwa7-12-teireikai",
       "bill_number": "議第120号",
-      "name": "令和７年度高山市介護保険事業特別会計補正予算（第１号）",
+      "name": "令和7年度高山市介護保険事業特別会計補正予算（第1号）",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2025年12月1日／付託 予算決算特別／結果 原案可決",
@@ -5589,7 +6149,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gaiyou_r7.12.pdf#page=5](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gaiyou_r7.12.pdf#page=5)\n- [gi120.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gi120.pdf)\n- [gian2512-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/732/gian2512-04.pdf)\n"
         },
         "hard": {
-          "title": "令和７年度高山市介護保険事業特別会計補正予算（第１号）",
+          "title": "令和7年度高山市介護保険事業特別会計補正予算（第1号）",
           "summary": "【提出議案の概要から】補正額103,457千円（補正後9,856,457千円、当初予算に対し1.1％増）。内容：令和7年度税制改正に伴う令和8年度保険料算定システム改修1,400千円、令和6年度介護給付費負担金等の精算に伴う返還金102,057千円。【上程議案一覧から】上程は12月1日、予算決算特別委員会に付託、結果は原案可決。【会議録 第1号（令和7年12月1日）から】財務部長が説明した。システム改修は、「個人住民税の給与所得額の引上げにより、介護保険料の算定の基となる課税所得額が減少し、令和８年度第９期介護保険事業計画中の保険料収入が減少する可能性があるため、その収入不足を防ぐため、令和７年度税制改正前の課税所得算定方法による算出を実施するためのもので、国の方針に従うものでございます。」「歳入につきましては、国庫支出金、一般会計からの繰入金及び前年度からの繰越金を計上しております。」質疑は行われず、「予算決算特別委員会に付託の上、審査することに決しました。」【会議録 第5号（令和7年12月19日）から】予算決算特別委員会（議員全員で構成）は、「去る１２月１７日、全員をもって構成する予算決算特別委員会を開催し、審査いたしました。」委員長の報告は、議長が議長席から行った（「本来、委員長報告は登壇して行うべきでありますが、本席より報告しますので、御了承を願います。」）。委員長報告によると、「返還金の内容と発生する要因を論点に審査した結果、全員一致で原案のとおり可決すべきものと決しました。」12月19日の本会議で、予算7件をまとめて、「御異議なしと認めます。よって、議第１１７号から議第１２３号までの７件については委員長報告のとおり決しました。」",
           "content": "## 出典\n\n- [gaiyou_r7.12.pdf#page=5](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gaiyou_r7.12.pdf#page=5)\n- [gi120.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gi120.pdf)\n- [gian2512-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/732/gian2512-04.pdf)\n"
         }
@@ -5599,7 +6159,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "be2c1f3f-9776-5ca9-88bc-1d3b0b846010",
       "session_slug": "reiwa7-12-teireikai",
       "bill_number": "議第121号",
-      "name": "令和７年度高山市観光施設事業特別会計補正予算（第２号）",
+      "name": "令和7年度高山市観光施設事業特別会計補正予算（第2号）",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2025年12月1日／付託 予算決算特別／結果 原案可決",
@@ -5613,7 +6173,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gaiyou_r7.12.pdf#page=5](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gaiyou_r7.12.pdf#page=5)\n- [gi121.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gi121.pdf)\n- [gian2512-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/732/gian2512-04.pdf)\n"
         },
         "hard": {
-          "title": "令和７年度高山市観光施設事業特別会計補正予算（第２号）",
+          "title": "令和7年度高山市観光施設事業特別会計補正予算（第2号）",
           "summary": "【提出議案の概要から】補正額2,158千円（補正後152,758千円、当初予算に対し3.5％増）。内容：人事院勧告を踏まえた給与費の増額。【上程議案一覧から】上程は12月1日、予算決算特別委員会に付託、結果は原案可決。【会議録 第1号（令和7年12月1日）から】財務部長が説明した。補正の内容は「今年度の人事院勧告を踏まえた給与費等の増額であります。」「歳入につきましては、前年度からの繰越金を計上しております。」質疑は行われず、「予算決算特別委員会に付託の上、審査することに決しました。」【会議録 第5号（令和7年12月19日）から】予算決算特別委員会（議員全員で構成）は、「去る１２月１７日、全員をもって構成する予算決算特別委員会を開催し、審査いたしました。」委員長の報告は、議長が議長席から行った（「本来、委員長報告は登壇して行うべきでありますが、本席より報告しますので、御了承を願います。」）。委員長報告によると、「委員からは特段の質疑もなく、全員一致で原案のとおり可決すべきものと決しました。」12月19日の本会議で、予算7件をまとめて、「御異議なしと認めます。よって、議第１１７号から議第１２３号までの７件については委員長報告のとおり決しました。」",
           "content": "## 出典\n\n- [gaiyou_r7.12.pdf#page=5](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gaiyou_r7.12.pdf#page=5)\n- [gi121.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gi121.pdf)\n- [gian2512-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/732/gian2512-04.pdf)\n"
         }
@@ -5623,7 +6183,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "ccdad1bd-c29e-5518-bdda-e2470d590ae0",
       "session_slug": "reiwa7-12-teireikai",
       "bill_number": "議第122号",
-      "name": "令和７年度高山市後期高齢者医療事業特別会計補正予算（第２号）",
+      "name": "令和7年度高山市後期高齢者医療事業特別会計補正予算（第2号）",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2025年12月1日／付託 予算決算特別／結果 原案可決",
@@ -5637,7 +6197,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gaiyou_r7.12.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gaiyou_r7.12.pdf#page=6)\n- [gi122.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gi122.pdf)\n- [gian2512-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/732/gian2512-04.pdf)\n"
         },
         "hard": {
-          "title": "令和７年度高山市後期高齢者医療事業特別会計補正予算（第２号）",
+          "title": "令和7年度高山市後期高齢者医療事業特別会計補正予算（第2号）",
           "summary": "【提出議案の概要から】補正額129千円（補正後1,774,129千円、当初予算に対し0.3％増）。内容：人事院勧告を踏まえた給与費の増額。【上程議案一覧から】上程は12月1日、予算決算特別委員会に付託、結果は原案可決。【会議録 第1号（令和7年12月1日）から】財務部長が説明した。補正の内容は「今年度の人事院勧告を踏まえた給与費等の増額であります。」「歳入につきましては、一般会計からの繰入金を計上しております。」質疑は行われず、「予算決算特別委員会に付託の上、審査することに決しました。」【会議録 第5号（令和7年12月19日）から】予算決算特別委員会（議員全員で構成）は、「去る１２月１７日、全員をもって構成する予算決算特別委員会を開催し、審査いたしました。」委員長の報告は、議長が議長席から行った（「本来、委員長報告は登壇して行うべきでありますが、本席より報告しますので、御了承を願います。」）。委員長報告によると、「委員からは特段の質疑もなく、全員一致で原案のとおり可決すべきものと決しました。」12月19日の本会議で、予算7件をまとめて、「御異議なしと認めます。よって、議第１１７号から議第１２３号までの７件については委員長報告のとおり決しました。」",
           "content": "## 出典\n\n- [gaiyou_r7.12.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gaiyou_r7.12.pdf#page=6)\n- [gi122.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gi122.pdf)\n- [gian2512-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/732/gian2512-04.pdf)\n"
         }
@@ -5647,7 +6207,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "964ca3f1-3f54-5e2d-bfac-0a3ec8fe68bf",
       "session_slug": "reiwa7-12-teireikai",
       "bill_number": "議第123号",
-      "name": "令和７年度高山市水道事業会計補正予算（第２号）",
+      "name": "令和7年度高山市水道事業会計補正予算（第2号）",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2025年12月1日／付託 予算決算特別／結果 原案可決",
@@ -5661,7 +6221,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [gaiyou_r7.12.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gaiyou_r7.12.pdf#page=6)\n- [gi123.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gi123.pdf)\n- [gian2512-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/732/gian2512-04.pdf)\n"
         },
         "hard": {
-          "title": "令和７年度高山市水道事業会計補正予算（第２号）",
+          "title": "令和7年度高山市水道事業会計補正予算（第2号）",
           "summary": "【提出議案の概要から】補正額13,636千円（補正後1,996,554千円、当初予算に対し0.5％増）。内容：配水管突発修繕等の増額。【上程議案一覧から】上程は12月1日、予算決算特別委員会に付託、結果は原案可決。【会議録 第1号（令和7年12月1日）から】財務部長が説明した。「配水管の突発修繕等の件数の増加に伴い修繕費を増額するもので、収益的支出の予定額に営業費用として修繕費１,５００万円を追加し、営業外費用として消費税１３６万４,０００円を減額するものであります。」質疑は行われず、「予算決算特別委員会に付託の上、審査することに決しました。」【会議録 第5号（令和7年12月19日）から】予算決算特別委員会（議員全員で構成）は、「去る１２月１７日、全員をもって構成する予算決算特別委員会を開催し、審査いたしました。」委員長の報告は、議長が議長席から行った（「本来、委員長報告は登壇して行うべきでありますが、本席より報告しますので、御了承を願います。」）。委員長報告によると、「突発修繕の発生状況とその要因などを論点に審査した結果、全員一致で原案のとおり可決すべきものと決しました。」12月19日の本会議で、予算7件をまとめて、「御異議なしと認めます。よって、議第１１７号から議第１２３号までの７件については委員長報告のとおり決しました。」",
           "content": "## 出典\n\n- [gaiyou_r7.12.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gaiyou_r7.12.pdf#page=6)\n- [gi123.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/985/gi123.pdf)\n- [gian2512-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/022/732/gian2512-04.pdf)\n"
         }
@@ -5791,7 +6351,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "3e6f67aa-3029-520d-b0ee-f2af84347a8e",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "報第3号",
-      "name": "令和７年度高山市一般会計補正予算（第１０号）の専決処分について",
+      "name": "令和7年度高山市一般会計補正予算（第10号）の専決処分について",
       "category": "報告",
       "status": "reported",
       "status_note": "上程 2026年2月26日／付託 なし／結果 報告終了",
@@ -5805,7 +6365,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [r0803_teireikai_gaiyou.pdf#page=1](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r0803_teireikai_gaiyou.pdf#page=1)\n- [gian2603-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/062/gian2603-04.pdf)\n- [r803_hou3gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r803_hou3gou.pdf)\n- [hoseiyosangaiyou0703.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/002/112/hoseiyosangaiyou0703.pdf)\n"
         },
         "hard": {
-          "title": "令和７年度高山市一般会計補正予算（第１０号）の専決処分について",
+          "title": "令和7年度高山市一般会計補正予算（第10号）の専決処分について",
           "summary": "第1条：歳入歳出予算の総額に歳入歳出それぞれ59,000千円を追加し、総額を歳入歳出それぞれ65,743,712千円とする。第1表 歳入：国庫支出金（項 委託金）に59,000千円（委託金は補正前84,499千円→計143,499千円。款の計は11,678,072千円→11,737,072千円）。事項別明細書では、総務費委託金の選挙費委託金（衆議院議員選挙費）59,000千円。第1表 歳出：総務費（項 選挙費）に59,000千円（選挙費は補正前63,798千円→計122,798千円。款の計は10,756,411千円→10,815,411千円）。目は衆議院議員選挙費（補正前0千円）で、財源は全額が国庫支出金。節の内訳：報酬10,400千円（選挙管理委員会委員、投票管理者、投票立会人、開票管理者、開票立会人、会計年度任用職員）、職員手当等（時間外勤務手当）20,600千円、旅費（費用弁償）100千円、需用費2,900千円、役務費4,900千円、委託料15,100千円（ポスター掲示場設置等委託料8,000千円、看板製作等委託料4,900千円、電算委託料1,900千円、臨時灯取付委託料300千円）、使用料及び賃借料4,000千円、備品購入費1,000千円。専決は令和8年1月19日（地方自治法第180条第1項）。【令和7年度の補正予算の概要から】一般会計補正予算（第10号）は「【1/19 専決補正】」、補正額59,000千円（補正後65,743,712千円、当初予算に対し8.7%増）、内容は「衆議院の解散に伴う選挙費」。【会議録 第1号（令和8年2月26日）から】この補正は「２月８日に執行された衆議院議員選挙に係る経費について専決処分を行ったもの」と説明された。",
           "content": "## 出典\n\n- [r0803_teireikai_gaiyou.pdf#page=1](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r0803_teireikai_gaiyou.pdf#page=1)\n- [gian2603-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/062/gian2603-04.pdf)\n- [r803_hou3gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r803_hou3gou.pdf)\n- [hoseiyosangaiyou0703.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/002/112/hoseiyosangaiyou0703.pdf)\n"
         }
@@ -5815,7 +6375,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "0c12326b-6c90-5d98-ae6f-766d7c558850",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第2号",
-      "name": "令和７年度高山市一般会計補正予算（第１１号）の専決処分について",
+      "name": "令和7年度高山市一般会計補正予算（第11号）の専決処分について",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2026年2月26日／付託 なし／結果 承認",
@@ -5829,7 +6389,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [r0803_teireikai_gaiyou.pdf#page=1](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r0803_teireikai_gaiyou.pdf#page=1)\n- [gian2603-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/062/gian2603-04.pdf)\n- [r803_gi2gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r803_gi2gou.pdf)\n- [hoseiyosangaiyou0703.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/002/112/hoseiyosangaiyou0703.pdf)\n"
         },
         "hard": {
-          "title": "令和７年度高山市一般会計補正予算（第１１号）の専決処分について",
+          "title": "令和7年度高山市一般会計補正予算（第11号）の専決処分について",
           "summary": "提出議案の概要は「大雪に伴う除雪委託料等の補正予算の専決処分について報告し、承認を求めるもの」とする。特に緊急を要し議会を招集して議決を経る時間的余裕がなかったため、地方自治法第179条第1項により令和8年2月8日に専決処分し、同条第3項により報告し承認を求めるもの。第1条：歳入歳出予算の総額に歳入歳出それぞれ300,000千円を追加し、総額を歳入歳出それぞれ66,043,712千円とする。第1表 歳入：繰入金（項 基金繰入金）に300,000千円（款の計9,147,707千円→9,447,707千円）。事項別明細書では財政調整基金繰入金300,000千円。第1表 歳出：土木費（項 道路橋りょう費）に300,000千円（款の計7,363,459千円→7,663,459千円、項の計2,851,358千円→3,151,358千円）。目は除雪対策費（1,099,100千円→1,399,100千円）で、財源は一般財源300,000千円。節は需用費8,000千円（消耗品費）、委託料292,000千円（道路除雪委託料277,000千円、歩道除雪委託料15,000千円）。【令和7年度の補正予算の概要から】一般会計補正予算（第11号）は「【2/8 専決補正】」、補正額300,000千円（補正後66,043,712千円、当初予算に対し9.2%増）、内容は「大雪に伴う除雪委託料等の増額」。【会議録 第1号（令和8年2月26日）から】本会議で質疑があった。18番 中筬博之議員の質疑「２月８日の時点で予算がショートしたと、そういう判断だったということでよろしいでしょうか」に、建設部長は「２月７日の夜から２月８日の朝にかけての除雪作業によって、翌日の２月９日の出動を依頼する予算が不足したということで、２月８日付で専決させていただきました。」と答えた。18番 中筬博之議員の質疑「それ以降の燃料費、人件費を含む物価高騰というのは、この除雪にかかる単価には反映をされているのか、また、待機料というのは、これは一定、機械ごとの定額という判断でよろしいでしょうか」に、建設部長は「除雪の契約は１０月に契約しますけれども、その時点で県の単価の見直しがございましたので、それを加味しておりますので、その時点での物価高騰は反映されております。」「機械の場合は、基本保証料をお支払いしております。」と答えた。18番 中筬博之議員の質疑「そこら辺の高山地域以外の荘川地域等を含む降雪の状況と、それから、今年は高山地域で言えば雪が少なかった分、融雪剤の使用が多かったかなという気がしておりますが、そこら辺の状況について教えてください」に、建設部長は「平湯地内におきましては、過去５年間で一番多い降雪量を記録しております。」「平湯地内で２０回の出動をしておりまして」「市の基準では、今年度約３００トン使用させていただきました。」「今年、市民の皆様にも８３５袋、約２０トン、市民の方にお持ちいただいて、市道にまいていただいて」と答えた。18番 中筬博之議員の質疑「この除雪費に係る国や県の支援というものは期待できるのか教えてください」に、建設部長は「今年度も、２月６日に急遽、県に取りまとめいただいて、市長に東京へ要望に行っていただきました。」と答えた。議長は「御異議なしと認めます。よって、本案は原案のとおり承認されました。」とした。",
           "content": "## 出典\n\n- [r0803_teireikai_gaiyou.pdf#page=1](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r0803_teireikai_gaiyou.pdf#page=1)\n- [gian2603-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/062/gian2603-04.pdf)\n- [r803_gi2gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r803_gi2gou.pdf)\n- [hoseiyosangaiyou0703.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/002/112/hoseiyosangaiyou0703.pdf)\n"
         }
@@ -6343,7 +6903,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "76e9a66f-03ad-54a9-998f-c59c4230a90f",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第24号",
-      "name": "令和７年度高山市一般会計補正予算（第１２号）",
+      "name": "令和7年度高山市一般会計補正予算（第12号）",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2026年2月26日／付託 予算決算特別／結果 原案可決",
@@ -6357,7 +6917,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [r0803_teireikai_gaiyou.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r0803_teireikai_gaiyou.pdf#page=6)\n- [gian2603-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/062/gian2603-04.pdf)\n- [r803_gi24.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r803_gi24.pdf)\n- [hoseiyosangaiyou0703.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/002/112/hoseiyosangaiyou0703.pdf)\n"
         },
         "hard": {
-          "title": "令和７年度高山市一般会計補正予算（第１２号）",
+          "title": "令和7年度高山市一般会計補正予算（第12号）",
           "summary": "第1条：歳入歳出予算の総額に歳入歳出それぞれ187,753千円を追加し、総額を歳入歳出それぞれ66,231,465千円とする。第2条〜第5条で継続費の変更、繰越明許費の追加、債務負担行為の追加及び変更、地方債の変更を行う。第1表 歳入（款ごとの補正額）：地方交付税577,242千円（12,200,000千円→12,777,242千円）、分担金及び負担金1,100千円（項 分担金）、国庫支出金4,630千円（項 国庫補助金）、寄附金12,913千円、繰入金△304,932千円（項 基金繰入金。9,447,707千円→9,142,775千円）、市債△103,200千円（3,840,900千円→3,737,700千円）。第1表 歳出（款ごとの補正額）：総務費117,681千円（項 総務管理費）、民生費66,772千円（項 生活保護費59,272千円、項 繰出金7,500千円）、農林水産業費3,300千円（項 農業土木費）。第2表 継続費補正（変更3件。総額の補正前→補正後）：高山駅西地区複合・多機能施設整備事業16,984,000千円→17,084,000千円（年割額は、令和8年度634,000千円→659,000千円、令和9年度2,567,000千円→2,592,000千円、令和10年度4,617,000千円→4,641,000千円、令和11年度5,099,000千円→5,123,000千円、令和12年度4,063,000千円→4,065,000千円。令和7年度4,000千円は変わらない）、不動橋長寿命化改修事業165,000千円→168,000千円（令和8年度55,000千円→58,000千円。令和7年度110,000千円は変わらない）、街路松之木千島線（松之木～江名子工区）整備事業6,700,000千円→6,860,000千円（令和8年度2,381,000千円→2,541,000千円。ほかの年度は変わらない）。第3表 繰越明許費補正（追加5件）：デジタル推進事業4,630千円、環境都市推進事業163,000千円、自然公園施設整備事業5,900千円、普通河川整備事業42,000千円、街路松之木千島線整備事業20,000千円。第4表 債務負担行為補正：追加1件（県営かんがい排水整備事業（山口地区）負担金（期間は令和7年度から令和12年度まで、限度額35,445千円））、変更12件（朝日・高根義務教育学校整備設計等委託費、飛騨高山ビッグアリーナ設備整備設計等委託費（以上は現年度議決に係る分）、生殖補助医療支援利子補給金、繁殖雌牛導入支援利子補給金、県営かんがい排水整備事業（中根地区）負担金、県営農村地域防災減災事業（久々野防災２期）負担金、県営ため池等整備事業（菅沢ため池）負担金、県営かんがい排水整備事業（上野平地区）負担金、県営かんがい排水整備事業（高原地区）負担金、高山市創業支援資金融資利子補給金、高山市中小企業資金融資利子補給金、育児休業資金融資利子補給金（以上は過年度議決に係る分））。変更の中身（期間、限度額）は入れていない。第5表 地方債補正（変更。起債の目的18件）：老人福祉施設整備事業、児童福祉施設整備事業、ごみ処理施設整備事業、し尿処理施設管理事業、上水道安全対策事業、林道施設整備事業、道の駅等整備事業、観光施設整備事業、急傾斜地崩壊対策事業、道路橋りょう整備事業、交通安全対策事業、除雪車両購入事業、普通河川整備事業、消防車両購入事業、消防施設整備事業、スクールバス購入事業、中学校施設整備事業、災害復旧事業。利率の欄は表の全体にまたがる1つの枠で、補正前の「４．０％以内」を補正後は「６．０％以内」に改める。限度額は18件のうち13件が変わり、計は3,840,900千円→3,737,700千円（歳入の市債と同じ額）。【令和7年度の補正予算の概要から】一般会計補正予算（第12号）は「【3 月補正】」、補正額187,753千円（補正後66,231,465千円、当初予算に対し9.5%増）。主な内容は、減債基金積立金101,653千円、氏名の振り仮名等付与に伴うシステム改修4,630千円、施設介護サービス給付費の増額に係る介護保険事業特別会計への繰出金7,500千円、県営土地改良事業負担金の増額3,300千円。提出議案の概要は、これらに加えて「地方債の利率変更」を挙げている。【事項別明細書から】歳出の生活保護費59,272千円は、目が扶助費、節が償還金、利子及び割引料で、説明の欄は「返還金」（補正前の額は1千円）、財源は一般財源。歳入の地方交付税577,242千円は普通交付税で、説明の欄は令和7年度の基準財政需要額25,464,963千円、基準財政収入額13,887,721千円、交付基準額11,577,242千円（普通交付税の補正前の額は11,000,000千円）。歳入の繰入金△304,932千円は財政調整基金繰入金で、4,248,939千円から3,944,007千円になる。【会議録 第1号（令和8年2月26日）から】補正の内容は「減債基金積立金の増額、戸籍システム等のシステム改修に伴う委託料の増額、施設介護サービス給付費等の増額に係る介護保険事業特別会計への繰出金の増額、県営土地改良事業費の増額、ほかであります。」歳入は「地方交付税の増額や市債の補正、寄附金に係る財源振替を行うとともに、財政調整基金繰入金の減額を計上しております。」地方債の利率の変更は「最近の地方債の利率の上昇を勘案したもので、地方債の借入れを予定している事業を翌年度に繰り越すことに伴うものであります。」と説明された。【会議録 第5号（令和8年3月23日）から】予算決算特別委員会は3月16日から18日までの3日間審査した。予算決算特別委員長の報告（議長が議長席から行った）では、「高山駅西地区複合・多機能施設整備事業に係る公募型プロポーザルの中止による影響と対応、県営かんがい排水整備事業の実施に向けた、地元との調整などを論点に審査した結果」、「全会一致で原案のとおり可決すべきものと決しました」とされた。3月23日の本会議で、委員長報告のとおり決した（異議なし。ほかの8件とまとめて採決）。【予算決算特別委員会記録（令和8年3月16日）から】生活保護費の返還金について、財務部長は「令和６年度における生活保護費国庫負担金等の精算に伴う返還金として、５,９２７万２,０００円を追加するものであります。」と説明した。質疑と答弁は、このページの「委員会の審査」にある。",
           "content": "## 出典\n\n- [r0803_teireikai_gaiyou.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r0803_teireikai_gaiyou.pdf#page=6)\n- [gian2603-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/062/gian2603-04.pdf)\n- [r803_gi24.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r803_gi24.pdf)\n- [hoseiyosangaiyou0703.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/002/112/hoseiyosangaiyou0703.pdf)\n"
         }
@@ -6367,7 +6927,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "7d0b9397-75a7-55dd-98d5-5a2a065f5822",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第25号",
-      "name": "令和７年度高山市介護保険事業特別会計補正予算（第２号）",
+      "name": "令和7年度高山市介護保険事業特別会計補正予算（第2号）",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2026年2月26日／付託 予算決算特別／結果 原案可決",
@@ -6381,7 +6941,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [r0803_teireikai_gaiyou.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r0803_teireikai_gaiyou.pdf#page=6)\n- [gian2603-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/062/gian2603-04.pdf)\n- [r803_gi25gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r803_gi25gou.pdf)\n- [hoseiyosangaiyou0703.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/002/112/hoseiyosangaiyou0703.pdf)\n"
         },
         "hard": {
-          "title": "令和７年度高山市介護保険事業特別会計補正予算（第２号）",
+          "title": "令和7年度高山市介護保険事業特別会計補正予算（第2号）",
           "summary": "第1条：歳入歳出予算の総額に歳入歳出それぞれ60,000千円を追加し、総額を歳入歳出それぞれ9,916,457千円とする。第1表 歳入（款ごとの補正額）：国庫支出金12,000千円（項 国庫負担金9,000千円、項 国庫補助金3,000千円）、支払基金交付金16,200千円、県支出金10,500千円（項 県負担金）、繰入金7,500千円（項 一般会計繰入金）、繰越金13,800千円。第1表 歳出：保険給付費60,000千円（款の計8,939,809千円→8,999,809千円。項 介護サービス等諸費8,371,204千円→8,431,204千円）。一般会計の補正予算（第12号、議第24号）にある、施設介護サービス給付費の増額に係る介護保険事業特別会計への繰出金7,500千円が、この会計の一般会計繰入金7,500千円にあたる。【令和7年度の補正予算の概要から】介護保険事業特別会計補正予算（第2号）は「【3 月補正】」、補正額60,000千円（補正後9,916,457千円、当初予算に対し1.7%増）、内容は「施設介護サービス給付費の増額」。【会議録 第5号（令和8年3月23日）から】予算決算特別委員会は3月16日から18日までの3日間審査した。予算決算特別委員長の報告（議長が議長席から行った）では、「施設介護サービス給付費に６,０００万円を追加するもので、特段の質疑もなく」、「全会一致で原案のとおり可決すべきものと決しました」とされた。3月23日の本会議で、委員長報告のとおり決した（異議なし。ほかの8件とまとめて採決）。",
           "content": "## 出典\n\n- [r0803_teireikai_gaiyou.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r0803_teireikai_gaiyou.pdf#page=6)\n- [gian2603-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/062/gian2603-04.pdf)\n- [r803_gi25gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r803_gi25gou.pdf)\n- [hoseiyosangaiyou0703.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/002/112/hoseiyosangaiyou0703.pdf)\n"
         }
@@ -6391,7 +6951,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "b2e1816b-1424-5647-ac47-778f5d307d9c",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第26号",
-      "name": "令和７年度高山市後期高齢者医療事業特別会計補正予算（第３号）",
+      "name": "令和7年度高山市後期高齢者医療事業特別会計補正予算（第3号）",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2026年2月26日／付託 予算決算特別／結果 原案可決",
@@ -6405,7 +6965,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [r0803_teireikai_gaiyou.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r0803_teireikai_gaiyou.pdf#page=6)\n- [gian2603-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/062/gian2603-04.pdf)\n- [r803_gi26gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r803_gi26gou.pdf)\n- [hoseiyosangaiyou0703.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/002/112/hoseiyosangaiyou0703.pdf)\n"
         },
         "hard": {
-          "title": "令和７年度高山市後期高齢者医療事業特別会計補正予算（第３号）",
+          "title": "令和7年度高山市後期高齢者医療事業特別会計補正予算（第3号）",
           "summary": "第1条：歳入歳出予算の総額に歳入歳出それぞれ47,000千円を追加し、総額を歳入歳出それぞれ1,821,129千円とする。第1表 歳入：後期高齢者医療保険料47,000千円（1,287,435千円→1,334,435千円）。第1表 歳出：後期高齢者医療広域連合納付金47,000千円（1,685,495千円→1,732,495千円）。【令和7年度の補正予算の概要から】後期高齢者医療事業特別会計補正予算（第3号）は「【3 月補正】」、補正額47,000千円（補正後1,821,129千円、当初予算に対し2.9%増）、内容は「後期高齢者医療広域連合納付金の増額」。【会議録 第1号（令和8年2月26日）から】補正の内容は「今年度の保険料の収入見込みを踏まえ、保険料の収入とともに後期高齢者医療広域連合への納付金を増額するものでございます。」と説明された。【会議録 第5号（令和8年3月23日）から】予算決算特別委員会は3月16日から18日までの3日間審査した。予算決算特別委員長の報告（議長が議長席から行った）では、「後期高齢者医療広域連合納付金に４,７００万円を追加するもので、特段の質疑もなく」、「全会一致で原案のとおり可決すべきものと決しました」とされた。3月23日の本会議で、委員長報告のとおり決した（異議なし。ほかの8件とまとめて採決）。",
           "content": "## 出典\n\n- [r0803_teireikai_gaiyou.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r0803_teireikai_gaiyou.pdf#page=6)\n- [gian2603-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/062/gian2603-04.pdf)\n- [r803_gi26gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r803_gi26gou.pdf)\n- [hoseiyosangaiyou0703.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/002/112/hoseiyosangaiyou0703.pdf)\n"
         }
@@ -6415,7 +6975,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "44551d04-e4ef-5b01-ac30-71f865616d3c",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第27号",
-      "name": "令和７年度高山市下水道事業会計補正予算（第１号）",
+      "name": "令和7年度高山市下水道事業会計補正予算（第1号）",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2026年2月26日／付託 予算決算特別／結果 原案可決",
@@ -6429,7 +6989,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [r0803_teireikai_gaiyou.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r0803_teireikai_gaiyou.pdf#page=6)\n- [gian2603-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/062/gian2603-04.pdf)\n- [r803_gi27gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r803_gi27gou.pdf)\n"
         },
         "hard": {
-          "title": "令和７年度高山市下水道事業会計補正予算（第１号）",
+          "title": "令和7年度高山市下水道事業会計補正予算（第1号）",
           "summary": "第2条（企業債の補正）：令和7年度高山市下水道事業会計予算第5条の表管きょ施設費、処理場建設費の項利率の欄中「４．０％以内」を「６．０％以内」に改める。提出議案の概要の内容は「地方債の利率変更」。【会議録 第1号（令和8年2月26日）から】この補正は「最近の地方債の借入れ利率の上昇を勘案したもので、建設改良費の一部の事業を翌年度に繰り越すことに伴う地方債の利率の変更であります。」と説明された。【会議録 第5号（令和8年3月23日）から】予算決算特別委員会は3月16日から18日までの3日間審査した。予算決算特別委員長の報告（議長が議長席から行った）では、「地方債の利率を変更するもので、特段の質疑もなく」、「全会一致で原案のとおり可決すべきものと決しました」とされた。3月23日の本会議で、委員長報告のとおり決した（異議なし。ほかの8件とまとめて採決）。",
           "content": "## 出典\n\n- [r0803_teireikai_gaiyou.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r0803_teireikai_gaiyou.pdf#page=6)\n- [gian2603-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/062/gian2603-04.pdf)\n- [r803_gi27gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r803_gi27gou.pdf)\n"
         }
@@ -6439,7 +6999,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "edcddd40-d405-52b6-8d3f-023b5807af22",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第28号",
-      "name": "令和８年度高山市一般会計予算",
+      "name": "令和8年度高山市一般会計予算",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2026年2月26日／付託 予算決算特別／結果 原案可決",
@@ -6453,7 +7013,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [r0803_teireikai_gaiyou.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r0803_teireikai_gaiyou.pdf#page=6)\n- [gian2603-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/062/gian2603-04.pdf)\n- [r803_gi28gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r803_gi28gou.pdf)\n- [r803_gi28gou_huzoku1.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r803_gi28gou_huzoku1.pdf)\n- [r803_gi28gou_huzoku2.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r803_gi28gou_huzoku2.pdf)\n- [r8_yosangaiyou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/002/112/r8_yosangaiyou.pdf)\n- [r8shinkakuichiran.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/002/112/r8shinkakuichiran.pdf)\n- [63-6.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/541/63-6.pdf)\n"
         },
         "hard": {
-          "title": "令和８年度高山市一般会計予算",
+          "title": "令和8年度高山市一般会計予算",
           "summary": "第1条：歳入歳出予算の総額は、歳入歳出それぞれ60,700,000千円。第2条〜第4条で継続費、債務負担行為、地方債を定める。第5条：一時借入金の借入れの最高額は4,000,000千円。第6条：歳出予算の流用（各項の報酬〔会計年度任用職員報酬に限る〕、給料、職員手当及び共済費に過不足を生じた場合の同一款内の流用）。第1表 歳入（22款）：市税15,560,234千円、地方譲与税772,000千円、利子割交付金10,000千円、配当割交付金105,000千円、株式等譲渡所得割交付金130,000千円、法人事業税交付金240,000千円、地方消費税交付金2,500,000千円、ゴルフ場利用税交付金25,000千円、環境性能割交付金5,000千円、地方特例交付金160,000千円、地方交付税12,800,000千円、交通安全対策特別交付金10,000千円、分担金及び負担金235,183千円、使用料及び手数料663,422千円、国庫支出金10,176,556千円、県支出金4,004,632千円、財産収入486,110千円、寄附金3,006,202千円、繰入金7,160,111千円、繰越金100,000千円、諸収入1,664,550千円、市債886,000千円。第1表 歳出（12款）：議会費314,966千円、総務費11,859,305千円、民生費15,856,820千円、衛生費4,624,182千円、農林水産業費2,530,170千円、商工費3,434,111千円、土木費9,955,484千円、消防費1,954,031千円、教育費7,301,634千円、災害復旧費165,000千円、公債費2,504,297千円、予備費200,000千円。第2表 継続費（8件。総額と年割額）：新火葬場周辺道路整備事業150,000千円（令和8年度43,000千円、令和9年度107,000千円）、旧ごみ処理施設解体事業1,860,000千円（令和8年度14,100千円、令和9年度746,400千円、令和10年度1,099,500千円）、飛騨街道なぎさ施設改修事業172,000千円（令和8年度69,000千円、令和9年度103,000千円）、北小学校屋内運動場長寿命化改修事業685,000千円（令和8年度21,000千円、令和9年度664,000千円）、朝日・高根義務教育学校整備事業1,038,000千円（令和8年度158,000千円、令和9年度861,000千円、令和10年度19,000千円）、高山市図書館「煥章館」設備改修事業27,300千円（令和8年度2,100千円、令和9年度25,200千円）、飛騨高山ビッグアリーナ設備改修事業165,000千円（令和8年度132,000千円、令和9年度33,000千円）、高山給食センター整備アドバイザリー事業25,000千円（令和8年度から令和10年度まで各7,500千円、令和11年度2,500千円）。第3表 債務負担行為（17件。限度額。期間は、書いていないものは令和8年度から令和9年度まで）：丹生川支所設備改修設計等委託費400千円、旧高根支所庁舎等解体設計等委託費2,600千円、県議会議員選挙ポスター掲示場設置等委託費1,400千円、市議会議員選挙ポスター掲示場設置等委託費18,000千円、新火葬場整備設計等委託費50,600千円（令和12年度まで）、新火葬場周辺設備更新等工事請負費25,000千円、ごみ資源化施設整備設計等委託費6,000千円、土地改良施設維持管理適正化事業（中切貯水槽）負担金1,980千円（令和12年度まで）、飛騨街道なぎさ施設改修設計等委託費1,200千円、令和９年度道路橋りょう維持修繕工事費200,000千円、消防車両購入費145,400千円、東小学校校舎改修設計等委託費500千円、宮小学校屋内運動場長寿命化改修設計等委託費8,000千円（令和10年度まで）、日枝中学校校舎改修設計等委託費1,000千円、飛騨高山まちの博物館設備改修設計等委託費600千円、丹生川文化ホール設備改修設計等委託費800千円、高山給食センター整備設計等委託費40,500千円（令和11年度まで）。第4表 地方債（起債の目的16件。限度額）：災害対策基盤整備事業12,100千円、児童福祉施設整備事業30,800千円、火葬場管理事業15,700千円、し尿処理施設管理事業29,000千円、道の駅等整備事業38,900千円、観光施設整備事業45,100千円、急傾斜地崩壊対策事業45,000千円、道路橋りょう整備事業101,600千円、交通安全対策事業30,000千円、普通河川整備事業125,000千円、消防車両購入事業23,800千円、消防施設整備事業61,300千円、スクールバス購入事業9,400千円、小学校施設整備事業168,800千円、体育施設整備事業100,700千円、災害復旧事業48,800千円。限度額の計は886,000千円（歳入の市債と同じ額）。起債の方法は普通貸借又は証券発行、利率は6.0％以内。【当初予算の概要から】基本的な考え方は「～人を育み 未来につなぐ～」。目玉政策は「～こども・子育てを全力応援！～」として、令和8年度から小・中・義務教育学校給食費の保護者負担の無償化や不妊治療に係る交通費の助成、つどいの広場（屋内型の遊び場）への複合遊具等の整備、ＳＮＳを活用した子育て世代向けの情報発信。「～介護人材の確保を全力応援！～」として、介護職に再就職・転職する方への就職準備金の支給、外国人材を雇用する介護事業所に対する助成、ケアプランの作成状況に応じた介護支援専門員の処遇改善への支援。主な内容として、一般会計当初予算額は607億円（特別会計・企業会計合わせ908億円）、対前年度比+2億円（過去最大となったＲ6年度予算額（617億円）に次ぐ2番目の規模）、必要な財源は国や県の支出金、基金等の活用により確保。【新規・拡充事業一覧から】令和8年度当初予算の新規・拡充事業は68件（新規47件、拡充21件）、総額約31億円。一般会計のほか、介護保険事業特別会計と下水道事業会計の事業を含む。【会議録 第1号（令和8年2月26日）から】市長は、議第28号から議第35号までの8件をまとめて説明し、「予算規模は、一般会計６０７億円、特別会計、これは５会計ございますが、２１１億２,８６０万円、企業会計、２会計ございます、９０億３６０万円、総計、８会計で９０８億３,２２０万円とするもので」、「歳入では、令和７年１０月に導入した宿泊税について約４億円を見込んでおります。」と説明した。【会議録 第5号（令和8年3月23日）から】予算決算特別委員会は3月16日から18日までの3日間審査した。予算決算特別委員長の報告（議長が議長席から行った）では、委員からは、「ＤＸの推進とセキュリティ対策、地域支援員の配置と期待される成果、高山駅西地区複合・多機能施設の整備に向けた今後の取組、地域防災対策、酷暑への対応、公立保育園と小中学校への防犯カメラの設置と運用方法、介護人材の確保、育成及び処遇改善、障がい者への生活・通院支援、成年後見人制度への対応、新火葬場の整備、スマートごみ箱の設置とその管理、埋立処分地の延命化と跡地利用、緊急銃猟制度への対応状況、営農支援システム導入による効果、広葉樹の活用、農畜産品のプロモーションとブランド化、企業版ＤＸの伴走支援、酒米価格高騰に対する酒蔵への支援、観光を利用した持続可能な地域づくりに向けた取組、除雪運行管理システムの導入による効果、景観ガイドラインとふさわしいまちづくり、市営駐車場実態調査の概要、救命救急時におけるマイナ保険証の利用、金森氏顕彰講演会の開催方法、宿泊税納税の状況、基金の運用状況と今後の見込み、減債基金の適正規模に対する考え方、公債費償還の考え方、起債金利の動向、事業費への物価高騰の反映、増加する事業に対する執行体制の整備など」、各種施策について質疑がなされた。委員間討議では「委員からは、給食センターの整備について、自校方式に見直すべきではといった意見がありました。」委員会の結果は「議第２８号　令和８年度高山市一般会計予算、議第２９号　令和８年度高山市国民健康保険事業特別会計予算及び議第３３号　令和８年度高山市後期高齢者医療事業特別会計予算の３件については、起立多数で」「原案のとおり可決すべきものと決しました」とされた。3月23日の本会議で、上嶋希代子議員が「通告に基づきまして、議第２８号　令和８年度高山市一般会計予算に対しての反対討論をさせていただきます。」とし、「今回の予算の中で示されていた小中学校の給食費の全額公費負担は大変喜ばれています。」と述べたうえで、反対の理由を述べた。「しかし、特に２点については、課題が残されたと考えています。」「１点は、終末期を安心していられる場所として、今まで目標としてきました介護医療院については、今年度の予算には入っておりません。」「将来は少子化の時代と言われながら、食事数は６,０００食のセンターに変化はありません。」「今計画されている学校給食センターについては、建設の見直しをすることが必要だと考えます。」「特にこの２点については課題があることを述べ、議第２８号の令和８年度高山市一般会計予算に対して反対して、討論を終わります。」。続いて、石原正裕議員が「ただいま議題となりました議第２８号　令和８年度高山市一般会計予算に対し、新政たかやまを代表し、賛成の立場から討論を行います。」とし、賛成の理由を述べた。「以下、予算案に賛成する理由を５つの視点から述べさせていただきます。」「第１に、市民の命と安全を守る強靱なまちづくり、基盤整備への決意。」「第２に、次世代を担うこどもたちへの惜しみない投資であります。」「第３に、基幹産業を磨き、稼ぐ力を強化する。産業振興の持続可能な発展であります。」「第４に、時代の変化を捉えた先駆的施策です。」「最後に、健全な財政運営と未来への責任であります。」「以上のとおり、令和８年度高山市一般会計予算案は、市民の現在の暮らしを守り抜き、１０年、２０年先の高山市の礎を築くための決意と知恵が詰まった予算であります。」。採決は起立で行い、議長は「起立多数であります。よって、議第２８号については委員長報告のとおり決しました。」とした。【ぎかいだより第63号（6ページ）から】本会議の採決は、賛成21人、反対2人。反対したのは、坂下美千代議員、上嶋希代子議員。賛成したのは、丸山純平、中村匠郎、戸田柳平、益田大輔、平戸芳文、片野晶子、水野千惠子、石原正裕、西本泰輝、西田稔、沼津光夫、榎隆司、山腰恵一、渡辺甚一、岩垣和彦、中筬博之、倉田博之、松山篤夫、車戸明良、水門義昭、小井戸真人の各議員。伊東寿充議長は採決に加わらない。この定例会で賛否が分かれたのは、議第9号、議第28号、議第29号、議第33号の4件で、4件とも同じ賛否。ほかの議案は全員一致。",
           "content": "## 出典\n\n- [r0803_teireikai_gaiyou.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r0803_teireikai_gaiyou.pdf#page=6)\n- [gian2603-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/062/gian2603-04.pdf)\n- [r803_gi28gou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r803_gi28gou.pdf)\n- [r803_gi28gou_huzoku1.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r803_gi28gou_huzoku1.pdf)\n- [r803_gi28gou_huzoku2.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r803_gi28gou_huzoku2.pdf)\n- [r8_yosangaiyou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/002/112/r8_yosangaiyou.pdf)\n- [r8shinkakuichiran.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/002/112/r8shinkakuichiran.pdf)\n- [63-6.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/541/63-6.pdf)\n"
         }
@@ -6463,7 +7023,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "e5bac35d-c374-54e6-ab81-037247df9eff",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第29号",
-      "name": "令和８年度高山市国民健康保険事業特別会計予算",
+      "name": "令和8年度高山市国民健康保険事業特別会計予算",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2026年2月26日／付託 予算決算特別／結果 原案可決",
@@ -6477,7 +7037,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [r0803_teireikai_gaiyou.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r0803_teireikai_gaiyou.pdf#page=6)\n- [gian2603-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/062/gian2603-04.pdf)\n- [r803_gi29-33gou.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r803_gi29-33gou.pdf#page=4)\n- [r8_yosangaiyou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/002/112/r8_yosangaiyou.pdf)\n- [63-6.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/541/63-6.pdf)\n"
         },
         "hard": {
-          "title": "令和８年度高山市国民健康保険事業特別会計予算",
+          "title": "令和8年度高山市国民健康保険事業特別会計予算",
           "summary": "第1条：事業勘定の歳入歳出予算の総額は歳入歳出それぞれ8,309,000千円、直営診療施設勘定は歳入歳出それぞれ611,400千円。第2条：直営診療施設勘定の地方債。第3条：一時借入金の借入れの最高額は、事業勘定500,000千円、直営診療施設勘定100,000千円。第1表 事業勘定 歳入（8款）：国民健康保険料1,979,572千円、分担金及び負担金1千円、使用料及び手数料510千円、県支出金5,527,390千円、財産収入2,108千円、繰入金788,764千円、繰越金1千円、諸収入10,654千円。歳出（8款）：総務費197,015千円、保険給付費5,298,960千円、国民健康保険事業費納付金2,621,400千円、保健事業費88,066千円、積立金2,108千円、公債費450千円、諸支出金71,001千円、予備費30,000千円。第2表 直営診療施設勘定 歳入（8款）：診療収入246,564千円、使用料及び手数料2,151千円、県支出金6,440千円、財産収入492千円、繰入金348,931千円、繰越金1千円、諸収入121千円、市債6,700千円。歳出（5款）：総務費468,578千円、医業費128,410千円、公債費9,112千円、諸支出金300千円、予備費5,000千円。第3表 地方債（直営診療施設勘定。起債の目的1件）：診療施設整備事業。限度額の計は6,700千円（直営診療施設勘定の歳入の市債と同じ額）。【当初予算の概要から】国民健康保険事業の事業勘定は、被保険者数の減少などにより、83.1億円（前年度比0.6億円の減）。同事業の直営診療施設勘定は、旧高根診療所等の解体工事完了により、6.1億円（前年度比0.4億円の減）。【会議録 第5号（令和8年3月23日）から】予算決算特別委員会は3月16日から18日までの3日間審査した。予算決算特別委員長の報告（議長が議長席から行った）では、議第29号から議第35号までの特別会計・企業会計予算は「予算総額３０１億３,０００万円余りで」、主に「子ども・子育て支援納付金の新設による負担増、一般会計繰入金の考え方、国民健康保険事業の財政調整基金繰入れの内容と基金残高の今後の見込み、移動診療の現状と今後の対応、介護認定調査におけるＡＩが行う判定の内容、介護報酬見直しの反映と事業運営への影響、乗鞍高原飛騨高山スキー場のグリーンシーズンの活用、ＡＩを活用した漏水リスク調査結果と事業実施、水道施設の老朽化・耐震化対策と経営の健全性の確保、下水道センターの整備基本構想と地域への対応など」を論点に審査した。特別会計と企業会計の7件をまとめて挙げた論点で、どの論点がどの会計のものかは会議録に書かれていない。委員間討議では「令和８年度から保険料に子ども・子育て支援納付金分が新たに賦課されるが、市として、公費で支援すべきではないかといった意見があり、一方で、国の制度の是非を市の予算審査で議論するのはいかがなものかといった意見がありました。」委員会の結果は「議第２８号　令和８年度高山市一般会計予算、議第２９号　令和８年度高山市国民健康保険事業特別会計予算及び議第３３号　令和８年度高山市後期高齢者医療事業特別会計予算の３件については、起立多数で」「原案のとおり可決すべきものと決しました」とされた。3月23日の本会議で、坂下美千代議員が「ただいま議題となっております議第２９号　令和８年度高山市国民健康保険事業特別会計予算について、日本共産党高山市議団を代表して、反対討論をします。」とし、反対の理由を述べた。「国民健康保険には、被用者保険と比べて構造的な違いがあります。被保険者家族の数に応じた均等割負担があるため、世帯人数が増えるに従い、保険料が増える点です。」「国民健康保険は、年収や家族構成が同じ協会けんぽや共済組合の加入者の約２倍の保険料を支払っていることが分かります。」「そもそも高い保険料がさらに上がることに対して反対します。」「そのことからも、高過ぎる保険料を引き下げ、国保の構造的な問題を解決するためには公費を増やすことが必要だと考えます。」。採決は起立で行い、議長は「起立多数であります。よって、議第２９号については委員長報告のとおり決しました。」とした。【ぎかいだより第63号（6ページ）から】本会議の採決は、賛成21人、反対2人。反対したのは、坂下美千代議員、上嶋希代子議員。賛成したのは、丸山純平、中村匠郎、戸田柳平、益田大輔、平戸芳文、片野晶子、水野千惠子、石原正裕、西本泰輝、西田稔、沼津光夫、榎隆司、山腰恵一、渡辺甚一、岩垣和彦、中筬博之、倉田博之、松山篤夫、車戸明良、水門義昭、小井戸真人の各議員。伊東寿充議長は採決に加わらない。この定例会で賛否が分かれたのは、議第9号、議第28号、議第29号、議第33号の4件で、4件とも同じ賛否。ほかの議案は全員一致。",
           "content": "## 出典\n\n- [r0803_teireikai_gaiyou.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r0803_teireikai_gaiyou.pdf#page=6)\n- [gian2603-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/062/gian2603-04.pdf)\n- [r803_gi29-33gou.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r803_gi29-33gou.pdf#page=4)\n- [r8_yosangaiyou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/002/112/r8_yosangaiyou.pdf)\n- [63-6.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/541/63-6.pdf)\n"
         }
@@ -6487,7 +7047,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "d0218165-1b7b-56f7-8039-4e0f73fce01a",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第30号",
-      "name": "令和８年度高山市地方卸売市場事業特別会計予算",
+      "name": "令和8年度高山市地方卸売市場事業特別会計予算",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2026年2月26日／付託 予算決算特別／結果 原案可決",
@@ -6501,7 +7061,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [r0803_teireikai_gaiyou.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r0803_teireikai_gaiyou.pdf#page=6)\n- [gian2603-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/062/gian2603-04.pdf)\n- [r803_gi29-33gou.pdf#page=62](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r803_gi29-33gou.pdf#page=62)\n- [r8_yosangaiyou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/002/112/r8_yosangaiyou.pdf)\n"
         },
         "hard": {
-          "title": "令和８年度高山市地方卸売市場事業特別会計予算",
+          "title": "令和8年度高山市地方卸売市場事業特別会計予算",
           "summary": "第1条：歳入歳出予算の総額は、歳入歳出それぞれ84,300千円。第2条：一時借入金の借入れの最高額は15,000千円。第1表 歳入（5款）：使用料及び手数料63,473千円、財産収入700千円、繰入金20,075千円、繰越金1千円、諸収入51千円。第1表 歳出（3款）：総務費25,391千円、公債費58,809千円、予備費100千円。【当初予算の概要から】地方卸売市場事業は、旧地方卸売市場の解体工事完了により、0.8億円（前年度比2.6億円の減）。【会議録 第5号（令和8年3月23日）から】予算決算特別委員会は3月16日から18日までの3日間審査した。予算決算特別委員長の報告（議長が議長席から行った）では、議第29号から議第35号までの特別会計・企業会計予算は「予算総額３０１億３,０００万円余りで」、主に「子ども・子育て支援納付金の新設による負担増、一般会計繰入金の考え方、国民健康保険事業の財政調整基金繰入れの内容と基金残高の今後の見込み、移動診療の現状と今後の対応、介護認定調査におけるＡＩが行う判定の内容、介護報酬見直しの反映と事業運営への影響、乗鞍高原飛騨高山スキー場のグリーンシーズンの活用、ＡＩを活用した漏水リスク調査結果と事業実施、水道施設の老朽化・耐震化対策と経営の健全性の確保、下水道センターの整備基本構想と地域への対応など」を論点に審査した。特別会計と企業会計の7件をまとめて挙げた論点で、どの論点がどの会計のものかは会議録に書かれていない。委員会の結果は「議第３０号　令和８年度高山市地方卸売市場事業特別会計予算から議第３２号　令和８年度高山市観光施設事業特別会計予算、議第３４号　令和８年度高山市水道事業会計予算及び議第３５号　令和８年度高山市下水道事業会計予算の５件については、全会一致で原案のとおり可決すべきものと決しました」とされた。3月23日の本会議で、委員長報告のとおり決した（異議なし。ほかの8件とまとめて採決）。",
           "content": "## 出典\n\n- [r0803_teireikai_gaiyou.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r0803_teireikai_gaiyou.pdf#page=6)\n- [gian2603-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/062/gian2603-04.pdf)\n- [r803_gi29-33gou.pdf#page=62](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r803_gi29-33gou.pdf#page=62)\n- [r8_yosangaiyou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/002/112/r8_yosangaiyou.pdf)\n"
         }
@@ -6511,7 +7071,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "5dc0af63-cb76-54fe-95aa-072056a22d93",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第31号",
-      "name": "令和８年度高山市介護保険事業特別会計予算",
+      "name": "令和8年度高山市介護保険事業特別会計予算",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2026年2月26日／付託 予算決算特別／結果 原案可決",
@@ -6525,7 +7085,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [r0803_teireikai_gaiyou.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r0803_teireikai_gaiyou.pdf#page=6)\n- [gian2603-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/062/gian2603-04.pdf)\n- [r803_gi29-33gou.pdf#page=75](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r803_gi29-33gou.pdf#page=75)\n- [r8_yosangaiyou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/002/112/r8_yosangaiyou.pdf)\n"
         },
         "hard": {
-          "title": "令和８年度高山市介護保険事業特別会計予算",
+          "title": "令和8年度高山市介護保険事業特別会計予算",
           "summary": "第1条：歳入歳出予算の総額は、歳入歳出それぞれ9,973,000千円。第2条：一時借入金の借入れの最高額は500,000千円。第1表 歳入（9款）：保険料1,981,109千円、使用料及び手数料120千円、国庫支出金2,273,367千円、支払基金交付金2,608,939千円、県支出金1,404,344千円、財産収入2,000千円、繰入金1,671,961千円、繰越金1千円、諸収入31,159千円。第1表 歳出（7款）：総務費199,991千円、保険給付費9,250,409千円、積立金2,000千円、地域支援事業費484,660千円、公債費1,000千円、諸支出金33,940千円、予備費1,000千円。【当初予算の概要から】介護保険事業は、保険給付費の増加などにより、99.7億円（前年度比2.2億円の増）。【会議録 第5号（令和8年3月23日）から】予算決算特別委員会は3月16日から18日までの3日間審査した。予算決算特別委員長の報告（議長が議長席から行った）では、議第29号から議第35号までの特別会計・企業会計予算は「予算総額３０１億３,０００万円余りで」、主に「子ども・子育て支援納付金の新設による負担増、一般会計繰入金の考え方、国民健康保険事業の財政調整基金繰入れの内容と基金残高の今後の見込み、移動診療の現状と今後の対応、介護認定調査におけるＡＩが行う判定の内容、介護報酬見直しの反映と事業運営への影響、乗鞍高原飛騨高山スキー場のグリーンシーズンの活用、ＡＩを活用した漏水リスク調査結果と事業実施、水道施設の老朽化・耐震化対策と経営の健全性の確保、下水道センターの整備基本構想と地域への対応など」を論点に審査した。特別会計と企業会計の7件をまとめて挙げた論点で、どの論点がどの会計のものかは会議録に書かれていない。委員会の結果は「議第３０号　令和８年度高山市地方卸売市場事業特別会計予算から議第３２号　令和８年度高山市観光施設事業特別会計予算、議第３４号　令和８年度高山市水道事業会計予算及び議第３５号　令和８年度高山市下水道事業会計予算の５件については、全会一致で原案のとおり可決すべきものと決しました」とされた。3月23日の本会議で、委員長報告のとおり決した（異議なし。ほかの8件とまとめて採決）。",
           "content": "## 出典\n\n- [r0803_teireikai_gaiyou.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r0803_teireikai_gaiyou.pdf#page=6)\n- [gian2603-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/062/gian2603-04.pdf)\n- [r803_gi29-33gou.pdf#page=75](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r803_gi29-33gou.pdf#page=75)\n- [r8_yosangaiyou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/002/112/r8_yosangaiyou.pdf)\n"
         }
@@ -6535,7 +7095,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "d4ce88f8-e404-5944-891f-1c55d30181e4",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第32号",
-      "name": "令和８年度高山市観光施設事業特別会計予算",
+      "name": "令和8年度高山市観光施設事業特別会計予算",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2026年2月26日／付託 予算決算特別／結果 原案可決",
@@ -6549,7 +7109,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [r0803_teireikai_gaiyou.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r0803_teireikai_gaiyou.pdf#page=6)\n- [gian2603-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/062/gian2603-04.pdf)\n- [r803_gi29-33gou.pdf#page=108](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r803_gi29-33gou.pdf#page=108)\n- [r8_yosangaiyou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/002/112/r8_yosangaiyou.pdf)\n"
         },
         "hard": {
-          "title": "令和８年度高山市観光施設事業特別会計予算",
+          "title": "令和8年度高山市観光施設事業特別会計予算",
           "summary": "第1条：歳入歳出予算の総額は、歳入歳出それぞれ142,900千円。第2条：一時借入金の借入れの最高額は10,000千円。第1表 歳入（4款）：使用料及び手数料52,300千円、繰入金85,898千円、繰越金1千円、諸収入4,701千円。第1表 歳出（3款）：総務費142,693千円、公債費107千円、予備費100千円。【当初予算の概要から】観光施設事業は、あかんだな駐車場設備更新の減少などにより、1.4億円（前年度比5百万円の減）。【会議録 第5号（令和8年3月23日）から】予算決算特別委員会は3月16日から18日までの3日間審査した。予算決算特別委員長の報告（議長が議長席から行った）では、議第29号から議第35号までの特別会計・企業会計予算は「予算総額３０１億３,０００万円余りで」、主に「子ども・子育て支援納付金の新設による負担増、一般会計繰入金の考え方、国民健康保険事業の財政調整基金繰入れの内容と基金残高の今後の見込み、移動診療の現状と今後の対応、介護認定調査におけるＡＩが行う判定の内容、介護報酬見直しの反映と事業運営への影響、乗鞍高原飛騨高山スキー場のグリーンシーズンの活用、ＡＩを活用した漏水リスク調査結果と事業実施、水道施設の老朽化・耐震化対策と経営の健全性の確保、下水道センターの整備基本構想と地域への対応など」を論点に審査した。特別会計と企業会計の7件をまとめて挙げた論点で、どの論点がどの会計のものかは会議録に書かれていない。委員会の結果は「議第３０号　令和８年度高山市地方卸売市場事業特別会計予算から議第３２号　令和８年度高山市観光施設事業特別会計予算、議第３４号　令和８年度高山市水道事業会計予算及び議第３５号　令和８年度高山市下水道事業会計予算の５件については、全会一致で原案のとおり可決すべきものと決しました」とされた。3月23日の本会議で、委員長報告のとおり決した（異議なし。ほかの8件とまとめて採決）。",
           "content": "## 出典\n\n- [r0803_teireikai_gaiyou.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r0803_teireikai_gaiyou.pdf#page=6)\n- [gian2603-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/062/gian2603-04.pdf)\n- [r803_gi29-33gou.pdf#page=108](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r803_gi29-33gou.pdf#page=108)\n- [r8_yosangaiyou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/002/112/r8_yosangaiyou.pdf)\n"
         }
@@ -6559,7 +7119,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "34531216-282a-56f8-bb4b-b2e0a1ed3edd",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第33号",
-      "name": "令和８年度高山市後期高齢者医療事業特別会計予算",
+      "name": "令和8年度高山市後期高齢者医療事業特別会計予算",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2026年2月26日／付託 予算決算特別／結果 原案可決",
@@ -6573,7 +7133,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [r0803_teireikai_gaiyou.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r0803_teireikai_gaiyou.pdf#page=6)\n- [gian2603-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/062/gian2603-04.pdf)\n- [r803_gi29-33gou.pdf#page=129](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r803_gi29-33gou.pdf#page=129)\n- [r8_yosangaiyou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/002/112/r8_yosangaiyou.pdf)\n- [63-6.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/541/63-6.pdf)\n"
         },
         "hard": {
-          "title": "令和８年度高山市後期高齢者医療事業特別会計予算",
+          "title": "令和8年度高山市後期高齢者医療事業特別会計予算",
           "summary": "第1条：歳入歳出予算の総額は、歳入歳出それぞれ2,008,000千円。第2条：一時借入金の借入れの最高額は100,000千円。第1表 歳入（6款）：後期高齢者医療保険料1,486,410千円、使用料及び手数料101千円、後期高齢者医療広域連合支出金48,040千円、繰入金470,115千円、繰越金1千円、諸収入3,333千円。第1表 歳出（6款）：総務費30,903千円、後期高齢者医療広域連合納付金1,924,450千円、保健事業費50,567千円、公債費50千円、諸支出金1,030千円、予備費1,000千円。【当初予算の概要から】後期高齢者医療事業は、被保険者数の増加に伴う県広域連合納付金の増加などにより、20.1億円（前年度比2.4億円の増）。【会議録 第5号（令和8年3月23日）から】予算決算特別委員会は3月16日から18日までの3日間審査した。予算決算特別委員長の報告（議長が議長席から行った）では、議第29号から議第35号までの特別会計・企業会計予算は「予算総額３０１億３,０００万円余りで」、主に「子ども・子育て支援納付金の新設による負担増、一般会計繰入金の考え方、国民健康保険事業の財政調整基金繰入れの内容と基金残高の今後の見込み、移動診療の現状と今後の対応、介護認定調査におけるＡＩが行う判定の内容、介護報酬見直しの反映と事業運営への影響、乗鞍高原飛騨高山スキー場のグリーンシーズンの活用、ＡＩを活用した漏水リスク調査結果と事業実施、水道施設の老朽化・耐震化対策と経営の健全性の確保、下水道センターの整備基本構想と地域への対応など」を論点に審査した。特別会計と企業会計の7件をまとめて挙げた論点で、どの論点がどの会計のものかは会議録に書かれていない。委員間討議では「保険料に子ども・子育て支援納付金分が新たに賦課されるが、県に対して、公費で支援すべきと要望すべきではといった意見があり、一方で、市の裁量でやれることの範囲で討議すべきといった意見がありました。」委員会の結果は「議第２８号　令和８年度高山市一般会計予算、議第２９号　令和８年度高山市国民健康保険事業特別会計予算及び議第３３号　令和８年度高山市後期高齢者医療事業特別会計予算の３件については、起立多数で」「原案のとおり可決すべきものと決しました」とされた。3月23日の本会議で、坂下美千代議員が「ただいま議題となっております議第３３号　令和８年度高山市後期高齢者医療事業特別会計予算について、日本共産党高山市議団を代表して、反対討論を行います。」とし、反対の理由を述べた。「理由は、議第９号でも触れましたが、子育て支援は喫緊の課題ですが、そもそも子育て支援は社会保険の対象ではなく、医療保険料を少子化対策に流用すること自体、疾病や老齢などの健康リスクに備えるという公的医療保険の目的から大きく逸脱しています。」「こどものいない後期高齢者医療の加入者からも子ども・子育て支援金を徴収し、一括納付金として後期高齢者医療広域連合に支出されますので、これに反対します。」。採決は起立で行い、議長は「起立多数であります。よって、議第３３号については委員長報告のとおり決しました。」とした。【ぎかいだより第63号（6ページ）から】本会議の採決は、賛成21人、反対2人。反対したのは、坂下美千代議員、上嶋希代子議員。賛成したのは、丸山純平、中村匠郎、戸田柳平、益田大輔、平戸芳文、片野晶子、水野千惠子、石原正裕、西本泰輝、西田稔、沼津光夫、榎隆司、山腰恵一、渡辺甚一、岩垣和彦、中筬博之、倉田博之、松山篤夫、車戸明良、水門義昭、小井戸真人の各議員。伊東寿充議長は採決に加わらない。この定例会で賛否が分かれたのは、議第9号、議第28号、議第29号、議第33号の4件で、4件とも同じ賛否。ほかの議案は全員一致。",
           "content": "## 出典\n\n- [r0803_teireikai_gaiyou.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r0803_teireikai_gaiyou.pdf#page=6)\n- [gian2603-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/062/gian2603-04.pdf)\n- [r803_gi29-33gou.pdf#page=129](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r803_gi29-33gou.pdf#page=129)\n- [r8_yosangaiyou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/002/112/r8_yosangaiyou.pdf)\n- [63-6.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/541/63-6.pdf)\n"
         }
@@ -6583,7 +7143,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "7a6a9ac0-38f5-5400-a9a0-839978e7379b",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第34号",
-      "name": "令和８年度高山市水道事業会計予算",
+      "name": "令和8年度高山市水道事業会計予算",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2026年2月26日／付託 予算決算特別／結果 原案可決",
@@ -6597,7 +7157,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [r0803_teireikai_gaiyou.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r0803_teireikai_gaiyou.pdf#page=6)\n- [gian2603-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/062/gian2603-04.pdf)\n- [r803_gi34-35gou.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r803_gi34-35gou.pdf#page=4)\n- [r8_yosangaiyou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/002/112/r8_yosangaiyou.pdf)\n"
         },
         "hard": {
-          "title": "令和８年度高山市水道事業会計予算",
+          "title": "令和8年度高山市水道事業会計予算",
           "summary": "第2条（業務の予定量）：給水件数34,000件、年間総給水量12,880,000㎥、一日平均給水量35,288㎥、主要な建設改良事業費812,774千円。第3条（収益的収入及び支出）：収入は第1款 水道事業収益2,062,900千円（第1項 営業収益1,759,830千円、第2項 営業外収益303,070千円）。支出は第1款 水道事業費用2,106,400千円（第1項 営業費用1,971,128千円、第2項 営業外費用125,272千円、第3項 予備費10,000千円）。第4条（資本的収入及び支出）：収入は第1款 資本的収入327,100千円（第1項 負担金22,500千円、第2項 国庫補助金4,600千円、第3項 企業債300,000千円）。支出は第1款 資本的支出1,240,800千円（第1項 建設改良費812,774千円、第2項 企業債償還金428,026千円）。資本的収入額が資本的支出額に対し不足する額913,700千円は、当年度分損益勘定留保資金731,799千円、当年度分消費税資本的収支調整額35,348千円及び減債積立金146,553千円で補てんする。第5条（企業債）：起債の目的は原水及び浄水施設費、配水施設拡張費及び施設改良費、限度額300,000千円、利率6.0％以内。第6条：一時借入金の限度額100,000千円。第7条：予定支出の各項の経費の金額の流用（消費税）。第8条：議会の議決を経なければ流用することのできない経費は職員給与費181,776千円。第9条：たな卸資産の購入限度額28,000千円。【当初予算の概要から】水道事業は、紫外線処理施設整備事業の完了などにより、支出額全体で33.5億円（前年度比0.4億円の減）。【会議録 第5号（令和8年3月23日）から】予算決算特別委員会は3月16日から18日までの3日間審査した。予算決算特別委員長の報告（議長が議長席から行った）では、議第29号から議第35号までの特別会計・企業会計予算は「予算総額３０１億３,０００万円余りで」、主に「子ども・子育て支援納付金の新設による負担増、一般会計繰入金の考え方、国民健康保険事業の財政調整基金繰入れの内容と基金残高の今後の見込み、移動診療の現状と今後の対応、介護認定調査におけるＡＩが行う判定の内容、介護報酬見直しの反映と事業運営への影響、乗鞍高原飛騨高山スキー場のグリーンシーズンの活用、ＡＩを活用した漏水リスク調査結果と事業実施、水道施設の老朽化・耐震化対策と経営の健全性の確保、下水道センターの整備基本構想と地域への対応など」を論点に審査した。特別会計と企業会計の7件をまとめて挙げた論点で、どの論点がどの会計のものかは会議録に書かれていない。委員会の結果は「議第３０号　令和８年度高山市地方卸売市場事業特別会計予算から議第３２号　令和８年度高山市観光施設事業特別会計予算、議第３４号　令和８年度高山市水道事業会計予算及び議第３５号　令和８年度高山市下水道事業会計予算の５件については、全会一致で原案のとおり可決すべきものと決しました」とされた。3月23日の本会議で、委員長報告のとおり決した（異議なし。ほかの8件とまとめて採決）。",
           "content": "## 出典\n\n- [r0803_teireikai_gaiyou.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r0803_teireikai_gaiyou.pdf#page=6)\n- [gian2603-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/062/gian2603-04.pdf)\n- [r803_gi34-35gou.pdf#page=4](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r803_gi34-35gou.pdf#page=4)\n- [r8_yosangaiyou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/002/112/r8_yosangaiyou.pdf)\n"
         }
@@ -6607,7 +7167,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
       "id": "611d1d31-d026-524a-952d-0ef9744e34d0",
       "session_slug": "reiwa8-03-teireikai",
       "bill_number": "議第35号",
-      "name": "令和８年度高山市下水道事業会計予算",
+      "name": "令和8年度高山市下水道事業会計予算",
       "category": "予算",
       "status": "approved",
       "status_note": "上程 2026年2月26日／付託 予算決算特別／結果 原案可決",
@@ -6621,7 +7181,7 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
           "content": "## 出典\n\n- [r0803_teireikai_gaiyou.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r0803_teireikai_gaiyou.pdf#page=6)\n- [gian2603-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/062/gian2603-04.pdf)\n- [r803_gi34-35gou.pdf#page=40](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r803_gi34-35gou.pdf#page=40)\n- [r8_yosangaiyou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/002/112/r8_yosangaiyou.pdf)\n"
         },
         "hard": {
-          "title": "令和８年度高山市下水道事業会計予算",
+          "title": "令和8年度高山市下水道事業会計予算",
           "summary": "第2条（業務の予定量）：接続件数29,000件、年間総処理量11,953,000㎥、一日平均処理量32,748㎥、主要な建設改良事業費579,174千円。第3条（収益的収入及び支出）：収入は第1款 下水道事業収益3,631,000千円（第1項 営業収益1,623,342千円、第2項 営業外収益2,007,658千円）。支出は第1款 下水道事業費用3,619,000千円（第1項 営業費用3,424,026千円、第2項 営業外費用194,874千円、第3項 予備費100千円）。第4条（資本的収入及び支出）：収入は第1款 資本的収入680,000千円（第1項 負担金1,100千円、第2項 分担金5,100千円、第3項 国庫補助金193,900千円、第4項 企業債251,300千円、第5項 出資金228,600千円）。支出は第1款 資本的支出2,037,400千円（第1項 建設改良費579,174千円、第2項 企業債償還金1,458,226千円）。資本的収入額が資本的支出額に対し不足する額1,357,400千円は、過年度分損益勘定留保資金233,717千円、当年度分損益勘定留保資金1,111,956千円及び当年度分消費税資本的収支調整額11,727千円で補てんする。第5条（企業債）：起債の目的は管きょ施設費、処理場建設費、限度額251,300千円、利率6.0％以内。第6条：一時借入金の限度額100,000千円。第7条：予定支出の各項の経費の金額の流用（消費税）。第8条：議会の議決を経なければ流用することのできない経費は職員給与費167,603千円。第9条：管きょ費及び処理場費等に充当するため一般会計から補助を受ける金額は416,901千円。第10条：たな卸資産の購入限度額3,000千円。【当初予算の概要から】下水道事業は、地方債償還金の減少などにより、支出額全体で56.6億円（前年度比1.8億円の減）。【会議録 第5号（令和8年3月23日）から】予算決算特別委員会は3月16日から18日までの3日間審査した。予算決算特別委員長の報告（議長が議長席から行った）では、議第29号から議第35号までの特別会計・企業会計予算は「予算総額３０１億３,０００万円余りで」、主に「子ども・子育て支援納付金の新設による負担増、一般会計繰入金の考え方、国民健康保険事業の財政調整基金繰入れの内容と基金残高の今後の見込み、移動診療の現状と今後の対応、介護認定調査におけるＡＩが行う判定の内容、介護報酬見直しの反映と事業運営への影響、乗鞍高原飛騨高山スキー場のグリーンシーズンの活用、ＡＩを活用した漏水リスク調査結果と事業実施、水道施設の老朽化・耐震化対策と経営の健全性の確保、下水道センターの整備基本構想と地域への対応など」を論点に審査した。特別会計と企業会計の7件をまとめて挙げた論点で、どの論点がどの会計のものかは会議録に書かれていない。委員会の結果は「議第３０号　令和８年度高山市地方卸売市場事業特別会計予算から議第３２号　令和８年度高山市観光施設事業特別会計予算、議第３４号　令和８年度高山市水道事業会計予算及び議第３５号　令和８年度高山市下水道事業会計予算の５件については、全会一致で原案のとおり可決すべきものと決しました」とされた。3月23日の本会議で、委員長報告のとおり決した（異議なし。ほかの8件とまとめて採決）。",
           "content": "## 出典\n\n- [r0803_teireikai_gaiyou.pdf#page=6](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r0803_teireikai_gaiyou.pdf#page=6)\n- [gian2603-04.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/062/gian2603-04.pdf)\n- [r803_gi34-35gou.pdf#page=40](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/023/213/r803_gi34-35gou.pdf#page=40)\n- [r8_yosangaiyou.pdf](https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/002/112/r8_yosangaiyou.pdf)\n"
         }
@@ -9005,6 +9565,2578 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
     }
   ],
   "generalQuestions": [
+    {
+      "id": "b7e89d18-46b4-58d8-a3ba-e742ee5f8be6",
+      "session_slug": "reiwa6-06-teireikai",
+      "question_type": "general",
+      "questioner_name": "戸田柳平",
+      "questioner_party": "新政たかやま",
+      "questioner_number": 3,
+      "session_day": 1,
+      "question_date": "2024-06-06",
+      "question_order": 1,
+      "summary": "2024年6月6日・1番目。高山市風土記の丘学習センターについて／下水道事業費について",
+      "topics": [
+        {
+          "title": "高山市風土記の丘学習センターについて",
+          "question_summary": "令和４年度実績として文化財課所管の指定管理７施設の入館者数が１８，５２６人とあり、同じく風土記の丘夏休み縄文体験講座の土器づくり講座に８０人、勾玉づくり講座に９８人とある。また令和６年度予算として文化財施設の管理費に６３，１４２，０００円、民具資料の整理調査に１，０００，０００円が計上されている。高山市風土記の丘学習センターにおける年間来場者数と今年度予算は／高山市風土記の丘学習センターに配属されている職員の人数と業務内容、勤務実態は／高山市風土記の丘学習センターの主たる機能と目的は／高山市埋蔵文化財センターの機能を高山市風土記の丘学習センターに設置し続ける理由は。また他施設との合併や移転等の可能性は",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "令和４年度実績として文化財課所管の指定管理７施設の入館者数が１８，５２６人とあり、同じく風土記の丘夏休み縄文体験講座の土器づくり講座に８０人、勾玉づくり講座に９８人とある。また令和６年度予算として文化財施設の管理費に６３，１４２，０００円、民具資料の整理調査に１，０００，０００円が計上されている。高山市風土記の丘学習センターにおける年間来場者数と今年度予算は／高山市風土記の丘学習センターに配属されている職員の人数と業務内容、勤務実態は／高山市風土記の丘学習センターの主たる機能と目的は／高山市埋蔵文化財センターの機能を高山市風土記の丘学習センターに設置し続ける理由は。また他施設との合併や移転等の可能性は",
+          "exchanges": [
+            {
+              "question": "令和４年度実績として文化財課所管の指定管理７施設の入館者数が１８，５２６人とあり、同じく風土記の丘夏休み縄文体験講座の土器づくり講座に８０人、勾玉づくり講座に９８人とある。また令和６年度予算として文化財施設の管理費に６３，１４２，０００円、民具資料の整理調査に１，０００，０００円が計上されている。高山市風土記の丘学習センターにおける年間来場者数と今年度予算は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "教育委員会事務局長",
+                  "answer_summary": "高山市風土記の丘学習センター及び隣接している古代集落の里等の施設で構成している風土記の丘の年間来場者数は、令和４年度が４,７８３人、令和５年度が４,６５０人となっている。令和６年度の予算は、人件費が約３１０万円、施設の清掃や警備保障等の委託料、光熱水費、工事費等の維持管理にかかる経費が約４００万円で、合計約７１０万円となっている。",
+                  "kind": "main"
+                },
+                {
+                  "answerer_role": "教育委員会事務局長",
+                  "answer_summary": "利用者の計測は、職員の目視確認で行っている。利用人数は、議員が言ったとおり少ない日もあるが、学校の施設利用等で１００人を超える利用というような日も、若干だがあるようなことから、先ほど述べた人数になる。",
+                  "kind": "re"
+                }
+              ]
+            },
+            {
+              "question": "高山市風土記の丘学習センターに配属されている職員の人数と業務内容、勤務実態は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "教育委員会事務局長",
+                  "answer_summary": "風土記の丘学習センターの職員配置は、所長を文化財課長が兼務しているほか、会計年度任用職員２名が交代で勤務に当たり、常時１名が勤務をしているという状況で、会計年度任用職員が施設の管理や事務補助などを行っている。そのうち１名は学芸員の資格を有しており、発掘調査で出土した資料の整理や児童生徒への説明なども行っている。開館時間は午前９時から午後４時３０分まで、職員の勤務時間は午前８時３０分から午後５時１５分までとなっており、月曜日と火曜日を休館日としている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "高山市風土記の丘学習センターの主たる機能と目的は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "教育委員会事務局長",
+                  "answer_summary": "風土記の丘学習センターの設置目的は、条例にもあるとおり、埋蔵文化財に関する研究等を行うためとしている。センターでは、市内各地で行われる埋蔵文化財の発掘調査で出土した資料の洗浄、整理、保管や図面、報告書の作成などの業務を実施しており、児童生徒が見学に訪れた際には、復元された縄文時代や古墳時代の住居、古墳群などを見学し、センター内ではそれぞれの学校の近くにある遺跡から出土した遺物を見たり手に取ったりしてもらっている。このような学習活動のほかにも、資料の展示、資料閲覧者の対応、イベントの開催等を行っており、子どもたちや訪れる人に高山の歴史を体感し、興味を持ってもらうことができ、調べ物や研究を行うことができる施設であると考えている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "高山市埋蔵文化財センターの機能を高山市風土記の丘学習センターに設置し続ける理由は。また他施設との合併や移転等の可能性は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "教育委員会事務局長",
+                  "answer_summary": "風土記の丘学習センターがある地域には、国指定の史跡、赤保木瓦窯跡、県指定の史跡の縄文時代の住居跡、春慶塗の祖、成田正利の墓、赤保木古墳群など文化財があり、歴史を肌で感じることができる地域となっており、周辺には遺跡も多く、岐阜県文化財保護センターが風土記の丘付近で実施した発掘調査の成果を展示する企画展もセンターで行ったりしている。また、三枝の郷まちづくり協議会やＮＰＯ法人などが連携し、小学校を対象とした体験講座を行う子ども大学たかやまなどのイベントも実施されており、センターは、それらの見学や研究等の拠点であるとともに、高山市歴史文化基本構想の中では、考古学分野における、議員も先ほど紹介したコア施設として調査研究の中心的な役割を担う施設と位置づけられている。歴史を肌で感じられる赤保木という地域で考古資料の展示や歴史に関するイベントを行うことは、市の歴史文化を知ってもらう上でも大変大きな効果があるものと考えており、引き続き当施設を適正に運営していきたいと考えている。今後も資料の整理、展示などを行い、設置の目的である埋蔵文化財に関する研究を適切に進めていき、さらには、文化財などが周辺にあり、身近に感じることができるという強みを生かしながら、学校の見学や出前講座への対応、様々な団体と連携をしたイベントを実施するなど、子どもたちをはじめ多くの人が地域の歴史を理解し、地域に誇りを持つことができるような運営ができるように、今後も取り組んでいきたいと考えている。",
+                  "kind": "main"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "下水道事業費について",
+          "question_summary": "今年度予算で営業外収益の雑収益として約１３億円が計上されている。備考欄には下水道事業負担金等とあるが、財源のうち一般会計からはどのくらい出ているのか。また近年の拠出の状況は／設備の老朽化やシステムなど内的な要因もあると思うが、処理すべき汚水の量の増減も要因だと考える。使用量上位１０社のうち、多くを占める業種は何か。またその使用量の割合は／コロナ以前の平成３１年／令和元年度から直近までの②の推移は／経済活動の活性化と下水処理量の増加は連動している。事業費の不足分を市の一般会計から全額拠出し続けることは不自然ではないか。不平等感を軽減するための対応を検討すべきと考えるが市の見解は",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "今年度予算で営業外収益の雑収益として約１３億円が計上されている。備考欄には下水道事業負担金等とあるが、財源のうち一般会計からはどのくらい出ているのか。また近年の拠出の状況は／設備の老朽化やシステムなど内的な要因もあると思うが、処理すべき汚水の量の増減も要因だと考える。使用量上位１０社のうち、多くを占める業種は何か。またその使用量の割合は／コロナ以前の平成３１年／令和元年度から直近までの②の推移は／経済活動の活性化と下水処理量の増加は連動している。事業費の不足分を市の一般会計から全額拠出し続けることは不自然ではないか。不平等感を軽減するための対応を検討すべきと考えるが市の見解は",
+          "exchanges": [
+            {
+              "question": "今年度予算で営業外収益の雑収益として約１３億円が計上されている。備考欄には下水道事業負担金等とあるが、財源のうち一般会計からはどのくらい出ているのか。また近年の拠出の状況は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "水道部長",
+                  "answer_summary": "令和６年度予算における下水道事業会計の一般会計繰入金は、総額で１５億８,０７０万９,０００円を計上しており、そのうち、議員が尋ねた収益的収入、営業外収益の雑収益における一般会計からの繰入金は１３億１,１８３万６,０００円を計上している。公営企業会計を導入した令和２年度から令和４年度までの収益的収入、営業外収益の雑収益における一般会計からの繰入金の決算額は、令和２年度は１２億４,３４６万４,０００円、令和３年度は１１億６,１８０万６,０００円、令和４年度は１２億６,３９５万２,０００円となっている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "設備の老朽化やシステムなど内的な要因もあると思うが、処理すべき汚水の量の増減も要因だと考える。使用量上位１０社のうち、多くを占める業種は何か。またその使用量の割合は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "水道部長",
+                  "answer_summary": "令和４年度における全体の年間の下水道使用水量は約９３９万１,０００立方メートルで、そのうち使用水量が多い上位１０事業者の下水道使用水量の合計は約１０６万７,０００立方メートルとなっており、全体の約１１％を占めている。上位１０事業者のうち使用水量が最も多い業種は化学工業で、使用水量は約３５万２,０００立方メートルで、上位１０事業者の使用水量の約３３％を占めている。次に多いのが宿泊業で、約３１万８,０００立方メートルとなっており、約３０％を占め、その次は病院で、約１４万８,０００立方メートルとなっており、約１４％を占めている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "コロナ以前の平成３１年／令和元年度から直近までの②の推移は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "水道部長",
+                  "answer_summary": "令和４年度における大口使用者上位１０事業者のうち、使用水量が最も多い化学工業は、年々使用水量が減少しており、平成３１年度比で約８３％となっている。宿泊業の使用水量は、令和２年度から令和３年度は、新型コロナウイルス感染症拡大の影響により平成３１年度比で約７０％となったが、令和４年度においては９７％まで回復している。病院の使用量は、ほぼ横ばいの状況となっている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "経済活動の活性化と下水処理量の増加は連動している。事業費の不足分を市の一般会計から全額拠出し続けることは不自然ではないか。不平等感を軽減するための対応を検討すべきと考えるが市の見解は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市長",
+                  "answer_summary": "議員の指摘は、下水道の企業会計という特質上、受益者が限られている部分でしっかりとその中で賄っていく、収益を上げていくという性質があるものということを前提に話をしているんじゃないかと思うが、下水道事業は、経費の削減と効率的な事業運営を行うために、令和２年３月に下水道ビジョン・経営戦略を策定し、現在、それに基づき、下水処理区の再編を行ったり、施設等のダウンサイジングなど、議会にも示している。指摘のように、一般会計からの拠出が抑えられるように、今後も効率的な事業運営に努めるが、なかなかやはり施設の老朽化などに対応することもあり、厳しい状況であるということは、ほかの議員からも指摘を受けている。いずれかは、しっかりとした方向性を示しながら、市民に理解してもらう必要があると思っている。提案のあった宿泊税の使途は、今、検討している最中なので、理解してほしい。",
+                  "kind": "main"
+                },
+                {
+                  "answerer_role": "副市長",
+                  "answer_summary": "宿泊税の使途の検討は、先ほど市長が述べたとおりで、現在検討しているところである。議員の指摘の中で、観光客が増えることによって下水道使用料の負担が増えるというような話があったが、当然、宿泊事業者は、水道も下水道も、その宿泊料金の一部として当然徴収しているということで、その分、観光客が増えることによって市民の負担が増えるというものではない。また、除雪費などもそうだが、当然市民の生活に必要な市道の除雪などは、観光客が来る来ないにかかわらず行っているので、理解してほしい。",
+                  "kind": "re"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "answer_raw_text": null,
+      "search_text": "戸田柳平\n高山市風土記の丘学習センターについて\n令和４年度実績として文化財課所管の指定管理７施設の入館者数が１８，５２６人とあり、同じく風土記の丘夏休み縄文体験講座の土器づくり講座に８０人、勾玉づくり講座に９８人とある。また令和６年度予算として文化財施設の管理費に６３，１４２，０００円、民具資料の整理調査に１，０００，０００円が計上されている。高山市風土記の丘学習センターにおける年間来場者数と今年度予算は\n高山市風土記の丘学習センターに配属されている職員の人数と業務内容、勤務実態は\n高山市風土記の丘学習センターの主たる機能と目的は\n高山市埋蔵文化財センターの機能を高山市風土記の丘学習センターに設置し続ける理由は。また他施設との合併や移転等の可能性は\n高山市風土記の丘学習センター及び隣接している古代集落の里等の施設で構成している風土記の丘の年間来場者数は、令和４年度が４,７８３人、令和５年度が４,６５０人となっている。令和６年度の予算は、人件費が約３１０万円、施設の清掃や警備保障等の委託料、光熱水費、工事費等の維持管理にかかる経費が約４００万円で、合計約７１０万円となっている。\n利用者の計測は、職員の目視確認で行っている。利用人数は、議員が言ったとおり少ない日もあるが、学校の施設利用等で１００人を超える利用というような日も、若干だがあるようなことから、先ほど述べた人数になる。\n風土記の丘学習センターの職員配置は、所長を文化財課長が兼務しているほか、会計年度任用職員２名が交代で勤務に当たり、常時１名が勤務をしているという状況で、会計年度任用職員が施設の管理や事務補助などを行っている。そのうち１名は学芸員の資格を有しており、発掘調査で出土した資料の整理や児童生徒への説明なども行っている。開館時間は午前９時から午後４時３０分まで、職員の勤務時間は午前８時３０分から午後５時１５分までとなっており、月曜日と火曜日を休館日としている。\n風土記の丘学習センターの設置目的は、条例にもあるとおり、埋蔵文化財に関する研究等を行うためとしている。センターでは、市内各地で行われる埋蔵文化財の発掘調査で出土した資料の洗浄、整理、保管や図面、報告書の作成などの業務を実施しており、児童生徒が見学に訪れた際には、復元された縄文時代や古墳時代の住居、古墳群などを見学し、センター内ではそれぞれの学校の近くにある遺跡から出土した遺物を見たり手に取ったりしてもらっている。このような学習活動のほかにも、資料の展示、資料閲覧者の対応、イベントの開催等を行っており、子どもたちや訪れる人に高山の歴史を体感し、興味を持ってもらうことができ、調べ物や研究を行うことができる施設であると考えている。\n風土記の丘学習センターがある地域には、国指定の史跡、赤保木瓦窯跡、県指定の史跡の縄文時代の住居跡、春慶塗の祖、成田正利の墓、赤保木古墳群など文化財があり、歴史を肌で感じることができる地域となっており、周辺には遺跡も多く、岐阜県文化財保護センターが風土記の丘付近で実施した発掘調査の成果を展示する企画展もセンターで行ったりしている。また、三枝の郷まちづくり協議会やＮＰＯ法人などが連携し、小学校を対象とした体験講座を行う子ども大学たかやまなどのイベントも実施されており、センターは、それらの見学や研究等の拠点であるとともに、高山市歴史文化基本構想の中では、考古学分野における、議員も先ほど紹介したコア施設として調査研究の中心的な役割を担う施設と位置づけられている。歴史を肌で感じられる赤保木という地域で考古資料の展示や歴史に関するイベントを行うことは、市の歴史文化を知ってもらう上でも大変大きな効果があるものと考えており、引き続き当施設を適正に運営していきたいと考えている。今後も資料の整理、展示などを行い、設置の目的である埋蔵文化財に関する研究を適切に進めていき、さらには、文化財などが周辺にあり、身近に感じることができるという強みを生かしながら、学校の見学や出前講座への対応、様々な団体と連携をしたイベントを実施するなど、子どもたちをはじめ多くの人が地域の歴史を理解し、地域に誇りを持つことができるような運営ができるように、今後も取り組んでいきたいと考えている。\n下水道事業費について\n今年度予算で営業外収益の雑収益として約１３億円が計上されている。備考欄には下水道事業負担金等とあるが、財源のうち一般会計からはどのくらい出ているのか。また近年の拠出の状況は\n設備の老朽化やシステムなど内的な要因もあると思うが、処理すべき汚水の量の増減も要因だと考える。使用量上位１０社のうち、多くを占める業種は何か。またその使用量の割合は\nコロナ以前の平成３１年／令和元年度から直近までの②の推移は\n経済活動の活性化と下水処理量の増加は連動している。事業費の不足分を市の一般会計から全額拠出し続けることは不自然ではないか。不平等感を軽減するための対応を検討すべきと考えるが市の見解は\n令和６年度予算における下水道事業会計の一般会計繰入金は、総額で１５億８,０７０万９,０００円を計上しており、そのうち、議員が尋ねた収益的収入、営業外収益の雑収益における一般会計からの繰入金は１３億１,１８３万６,０００円を計上している。公営企業会計を導入した令和２年度から令和４年度までの収益的収入、営業外収益の雑収益における一般会計からの繰入金の決算額は、令和２年度は１２億４,３４６万４,０００円、令和３年度は１１億６,１８０万６,０００円、令和４年度は１２億６,３９５万２,０００円となっている。\n令和４年度における全体の年間の下水道使用水量は約９３９万１,０００立方メートルで、そのうち使用水量が多い上位１０事業者の下水道使用水量の合計は約１０６万７,０００立方メートルとなっており、全体の約１１％を占めている。上位１０事業者のうち使用水量が最も多い業種は化学工業で、使用水量は約３５万２,０００立方メートルで、上位１０事業者の使用水量の約３３％を占めている。次に多いのが宿泊業で、約３１万８,０００立方メートルとなっており、約３０％を占め、その次は病院で、約１４万８,０００立方メートルとなっており、約１４％を占めている。\n令和４年度における大口使用者上位１０事業者のうち、使用水量が最も多い化学工業は、年々使用水量が減少しており、平成３１年度比で約８３％となっている。宿泊業の使用水量は、令和２年度から令和３年度は、新型コロナウイルス感染症拡大の影響により平成３１年度比で約７０％となったが、令和４年度においては９７％まで回復している。病院の使用量は、ほぼ横ばいの状況となっている。\n議員の指摘は、下水道の企業会計という特質上、受益者が限られている部分でしっかりとその中で賄っていく、収益を上げていくという性質があるものということを前提に話をしているんじゃないかと思うが、下水道事業は、経費の削減と効率的な事業運営を行うために、令和２年３月に下水道ビジョン・経営戦略を策定し、現在、それに基づき、下水処理区の再編を行ったり、施設等のダウンサイジングなど、議会にも示している。指摘のように、一般会計からの拠出が抑えられるように、今後も効率的な事業運営に努めるが、なかなかやはり施設の老朽化などに対応することもあり、厳しい状況であるということは、ほかの議員からも指摘を受けている。いずれかは、しっかりとした方向性を示しながら、市民に理解してもらう必要があると思っている。提案のあった宿泊税の使途は、今、検討している最中なので、理解してほしい。\n宿泊税の使途の検討は、先ほど市長が述べたとおりで、現在検討しているところである。議員の指摘の中で、観光客が増えることによって下水道使用料の負担が増えるというような話があったが、当然、宿泊事業者は、水道も下水道も、その宿泊料金の一部として当然徴収しているということで、その分、観光客が増えることによって市民の負担が増えるというものではない。また、除雪費などもそうだが、当然市民の生活に必要な市道の除雪などは、観光客が来る来ないにかかわらず行っているので、理解してほしい。",
+      "source_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406ippan.pdf#page=2",
+      "publish_status": "published"
+    },
+    {
+      "id": "560615f2-d39e-5531-af0a-eb11c1072c23",
+      "session_slug": "reiwa6-06-teireikai",
+      "question_type": "general",
+      "questioner_name": "平戸芳文",
+      "questioner_party": "新政たかやま",
+      "questioner_number": 6,
+      "session_day": 1,
+      "question_date": "2024-06-06",
+      "question_order": 2,
+      "summary": "2024年6月6日・2番目。森林サービス産業について／木育について／荘川町六厩地区の産業廃棄物最終処分場計画について",
+      "topics": [
+        {
+          "title": "森林サービス産業について",
+          "question_summary": "昨年、森林サービス産業の県の協議会である「ぎふ森のある暮らし推進協議会」が発足したが、市ではどのように関わっていくのか。市役所及び市内事業者の森林サービス産業の現状と今後の推進の方向性は／「木のまち」として、林業、木材産業など木に多くの方が関わる市の強みを生かし、その方々を巻き込んで、高山市型森林サービス産業を打ち出してはどうか",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "昨年、森林サービス産業の県の協議会である「ぎふ森のある暮らし推進協議会」が発足したが、市ではどのように関わっていくのか。市役所及び市内事業者の森林サービス産業の現状と今後の推進の方向性は／「木のまち」として、林業、木材産業など木に多くの方が関わる市の強みを生かし、その方々を巻き込んで、高山市型森林サービス産業を打ち出してはどうか",
+          "exchanges": [
+            {
+              "question": "昨年、森林サービス産業の県の協議会である「ぎふ森のある暮らし推進協議会」が発足したが、市ではどのように関わっていくのか。市役所及び市内事業者の森林サービス産業の現状と今後の推進の方向性は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "森林・環境政策部長",
+                  "answer_summary": "森林サービス産業は、議員が紹介したとおり平成３１年に林野庁が提唱したもので、森林空間を活用した体験サービスを提供して、山村地域に新たな雇用や所得機会を生み出す産業と言われており、例えば、森林空間でヨガを楽しんだり、企業研修やセラピーを行ったりと新たな付加価値を高めたサービスを主に民間事業者によって創出していくものである。岐阜県では、令和５年に森林サービス産業の育成を目的にぎふ森のある暮らし推進協議会を立ち上げ、森林サービス産業に関する情報発信やセミナーの開催、会員間の交流事業を行っており、高山市も協議会には参加している。市では、事業者が主導する森林サービスが提供できるよう、市の管理する生活環境保全林をはじめ各地の登山道の修繕、維持管理などの基盤整備を行ったり、市民提案型森林づくり推進補助金による新たな事業への支援を行ったりしており、市内事業者の現状として、林業事業体と宿泊事業者などが連携する林業ツアーや森林空間を散策するロングトレイルなどが新たな事業として始まっている。本市は他の自治体に比べ、多様な森林観光資源に加え、インバウンド向けの商品としての多様な展開も考えられるが、森林サービス産業という言葉や概念が普及していないことや様々な分野の企業連携が必要となるため、取組事例の紹介、先進地視察、体験プログラムの開発支援など、県などと連携して、市内事業者への普及啓発と機運の醸成を図っていく。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "「木のまち」として、林業、木材産業など木に多くの方が関わる市の強みを生かし、その方々を巻き込んで、高山市型森林サービス産業を打ち出してはどうか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市長",
+                  "answer_summary": "森林サービス産業の可能性についての議員の指摘に、全く同感である。日本一広い森林面積があり、針葉樹、広葉樹を含めて多種多様な樹木があって、木に関する産業だけでも、林業だけではなく、製材所、伝統建築、伝統工芸、家具など多種多様な業種が集積されており、また、飛騨の匠の技に代表される高度な技術や、歴史的な価値を有する森林由来の歴史や文化を求めて、多くの人が国内外から訪れる観光地でもあり、そうなるべきだと考えており、豊かな森林資源、木を営みにする職人、その恩恵を受ける消費者が結集される、国内でもほかにあまり類を見ない特別な場所であると認識していて、森林サービス産業を推進できる土台は十分に整っているのではないかと認識はしている。その中で、稼ぐ産業として育成していく必要があり、「一長一短でできるものではない」と思っており、いろいろな人の理解や参入をしっかりと見極めた上で進めていく必要があると思っている。市長としては、市内外の観光関連など様々な事業者と市内の林業事業者との連携が必要であると思っているので、その情報収集や企業参入を促すなどの役割を行政が果たして、できたら民間がしっかりと産業として成り立つような土台をつくっていく森林サービス産業の普及に努める。",
+                  "kind": "main"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "木育について",
+          "question_summary": "市内に「ぎふ木遊館」のサテライト施設ができるが、市内に木育に関わる団体や人は多く、その協力なくしてはただの箱モノとなる。協力体制はどうなっているのか／木育というと、ともすれば子どもに木のおもちゃで遊ばせるイメージになるが、県の木育計画では、世代を問わず「森林に対して責任ある行動をとることができる人づくり」を掲げている。「木のまち」である高山市として、市民が木や森に責任ある行動をとれるよう、サテライト施設をどう活用し、「木育」をどう推進・展開するのか。市として木育の推進計画を策定してはどうか",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "市内に「ぎふ木遊館」のサテライト施設ができるが、市内に木育に関わる団体や人は多く、その協力なくしてはただの箱モノとなる。協力体制はどうなっているのか／木育というと、ともすれば子どもに木のおもちゃで遊ばせるイメージになるが、県の木育計画では、世代を問わず「森林に対して責任ある行動をとることができる人づくり」を掲げている。「木のまち」である高山市として、市民が木や森に責任ある行動をとれるよう、サテライト施設をどう活用し、「木育」をどう推進・展開するのか。市として木育の推進計画を策定してはどうか",
+          "exchanges": [
+            {
+              "question": "市内に「ぎふ木遊館」のサテライト施設ができるが、市内に木育に関わる団体や人は多く、その協力なくしてはただの箱モノとなる。協力体制はどうなっているのか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "副市長",
+                  "answer_summary": "議員が紹介したように、ぎふ木遊館サテライト施設は、旧飛騨高山森のエコハウスを改修して、本年１１月の開館を目指して、今、改修工事や準備が進められているところである。施設の運営は、飛騨木遊館運営協議会に担ってもらう予定で、構成は、本市の林業の中核を担う飛騨高山森林組合、市内で林業や製材、建築、大工を営む事業者約２０社で組織しているひだ高山木の家ねっと、子育て世代を中心に木育活動を実践しているＮＰＯ法人飛騨高山わらべうたの会の３団体であり、木育活動だけでなく、林業及び木材産業など、それぞれの得意分野を生かして事業展開を行う協力体制が構築されていて、木育を起点とした森林産業の裾野の拡大、木育関連事業への新規参入など、様々な波及効果が得られるものと期待している。飛騨木遊館運営協議会では、このサテライト施設の運営だけではなく、周辺の飛騨の里や松倉山も木育のフィールドとして活用し、近隣の土産物屋、クラフトショップ、飲食店などとも協力体制を築きながら、松倉・民俗村エリアのにぎわい創出も目指している。市としても、ぎふ木遊館サテライト施設の開設を契機として、運営協議会と連携した木育の取組を推進し、さらに多くの木育関係者との協力体制を構築、強化していくとともに、先ほど来出ている森林サービス産業など新しい森林由来の産業創出にも努める。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "木育というと、ともすれば子どもに木のおもちゃで遊ばせるイメージになるが、県の木育計画では、世代を問わず「森林に対して責任ある行動をとることができる人づくり」を掲げている。「木のまち」である高山市として、市民が木や森に責任ある行動をとれるよう、サテライト施設をどう活用し、「木育」をどう推進・展開するのか。市として木育の推進計画を策定してはどうか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "森林・環境政策部長",
+                  "answer_summary": "市ではこれまで市内各所にあるつどいの広場への木のおもちゃの配置、小中学校校舎の木質化、木製の机やいすの導入、イベント時の木工教室の開催など、将来を担う子どもたちを中心に木育を進めてきており、今年度からは、ぎふ木遊館サテライト施設を活用して、多世代を対象とした木育ワークショップの開催や、サテライト施設のいろいろな木のおもちゃを支所地域のつどいの広場でも楽しめる取組を計画している。木育の基本理念である「木とふれあい、木に学び、木と生きる」に基づき取組を進めていくことで、ふだんの生活の中で木の製品を積極的に使うようになったり、木を育むことで山の保水力を高め災害を起きにくくする、二酸化炭素を吸収して地球環境を守るといった森の働きを認識できる、いわゆる木に対して責任ある行動を取ることができる人材づくりにつなげていく。市としての木育推進に向けての取組は、幅広く市民、関係者からの意見や提案を聞いた上で、今年度策定する森林整備計画に組み込む予定としている。",
+                  "kind": "main"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "荘川町六厩地区の産業廃棄物最終処分場計画について",
+          "question_summary": "荘川町六厩地区で計画されている産業廃棄物最終処分場計画は、県のホームページで確認すると、事業者から提出された事業計画の県の審査が昨年の１１月に終わり、次の段階である周知計画書が本年２月に事業者から提出され、現在は５月８日に変更された周知計画書の審査中である。粛々と進む県の事務手続きの現状と今後の予定、そして産廃計画に不安を抱く市民の今後の対応は",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "荘川町六厩地区で計画されている産業廃棄物最終処分場計画は、県のホームページで確認すると、事業者から提出された事業計画の県の審査が昨年の１１月に終わり、次の段階である周知計画書が本年２月に事業者から提出され、現在は５月８日に変更された周知計画書の審査中である。粛々と進む県の事務手続きの現状と今後の予定、そして産廃計画に不安を抱く市民の今後の対応は",
+          "exchanges": [
+            {
+              "question": "荘川町六厩地区で計画されている産業廃棄物最終処分場計画は、県のホームページで確認すると、事業者から提出された事業計画の県の審査が昨年の１１月に終わり、次の段階である周知計画書が本年２月に事業者から提出され、現在は５月８日に変更された周知計画書の審査中である。粛々と進む県の事務手続きの現状と今後の予定、そして産廃計画に不安を抱く市民の今後の対応は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "森林・環境政策部長",
+                  "answer_summary": "荘川町六厩地区における産業廃棄物最終処分場の建設計画は、昨日、県からも連絡をもらったが、６月６日本日時点で、岐阜県産業廃棄物処理施設の設置に係る手続の適正化等に関する条例に定める事業計画の審査及び周知計画書の審査が終了し、次の段階である事業計画の周知に移行することになり、今後は事業計画の公表、説明会の開催などが予定されている。事業計画の周知段階では、周知計画に基づく新聞や掲示板などによる広告、計画書の縦覧、説明会の開催、住民等からの意見提出が行われることになっており、この周知計画の手続には、県の手続の適正化条例に準じた産業廃棄物の処理施設の事業計画の周知と、県の環境影響評価条例に準じた環境影響評価方法の周知という、大きく２つの計画内容が含まれている。縦覧は、事業計画書及び環境影響評価報告書を支所や市役所本庁に設置して、縦覧期間中誰でも見ることができるようにするもので、説明会は、事業者が事業計画の内容及び環境影響調査項目等を説明し、疑問や質問に答えるものであり、説明会の参加や意見書の提出は、いずれも地元住民、事業者、利害関係者、いわゆる関係住民以外の人でも可能となっている。市としては、今後も県の審査状況を注視し、手続の進捗状況、その項目など、各段階における内容を十分に把握して、地元関係者に説明をするなど、この問題に対して地域に寄り添い、適切に対応していく。",
+                  "kind": "main"
+                },
+                {
+                  "answerer_role": "市長",
+                  "answer_summary": "議員が言ったことは、恐らく住民も重々心配していると思う。市長も常々ずっと、あの施設は荘川地域、適地じゃないということを言っており、そのことはしっかり県にも伝えている。それに沿った対応をしてもらえると信じているが、今心配している住民や周辺の人と一緒の同じ思いでいるので、そのことは改めて確認する。",
+                  "kind": "re"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "answer_raw_text": null,
+      "search_text": "平戸芳文\n森林サービス産業について\n昨年、森林サービス産業の県の協議会である「ぎふ森のある暮らし推進協議会」が発足したが、市ではどのように関わっていくのか。市役所及び市内事業者の森林サービス産業の現状と今後の推進の方向性は\n「木のまち」として、林業、木材産業など木に多くの方が関わる市の強みを生かし、その方々を巻き込んで、高山市型森林サービス産業を打ち出してはどうか\n森林サービス産業は、議員が紹介したとおり平成３１年に林野庁が提唱したもので、森林空間を活用した体験サービスを提供して、山村地域に新たな雇用や所得機会を生み出す産業と言われており、例えば、森林空間でヨガを楽しんだり、企業研修やセラピーを行ったりと新たな付加価値を高めたサービスを主に民間事業者によって創出していくものである。岐阜県では、令和５年に森林サービス産業の育成を目的にぎふ森のある暮らし推進協議会を立ち上げ、森林サービス産業に関する情報発信やセミナーの開催、会員間の交流事業を行っており、高山市も協議会には参加している。市では、事業者が主導する森林サービスが提供できるよう、市の管理する生活環境保全林をはじめ各地の登山道の修繕、維持管理などの基盤整備を行ったり、市民提案型森林づくり推進補助金による新たな事業への支援を行ったりしており、市内事業者の現状として、林業事業体と宿泊事業者などが連携する林業ツアーや森林空間を散策するロングトレイルなどが新たな事業として始まっている。本市は他の自治体に比べ、多様な森林観光資源に加え、インバウンド向けの商品としての多様な展開も考えられるが、森林サービス産業という言葉や概念が普及していないことや様々な分野の企業連携が必要となるため、取組事例の紹介、先進地視察、体験プログラムの開発支援など、県などと連携して、市内事業者への普及啓発と機運の醸成を図っていく。\n森林サービス産業の可能性についての議員の指摘に、全く同感である。日本一広い森林面積があり、針葉樹、広葉樹を含めて多種多様な樹木があって、木に関する産業だけでも、林業だけではなく、製材所、伝統建築、伝統工芸、家具など多種多様な業種が集積されており、また、飛騨の匠の技に代表される高度な技術や、歴史的な価値を有する森林由来の歴史や文化を求めて、多くの人が国内外から訪れる観光地でもあり、そうなるべきだと考えており、豊かな森林資源、木を営みにする職人、その恩恵を受ける消費者が結集される、国内でもほかにあまり類を見ない特別な場所であると認識していて、森林サービス産業を推進できる土台は十分に整っているのではないかと認識はしている。その中で、稼ぐ産業として育成していく必要があり、「一長一短でできるものではない」と思っており、いろいろな人の理解や参入をしっかりと見極めた上で進めていく必要があると思っている。市長としては、市内外の観光関連など様々な事業者と市内の林業事業者との連携が必要であると思っているので、その情報収集や企業参入を促すなどの役割を行政が果たして、できたら民間がしっかりと産業として成り立つような土台をつくっていく森林サービス産業の普及に努める。\n木育について\n市内に「ぎふ木遊館」のサテライト施設ができるが、市内に木育に関わる団体や人は多く、その協力なくしてはただの箱モノとなる。協力体制はどうなっているのか\n木育というと、ともすれば子どもに木のおもちゃで遊ばせるイメージになるが、県の木育計画では、世代を問わず「森林に対して責任ある行動をとることができる人づくり」を掲げている。「木のまち」である高山市として、市民が木や森に責任ある行動をとれるよう、サテライト施設をどう活用し、「木育」をどう推進・展開するのか。市として木育の推進計画を策定してはどうか\n議員が紹介したように、ぎふ木遊館サテライト施設は、旧飛騨高山森のエコハウスを改修して、本年１１月の開館を目指して、今、改修工事や準備が進められているところである。施設の運営は、飛騨木遊館運営協議会に担ってもらう予定で、構成は、本市の林業の中核を担う飛騨高山森林組合、市内で林業や製材、建築、大工を営む事業者約２０社で組織しているひだ高山木の家ねっと、子育て世代を中心に木育活動を実践しているＮＰＯ法人飛騨高山わらべうたの会の３団体であり、木育活動だけでなく、林業及び木材産業など、それぞれの得意分野を生かして事業展開を行う協力体制が構築されていて、木育を起点とした森林産業の裾野の拡大、木育関連事業への新規参入など、様々な波及効果が得られるものと期待している。飛騨木遊館運営協議会では、このサテライト施設の運営だけではなく、周辺の飛騨の里や松倉山も木育のフィールドとして活用し、近隣の土産物屋、クラフトショップ、飲食店などとも協力体制を築きながら、松倉・民俗村エリアのにぎわい創出も目指している。市としても、ぎふ木遊館サテライト施設の開設を契機として、運営協議会と連携した木育の取組を推進し、さらに多くの木育関係者との協力体制を構築、強化していくとともに、先ほど来出ている森林サービス産業など新しい森林由来の産業創出にも努める。\n市ではこれまで市内各所にあるつどいの広場への木のおもちゃの配置、小中学校校舎の木質化、木製の机やいすの導入、イベント時の木工教室の開催など、将来を担う子どもたちを中心に木育を進めてきており、今年度からは、ぎふ木遊館サテライト施設を活用して、多世代を対象とした木育ワークショップの開催や、サテライト施設のいろいろな木のおもちゃを支所地域のつどいの広場でも楽しめる取組を計画している。木育の基本理念である「木とふれあい、木に学び、木と生きる」に基づき取組を進めていくことで、ふだんの生活の中で木の製品を積極的に使うようになったり、木を育むことで山の保水力を高め災害を起きにくくする、二酸化炭素を吸収して地球環境を守るといった森の働きを認識できる、いわゆる木に対して責任ある行動を取ることができる人材づくりにつなげていく。市としての木育推進に向けての取組は、幅広く市民、関係者からの意見や提案を聞いた上で、今年度策定する森林整備計画に組み込む予定としている。\n荘川町六厩地区の産業廃棄物最終処分場計画について\n荘川町六厩地区で計画されている産業廃棄物最終処分場計画は、県のホームページで確認すると、事業者から提出された事業計画の県の審査が昨年の１１月に終わり、次の段階である周知計画書が本年２月に事業者から提出され、現在は５月８日に変更された周知計画書の審査中である。粛々と進む県の事務手続きの現状と今後の予定、そして産廃計画に不安を抱く市民の今後の対応は\n荘川町六厩地区における産業廃棄物最終処分場の建設計画は、昨日、県からも連絡をもらったが、６月６日本日時点で、岐阜県産業廃棄物処理施設の設置に係る手続の適正化等に関する条例に定める事業計画の審査及び周知計画書の審査が終了し、次の段階である事業計画の周知に移行することになり、今後は事業計画の公表、説明会の開催などが予定されている。事業計画の周知段階では、周知計画に基づく新聞や掲示板などによる広告、計画書の縦覧、説明会の開催、住民等からの意見提出が行われることになっており、この周知計画の手続には、県の手続の適正化条例に準じた産業廃棄物の処理施設の事業計画の周知と、県の環境影響評価条例に準じた環境影響評価方法の周知という、大きく２つの計画内容が含まれている。縦覧は、事業計画書及び環境影響評価報告書を支所や市役所本庁に設置して、縦覧期間中誰でも見ることができるようにするもので、説明会は、事業者が事業計画の内容及び環境影響調査項目等を説明し、疑問や質問に答えるものであり、説明会の参加や意見書の提出は、いずれも地元住民、事業者、利害関係者、いわゆる関係住民以外の人でも可能となっている。市としては、今後も県の審査状況を注視し、手続の進捗状況、その項目など、各段階における内容を十分に把握して、地元関係者に説明をするなど、この問題に対して地域に寄り添い、適切に対応していく。\n議員が言ったことは、恐らく住民も重々心配していると思う。市長も常々ずっと、あの施設は荘川地域、適地じゃないということを言っており、そのことはしっかり県にも伝えている。それに沿った対応をしてもらえると信じているが、今心配している住民や周辺の人と一緒の同じ思いでいるので、そのことは改めて確認する。",
+      "source_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406ippan.pdf#page=3",
+      "publish_status": "published"
+    },
+    {
+      "id": "1ce59f14-7836-5f54-9673-d667c49e18fa",
+      "session_slug": "reiwa6-06-teireikai",
+      "question_type": "general",
+      "questioner_name": "水野千惠子",
+      "questioner_party": "新政たかやま",
+      "questioner_number": 8,
+      "session_day": 1,
+      "question_date": "2024-06-06",
+      "question_order": 3,
+      "summary": "2024年6月6日・3番目。「こどもまんなか社会」の実現について",
+      "topics": [
+        {
+          "title": "「こどもまんなか社会」の実現について",
+          "question_summary": "４月から「こども未来部」が新設され妊娠・出産から子どもが社会に出るまで切れ目のない支援をするという市を挙げてのこども政策には市民も大きな注目と期待を寄せている。現状、子どもを生み育てている２０～３０代の男女が顕著に少ない市の人口ピラミッドからもわかるとおり今後子どもの数が増えることは望めない中、特に課題と捉えている点、これからの取組、具体的な考えは／令和７年に策定する「高山市こども計画（仮称）」とはどのようなものか／子どもが自立するまでを支援するには子ども関連の施策を一元化する教育と福祉の融合は不可欠である。こども未来部との連携を教育委員会としてはどのように考えているか／生活困窮、悩み事を抱え支援を求める子どもの声を紹介しようとすると、「高山にそんな状況の子ども達がいるのか？」と言う人が驚くほどいることに落胆したと、あるフードバンクの運営者は話してくれた。地域に関係なく身近に迫ってきている問題だ。市の昨年の虐待の人数は５８人だったとの報道もあったが、ヤングケアラーの実態は把握しているのか／虐待、ヤングケアラーはその背景に一人親家庭や貧困問題があるということ、すなわち親を含め家庭を支援しないと子どもを助けることもできない。表面に出にくいケースだがどのような仕組みづくりが必要だと考えるか／平成２９年３月２３日に決定した「高山市教育大綱」は生まれ来る子どもたちが安心で希望に満ちた日々を送ることができるように、社会全体で同じ方向性を持って関わり合うことが大切だとの考え方に基づき策定されたもので、私も常にこれを心に掲げ青少年育成に携わってきた。時代は早いスピードでどんどん変化しているが、改めて教育大綱を読み市民憲章にもある「こどもを愛し健やかに育て、夢と誇りをもたせましょう」の一文に重みを感じる。教育長はどのように考えているのか",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "４月から「こども未来部」が新設され妊娠・出産から子どもが社会に出るまで切れ目のない支援をするという市を挙げてのこども政策には市民も大きな注目と期待を寄せている。現状、子どもを生み育てている２０～３０代の男女が顕著に少ない市の人口ピラミッドからもわかるとおり今後子どもの数が増えることは望めない中、特に課題と捉えている点、これからの取組、具体的な考えは／令和７年に策定する「高山市こども計画（仮称）」とはどのようなものか／子どもが自立するまでを支援するには子ども関連の施策を一元化する教育と福祉の融合は不可欠である。こども未来部との連携を教育委員会としてはどのように考えているか／生活困窮、悩み事を抱え支援を求める子どもの声を紹介しようとすると、「高山にそんな状況の子ども達がいるのか？」と言う人が驚くほどいることに落胆したと、あるフードバンクの運営者は話してくれた。地域に関係なく身近に迫ってきている問題だ。市の昨年の虐待の人数は５８人だったとの報道もあったが、ヤングケアラーの実態は把握しているのか／虐待、ヤングケアラーはその背景に一人親家庭や貧困問題があるということ、すなわち親を含め家庭を支援しないと子どもを助けることもできない。表面に出にくいケースだがどのような仕組みづくりが必要だと考えるか／平成２９年３月２３日に決定した「高山市教育大綱」は生まれ来る子どもたちが安心で希望に満ちた日々を送ることができるように、社会全体で同じ方向性を持って関わり合うことが大切だとの考え方に基づき策定されたもので、私も常にこれを心に掲げ青少年育成に携わってきた。時代は早いスピードでどんどん変化しているが、改めて教育大綱を読み市民憲章にもある「こどもを愛し健やかに育て、夢と誇りをもたせましょう」の一文に重みを感じる。教育長はどのように考えているのか",
+          "exchanges": [
+            {
+              "question": "４月から「こども未来部」が新設され妊娠・出産から子どもが社会に出るまで切れ目のない支援をするという市を挙げてのこども政策には市民も大きな注目と期待を寄せている。現状、子どもを生み育てている２０～３０代の男女が顕著に少ない市の人口ピラミッドからもわかるとおり今後子どもの数が増えることは望めない中、特に課題と捉えている点、これからの取組、具体的な考えは",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市長",
+                  "answer_summary": "議員が紹介したとおり、高山市の２０代、３０代というのは、今後減少していくことが予想されており、このような状況において、仕事や地域活動、あらゆる面において、その担い手不足が顕著になったり、経済活動や地域コミュニティーの維持に弊害が生じていったりすることが大きな課題であると市長は捉えている。このことに関しては、市としても、子育て環境の充実、若者の地元回帰、様々な産業における人材育成など、第九次総合計画の基本理念の案でも示したが、人に着目して、次代を担う人材を育むことを中心に、これから取り組んでいきたいと考えている。市長が一番大切にしたいのは、現在高山に住んでいる市民や、これから生まれてくる子どもたちが、この先も安心して希望を持って住み続けたいと思ってもらえるまちづくりを行うことで、これを市政運営の核としたいと思っており、例えば、子どもやその保護者、おじいちゃんおばあちゃんが笑顔で過ごせる、物理的な、あるいは精神的な居場所づくり（先ほどほかの議員も、風土記の丘の文脈の中で、多分そういった場にしてほしいという意味合いで言ったと思う）、児童生徒がわくわくしながら学べる環境の整備、若者が自分たちの思いを表現して具現化できる機会の提供など、今高山に住んでいる市民が、本当に幸せとまでは感じなくても、しっかりとそこで暮らしている意味合いを持って、充実した毎日を過ごしていけることにつながる取組に注力していきたいと考えている。そうすることが、結果的に高山市の魅力となって、Ｕターンや移住など、人を呼び込むことにもつながっていくものと考えている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "令和７年に策定する「高山市こども計画（仮称）」とはどのようなものか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "こども未来部長",
+                  "answer_summary": "市では、平成１７年３月に策定した高山市子どもにやさしいまちづくり計画の基本理念を引き継ぎ、議員が紹介したように、第４期となる令和２年度から令和６年度までの同計画に基づき、様々な分野における子育て支援策に取り組んできたが、子どもを取り巻く社会情勢は大きく変化しており、見直しが必要な時期に来ていると捉えている。国においても、こどもまんなか社会の実現に向けた大きな動きが起きており、こども基本法においては、国のこども大綱、県のこども計画を勘案して、市こども計画を策定し、計画に基づく取組を進めることが努力義務と定められている。子どもに係る政策は、子どもの健全育成や養育環境といった児童福祉や保健分野にとどまらず、教育、医療、労働、住宅、結婚、若者など広範囲に及び、仮称の市こども計画は、現在のところ、まだ未定だが、全ての子どもを含む全ての人の幸せを持続するまちを実現することを目指して、大きく計画としては見直すべきと考えている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "子どもが自立するまでを支援するには子ども関連の施策を一元化する教育と福祉の融合は不可欠である。こども未来部との連携を教育委員会としてはどのように考えているか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "教育長",
+                  "answer_summary": "子どもたちが自立するためには乳幼児期から切れ目のない支援を行っていく必要があり、こども未来部との連携は必須であると捉えている。今年度より、学校教育課職員が市長部局のこども未来部との兼務になり、４月から教育委員会とこども未来部の関係職員でこども教育連絡会議を定期的に開催し、各課の動きや計画等を確認しながら必要な支援を行っている。これまでも、こども未来部で幼稚園や保育園を訪問し、把握した園児の様子の中で、就学後に必要な情報を共有し、その情報を基に、教育委員会では各小学校での就学相談等を行っており、この幼少期の早期からの連携により、円滑な就学につながっているとの声も聞いているほか、困り感のある家庭の情報を学校等で得た場合には、こども未来部と情報を共有し、対応を考えたり、必要に応じ飛騨子ども相談センター等の関係機関につないだりしている。今後も、こども未来部と教育委員会のさらなる連携の工夫を講じながら、子どもたちへの切れ目のない支援の充実を図っていく。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "生活困窮、悩み事を抱え支援を求める子どもの声を紹介しようとすると、「高山にそんな状況の子ども達がいるのか？」と言う人が驚くほどいることに落胆したと、あるフードバンクの運営者は話してくれた。地域に関係なく身近に迫ってきている問題だ。市の昨年の虐待の人数は５８人だったとの報道もあったが、ヤングケアラーの実態は把握しているのか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "こども未来部長",
+                  "answer_summary": "市のヤングケアラーの実態は、今年度５月に開催した高山市要保護児童等対策地域協議会の代表者会議においても報告したが、令和５年度末現在、５世帯６名の児童生徒がヤングケアラーの疑いがあるとして報告している。令和４年度に岐阜県が中学２年生、高校２年生を対象として無記名で行ったヤングケアラーの実態調査では、自身がヤングケアラーに当てはまると答えた生徒の割合は、中学生が１.７％、高校生が１.６％であった。この結果から、市で把握し、家庭への支援を行っている以上に潜在的に存在していると推測されるが、ヤングケアラーは家庭内のデリケートな問題であることから、本人や家族に自覚がないこと、家庭の状況を知られたくないなどといった理由から、表面化しにくい面があると捉えている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "虐待、ヤングケアラーはその背景に一人親家庭や貧困問題があるということ、すなわち親を含め家庭を支援しないと子どもを助けることもできない。表面に出にくいケースだがどのような仕組みづくりが必要だと考えるか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "こども未来部長",
+                  "answer_summary": "市で把握している虐待や養護世帯の約６割が独り親世帯で、議員が言うとおり、子どもだけの課題ではなく家庭全体への支援が必要と捉えている。そのため、市では独り親家庭の支援として、児童扶養手当や母子父子家庭医療費の助成などの経済的支援をはじめ、独り親の安定した就労促進を目的とする母子家庭等就業支援事業、日常の家事や子育ての負担軽減を目的とする日常生活支援事業などを実施しており、また、子ども食堂、子ども宅食を実施する民間団体等に運営費の一部を補助する子ども食堂等運営支援事業により、地域での食事の提供や居場所づくり、見守り支援が実施できる体制づくりも実施している。先ほども話にあったように、家庭の問題は、子どもに限らず大人もなかなか相談できないことが推察され、様々な困りを抱える子どもや子育て家庭を、行政や学校といった公的な機関だけでなく、地域や民間団体等を交えた社会全体で重層的に見守る中で、支援を必要とする子どもや家庭を把握し、必要な支援を確実に届けられる体制づくりが必要であると考え、取り組んでいる。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "平成２９年３月２３日に決定した「高山市教育大綱」は生まれ来る子どもたちが安心で希望に満ちた日々を送ることができるように、社会全体で同じ方向性を持って関わり合うことが大切だとの考え方に基づき策定されたもので、私も常にこれを心に掲げ青少年育成に携わってきた。時代は早いスピードでどんどん変化しているが、改めて教育大綱を読み市民憲章にもある「こどもを愛し健やかに育て、夢と誇りをもたせましょう」の一文に重みを感じる。教育長はどのように考えているのか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "教育長",
+                  "answer_summary": "議員が紹介したとおり、デジタル化等により、時代はスピードを上げて変化しているが、子どもたちやこれから生まれ来る子どもたちの心や体など、以前と変わりなく、市民憲章「こどもを愛し、健やかに育て、夢と誇りをもたせましょう」にあるように、社会全体で同じ方向性を持って子どもたちを育てていきたいと思っており、教育長の思う高山の教育は、どの子もが、自ら学ぶ楽しさ、喜び、よさを感じ、周りの人とつながりながら学び続ける教育で、点の教育で完結することなく、生涯学ぶ気持ちを持ち続けられるものでありたいと考えている。子どもたちの成長にとって影響が大きいのは学校の授業であり、児童生徒一人一人の興味関心、意欲、活動欲求、できること、分かることを的確に捉え、児童生徒が自分に合った学びを選択し、どの子もができた、分かったと楽しく生き生きと学ぶ授業の推進を一番に考えていて、配慮を要する児童生徒については、一人一人に寄り添った支援を個別の指導計画、支援計画に基づいて行い、どの子もが夢や目標を持って取り組めるようにしていくが、このことを実現するためには、常に学校教育の基盤には、一人一人の権利が保障されている安心・安全な居場所の保障と、一人一人のよさや価値観の違いを認め合える多様性と個性の理解がないと進められない。周りの人とのつながりについては、コロナで心配されたコミュニケーション能力が高まるよう、ＩＣＴを活用して、地域の人や全国各地の人、世界の人々とつながりが持てるようにし、どの児童生徒もコミュニケーション能力が身につけられるよう教育環境を整えていき、特に、外国人観光客との関わりやＩＣＴの活用により、異文化とつながりながら積極的にコミュニケーション能力を身につけられるよう進めていく。学び続ける教育については、よりよい学校教育がよりよい未来社会をつくると言われる時代に入り、ほかの市に住む人から、高山市は豊かな自然や歴史、文化、地場産業があって羨ましい、豊富な教材がいっぱいで楽しい教育が展開できるとよく言われ、ゆえに、豊富な教育資源を活用し、生まれ育った高山を誇りに思う郷土教育、説明や発信する力をつけるプレゼン教育、ＩＣＴ教育など、高山のよさを知り、生涯にわたって生きて働く力、将来この高山で起業できる力をつける教育を進めていきたいと強く思っており、子どもたちが、将来、持続可能なこの高山の担い手として位置づき、活躍する姿を社会全体で共有し、進めていきたいと考えている。",
+                  "kind": "main"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "answer_raw_text": null,
+      "search_text": "水野千惠子\n「こどもまんなか社会」の実現について\n４月から「こども未来部」が新設され妊娠・出産から子どもが社会に出るまで切れ目のない支援をするという市を挙げてのこども政策には市民も大きな注目と期待を寄せている。現状、子どもを生み育てている２０～３０代の男女が顕著に少ない市の人口ピラミッドからもわかるとおり今後子どもの数が増えることは望めない中、特に課題と捉えている点、これからの取組、具体的な考えは\n令和７年に策定する「高山市こども計画（仮称）」とはどのようなものか\n子どもが自立するまでを支援するには子ども関連の施策を一元化する教育と福祉の融合は不可欠である。こども未来部との連携を教育委員会としてはどのように考えているか\n生活困窮、悩み事を抱え支援を求める子どもの声を紹介しようとすると、「高山にそんな状況の子ども達がいるのか？」と言う人が驚くほどいることに落胆したと、あるフードバンクの運営者は話してくれた。地域に関係なく身近に迫ってきている問題だ。市の昨年の虐待の人数は５８人だったとの報道もあったが、ヤングケアラーの実態は把握しているのか\n虐待、ヤングケアラーはその背景に一人親家庭や貧困問題があるということ、すなわち親を含め家庭を支援しないと子どもを助けることもできない。表面に出にくいケースだがどのような仕組みづくりが必要だと考えるか\n平成２９年３月２３日に決定した「高山市教育大綱」は生まれ来る子どもたちが安心で希望に満ちた日々を送ることができるように、社会全体で同じ方向性を持って関わり合うことが大切だとの考え方に基づき策定されたもので、私も常にこれを心に掲げ青少年育成に携わってきた。時代は早いスピードでどんどん変化しているが、改めて教育大綱を読み市民憲章にもある「こどもを愛し健やかに育て、夢と誇りをもたせましょう」の一文に重みを感じる。教育長はどのように考えているのか\n議員が紹介したとおり、高山市の２０代、３０代というのは、今後減少していくことが予想されており、このような状況において、仕事や地域活動、あらゆる面において、その担い手不足が顕著になったり、経済活動や地域コミュニティーの維持に弊害が生じていったりすることが大きな課題であると市長は捉えている。このことに関しては、市としても、子育て環境の充実、若者の地元回帰、様々な産業における人材育成など、第九次総合計画の基本理念の案でも示したが、人に着目して、次代を担う人材を育むことを中心に、これから取り組んでいきたいと考えている。市長が一番大切にしたいのは、現在高山に住んでいる市民や、これから生まれてくる子どもたちが、この先も安心して希望を持って住み続けたいと思ってもらえるまちづくりを行うことで、これを市政運営の核としたいと思っており、例えば、子どもやその保護者、おじいちゃんおばあちゃんが笑顔で過ごせる、物理的な、あるいは精神的な居場所づくり（先ほどほかの議員も、風土記の丘の文脈の中で、多分そういった場にしてほしいという意味合いで言ったと思う）、児童生徒がわくわくしながら学べる環境の整備、若者が自分たちの思いを表現して具現化できる機会の提供など、今高山に住んでいる市民が、本当に幸せとまでは感じなくても、しっかりとそこで暮らしている意味合いを持って、充実した毎日を過ごしていけることにつながる取組に注力していきたいと考えている。そうすることが、結果的に高山市の魅力となって、Ｕターンや移住など、人を呼び込むことにもつながっていくものと考えている。\n市では、平成１７年３月に策定した高山市子どもにやさしいまちづくり計画の基本理念を引き継ぎ、議員が紹介したように、第４期となる令和２年度から令和６年度までの同計画に基づき、様々な分野における子育て支援策に取り組んできたが、子どもを取り巻く社会情勢は大きく変化しており、見直しが必要な時期に来ていると捉えている。国においても、こどもまんなか社会の実現に向けた大きな動きが起きており、こども基本法においては、国のこども大綱、県のこども計画を勘案して、市こども計画を策定し、計画に基づく取組を進めることが努力義務と定められている。子どもに係る政策は、子どもの健全育成や養育環境といった児童福祉や保健分野にとどまらず、教育、医療、労働、住宅、結婚、若者など広範囲に及び、仮称の市こども計画は、現在のところ、まだ未定だが、全ての子どもを含む全ての人の幸せを持続するまちを実現することを目指して、大きく計画としては見直すべきと考えている。\n子どもたちが自立するためには乳幼児期から切れ目のない支援を行っていく必要があり、こども未来部との連携は必須であると捉えている。今年度より、学校教育課職員が市長部局のこども未来部との兼務になり、４月から教育委員会とこども未来部の関係職員でこども教育連絡会議を定期的に開催し、各課の動きや計画等を確認しながら必要な支援を行っている。これまでも、こども未来部で幼稚園や保育園を訪問し、把握した園児の様子の中で、就学後に必要な情報を共有し、その情報を基に、教育委員会では各小学校での就学相談等を行っており、この幼少期の早期からの連携により、円滑な就学につながっているとの声も聞いているほか、困り感のある家庭の情報を学校等で得た場合には、こども未来部と情報を共有し、対応を考えたり、必要に応じ飛騨子ども相談センター等の関係機関につないだりしている。今後も、こども未来部と教育委員会のさらなる連携の工夫を講じながら、子どもたちへの切れ目のない支援の充実を図っていく。\n市のヤングケアラーの実態は、今年度５月に開催した高山市要保護児童等対策地域協議会の代表者会議においても報告したが、令和５年度末現在、５世帯６名の児童生徒がヤングケアラーの疑いがあるとして報告している。令和４年度に岐阜県が中学２年生、高校２年生を対象として無記名で行ったヤングケアラーの実態調査では、自身がヤングケアラーに当てはまると答えた生徒の割合は、中学生が１.７％、高校生が１.６％であった。この結果から、市で把握し、家庭への支援を行っている以上に潜在的に存在していると推測されるが、ヤングケアラーは家庭内のデリケートな問題であることから、本人や家族に自覚がないこと、家庭の状況を知られたくないなどといった理由から、表面化しにくい面があると捉えている。\n市で把握している虐待や養護世帯の約６割が独り親世帯で、議員が言うとおり、子どもだけの課題ではなく家庭全体への支援が必要と捉えている。そのため、市では独り親家庭の支援として、児童扶養手当や母子父子家庭医療費の助成などの経済的支援をはじめ、独り親の安定した就労促進を目的とする母子家庭等就業支援事業、日常の家事や子育ての負担軽減を目的とする日常生活支援事業などを実施しており、また、子ども食堂、子ども宅食を実施する民間団体等に運営費の一部を補助する子ども食堂等運営支援事業により、地域での食事の提供や居場所づくり、見守り支援が実施できる体制づくりも実施している。先ほども話にあったように、家庭の問題は、子どもに限らず大人もなかなか相談できないことが推察され、様々な困りを抱える子どもや子育て家庭を、行政や学校といった公的な機関だけでなく、地域や民間団体等を交えた社会全体で重層的に見守る中で、支援を必要とする子どもや家庭を把握し、必要な支援を確実に届けられる体制づくりが必要であると考え、取り組んでいる。\n議員が紹介したとおり、デジタル化等により、時代はスピードを上げて変化しているが、子どもたちやこれから生まれ来る子どもたちの心や体など、以前と変わりなく、市民憲章「こどもを愛し、健やかに育て、夢と誇りをもたせましょう」にあるように、社会全体で同じ方向性を持って子どもたちを育てていきたいと思っており、教育長の思う高山の教育は、どの子もが、自ら学ぶ楽しさ、喜び、よさを感じ、周りの人とつながりながら学び続ける教育で、点の教育で完結することなく、生涯学ぶ気持ちを持ち続けられるものでありたいと考えている。子どもたちの成長にとって影響が大きいのは学校の授業であり、児童生徒一人一人の興味関心、意欲、活動欲求、できること、分かることを的確に捉え、児童生徒が自分に合った学びを選択し、どの子もができた、分かったと楽しく生き生きと学ぶ授業の推進を一番に考えていて、配慮を要する児童生徒については、一人一人に寄り添った支援を個別の指導計画、支援計画に基づいて行い、どの子もが夢や目標を持って取り組めるようにしていくが、このことを実現するためには、常に学校教育の基盤には、一人一人の権利が保障されている安心・安全な居場所の保障と、一人一人のよさや価値観の違いを認め合える多様性と個性の理解がないと進められない。周りの人とのつながりについては、コロナで心配されたコミュニケーション能力が高まるよう、ＩＣＴを活用して、地域の人や全国各地の人、世界の人々とつながりが持てるようにし、どの児童生徒もコミュニケーション能力が身につけられるよう教育環境を整えていき、特に、外国人観光客との関わりやＩＣＴの活用により、異文化とつながりながら積極的にコミュニケーション能力を身につけられるよう進めていく。学び続ける教育については、よりよい学校教育がよりよい未来社会をつくると言われる時代に入り、ほかの市に住む人から、高山市は豊かな自然や歴史、文化、地場産業があって羨ましい、豊富な教材がいっぱいで楽しい教育が展開できるとよく言われ、ゆえに、豊富な教育資源を活用し、生まれ育った高山を誇りに思う郷土教育、説明や発信する力をつけるプレゼン教育、ＩＣＴ教育など、高山のよさを知り、生涯にわたって生きて働く力、将来この高山で起業できる力をつける教育を進めていきたいと強く思っており、子どもたちが、将来、持続可能なこの高山の担い手として位置づき、活躍する姿を社会全体で共有し、進めていきたいと考えている。",
+      "source_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406ippan.pdf#page=4",
+      "publish_status": "published"
+    },
+    {
+      "id": "8dda398e-8fad-5f2a-98bd-e3ed555c46a7",
+      "session_slug": "reiwa6-06-teireikai",
+      "question_type": "general",
+      "questioner_name": "石原正裕",
+      "questioner_party": "新政たかやま",
+      "questioner_number": 9,
+      "session_day": 1,
+      "question_date": "2024-06-06",
+      "question_order": 4,
+      "summary": "2024年6月6日・4番目。金融リテラシーの学びについて／市道のメンテナンスと修繕について／マンホールカードの効果的な活用について／牛床用に使うおが粉の不足について",
+      "topics": [
+        {
+          "title": "金融リテラシーの学びについて",
+          "question_summary": "市として捉える金融という解釈としくみへの理解から、将来展望を予測する中で健全とする財政運営の理想像とは何か／老後に２，０００万円資金が不足するとされる。高山市民として全うした暮らしを望む上では将来への備えの観点から、総務省統計局の家計調査報告のデータを参考にする事も一つに暮らしを見つめライフデザインを選択・判断していく重要なデータになると捉える。市内で暮らす上で市内の平均家計水準や実体経済を把握・比較して現状を捉える意味においても、高山市版としての家計調査報告を示すことは出来ないか／貯蓄より投資を促す時代背景があり、一方で著名人の偽サイトによるＳＮＳ型投資詐欺等も社会問題となり、詐欺行為の手口も巧妙化・多様化してきた中、金融リテラシーへの学びの重要性・必然性は十分にあると捉えるが、安全な学びの場として公的な位置付けで学べる機会や、貯蓄や運用などお金にまつわる相談窓口等を設けてみてはどうか／高校課程においては金融経済教育が義務化された。お金の話をタブーとしない感覚と、金融リテラシーの学びから経済感覚を養うなど、これからの時代を生き抜くための活きた教育であると捉えるが、より早い段階であれば家族で学べる機会も検討できる。高山市の義務教育課程において金融リテラシー教育に触れる機会についての考えは",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "市として捉える金融という解釈としくみへの理解から、将来展望を予測する中で健全とする財政運営の理想像とは何か／老後に２，０００万円資金が不足するとされる。高山市民として全うした暮らしを望む上では将来への備えの観点から、総務省統計局の家計調査報告のデータを参考にする事も一つに暮らしを見つめライフデザインを選択・判断していく重要なデータになると捉える。市内で暮らす上で市内の平均家計水準や実体経済を把握・比較して現状を捉える意味においても、高山市版としての家計調査報告を示すことは出来ないか／貯蓄より投資を促す時代背景があり、一方で著名人の偽サイトによるＳＮＳ型投資詐欺等も社会問題となり、詐欺行為の手口も巧妙化・多様化してきた中、金融リテラシーへの学びの重要性・必然性は十分にあると捉えるが、安全な学びの場として公的な位置付けで学べる機会や、貯蓄や運用などお金にまつわる相談窓口等を設けてみてはどうか／高校課程においては金融経済教育が義務化された。お金の話をタブーとしない感覚と、金融リテラシーの学びから経済感覚を養うなど、これからの時代を生き抜くための活きた教育であると捉えるが、より早い段階であれば家族で学べる機会も検討できる。高山市の義務教育課程において金融リテラシー教育に触れる機会についての考えは",
+          "exchanges": [
+            {
+              "question": "市として捉える金融という解釈としくみへの理解から、将来展望を予測する中で健全とする財政運営の理想像とは何か",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "財務部長",
+                  "answer_summary": "一般的に金融とは、お金に余裕があるところから不足しているところにお金を融通する仕組みと解されていると思われ、行政では、地方債の借入れにより必要な資金を調達していることは金融の仕組みそのものであり、市民から預かった税金などを政策的に必要な事業に分配する役割なども金融の仕組みに通ずる部分もあると考えている。財政運営では、財政の健全性を確保し、その時々の行政課題に柔軟に対応できる状態を保つことが重要であり、市の現状では、実質公債比率や将来負担比率などの数値は、いずれも健全性を維持している。一方で、昨年度末に示した令和６年度予算を踏まえた令和３１年度までの財政シミュレーションのように、今後の人口減少などにより大幅な収入増加が見込めない中、人件費や扶助費といった義務的経費の増加や、社会生活を支えるインフラの整備や維持の経費も見込むシミュレーションを行っている。将来見込みを踏まえ、当年度で集められた市税などの収入は当年度に必要な事業に分配するという基本的な考え方を持ちつつ、将来需要への備えや世代間の負担の公平性の観点からも、基金や市債を活用するとともに、財政の健全性を維持しながら、様々な行政課題の解決や市民サービスの向上に対応できる財政運営を図ることが重要であると考えている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "老後に２，０００万円資金が不足するとされる。高山市民として全うした暮らしを望む上では将来への備えの観点から、総務省統計局の家計調査報告のデータを参考にする事も一つに暮らしを見つめライフデザインを選択・判断していく重要なデータになると捉える。市内で暮らす上で市内の平均家計水準や実体経済を把握・比較して現状を捉える意味においても、高山市版としての家計調査報告を示すことは出来ないか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "総合政策部長",
+                  "answer_summary": "家計の実態などを把握する統計調査として、国が直接行う家計調査が毎月実施されているほか、国が市に委託をして５年ごとに行う全国家計構造調査があり、今年実施予定である。これらは統計法に基づく国の統計調査で、一部の世帯を抽出して行う標本調査という方法を採用しており、市内での標本数が少ないことから、高山市内だけの実態を把握できるものではなく、市内だけを抽出しての公表もされていないのが現状である。市として同様の統計調査を独自に実施することは、調査に協力する市民の負担や調査の制度設計、実施体制、費用も考慮すると、なかなか難しいのではないかと今は考えている。なお、この調査では、全国規模のほか、県や地域単位の数値は公表されており、市民が自身のライフデザインを描くに当たって参考にしてもらえる部分もあるのではないかと思っている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "貯蓄より投資を促す時代背景があり、一方で著名人の偽サイトによるＳＮＳ型投資詐欺等も社会問題となり、詐欺行為の手口も巧妙化・多様化してきた中、金融リテラシーへの学びの重要性・必然性は十分にあると捉えるが、安全な学びの場として公的な位置付けで学べる機会や、貯蓄や運用などお金にまつわる相談窓口等を設けてみてはどうか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市民活動部長",
+                  "answer_summary": "金融リテラシーは、お金に関する知識を学ぶことで適切な判断を身につけることと言われており、提案の市としての相談窓口は、市が公的な立場で個人の貯蓄や資産運用、投資の相談を受けることはできないため、困難である。一方で、市民の知識の向上については、今年度、高山市図書館煥章館で、市民を対象にファイナンシャルプランナーを講師に招き、新ＮＩＳＡやｉＤｅＣｏの理解度を高めてもらう講座を開催するほか、小学校の１年生から３年生を対象に、早い段階からお金に関する知識や判断力を身につけるための講座を計画しており、高山商工会議所でも会員を対象に資産形成の講座が計画されているなど、様々な団体で学びの機会をつくる取組が進められている。近年、架空料金請求詐欺など特殊詐欺の手口も巧妙化してきており、高山警察署管内でも現に被害が発生している。市では消費者センターを設置してトラブルに遭った人のサポートを行っているほか、消費者トラブルに対する意識を高めてもらうこともお金に関する判断力の向上につながると考えており、消費者出前講座の開催や、市内高校への契約の重みを知ってもらうためのリーフレットの配付など、消費者トラブルに遭わないための啓発活動に取り組んでいる。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "高校課程においては金融経済教育が義務化された。お金の話をタブーとしない感覚と、金融リテラシーの学びから経済感覚を養うなど、これからの時代を生き抜くための活きた教育であると捉えるが、より早い段階であれば家族で学べる機会も検討できる。高山市の義務教育課程において金融リテラシー教育に触れる機会についての考えは",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "教育長",
+                  "answer_summary": "小中学校の国が示す学習指導要領では、単独で金融教育は扱われていないが、社会や家庭科等の教科指導の中でお金に関わる内容が取り入れられ、金融に関する事柄を学習している。例えば、中学校では、３年生の社会科の市場経済の仕組みと金融の学習で経済や金融について学ぶ場が設定され、２年生の家庭科の私たちの消費生活の学習で、消費者トラブルの具体的な例を挙げて学習している。小学校では、令和３年、４年度に国府小学校が金融広報中央委員会により金融教育・金銭教育研究校の指定を受け、子どもたちと共に金銭教育の学習を進め、「飛騨地区公表会」を開催して市内の先生に啓発を行っており、学習を受けた子どもたちからは、課金をしたいときは親に相談することが大切だと分かったといった感想があった。教育委員会としては、今後も、教科指導の中で金融リテラシーに触れる機会を大切に進めていきたいと考えている。",
+                  "kind": "main"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "市道のメンテナンスと修繕について",
+          "question_summary": "広域な高山市の市道路線において、メンテナンスや修繕については、まちづくり協議会からの情報提供や、各自治会による側溝清掃や環境美化に努めていただいている。しかし地域によっては人口減少・少子高齢化・過疎化の課題が顕在化し、その範囲も縮小傾向にある。広域な市道路線のメンテナンスや修繕への市の考えは／身近な生活道路として安心安全な機能維持を持続させていくなど、今後の対応策は",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "広域な高山市の市道路線において、メンテナンスや修繕については、まちづくり協議会からの情報提供や、各自治会による側溝清掃や環境美化に努めていただいている。しかし地域によっては人口減少・少子高齢化・過疎化の課題が顕在化し、その範囲も縮小傾向にある。広域な市道路線のメンテナンスや修繕への市の考えは／身近な生活道路として安心安全な機能維持を持続させていくなど、今後の対応策は",
+          "exchanges": [
+            {
+              "question": "広域な高山市の市道路線において、メンテナンスや修繕については、まちづくり協議会からの情報提供や、各自治会による側溝清掃や環境美化に努めていただいている。しかし地域によっては人口減少・少子高齢化・過疎化の課題が顕在化し、その範囲も縮小傾向にある。広域な市道路線のメンテナンスや修繕への市の考えは",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "建設部長",
+                  "answer_summary": "市内には４,７７６路線、延長１,８６７キロメートルの市道があり、多くは整備後数十年を経過し、経年劣化や交通量の増加などにより修繕を必要とする路線が増加傾向にある中、全ての市道を良好な状態に維持することは大変困難であり、課題と捉えている。これまで沿線住民をはじめ関係する町内会には、道路周辺の草刈りや側溝の清掃など、維持管理の面で多大な協力をもらっており、人口減少や高齢化など地域の様々な諸事情は、地域と一緒に行っている修繕箇所の現地確認や通学路点検の場でも聞いており、作業の継続が困難となった場合は遠慮なく相談してもらい、道路の見通しが悪くなる草木の伐採や側溝詰まりの解消などは、今後、市で対応する。維持管理の現状は、いわゆる生活道路では月１回、日常的に多くの交通量がある、あるいは地域間を連絡する幹線道路では週１回の頻度で、職員による道路パトロールを実施して損傷の有無を確認しており、昨年度議員が紹介した、道路の損傷をスマートフォンで通報してもらい対価を支払うシステムであるワーキッシュアクトは、まだちょっと研究段階である。修繕は、舗装面の穴埋めなど軽微なものや緊急を要するものは即時対応し、それ以外は修繕工事を設計して対応しており、道路利用者や市民から寄せられた情報に基づく必要な修繕も同様の考え方で行っているほか、橋りょうやトンネルなど重要な道路構造物は、道路法の規定に基づき５年に１回の頻度で詳細な点検を実施し、修繕が必要と判定されたものは計画的な修繕を行っている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "身近な生活道路として安心安全な機能維持を持続させていくなど、今後の対応策は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "建設部長",
+                  "answer_summary": "先に生活道路と幹線道路とに分けてメンテナンス方法を答えたが、どちらも市民の生活を支える、議員の言う身近な生活道路に変わりはない。今後の対応策は、これまでと同様の維持管理や各まちづくり協議会との連携による道路修繕に加え、長寿命化などの視点から、特に交通量が多い路線などでは、従来の事後保全型の管理から、損傷が大きくなる前に予防的な対策を行う予防保全型の管理方法への転換を進め、維持管理費用の縮減と平準化を図り、持続的かつ効果的な維持管理を行うことで、安全・安心な道路機能の維持をしていく。",
+                  "kind": "main"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "マンホールカードの効果的な活用について",
+          "question_summary": "マンホールカード作成による反響と本来の目的とする効果と分析、マンホールカードを入り口とした市民への下水道事業への理解と、下水道事業の持続化に向けたより効果的な活用や有効的な施策などの考えは",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "マンホールカード作成による反響と本来の目的とする効果と分析、マンホールカードを入り口とした市民への下水道事業への理解と、下水道事業の持続化に向けたより効果的な活用や有効的な施策などの考えは",
+          "exchanges": [
+            {
+              "question": "マンホールカード作成による反響と本来の目的とする効果と分析、マンホールカードを入り口とした市民への下水道事業への理解と、下水道事業の持続化に向けたより効果的な活用や有効的な施策などの考えは",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "水道部長",
+                  "answer_summary": "マンホールカードは、各地域特有の動植物や名所が描かれたデザインマンホールをカード化して配布することで、下水道に対する関心を高め、その大切さを理解してもらうためのツールとして全国共通で発行しているもので、市では平成３０年度からカードの配布を始め、本年４月をもって市内のデザインマンホール９種類全てがカード化された。配布枚数は令和５年度末現在で合計３万７,０００枚以上で、本年４月に配布が始まった清見地域は、４月、５月の２か月間で約１,０００枚を渡しており、市内外から大きな反響をもらっている。１か所で渡せるのは１種類だけという全国共通のルールがあり、９種類全てを集めるには配布している支所などへ直接来てもらう必要があり、市内外の多くの人が高山市の各地域を訪れ、地域の名所などを知るきっかけにもなっている。今後は、広報たかやまやＳＮＳを活用してマンホールカードのさらなる周知に努め、カードを取りに来た人に下水道についてのパンフレットを配る取組を行うとともに、毎年９月１０日の下水道の日に合わせて行っている下水道いろいろコンクールや、小学生の下水道センターの社会見学のときにカードの紹介を行うなど、マンホールカードを活用した下水道事業への理解を深める取組をさらに進める。",
+                  "kind": "main"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "牛床用に使うおが粉の不足について",
+          "question_summary": "牛床用に使うおが粉の不足を受けての対応と、おが粉の使用方法や代替え敷料の活用と水田放牧等新たな施策への検討など、より効果的な方法と対策への考えは",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "牛床用に使うおが粉の不足を受けての対応と、おが粉の使用方法や代替え敷料の活用と水田放牧等新たな施策への検討など、より効果的な方法と対策への考えは",
+          "exchanges": [
+            {
+              "question": "牛床用に使うおが粉の不足を受けての対応と、おが粉の使用方法や代替え敷料の活用と水田放牧等新たな施策への検討など、より効果的な方法と対策への考えは",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "農政部長",
+                  "answer_summary": "家畜の敷料として使用するおが粉が不足していることは、現在実施している農家巡回の聞き取りでも確認し、課題となっていることは認識しており、聞き取りでは、もみ殻の利用、堆肥を乾燥させ少量のおが粉を混ぜて水分調整を行った戻し堆肥としての利用、おが粉とバークやもみ殻を混ぜての利用など、農家ごとに様々な工夫をしている状況である。キノコ栽培での使用後の廃菌床は、水分量が多いため、現在はおが粉の代わりに堆肥に混ぜて堆肥化したり家畜飼料として活用したりしている事例を把握しているが、乾燥させることで敷料として利用できる可能性があると考えている。それぞれの方法には課題もあるが、様々な資材を組み合わせることでおが粉不足に対応できると考えており、効果的な方法について生産者や関係機関と連携し、取り組んでいきたいと思っている。以前から提案のある水田放牧は、遊休農地の解消をはじめ敷料の節約や餌代の軽減、ふん尿処理の軽減等のメリットがあると考えており、地域で主体的に取り組む意欲のあるところと連携して取り組んでいく。",
+                  "kind": "main"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "answer_raw_text": null,
+      "search_text": "石原正裕\n金融リテラシーの学びについて\n市として捉える金融という解釈としくみへの理解から、将来展望を予測する中で健全とする財政運営の理想像とは何か\n老後に２，０００万円資金が不足するとされる。高山市民として全うした暮らしを望む上では将来への備えの観点から、総務省統計局の家計調査報告のデータを参考にする事も一つに暮らしを見つめライフデザインを選択・判断していく重要なデータになると捉える。市内で暮らす上で市内の平均家計水準や実体経済を把握・比較して現状を捉える意味においても、高山市版としての家計調査報告を示すことは出来ないか\n貯蓄より投資を促す時代背景があり、一方で著名人の偽サイトによるＳＮＳ型投資詐欺等も社会問題となり、詐欺行為の手口も巧妙化・多様化してきた中、金融リテラシーへの学びの重要性・必然性は十分にあると捉えるが、安全な学びの場として公的な位置付けで学べる機会や、貯蓄や運用などお金にまつわる相談窓口等を設けてみてはどうか\n高校課程においては金融経済教育が義務化された。お金の話をタブーとしない感覚と、金融リテラシーの学びから経済感覚を養うなど、これからの時代を生き抜くための活きた教育であると捉えるが、より早い段階であれば家族で学べる機会も検討できる。高山市の義務教育課程において金融リテラシー教育に触れる機会についての考えは\n一般的に金融とは、お金に余裕があるところから不足しているところにお金を融通する仕組みと解されていると思われ、行政では、地方債の借入れにより必要な資金を調達していることは金融の仕組みそのものであり、市民から預かった税金などを政策的に必要な事業に分配する役割なども金融の仕組みに通ずる部分もあると考えている。財政運営では、財政の健全性を確保し、その時々の行政課題に柔軟に対応できる状態を保つことが重要であり、市の現状では、実質公債比率や将来負担比率などの数値は、いずれも健全性を維持している。一方で、昨年度末に示した令和６年度予算を踏まえた令和３１年度までの財政シミュレーションのように、今後の人口減少などにより大幅な収入増加が見込めない中、人件費や扶助費といった義務的経費の増加や、社会生活を支えるインフラの整備や維持の経費も見込むシミュレーションを行っている。将来見込みを踏まえ、当年度で集められた市税などの収入は当年度に必要な事業に分配するという基本的な考え方を持ちつつ、将来需要への備えや世代間の負担の公平性の観点からも、基金や市債を活用するとともに、財政の健全性を維持しながら、様々な行政課題の解決や市民サービスの向上に対応できる財政運営を図ることが重要であると考えている。\n家計の実態などを把握する統計調査として、国が直接行う家計調査が毎月実施されているほか、国が市に委託をして５年ごとに行う全国家計構造調査があり、今年実施予定である。これらは統計法に基づく国の統計調査で、一部の世帯を抽出して行う標本調査という方法を採用しており、市内での標本数が少ないことから、高山市内だけの実態を把握できるものではなく、市内だけを抽出しての公表もされていないのが現状である。市として同様の統計調査を独自に実施することは、調査に協力する市民の負担や調査の制度設計、実施体制、費用も考慮すると、なかなか難しいのではないかと今は考えている。なお、この調査では、全国規模のほか、県や地域単位の数値は公表されており、市民が自身のライフデザインを描くに当たって参考にしてもらえる部分もあるのではないかと思っている。\n金融リテラシーは、お金に関する知識を学ぶことで適切な判断を身につけることと言われており、提案の市としての相談窓口は、市が公的な立場で個人の貯蓄や資産運用、投資の相談を受けることはできないため、困難である。一方で、市民の知識の向上については、今年度、高山市図書館煥章館で、市民を対象にファイナンシャルプランナーを講師に招き、新ＮＩＳＡやｉＤｅＣｏの理解度を高めてもらう講座を開催するほか、小学校の１年生から３年生を対象に、早い段階からお金に関する知識や判断力を身につけるための講座を計画しており、高山商工会議所でも会員を対象に資産形成の講座が計画されているなど、様々な団体で学びの機会をつくる取組が進められている。近年、架空料金請求詐欺など特殊詐欺の手口も巧妙化してきており、高山警察署管内でも現に被害が発生している。市では消費者センターを設置してトラブルに遭った人のサポートを行っているほか、消費者トラブルに対する意識を高めてもらうこともお金に関する判断力の向上につながると考えており、消費者出前講座の開催や、市内高校への契約の重みを知ってもらうためのリーフレットの配付など、消費者トラブルに遭わないための啓発活動に取り組んでいる。\n小中学校の国が示す学習指導要領では、単独で金融教育は扱われていないが、社会や家庭科等の教科指導の中でお金に関わる内容が取り入れられ、金融に関する事柄を学習している。例えば、中学校では、３年生の社会科の市場経済の仕組みと金融の学習で経済や金融について学ぶ場が設定され、２年生の家庭科の私たちの消費生活の学習で、消費者トラブルの具体的な例を挙げて学習している。小学校では、令和３年、４年度に国府小学校が金融広報中央委員会により金融教育・金銭教育研究校の指定を受け、子どもたちと共に金銭教育の学習を進め、「飛騨地区公表会」を開催して市内の先生に啓発を行っており、学習を受けた子どもたちからは、課金をしたいときは親に相談することが大切だと分かったといった感想があった。教育委員会としては、今後も、教科指導の中で金融リテラシーに触れる機会を大切に進めていきたいと考えている。\n市道のメンテナンスと修繕について\n広域な高山市の市道路線において、メンテナンスや修繕については、まちづくり協議会からの情報提供や、各自治会による側溝清掃や環境美化に努めていただいている。しかし地域によっては人口減少・少子高齢化・過疎化の課題が顕在化し、その範囲も縮小傾向にある。広域な市道路線のメンテナンスや修繕への市の考えは\n身近な生活道路として安心安全な機能維持を持続させていくなど、今後の対応策は\n市内には４,７７６路線、延長１,８６７キロメートルの市道があり、多くは整備後数十年を経過し、経年劣化や交通量の増加などにより修繕を必要とする路線が増加傾向にある中、全ての市道を良好な状態に維持することは大変困難であり、課題と捉えている。これまで沿線住民をはじめ関係する町内会には、道路周辺の草刈りや側溝の清掃など、維持管理の面で多大な協力をもらっており、人口減少や高齢化など地域の様々な諸事情は、地域と一緒に行っている修繕箇所の現地確認や通学路点検の場でも聞いており、作業の継続が困難となった場合は遠慮なく相談してもらい、道路の見通しが悪くなる草木の伐採や側溝詰まりの解消などは、今後、市で対応する。維持管理の現状は、いわゆる生活道路では月１回、日常的に多くの交通量がある、あるいは地域間を連絡する幹線道路では週１回の頻度で、職員による道路パトロールを実施して損傷の有無を確認しており、昨年度議員が紹介した、道路の損傷をスマートフォンで通報してもらい対価を支払うシステムであるワーキッシュアクトは、まだちょっと研究段階である。修繕は、舗装面の穴埋めなど軽微なものや緊急を要するものは即時対応し、それ以外は修繕工事を設計して対応しており、道路利用者や市民から寄せられた情報に基づく必要な修繕も同様の考え方で行っているほか、橋りょうやトンネルなど重要な道路構造物は、道路法の規定に基づき５年に１回の頻度で詳細な点検を実施し、修繕が必要と判定されたものは計画的な修繕を行っている。\n先に生活道路と幹線道路とに分けてメンテナンス方法を答えたが、どちらも市民の生活を支える、議員の言う身近な生活道路に変わりはない。今後の対応策は、これまでと同様の維持管理や各まちづくり協議会との連携による道路修繕に加え、長寿命化などの視点から、特に交通量が多い路線などでは、従来の事後保全型の管理から、損傷が大きくなる前に予防的な対策を行う予防保全型の管理方法への転換を進め、維持管理費用の縮減と平準化を図り、持続的かつ効果的な維持管理を行うことで、安全・安心な道路機能の維持をしていく。\nマンホールカードの効果的な活用について\nマンホールカード作成による反響と本来の目的とする効果と分析、マンホールカードを入り口とした市民への下水道事業への理解と、下水道事業の持続化に向けたより効果的な活用や有効的な施策などの考えは\nマンホールカードは、各地域特有の動植物や名所が描かれたデザインマンホールをカード化して配布することで、下水道に対する関心を高め、その大切さを理解してもらうためのツールとして全国共通で発行しているもので、市では平成３０年度からカードの配布を始め、本年４月をもって市内のデザインマンホール９種類全てがカード化された。配布枚数は令和５年度末現在で合計３万７,０００枚以上で、本年４月に配布が始まった清見地域は、４月、５月の２か月間で約１,０００枚を渡しており、市内外から大きな反響をもらっている。１か所で渡せるのは１種類だけという全国共通のルールがあり、９種類全てを集めるには配布している支所などへ直接来てもらう必要があり、市内外の多くの人が高山市の各地域を訪れ、地域の名所などを知るきっかけにもなっている。今後は、広報たかやまやＳＮＳを活用してマンホールカードのさらなる周知に努め、カードを取りに来た人に下水道についてのパンフレットを配る取組を行うとともに、毎年９月１０日の下水道の日に合わせて行っている下水道いろいろコンクールや、小学生の下水道センターの社会見学のときにカードの紹介を行うなど、マンホールカードを活用した下水道事業への理解を深める取組をさらに進める。\n牛床用に使うおが粉の不足について\n牛床用に使うおが粉の不足を受けての対応と、おが粉の使用方法や代替え敷料の活用と水田放牧等新たな施策への検討など、より効果的な方法と対策への考えは\n家畜の敷料として使用するおが粉が不足していることは、現在実施している農家巡回の聞き取りでも確認し、課題となっていることは認識しており、聞き取りでは、もみ殻の利用、堆肥を乾燥させ少量のおが粉を混ぜて水分調整を行った戻し堆肥としての利用、おが粉とバークやもみ殻を混ぜての利用など、農家ごとに様々な工夫をしている状況である。キノコ栽培での使用後の廃菌床は、水分量が多いため、現在はおが粉の代わりに堆肥に混ぜて堆肥化したり家畜飼料として活用したりしている事例を把握しているが、乾燥させることで敷料として利用できる可能性があると考えている。それぞれの方法には課題もあるが、様々な資材を組み合わせることでおが粉不足に対応できると考えており、効果的な方法について生産者や関係機関と連携し、取り組んでいきたいと思っている。以前から提案のある水田放牧は、遊休農地の解消をはじめ敷料の節約や餌代の軽減、ふん尿処理の軽減等のメリットがあると考えており、地域で主体的に取り組む意欲のあるところと連携して取り組んでいく。",
+      "source_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406ippan.pdf#page=5",
+      "publish_status": "published"
+    },
+    {
+      "id": "3d908573-54e7-51ad-b324-6f337dbed4e8",
+      "session_slug": "reiwa6-06-teireikai",
+      "question_type": "general",
+      "questioner_name": "西本泰輝",
+      "questioner_party": "新政たかやま",
+      "questioner_number": 10,
+      "session_day": 1,
+      "question_date": "2024-06-06",
+      "question_order": 5,
+      "summary": "2024年6月6日・5番目。老人福祉・介護保険事業計画と健康まちづくりについて",
+      "topics": [
+        {
+          "title": "老人福祉・介護保険事業計画と健康まちづくりについて",
+          "question_summary": "２０２５年（令和７年）には団塊の世代が全員７５歳以上の後期高齢者となり、高齢者人口がピークを迎える２０４０年（令和２２年）を見通すと８５歳以上の人口が急増し、医療・介護双方のニーズを有する高齢者など様々なニーズのある要介護高齢者が増加する一方、生産年齢人口が急減すると見込まれる中、市では３月に、令和６年度から３年間の「高山市老人福祉計画 第９期介護保険事業計画（以下「第９期計画」）」を策定した。２０５０年には単身世帯が４４％になるという厚労省人口推計も発表され、家族観が変容し独り暮らしの高齢者が急増すると予測されるが、市では今後の医療や介護現場の対応、自治体支援の在り方をどのように考えているか／「第９期計画」策定に係る要介護と認定されていない６５歳以上の高齢者を対象としたアンケート調査によると、７４．３％の人が家族の介護や介護サービスの利用により自宅で生活することを望んでいる。一方で、市内のすべての介護保険事業所を対象としたアンケート調査では、不足していると思うサービスは訪問介護５８．７％、訪問入浴介護１３．５％などで、この２つを合わせると７０％を超え、他の設問により多くの事業所で介護人材の確保が困難な状況がうかがえるが、介護保険のサービスを利用したいのに人材不足などで利用できない実態があるのか。訪問介護や訪問入浴介護のサービス給付月額が対全国比、対県比を大幅に下回る理由は／介護人材の確保については、「第９期計画」の施策において、高山地域介護保険事業者連絡協議会の事業支援や人材バンクの活用、学生アルバイトの支援や介護職を目指す学生の介護実習の支援、岐阜県と連携した取組、外国人材の雇用支援などを実施するとしている。新年度予算で拡充された事業もあるが、市内ではどのような職種の介護人材がどのくらい不足し、どのような事業によりどのくらいの介護人材を確保する計画なのか／「第９期計画」では、高齢化の進展による認知症高齢者の増加が重要課題の一つとされ、「認知症高齢者への支援」施策が掲げられている。認知症の高齢者数の推計は、高齢者人口がピークを迎える２０４０年に５８４万人、さらに２０６０年には６４５万人に達し、予備軍とされる軽度認知障害（ＭＣＩ）の高齢者６３２万人との合計は１，２７７万人で、高齢者の２．８人に１人当たるとされる。昨年６月には、「共生社会の実現を推進するための認知症基本法」が成立したが、認知症予防や認知症高齢者が住み慣れた地域で安心して暮らせる共生社会の実現のための市の取組は／家族観が変容し独り暮らし高齢者が急増する中で、運営開始から数十年が経過し老朽化が進む特別養護老人ホームや介護老人保健施設などの施設サービスの維持・確保を懸念している。市内のある特養老では、市に提出した１０年間の社会福祉充実計画で施設の建て替えを計画していたものの、光熱費をはじめ物価や建設費用の高騰、介護人材の不足による稼働率低下など利益率の悪化により積立金が減少し、建て替えを断念し大規模改修を検討されている例もある。県でも大規模改修の補助メニューがないようだが、市は必要な施設サービスを維持・確保するための老朽化対策などを支援すべきではないか／国の制度改正により、介護療養型医療施設に代わり平成３０年４月から創設された介護医療院について、市では医療ニーズが高く長期療養が必要な方の受け入れ先を確保する必要があるため、介護医療院の開設に向けて関係機関との協議を進めるとしているが、いつまでにどこの機関とどのような内容の協議を進める考えか／６５歳以上の介護保険料月額が全国平均で６，２２５円、岐阜県平均で６，０９４円となる中、市では、令和６年度から令和８年度までの第１号被保険者（６５歳以上）介護保険料基準月額を５，７５０円とし、介護保険特別会計の財政調整基金を５億６千万円取り崩して保険料の上昇を抑制することとした。「第９期計画」については補う財源があったものの、３年間でこれだけ取り崩すと残る財政調整基金は７００万円となるが、今後介護サービス需要が急増する見通しにあって市は「第１０期計画」さらにその先の介護保険料負担をどうしていく考えか／健康寿命は「健康上の問題で日常生活が制限されることなく生活できる期間」と定義づけられ、健康でいる年齢を伸ばし介護や医療を受ける期間をいかに短くするかは幸せな人生を送るための大きな課題であり、「ピンピンコロリ」という言葉もあるように、健康寿命の延伸は誰もが願うことである。「第９期計画」の施策「介護予防・社会参加の推進」はそのための重要な施策で、健康寿命の延伸、介護予防・生活支援サービスの充実、生きがいづくりという３つの項目が設けられているが、市が「第９期計画」で特に重要と考えている視点と力を入れる具体的な取組は／行政を進める上で、特に環境や防災、福祉や医療などの分野では悪い状態になることを未然に防止する、あるいはそうなっても最小限で食い止める「予防行政」に力点を置いた施策が重要であると考える。高齢になっても元気で生活するためには、知識や技術、多様な趣味等を活かし、地域活動やボランティア活動等の積極的な社会参加を通じて生きがいを感じられることが大切であり、市ではボランティアセンターを設置するとともに、長寿会活動やシルバー人材センターの支援も行っているが、高齢者の生きがいづくりと就労支援をどのように充実させていく考えか／「第９期計画」では、「地域包括ケアシステムの充実」「住み慣れた地域での生活支援」「安定した介護サービスの提供」と重要施策が続くが、健康寿命を延伸できればその分そうした施策を受けなくてもよくなる。「健康たかやま２１」では、基本方針を「社会保障制度が持続可能なものとなるよう、健康の増進の総合的な推進を図る」とする中で、「市民の健康」は高齢者の介護・医療のサービス量や費用削減に留まらず、幸せな家庭生活や教育、地域経済やまちづくり全般に関わることであり、市として「健康まちづくり都市宣言」などを行い、子どもの頃からの全市的な市民運動として家庭・地域・事業者・行政等が一体となった取組を市の内外に発信してはどうか",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "２０２５年（令和７年）には団塊の世代が全員７５歳以上の後期高齢者となり、高齢者人口がピークを迎える２０４０年（令和２２年）を見通すと８５歳以上の人口が急増し、医療・介護双方のニーズを有する高齢者など様々なニーズのある要介護高齢者が増加する一方、生産年齢人口が急減すると見込まれる中、市では３月に、令和６年度から３年間の「高山市老人福祉計画 第９期介護保険事業計画（以下「第９期計画」）」を策定した。２０５０年には単身世帯が４４％になるという厚労省人口推計も発表され、家族観が変容し独り暮らしの高齢者が急増すると予測されるが、市では今後の医療や介護現場の対応、自治体支援の在り方をどのように考えているか／「第９期計画」策定に係る要介護と認定されていない６５歳以上の高齢者を対象としたアンケート調査によると、７４．３％の人が家族の介護や介護サービスの利用により自宅で生活することを望んでいる。一方で、市内のすべての介護保険事業所を対象としたアンケート調査では、不足していると思うサービスは訪問介護５８．７％、訪問入浴介護１３．５％などで、この２つを合わせると７０％を超え、他の設問により多くの事業所で介護人材の確保が困難な状況がうかがえるが、介護保険のサービスを利用したいのに人材不足などで利用できない実態があるのか。訪問介護や訪問入浴介護のサービス給付月額が対全国比、対県比を大幅に下回る理由は／介護人材の確保については、「第９期計画」の施策において、高山地域介護保険事業者連絡協議会の事業支援や人材バンクの活用、学生アルバイトの支援や介護職を目指す学生の介護実習の支援、岐阜県と連携した取組、外国人材の雇用支援などを実施するとしている。新年度予算で拡充された事業もあるが、市内ではどのような職種の介護人材がどのくらい不足し、どのような事業によりどのくらいの介護人材を確保する計画なのか／「第９期計画」では、高齢化の進展による認知症高齢者の増加が重要課題の一つとされ、「認知症高齢者への支援」施策が掲げられている。認知症の高齢者数の推計は、高齢者人口がピークを迎える２０４０年に５８４万人、さらに２０６０年には６４５万人に達し、予備軍とされる軽度認知障害（ＭＣＩ）の高齢者６３２万人との合計は１，２７７万人で、高齢者の２．８人に１人当たるとされる。昨年６月には、「共生社会の実現を推進するための認知症基本法」が成立したが、認知症予防や認知症高齢者が住み慣れた地域で安心して暮らせる共生社会の実現のための市の取組は／家族観が変容し独り暮らし高齢者が急増する中で、運営開始から数十年が経過し老朽化が進む特別養護老人ホームや介護老人保健施設などの施設サービスの維持・確保を懸念している。市内のある特養老では、市に提出した１０年間の社会福祉充実計画で施設の建て替えを計画していたものの、光熱費をはじめ物価や建設費用の高騰、介護人材の不足による稼働率低下など利益率の悪化により積立金が減少し、建て替えを断念し大規模改修を検討されている例もある。県でも大規模改修の補助メニューがないようだが、市は必要な施設サービスを維持・確保するための老朽化対策などを支援すべきではないか／国の制度改正により、介護療養型医療施設に代わり平成３０年４月から創設された介護医療院について、市では医療ニーズが高く長期療養が必要な方の受け入れ先を確保する必要があるため、介護医療院の開設に向けて関係機関との協議を進めるとしているが、いつまでにどこの機関とどのような内容の協議を進める考えか／６５歳以上の介護保険料月額が全国平均で６，２２５円、岐阜県平均で６，０９４円となる中、市では、令和６年度から令和８年度までの第１号被保険者（６５歳以上）介護保険料基準月額を５，７５０円とし、介護保険特別会計の財政調整基金を５億６千万円取り崩して保険料の上昇を抑制することとした。「第９期計画」については補う財源があったものの、３年間でこれだけ取り崩すと残る財政調整基金は７００万円となるが、今後介護サービス需要が急増する見通しにあって市は「第１０期計画」さらにその先の介護保険料負担をどうしていく考えか／健康寿命は「健康上の問題で日常生活が制限されることなく生活できる期間」と定義づけられ、健康でいる年齢を伸ばし介護や医療を受ける期間をいかに短くするかは幸せな人生を送るための大きな課題であり、「ピンピンコロリ」という言葉もあるように、健康寿命の延伸は誰もが願うことである。「第９期計画」の施策「介護予防・社会参加の推進」はそのための重要な施策で、健康寿命の延伸、介護予防・生活支援サービスの充実、生きがいづくりという３つの項目が設けられているが、市が「第９期計画」で特に重要と考えている視点と力を入れる具体的な取組は／行政を進める上で、特に環境や防災、福祉や医療などの分野では悪い状態になることを未然に防止する、あるいはそうなっても最小限で食い止める「予防行政」に力点を置いた施策が重要であると考える。高齢になっても元気で生活するためには、知識や技術、多様な趣味等を活かし、地域活動やボランティア活動等の積極的な社会参加を通じて生きがいを感じられることが大切であり、市ではボランティアセンターを設置するとともに、長寿会活動やシルバー人材センターの支援も行っているが、高齢者の生きがいづくりと就労支援をどのように充実させていく考えか／「第９期計画」では、「地域包括ケアシステムの充実」「住み慣れた地域での生活支援」「安定した介護サービスの提供」と重要施策が続くが、健康寿命を延伸できればその分そうした施策を受けなくてもよくなる。「健康たかやま２１」では、基本方針を「社会保障制度が持続可能なものとなるよう、健康の増進の総合的な推進を図る」とする中で、「市民の健康」は高齢者の介護・医療のサービス量や費用削減に留まらず、幸せな家庭生活や教育、地域経済やまちづくり全般に関わることであり、市として「健康まちづくり都市宣言」などを行い、子どもの頃からの全市的な市民運動として家庭・地域・事業者・行政等が一体となった取組を市の内外に発信してはどうか",
+          "exchanges": [
+            {
+              "question": "２０２５年（令和７年）には団塊の世代が全員７５歳以上の後期高齢者となり、高齢者人口がピークを迎える２０４０年（令和２２年）を見通すと８５歳以上の人口が急増し、医療・介護双方のニーズを有する高齢者など様々なニーズのある要介護高齢者が増加する一方、生産年齢人口が急減すると見込まれる中、市では３月に、令和６年度から３年間の「高山市老人福祉計画 第９期介護保険事業計画（以下「第９期計画」）」を策定した。２０５０年には単身世帯が４４％になるという厚労省人口推計も発表され、家族観が変容し独り暮らしの高齢者が急増すると予測されるが、市では今後の医療や介護現場の対応、自治体支援の在り方をどのように考えているか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市民福祉部長",
+                  "answer_summary": "今年３月に策定した老人福祉計画・第９期介護保険事業計画では、高齢者が住み慣れた地域で自分らしく生き生きと暮らすこと、必要なサービスを利用し安心して暮らすこと、経験や能力を生かし活躍することを目指す姿としており、その達成のための取組として、高齢になっても元気で、できる限り要介護状態にならないようにするため、社会との関係性を保ちながら介護予防の取組を行うことなどが重要と捉えている。介護予防の取組には以前から力を入れてきたが、すぐに効果が出てくるものではないため時間をかけて取り組む必要があり、最近では認知症予防に関する内容を充実するなどしてきたが、これからもニーズや時代の流れに合わせ、参加しやすい内容に見直しなどを行いながら取り組む。一方で、支援が必要な高齢者に対する医療や介護のサービス提供も重要であり、医療と介護の連携や医療・介護人材の確保に向けた取組などにも精力的に取り組む。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "「第９期計画」策定に係る要介護と認定されていない６５歳以上の高齢者を対象としたアンケート調査によると、７４．３％の人が家族の介護や介護サービスの利用により自宅で生活することを望んでいる。一方で、市内のすべての介護保険事業所を対象としたアンケート調査では、不足していると思うサービスは訪問介護５８．７％、訪問入浴介護１３．５％などで、この２つを合わせると７０％を超え、他の設問により多くの事業所で介護人材の確保が困難な状況がうかがえるが、介護保険のサービスを利用したいのに人材不足などで利用できない実態があるのか。訪問介護や訪問入浴介護のサービス給付月額が対全国比、対県比を大幅に下回る理由は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市民福祉部長",
+                  "answer_summary": "第９期介護保険事業計画の策定に当たり介護事業所へ行ったアンケートでは、５９％のケアマネジャーが訪問介護サービスが不足していると回答している。実際にヘルパーが十分いないことで、利用者が希望する時間に訪問できず訪問時間を変更せざるを得ないケースや、年末年始などにサービスの利用が難しいといった実態があることは承知しているが、日常的にサービスを利用できない日や地域があるという状況ではない。市域が広大な高山市では、特に支所地域などで家が離れているため移動に時間がかかり、効率よくサービスが提供できないことが、他の自治体と比較して給付費が少なくなる要因の１つではないかと考えている。訪問入浴は、効率が悪く、採算性の問題から事業を実施している事業所が１つしかなく、参入する事業所もほかにいないことから利用率が低い状況にあると捉えている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "介護人材の確保については、「第９期計画」の施策において、高山地域介護保険事業者連絡協議会の事業支援や人材バンクの活用、学生アルバイトの支援や介護職を目指す学生の介護実習の支援、岐阜県と連携した取組、外国人材の雇用支援などを実施するとしている。新年度予算で拡充された事業もあるが、市内ではどのような職種の介護人材がどのくらい不足し、どのような事業によりどのくらいの介護人材を確保する計画なのか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市民福祉部長",
+                  "answer_summary": "第９期介護保険事業計画の策定に当たり実施した市内介護事業所へのアンケート調査では、市内１６３事業所のうち約６４％、１０４事業所から回答を得ており、介護人材は、ヘルパーや介護福祉士、看護師等の専門職が１３５名、調理員が５名、合わせて１４０名が不足しているとの結果であった。また、居宅介護支援事業所（ケアマネ事業所）からヘルパーが不足しているとの声や、入所施設から募集をしても介護福祉士の応募がないなどの声を聞いている。計画の中で具体的な人材の確保人数は定めていないが、介護職のイメージアップを目的としたＰＲ活動への支援や資格取得費用の助成、介護職を目指す学生の育成など、市内介護事業所で介護人材の確保がスムーズに進むよう、今後も事業所からの意見を聞きながら必要な支援に取り組む。",
+                  "kind": "main"
+                },
+                {
+                  "answerer_role": "商工労働部長",
+                  "answer_summary": "少子高齢化、若者の市外流出などの要因により市内の人材不足が深刻化する中、外国人材を活用し、労働力の確保に取り組む事業者を後押しするため、令和６年度より議員の言った補助金制度を創設した。外国人材の雇用開始時に事業者が負担した初期費用のうち、登録支援機関、監理団体、人材紹介会社に支払う初期費用、在留資格の変更や在留期間の更新の申請に係る書類の作成費用、就労時の入国を目的とした渡航費用、国内の学校等を卒業した留学生を雇用する場合の高山市内までの移動費用、外国人材の受入れを目的とした住宅借り上げやハウスクリーニング、社宅の購入、改修等、住環境の整備に要する費用に対し、補助対象経費の３分の１以内、１事業者当たり２０万円を上限に支援することとしている。介護の業種でも利用でき、業種に限定はないので、ぜひ活用してほしいと思っている。",
+                  "kind": "re"
+                }
+              ]
+            },
+            {
+              "question": "「第９期計画」では、高齢化の進展による認知症高齢者の増加が重要課題の一つとされ、「認知症高齢者への支援」施策が掲げられている。認知症の高齢者数の推計は、高齢者人口がピークを迎える２０４０年に５８４万人、さらに２０６０年には６４５万人に達し、予備軍とされる軽度認知障害（ＭＣＩ）の高齢者６３２万人との合計は１，２７７万人で、高齢者の２．８人に１人当たるとされる。昨年６月には、「共生社会の実現を推進するための認知症基本法」が成立したが、認知症予防や認知症高齢者が住み慣れた地域で安心して暮らせる共生社会の実現のための市の取組は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市民福祉部長",
+                  "answer_summary": "認知症の予防に関する取組として、高齢者健康教室の中に認知症の予防を目的とした教室を設けているが、今年度からはより多くの人に参加してもらえるよう脳トレーニングのみを行う教室を新たに開催することとした。共生社会実現のため、１人でも多くの市民が認知症に関する正しい知識を持ち、認知症を理解してもらうため、認知症疾患医療センターなどの協力を得て、市の認知症サポート医による講演会や認知症に関する展示を開催するほか、認知症の人やその家族を見守る認知症サポーターを養成するための講座の開催を年間通じて行っている。今年度からは、市民や関係機関に協力を依頼しながら、認知症になっても暮らしやすいまちをみんなでつくっていくとの思いを共有するため、認知症啓発のシンボルカラーであるオレンジ色の花を９月の認知症月間に咲かせるオレンジガーデニングプロジェクトを実施する。認知症月間の９月には、市の庁舎のオレンジライトアップや市庁舎での展示なども行い、市民に認知症についての関心と理解を深めてもらい、認知症になっても自分らしい生活が続けられる認知症フレンドリー社会の実現を目指していく。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "家族観が変容し独り暮らし高齢者が急増する中で、運営開始から数十年が経過し老朽化が進む特別養護老人ホームや介護老人保健施設などの施設サービスの維持・確保を懸念している。市内のある特養老では、市に提出した１０年間の社会福祉充実計画で施設の建て替えを計画していたものの、光熱費をはじめ物価や建設費用の高騰、介護人材の不足による稼働率低下など利益率の悪化により積立金が減少し、建て替えを断念し大規模改修を検討されている例もある。県でも大規模改修の補助メニューがないようだが、市は必要な施設サービスを維持・確保するための老朽化対策などを支援すべきではないか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市民福祉部長",
+                  "answer_summary": "市内には、介護保険制度が始まる以前より特別養護老人ホームをはじめとする入所施設が設置され、それらの施設が老朽化していることから、建て替えや改修が大きな課題であると捉えている。今年３月に策定した高山市老人福祉計画・第９期介護保険事業計画では、多くの施設が運営開始から数十年が経過し、施設の老朽化が進んでいることから、中長期的な視点での今後の施設整備の在り方について関係事業者と協議を進めるとしており、この計画期間のうちに、入所施設を運営している法人に対し、法人としての思いや課題についてヒアリングや意見交換を実施する予定である。国や県には施設の改修に関する支援について要望するとともに、市として必要な対応について検討していく。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "国の制度改正により、介護療養型医療施設に代わり平成３０年４月から創設された介護医療院について、市では医療ニーズが高く長期療養が必要な方の受け入れ先を確保する必要があるため、介護医療院の開設に向けて関係機関との協議を進めるとしているが、いつまでにどこの機関とどのような内容の協議を進める考えか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市民福祉部長",
+                  "answer_summary": "今のところ、具体的なスケジュール等について伝えられる状況ではない。これまで行ってきた県や近隣市町村及び医療機関との介護医療院の開設に向けた協議に加え、先に答えた今後の施設整備の在り方について関係事業者と進めていく協議の中で、施設の新設にとらわれず、例えば既存の入所施設から介護医療院へ転換することなどを含めた可能性についても協議していく。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "６５歳以上の介護保険料月額が全国平均で６，２２５円、岐阜県平均で６，０９４円となる中、市では、令和６年度から令和８年度までの第１号被保険者（６５歳以上）介護保険料基準月額を５，７５０円とし、介護保険特別会計の財政調整基金を５億６千万円取り崩して保険料の上昇を抑制することとした。「第９期計画」については補う財源があったものの、３年間でこれだけ取り崩すと残る財政調整基金は７００万円となるが、今後介護サービス需要が急増する見通しにあって市は「第１０期計画」さらにその先の介護保険料負担をどうしていく考えか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市民福祉部長",
+                  "answer_summary": "介護保険料の算定に当たり、計画期間中に必要となる費用は計画期間中に介護保険料として徴収することが介護保険制度の基本的な考え方であり、これまでも余剰となった費用を財政調整基金へ積み立て、次の計画期間に繰り入れながら介護保険料の上昇を抑えてきた。第９期介護保険事業計画の策定に伴う介護保険料の算定では、財政調整基金の繰入れにより基準額を据え置くこととしたが、これは第８期介護保険事業計画期間内に、新型コロナウイルス感染症の影響によるサービスの利用控えや事業所が利用者の受入れを制限した状況があり、結果として想定よりも給付費が抑えられ、財政調整基金を繰り越すことができたものである。議員の言うとおり、第１０期計画における介護保険料は大幅に上昇することも考えられるが、今後も介護予防事業に継続して取り組むなどしながら、介護保険料が抑制できるよう努める。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "健康寿命は「健康上の問題で日常生活が制限されることなく生活できる期間」と定義づけられ、健康でいる年齢を伸ばし介護や医療を受ける期間をいかに短くするかは幸せな人生を送るための大きな課題であり、「ピンピンコロリ」という言葉もあるように、健康寿命の延伸は誰もが願うことである。「第９期計画」の施策「介護予防・社会参加の推進」はそのための重要な施策で、健康寿命の延伸、介護予防・生活支援サービスの充実、生きがいづくりという３つの項目が設けられているが、市が「第９期計画」で特に重要と考えている視点と力を入れる具体的な取組は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市民福祉部長",
+                  "answer_summary": "今後、要介護認定者の増加が見込まれる中、高齢者が地域でいつまでも健康で自分らしく生き生きと暮らせる社会を目指すことが重要な視点であると考えている。健康寿命の延伸、介護予防・生活支援サービスの充実、生きがいづくりはどれもつながっており、いずれも重要な取組であると認識している。このうち介護予防では、その取組の１つとして元気な高齢者を対象とした健康教室を実施しているが、一人で気軽に参加したいなどのニーズに対応するため、今年度から体操や脳トレーニングのみを行う健康広場を開始したほか、グループの希望に応じ出前型で教室を実施するなど、より参加しやすい形に内容を見直したところであり、高齢者が地域で生き生きと暮らせるよう、今後も１人でも多くの人に介護予防に取り組んでもらえるよう努める。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "行政を進める上で、特に環境や防災、福祉や医療などの分野では悪い状態になることを未然に防止する、あるいはそうなっても最小限で食い止める「予防行政」に力点を置いた施策が重要であると考える。高齢になっても元気で生活するためには、知識や技術、多様な趣味等を活かし、地域活動やボランティア活動等の積極的な社会参加を通じて生きがいを感じられることが大切であり、市ではボランティアセンターを設置するとともに、長寿会活動やシルバー人材センターの支援も行っているが、高齢者の生きがいづくりと就労支援をどのように充実させていく考えか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市民福祉部長",
+                  "answer_summary": "老人福祉計画・第９期介護保険事業計画では、後期高齢者の増加を見据え、多くの高齢者が要介護状態にならず、生きがいを感じながら生き生きと暮らせるよう、介護予防や生きがいづくり、社会参加を推進することとしている。生きがいづくりでは、老人福祉センターやよって館などを開放し、高齢者の交流の場を提供するとともに、いきいき健康農園による健康保持や温泉保養施設の利用助成、連合長寿会への助成などを通じて高齢者の活動を促すよう取り組んできており、これを継続して実施するとともに、長寿会への加入促進を支援するなどしながら、高齢者に地域で活躍してもらえるよう取り組む。就労支援では、人材不足が大きな課題となっている中で、国は生涯現役社会の実現を目指し、定年延長や継続雇用制度など雇用・就労機会を確保することを推進しており、高齢者が長年にわたって培ってきた知識や経験を地域活動に生かしてもらうことは地域にとってとても大切と考えている。市としては、高齢者が自分の希望や能力に合わせ活躍できるよう、企業の働き方改革を推進するとともに、臨時的な仕事や軽易な仕事の場を提供するシルバー人材センターの活動がより地域の高齢者の生きがいづくりなどにつながるよう、引き続き支援していく。",
+                  "kind": "main"
+                },
+                {
+                  "answerer_role": "市民福祉部長",
+                  "answer_summary": "高山地域の連合長寿会の加入者が少ない理由として、連合長寿会には市が活動を支援する補助金を出しているが、高山地域は人数が多いということもあり、連合長寿会の活動に縛られることなく自由に活動がしたいという思いから連合長寿会から脱会し、それぞれの地域だけの長寿会として自主的に活動する長寿会が増えてきた実情があり、また、支所地域と比べると地域のつながりが若干薄いということも理由にあると思う。以前は、年を重ねると地域の高齢者の多くが長寿会に一緒に参加し、地域で一緒に活動をずっとする人も大変多かったと理解しているが、時代とともにニーズも変化し、どちらかというと好きな人と好きな活動をする高齢者も大変増えてきたことも、加入率が低くなっている理由の１つと考えている。長寿会活動を行いながら地域で活躍してもらうことは高齢者にとってとてもいいことであり、魅力的な活動を行うことで高齢者に活動に参加してもらえることを奨励はしているが、このような取組が有効になるよう、市としても連合長寿会の役員と一緒に検討しながら、連合長寿会のサポートを行っていきたいと考えている。また、長寿会に加入して活動してもらうことが最終目標ではなく、地域で様々な活動をし、活躍してもらうことが重要と考えており、長寿会活動に限らず、地域社会とのつながりを持ちながら暮らし続けてもらえるよう様々な部分で取り組んでいきたいと考えている。",
+                  "kind": "re"
+                }
+              ]
+            },
+            {
+              "question": "「第９期計画」では、「地域包括ケアシステムの充実」「住み慣れた地域での生活支援」「安定した介護サービスの提供」と重要施策が続くが、健康寿命を延伸できればその分そうした施策を受けなくてもよくなる。「健康たかやま２１」では、基本方針を「社会保障制度が持続可能なものとなるよう、健康の増進の総合的な推進を図る」とする中で、「市民の健康」は高齢者の介護・医療のサービス量や費用削減に留まらず、幸せな家庭生活や教育、地域経済やまちづくり全般に関わることであり、市として「健康まちづくり都市宣言」などを行い、子どもの頃からの全市的な市民運動として家庭・地域・事業者・行政等が一体となった取組を市の内外に発信してはどうか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市長",
+                  "answer_summary": "議員の言ったことは、宣言するかどうかは別として、大切な視点であると考えており、健康たかやま２１では、現在３期目に向けての策定中で、当初から健康寿命の延伸を目標に掲げて進めており、特に第３次計画では、若い頃からの健康的な習慣が身につくような施策の展開、充実を図っていきたいと考えている。市が進める子育てや医療、健康など、重点で上げていくものは複数あり、それらとの兼ね合いもどうするかということもあるので、直ちに都市宣言を行うことは今のところは考えていないが、もし機運が高まり、そういった方向に行くということがあれば、それは皆さんと一緒にやっていくことかなと思っている。いずれにしても、健康でいることが一番社会的にも、その人の人生も有効に過ごせるということは同感であり、そういった趣旨に沿った施策は展開していく。",
+                  "kind": "main"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "answer_raw_text": null,
+      "search_text": "西本泰輝\n老人福祉・介護保険事業計画と健康まちづくりについて\n２０２５年（令和７年）には団塊の世代が全員７５歳以上の後期高齢者となり、高齢者人口がピークを迎える２０４０年（令和２２年）を見通すと８５歳以上の人口が急増し、医療・介護双方のニーズを有する高齢者など様々なニーズのある要介護高齢者が増加する一方、生産年齢人口が急減すると見込まれる中、市では３月に、令和６年度から３年間の「高山市老人福祉計画 第９期介護保険事業計画（以下「第９期計画」）」を策定した。２０５０年には単身世帯が４４％になるという厚労省人口推計も発表され、家族観が変容し独り暮らしの高齢者が急増すると予測されるが、市では今後の医療や介護現場の対応、自治体支援の在り方をどのように考えているか\n「第９期計画」策定に係る要介護と認定されていない６５歳以上の高齢者を対象としたアンケート調査によると、７４．３％の人が家族の介護や介護サービスの利用により自宅で生活することを望んでいる。一方で、市内のすべての介護保険事業所を対象としたアンケート調査では、不足していると思うサービスは訪問介護５８．７％、訪問入浴介護１３．５％などで、この２つを合わせると７０％を超え、他の設問により多くの事業所で介護人材の確保が困難な状況がうかがえるが、介護保険のサービスを利用したいのに人材不足などで利用できない実態があるのか。訪問介護や訪問入浴介護のサービス給付月額が対全国比、対県比を大幅に下回る理由は\n介護人材の確保については、「第９期計画」の施策において、高山地域介護保険事業者連絡協議会の事業支援や人材バンクの活用、学生アルバイトの支援や介護職を目指す学生の介護実習の支援、岐阜県と連携した取組、外国人材の雇用支援などを実施するとしている。新年度予算で拡充された事業もあるが、市内ではどのような職種の介護人材がどのくらい不足し、どのような事業によりどのくらいの介護人材を確保する計画なのか\n「第９期計画」では、高齢化の進展による認知症高齢者の増加が重要課題の一つとされ、「認知症高齢者への支援」施策が掲げられている。認知症の高齢者数の推計は、高齢者人口がピークを迎える２０４０年に５８４万人、さらに２０６０年には６４５万人に達し、予備軍とされる軽度認知障害（ＭＣＩ）の高齢者６３２万人との合計は１，２７７万人で、高齢者の２．８人に１人当たるとされる。昨年６月には、「共生社会の実現を推進するための認知症基本法」が成立したが、認知症予防や認知症高齢者が住み慣れた地域で安心して暮らせる共生社会の実現のための市の取組は\n家族観が変容し独り暮らし高齢者が急増する中で、運営開始から数十年が経過し老朽化が進む特別養護老人ホームや介護老人保健施設などの施設サービスの維持・確保を懸念している。市内のある特養老では、市に提出した１０年間の社会福祉充実計画で施設の建て替えを計画していたものの、光熱費をはじめ物価や建設費用の高騰、介護人材の不足による稼働率低下など利益率の悪化により積立金が減少し、建て替えを断念し大規模改修を検討されている例もある。県でも大規模改修の補助メニューがないようだが、市は必要な施設サービスを維持・確保するための老朽化対策などを支援すべきではないか\n国の制度改正により、介護療養型医療施設に代わり平成３０年４月から創設された介護医療院について、市では医療ニーズが高く長期療養が必要な方の受け入れ先を確保する必要があるため、介護医療院の開設に向けて関係機関との協議を進めるとしているが、いつまでにどこの機関とどのような内容の協議を進める考えか\n６５歳以上の介護保険料月額が全国平均で６，２２５円、岐阜県平均で６，０９４円となる中、市では、令和６年度から令和８年度までの第１号被保険者（６５歳以上）介護保険料基準月額を５，７５０円とし、介護保険特別会計の財政調整基金を５億６千万円取り崩して保険料の上昇を抑制することとした。「第９期計画」については補う財源があったものの、３年間でこれだけ取り崩すと残る財政調整基金は７００万円となるが、今後介護サービス需要が急増する見通しにあって市は「第１０期計画」さらにその先の介護保険料負担をどうしていく考えか\n健康寿命は「健康上の問題で日常生活が制限されることなく生活できる期間」と定義づけられ、健康でいる年齢を伸ばし介護や医療を受ける期間をいかに短くするかは幸せな人生を送るための大きな課題であり、「ピンピンコロリ」という言葉もあるように、健康寿命の延伸は誰もが願うことである。「第９期計画」の施策「介護予防・社会参加の推進」はそのための重要な施策で、健康寿命の延伸、介護予防・生活支援サービスの充実、生きがいづくりという３つの項目が設けられているが、市が「第９期計画」で特に重要と考えている視点と力を入れる具体的な取組は\n行政を進める上で、特に環境や防災、福祉や医療などの分野では悪い状態になることを未然に防止する、あるいはそうなっても最小限で食い止める「予防行政」に力点を置いた施策が重要であると考える。高齢になっても元気で生活するためには、知識や技術、多様な趣味等を活かし、地域活動やボランティア活動等の積極的な社会参加を通じて生きがいを感じられることが大切であり、市ではボランティアセンターを設置するとともに、長寿会活動やシルバー人材センターの支援も行っているが、高齢者の生きがいづくりと就労支援をどのように充実させていく考えか\n「第９期計画」では、「地域包括ケアシステムの充実」「住み慣れた地域での生活支援」「安定した介護サービスの提供」と重要施策が続くが、健康寿命を延伸できればその分そうした施策を受けなくてもよくなる。「健康たかやま２１」では、基本方針を「社会保障制度が持続可能なものとなるよう、健康の増進の総合的な推進を図る」とする中で、「市民の健康」は高齢者の介護・医療のサービス量や費用削減に留まらず、幸せな家庭生活や教育、地域経済やまちづくり全般に関わることであり、市として「健康まちづくり都市宣言」などを行い、子どもの頃からの全市的な市民運動として家庭・地域・事業者・行政等が一体となった取組を市の内外に発信してはどうか\n今年３月に策定した老人福祉計画・第９期介護保険事業計画では、高齢者が住み慣れた地域で自分らしく生き生きと暮らすこと、必要なサービスを利用し安心して暮らすこと、経験や能力を生かし活躍することを目指す姿としており、その達成のための取組として、高齢になっても元気で、できる限り要介護状態にならないようにするため、社会との関係性を保ちながら介護予防の取組を行うことなどが重要と捉えている。介護予防の取組には以前から力を入れてきたが、すぐに効果が出てくるものではないため時間をかけて取り組む必要があり、最近では認知症予防に関する内容を充実するなどしてきたが、これからもニーズや時代の流れに合わせ、参加しやすい内容に見直しなどを行いながら取り組む。一方で、支援が必要な高齢者に対する医療や介護のサービス提供も重要であり、医療と介護の連携や医療・介護人材の確保に向けた取組などにも精力的に取り組む。\n第９期介護保険事業計画の策定に当たり介護事業所へ行ったアンケートでは、５９％のケアマネジャーが訪問介護サービスが不足していると回答している。実際にヘルパーが十分いないことで、利用者が希望する時間に訪問できず訪問時間を変更せざるを得ないケースや、年末年始などにサービスの利用が難しいといった実態があることは承知しているが、日常的にサービスを利用できない日や地域があるという状況ではない。市域が広大な高山市では、特に支所地域などで家が離れているため移動に時間がかかり、効率よくサービスが提供できないことが、他の自治体と比較して給付費が少なくなる要因の１つではないかと考えている。訪問入浴は、効率が悪く、採算性の問題から事業を実施している事業所が１つしかなく、参入する事業所もほかにいないことから利用率が低い状況にあると捉えている。\n第９期介護保険事業計画の策定に当たり実施した市内介護事業所へのアンケート調査では、市内１６３事業所のうち約６４％、１０４事業所から回答を得ており、介護人材は、ヘルパーや介護福祉士、看護師等の専門職が１３５名、調理員が５名、合わせて１４０名が不足しているとの結果であった。また、居宅介護支援事業所（ケアマネ事業所）からヘルパーが不足しているとの声や、入所施設から募集をしても介護福祉士の応募がないなどの声を聞いている。計画の中で具体的な人材の確保人数は定めていないが、介護職のイメージアップを目的としたＰＲ活動への支援や資格取得費用の助成、介護職を目指す学生の育成など、市内介護事業所で介護人材の確保がスムーズに進むよう、今後も事業所からの意見を聞きながら必要な支援に取り組む。\n少子高齢化、若者の市外流出などの要因により市内の人材不足が深刻化する中、外国人材を活用し、労働力の確保に取り組む事業者を後押しするため、令和６年度より議員の言った補助金制度を創設した。外国人材の雇用開始時に事業者が負担した初期費用のうち、登録支援機関、監理団体、人材紹介会社に支払う初期費用、在留資格の変更や在留期間の更新の申請に係る書類の作成費用、就労時の入国を目的とした渡航費用、国内の学校等を卒業した留学生を雇用する場合の高山市内までの移動費用、外国人材の受入れを目的とした住宅借り上げやハウスクリーニング、社宅の購入、改修等、住環境の整備に要する費用に対し、補助対象経費の３分の１以内、１事業者当たり２０万円を上限に支援することとしている。介護の業種でも利用でき、業種に限定はないので、ぜひ活用してほしいと思っている。\n認知症の予防に関する取組として、高齢者健康教室の中に認知症の予防を目的とした教室を設けているが、今年度からはより多くの人に参加してもらえるよう脳トレーニングのみを行う教室を新たに開催することとした。共生社会実現のため、１人でも多くの市民が認知症に関する正しい知識を持ち、認知症を理解してもらうため、認知症疾患医療センターなどの協力を得て、市の認知症サポート医による講演会や認知症に関する展示を開催するほか、認知症の人やその家族を見守る認知症サポーターを養成するための講座の開催を年間通じて行っている。今年度からは、市民や関係機関に協力を依頼しながら、認知症になっても暮らしやすいまちをみんなでつくっていくとの思いを共有するため、認知症啓発のシンボルカラーであるオレンジ色の花を９月の認知症月間に咲かせるオレンジガーデニングプロジェクトを実施する。認知症月間の９月には、市の庁舎のオレンジライトアップや市庁舎での展示なども行い、市民に認知症についての関心と理解を深めてもらい、認知症になっても自分らしい生活が続けられる認知症フレンドリー社会の実現を目指していく。\n市内には、介護保険制度が始まる以前より特別養護老人ホームをはじめとする入所施設が設置され、それらの施設が老朽化していることから、建て替えや改修が大きな課題であると捉えている。今年３月に策定した高山市老人福祉計画・第９期介護保険事業計画では、多くの施設が運営開始から数十年が経過し、施設の老朽化が進んでいることから、中長期的な視点での今後の施設整備の在り方について関係事業者と協議を進めるとしており、この計画期間のうちに、入所施設を運営している法人に対し、法人としての思いや課題についてヒアリングや意見交換を実施する予定である。国や県には施設の改修に関する支援について要望するとともに、市として必要な対応について検討していく。\n今のところ、具体的なスケジュール等について伝えられる状況ではない。これまで行ってきた県や近隣市町村及び医療機関との介護医療院の開設に向けた協議に加え、先に答えた今後の施設整備の在り方について関係事業者と進めていく協議の中で、施設の新設にとらわれず、例えば既存の入所施設から介護医療院へ転換することなどを含めた可能性についても協議していく。\n介護保険料の算定に当たり、計画期間中に必要となる費用は計画期間中に介護保険料として徴収することが介護保険制度の基本的な考え方であり、これまでも余剰となった費用を財政調整基金へ積み立て、次の計画期間に繰り入れながら介護保険料の上昇を抑えてきた。第９期介護保険事業計画の策定に伴う介護保険料の算定では、財政調整基金の繰入れにより基準額を据え置くこととしたが、これは第８期介護保険事業計画期間内に、新型コロナウイルス感染症の影響によるサービスの利用控えや事業所が利用者の受入れを制限した状況があり、結果として想定よりも給付費が抑えられ、財政調整基金を繰り越すことができたものである。議員の言うとおり、第１０期計画における介護保険料は大幅に上昇することも考えられるが、今後も介護予防事業に継続して取り組むなどしながら、介護保険料が抑制できるよう努める。\n今後、要介護認定者の増加が見込まれる中、高齢者が地域でいつまでも健康で自分らしく生き生きと暮らせる社会を目指すことが重要な視点であると考えている。健康寿命の延伸、介護予防・生活支援サービスの充実、生きがいづくりはどれもつながっており、いずれも重要な取組であると認識している。このうち介護予防では、その取組の１つとして元気な高齢者を対象とした健康教室を実施しているが、一人で気軽に参加したいなどのニーズに対応するため、今年度から体操や脳トレーニングのみを行う健康広場を開始したほか、グループの希望に応じ出前型で教室を実施するなど、より参加しやすい形に内容を見直したところであり、高齢者が地域で生き生きと暮らせるよう、今後も１人でも多くの人に介護予防に取り組んでもらえるよう努める。\n老人福祉計画・第９期介護保険事業計画では、後期高齢者の増加を見据え、多くの高齢者が要介護状態にならず、生きがいを感じながら生き生きと暮らせるよう、介護予防や生きがいづくり、社会参加を推進することとしている。生きがいづくりでは、老人福祉センターやよって館などを開放し、高齢者の交流の場を提供するとともに、いきいき健康農園による健康保持や温泉保養施設の利用助成、連合長寿会への助成などを通じて高齢者の活動を促すよう取り組んできており、これを継続して実施するとともに、長寿会への加入促進を支援するなどしながら、高齢者に地域で活躍してもらえるよう取り組む。就労支援では、人材不足が大きな課題となっている中で、国は生涯現役社会の実現を目指し、定年延長や継続雇用制度など雇用・就労機会を確保することを推進しており、高齢者が長年にわたって培ってきた知識や経験を地域活動に生かしてもらうことは地域にとってとても大切と考えている。市としては、高齢者が自分の希望や能力に合わせ活躍できるよう、企業の働き方改革を推進するとともに、臨時的な仕事や軽易な仕事の場を提供するシルバー人材センターの活動がより地域の高齢者の生きがいづくりなどにつながるよう、引き続き支援していく。\n高山地域の連合長寿会の加入者が少ない理由として、連合長寿会には市が活動を支援する補助金を出しているが、高山地域は人数が多いということもあり、連合長寿会の活動に縛られることなく自由に活動がしたいという思いから連合長寿会から脱会し、それぞれの地域だけの長寿会として自主的に活動する長寿会が増えてきた実情があり、また、支所地域と比べると地域のつながりが若干薄いということも理由にあると思う。以前は、年を重ねると地域の高齢者の多くが長寿会に一緒に参加し、地域で一緒に活動をずっとする人も大変多かったと理解しているが、時代とともにニーズも変化し、どちらかというと好きな人と好きな活動をする高齢者も大変増えてきたことも、加入率が低くなっている理由の１つと考えている。長寿会活動を行いながら地域で活躍してもらうことは高齢者にとってとてもいいことであり、魅力的な活動を行うことで高齢者に活動に参加してもらえることを奨励はしているが、このような取組が有効になるよう、市としても連合長寿会の役員と一緒に検討しながら、連合長寿会のサポートを行っていきたいと考えている。また、長寿会に加入して活動してもらうことが最終目標ではなく、地域で様々な活動をし、活躍してもらうことが重要と考えており、長寿会活動に限らず、地域社会とのつながりを持ちながら暮らし続けてもらえるよう様々な部分で取り組んでいきたいと考えている。\n議員の言ったことは、宣言するかどうかは別として、大切な視点であると考えており、健康たかやま２１では、現在３期目に向けての策定中で、当初から健康寿命の延伸を目標に掲げて進めており、特に第３次計画では、若い頃からの健康的な習慣が身につくような施策の展開、充実を図っていきたいと考えている。市が進める子育てや医療、健康など、重点で上げていくものは複数あり、それらとの兼ね合いもどうするかということもあるので、直ちに都市宣言を行うことは今のところは考えていないが、もし機運が高まり、そういった方向に行くということがあれば、それは皆さんと一緒にやっていくことかなと思っている。いずれにしても、健康でいることが一番社会的にも、その人の人生も有効に過ごせるということは同感であり、そういった趣旨に沿った施策は展開していく。",
+      "source_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406ippan.pdf#page=7",
+      "publish_status": "published"
+    },
+    {
+      "id": "fdbb37e5-9cad-5ea1-b0f7-c419533d96dc",
+      "session_slug": "reiwa6-06-teireikai",
+      "question_type": "general",
+      "questioner_name": "丸山純平",
+      "questioner_party": "みんなで未来をつくる会",
+      "questioner_number": 1,
+      "session_day": 1,
+      "question_date": "2024-06-06",
+      "question_order": 6,
+      "summary": "2024年6月6日・6番目。飛騨地域が誇る代表的な民芸品「さるぼぼ」の振興について／ネーミングライツ（命名権）の導入について／市内における防犯カメラの設置等について",
+      "topics": [
+        {
+          "title": "飛騨地域が誇る代表的な民芸品「さるぼぼ」の振興について",
+          "question_summary": "「さるぼぼ」の製造及び販売に関する現状を、市はどのように認識しているのか／「さるぼぼ」の存在意義、ブランド価値を市はどう捉えているのか。また、有効活用していくビジョンはあるのか／「さるぼぼ」を手作りする内職者の高齢化、作り手の減少は深刻である。市はどう支援していくのか",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "「さるぼぼ」の製造及び販売に関する現状を、市はどのように認識しているのか／「さるぼぼ」の存在意義、ブランド価値を市はどう捉えているのか。また、有効活用していくビジョンはあるのか／「さるぼぼ」を手作りする内職者の高齢化、作り手の減少は深刻である。市はどう支援していくのか",
+          "exchanges": [
+            {
+              "question": "「さるぼぼ」の製造及び販売に関する現状を、市はどのように認識しているのか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "商工労働部長",
+                  "answer_summary": "岐阜県郷土工芸品にも指定されている飛騨のさるぼぼの売上げは、コロナ禍が収束したことで国内外の観光客が大幅に回復し、消費活動も活発に行われている影響もあり、コロナ禍前の水準に近い状態に回復していると製造事業者から聞いている。一方で、製造は、行動制限などで売上げが激減した際に、製造を担っていた内職の人が減少した影響などにより、現在も人手不足の状況が続いていると聞いている。製造事業所では、さるぼぼを買い求める観光客の需要に対応するため、アイテム数を減らすなどして取り組んでいるということだが、さるぼぼを製造する人手が不足していることから、供給が追いついていない状況であると認識している。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "「さるぼぼ」の存在意義、ブランド価値を市はどう捉えているのか。また、有効活用していくビジョンはあるのか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "副市長",
+                  "answer_summary": "さるぼぼは、定番のお土産というところからも、象徴的なキャラクターと内外から認められるものになってきていると思っており、市でも、ホームページやパンフレットへの掲載、特別住民票の交付などで特別な存在として大切に使わせてもらい、スポーツ大会で全国大会へ出場する人にさるぼぼのマスコットを持って行ってもらい交流のために使ってもらうなど、様々な場面で有効活用している。さるぼぼは、飛騨のさるぼぼ製造協同組合により地域団体商標として登録され、メイド・バイ飛騨高山の認証産品としても認定され、令和４年度には制作過程をデジタルアーカイブに映像化して今後にもつないでいく取組もしている。協同組合の理解の下、非営利な活動にはさるぼぼを積極的に活用してもらえるよう協力をもらっており、営利に関する商品の開発も深い理解の下にやってきており、くまモンがあれだけ広がったのは、ある程度、規制をかけずに、恐らく使う際の申請はされていると思うが、使ってもらうことをむしろ奨励していたということで、それが熊本県のやり方で、非常に参考になるものかなと思っている。いずれにしても、協同組合の理解と協力の下で、高山市が誇る御当地の大事なキャラクターであるさるぼぼは、様々な場面で今後も有効活用を図っていきたいと考えている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "「さるぼぼ」を手作りする内職者の高齢化、作り手の減少は深刻である。市はどう支援していくのか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "商工労働部長",
+                  "answer_summary": "現在、さるぼぼの製造を担っている人は、こちらが聞き取った中では７０歳代の高齢の人が主力だと聞いており、製造事業者からは、コロナ禍の影響により半数程度に減少させた作り手を需要の回復によって確保しようとしてもなかなか集まらない状況にあると聞いている。さるぼぼの製造は、隙間時間を活用した在宅ワークにより収入が得られるため、高齢者だけではなく隙間時間の活用や副業ができる人など、多くの人に担ってもらえる可能性はあると思っているが、報酬面や作業の内容などから、希望する人がなかなか集まらない状況となっていると考えている。現時点で、さるぼぼを製造する人材を将来にわたって安定的に確保するための具体的な解決策をしっかり持ち合わせているわけではないが、飛騨地域の大切なブランドの１つであるさるぼぼの製造が今後も持続可能なものとなるよう、製造事業者と一緒になって意見交換しながら、実効性のある取組や支援策についても研究していきたいと考えている。",
+                  "kind": "main"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "ネーミングライツ（命名権）の導入について",
+          "question_summary": "市ではネーミングライツの導入について、他の自治体の動向を踏まえて、これまでどのような検討がされているのか／新たなスポーツ施設や複合多機能施設の建設計画が進められているが、ネーミングライツを導入していくことは検討されるのか",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "市ではネーミングライツの導入について、他の自治体の動向を踏まえて、これまでどのような検討がされているのか／新たなスポーツ施設や複合多機能施設の建設計画が進められているが、ネーミングライツを導入していくことは検討されるのか",
+          "exchanges": [
+            {
+              "question": "市ではネーミングライツの導入について、他の自治体の動向を踏まえて、これまでどのような検討がされているのか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "総務部長",
+                  "answer_summary": "平成１９年度に「高山市における広告事業の実施について」をまとめる中で、ネーミングライツも広告事業の１つとして位置づけ、導入を検討してきたほか、その後の公共施設等総合管理計画や行政経営方針でも、施設における財源確保の視点で取組を進めることとしている。ネーミングライツには、自治体の財源確保の視点のほか、命名権を獲得した企業と連携して施設の活性化や地域振興につなげられる取組を行うことも期待できるメリットがあると考えているが、導入に当たっては、有料広告に対する市民の理解や、長年親しまれている施設名称に対する感情への配慮なども不可欠であることから、導入実績のある他の自治体の取組なども研究してきている。県内では、岐阜県のＯＫＢぎふ清流アリーナやＯＫＢふれあい会館、岐阜市の昭和コンクリート駅西駐車場、各務原市のプリニーの野球場など、既にスポーツ施設、文化施設、駐車場など様々な分野の施設で活用されていると認識している。市の検討結果としては、対象施設は、集客、利用が多く見込めることや目にとまりやすい立地条件など企業側にメリットがあることで、市としても一定の広告収入が期待できる施設であることや、新規施設のオープンに併せて行うのが導入のタイミングとして適当であることなどは考えているが、近年までの市の施設建設の状況等を含め、まだなかなか導入には至っていないのが現状である。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "新たなスポーツ施設や複合多機能施設の建設計画が進められているが、ネーミングライツを導入していくことは検討されるのか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "副市長",
+                  "answer_summary": "ネーミングライツ導入の考え方は先ほどの総務部長の答弁のとおりだが、議員の指摘のとおり、近年は企業側にとってメリットがある施設の新設がなかなか少なかった状況もあり、現在、様々な公共施設を建設したり建設予定としている状況にあるので、体育施設や複合多機能施設については、ネーミングライツの親和性は高いのかなと感じている。一方で、メリットデメリットがあるのも事実で、加えて名称変更に伴う経費が収入に見合ったものになるのかということや、名称によっては飛騨高山というイメージにそぐわないということも懸念されるところがあり、併せて検討する必要があるだろうと考えている。これらの施設については、ネーミングライツの実施の可否に加え、例えばデジタルサイネージなどのほかの形での広告事業についても併せて検討を行うことで、財源の確保の視点で施設の活用について検討していく。",
+                  "kind": "main"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "市内における防犯カメラの設置等について",
+          "question_summary": "高山市防犯カメラの設置及び運用に関するガイドラインが策定されているが、地域住民による自主的な地域安全活動をどう推進していくのか／市での防犯カメラ設置への補助事業は県の事業化に合わせて終了したが、県の補助事業は令和４年で終了している。改めて、補助事業を行う考えはあるのか／市で積極的に防犯カメラを設置する、また一元管理する考えや今後のビジョンはあるのか",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "高山市防犯カメラの設置及び運用に関するガイドラインが策定されているが、地域住民による自主的な地域安全活動をどう推進していくのか／市での防犯カメラ設置への補助事業は県の事業化に合わせて終了したが、県の補助事業は令和４年で終了している。改めて、補助事業を行う考えはあるのか／市で積極的に防犯カメラを設置する、また一元管理する考えや今後のビジョンはあるのか",
+          "exchanges": [
+            {
+              "question": "高山市防犯カメラの設置及び運用に関するガイドラインが策定されているが、地域住民による自主的な地域安全活動をどう推進していくのか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市民活動部長",
+                  "answer_summary": "防犯カメラは、犯罪の防止や犯罪発生時の容疑者の特定では有効である反面、個人情報の保護という観点からも、不特定多数の行動を監視することに対して一定のルールが必要だと考えており、今年３月に、公共施設だけではなく商業施設など民間の施設も含めた防犯カメラの設置や管理に対するガイドラインを策定した。ガイドラインでは、管理責任者及び操作取扱者の指定、撮影された画像等の適正な管理等についての運用規程を設けてもらうこととしており、これまで適切な管理をどう行えばいいのか分からずに設置をちゅうちょしていた団体や個人、商業施設などへの設置も促進され、まち全体の犯罪に対する抑止力を高めることができるため、地域の安全活動の強化と推進につながるものと考えている。一方で、防犯対策は、犯罪を行おうとする者に地域が行っている活動を目に留めさせることが抑止力になり、最も効果的であると考えている。現在も地域では、高齢化等で活動が困難になってきている中でも、ボランティアを募って防災・防犯チームをつくり子どもたちの登下校のパトロールをするなど、工夫しながら防犯活動を行っているところもあり、地域の実情に合わせた活動が継続してできるよう支援していく。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "市での防犯カメラ設置への補助事業は県の事業化に合わせて終了したが、県の補助事業は令和４年で終了している。改めて、補助事業を行う考えはあるのか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市民活動部長",
+                  "answer_summary": "ガイドラインの策定により防犯カメラの設置が推進されていると考えているが、一方では、町内会などでは毎年役員が替わっていく中で運用規程をしっかり引き継いでいくことが体制的に難しいという課題があり、以前市で行っていた防犯カメラの設置補助も、２年間で４団体にとどまった。設置すると、個人情報の管理に加え、適切に使用するために日々のメンテナンスや耐用年数経過による更新など、機器をしっかり管理してもらうことも重要となるが、設置を支援している他の自治体からも、団体によってはつけたらつけっ放しであったり、管理の仕方に差があるということを聞いている。こういった課題があることから、市としては、現在のところ、町内会の防犯カメラの設置に対する助成は考えていない。今年度より、まちの魅力アップ応援事業補助金を拡充し、商店街などが策定するまちづくり構想に位置づける景観や魅力等の維持、向上を図る事業を支援することとしており、その中で、通行量の多い商店街等が安全・安心の観点から防犯カメラを設置する場合は、助成の対象とした。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "市で積極的に防犯カメラを設置する、また一元管理する考えや今後のビジョンはあるのか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市民活動部長",
+                  "answer_summary": "議員が紹介した杉並区では、犯罪の未然防止を目的として区が防犯カメラを設置しているとともに、自治会や商店街等が設置管理している防犯カメラについても、条例の基準を満たすものは運用規程などを届け出るよう義務化している。市では現在、生涯学習施設やスポーツ施設、観光施設、駐車場、高山駅東西自由通路などに防犯カメラを設置しているほか、今年度はＪＲアンダーパスにも設置を予定しているなど、不特定多数の人が出入りする市有施設などには必要に応じて所管課が設置管理をし、協働推進課で設置した施設や台数を把握しているが、民間施設への設置状況の把握は困難であることから、一元管理を行うことはできない。継続的で管理されやすい商業施設の設置が一般的となっており、機器も安価になってきていることなどの状況も踏まえ、ガイドラインの普及と併せて民間が行う施設への設置も促進していきたいと考えている。議員の言うとおり防犯活動は地域での活動が前提であり、防犯カメラの設置だけではなく、地域や事業者、市民活動団体などが行う様々な活動を支援していくことで、地域の安全・安心につなげていきたいと考えている。",
+                  "kind": "main"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "answer_raw_text": null,
+      "search_text": "丸山純平\n飛騨地域が誇る代表的な民芸品「さるぼぼ」の振興について\n「さるぼぼ」の製造及び販売に関する現状を、市はどのように認識しているのか\n「さるぼぼ」の存在意義、ブランド価値を市はどう捉えているのか。また、有効活用していくビジョンはあるのか\n「さるぼぼ」を手作りする内職者の高齢化、作り手の減少は深刻である。市はどう支援していくのか\n岐阜県郷土工芸品にも指定されている飛騨のさるぼぼの売上げは、コロナ禍が収束したことで国内外の観光客が大幅に回復し、消費活動も活発に行われている影響もあり、コロナ禍前の水準に近い状態に回復していると製造事業者から聞いている。一方で、製造は、行動制限などで売上げが激減した際に、製造を担っていた内職の人が減少した影響などにより、現在も人手不足の状況が続いていると聞いている。製造事業所では、さるぼぼを買い求める観光客の需要に対応するため、アイテム数を減らすなどして取り組んでいるということだが、さるぼぼを製造する人手が不足していることから、供給が追いついていない状況であると認識している。\nさるぼぼは、定番のお土産というところからも、象徴的なキャラクターと内外から認められるものになってきていると思っており、市でも、ホームページやパンフレットへの掲載、特別住民票の交付などで特別な存在として大切に使わせてもらい、スポーツ大会で全国大会へ出場する人にさるぼぼのマスコットを持って行ってもらい交流のために使ってもらうなど、様々な場面で有効活用している。さるぼぼは、飛騨のさるぼぼ製造協同組合により地域団体商標として登録され、メイド・バイ飛騨高山の認証産品としても認定され、令和４年度には制作過程をデジタルアーカイブに映像化して今後にもつないでいく取組もしている。協同組合の理解の下、非営利な活動にはさるぼぼを積極的に活用してもらえるよう協力をもらっており、営利に関する商品の開発も深い理解の下にやってきており、くまモンがあれだけ広がったのは、ある程度、規制をかけずに、恐らく使う際の申請はされていると思うが、使ってもらうことをむしろ奨励していたということで、それが熊本県のやり方で、非常に参考になるものかなと思っている。いずれにしても、協同組合の理解と協力の下で、高山市が誇る御当地の大事なキャラクターであるさるぼぼは、様々な場面で今後も有効活用を図っていきたいと考えている。\n現在、さるぼぼの製造を担っている人は、こちらが聞き取った中では７０歳代の高齢の人が主力だと聞いており、製造事業者からは、コロナ禍の影響により半数程度に減少させた作り手を需要の回復によって確保しようとしてもなかなか集まらない状況にあると聞いている。さるぼぼの製造は、隙間時間を活用した在宅ワークにより収入が得られるため、高齢者だけではなく隙間時間の活用や副業ができる人など、多くの人に担ってもらえる可能性はあると思っているが、報酬面や作業の内容などから、希望する人がなかなか集まらない状況となっていると考えている。現時点で、さるぼぼを製造する人材を将来にわたって安定的に確保するための具体的な解決策をしっかり持ち合わせているわけではないが、飛騨地域の大切なブランドの１つであるさるぼぼの製造が今後も持続可能なものとなるよう、製造事業者と一緒になって意見交換しながら、実効性のある取組や支援策についても研究していきたいと考えている。\nネーミングライツ（命名権）の導入について\n市ではネーミングライツの導入について、他の自治体の動向を踏まえて、これまでどのような検討がされているのか\n新たなスポーツ施設や複合多機能施設の建設計画が進められているが、ネーミングライツを導入していくことは検討されるのか\n平成１９年度に「高山市における広告事業の実施について」をまとめる中で、ネーミングライツも広告事業の１つとして位置づけ、導入を検討してきたほか、その後の公共施設等総合管理計画や行政経営方針でも、施設における財源確保の視点で取組を進めることとしている。ネーミングライツには、自治体の財源確保の視点のほか、命名権を獲得した企業と連携して施設の活性化や地域振興につなげられる取組を行うことも期待できるメリットがあると考えているが、導入に当たっては、有料広告に対する市民の理解や、長年親しまれている施設名称に対する感情への配慮なども不可欠であることから、導入実績のある他の自治体の取組なども研究してきている。県内では、岐阜県のＯＫＢぎふ清流アリーナやＯＫＢふれあい会館、岐阜市の昭和コンクリート駅西駐車場、各務原市のプリニーの野球場など、既にスポーツ施設、文化施設、駐車場など様々な分野の施設で活用されていると認識している。市の検討結果としては、対象施設は、集客、利用が多く見込めることや目にとまりやすい立地条件など企業側にメリットがあることで、市としても一定の広告収入が期待できる施設であることや、新規施設のオープンに併せて行うのが導入のタイミングとして適当であることなどは考えているが、近年までの市の施設建設の状況等を含め、まだなかなか導入には至っていないのが現状である。\nネーミングライツ導入の考え方は先ほどの総務部長の答弁のとおりだが、議員の指摘のとおり、近年は企業側にとってメリットがある施設の新設がなかなか少なかった状況もあり、現在、様々な公共施設を建設したり建設予定としている状況にあるので、体育施設や複合多機能施設については、ネーミングライツの親和性は高いのかなと感じている。一方で、メリットデメリットがあるのも事実で、加えて名称変更に伴う経費が収入に見合ったものになるのかということや、名称によっては飛騨高山というイメージにそぐわないということも懸念されるところがあり、併せて検討する必要があるだろうと考えている。これらの施設については、ネーミングライツの実施の可否に加え、例えばデジタルサイネージなどのほかの形での広告事業についても併せて検討を行うことで、財源の確保の視点で施設の活用について検討していく。\n市内における防犯カメラの設置等について\n高山市防犯カメラの設置及び運用に関するガイドラインが策定されているが、地域住民による自主的な地域安全活動をどう推進していくのか\n市での防犯カメラ設置への補助事業は県の事業化に合わせて終了したが、県の補助事業は令和４年で終了している。改めて、補助事業を行う考えはあるのか\n市で積極的に防犯カメラを設置する、また一元管理する考えや今後のビジョンはあるのか\n防犯カメラは、犯罪の防止や犯罪発生時の容疑者の特定では有効である反面、個人情報の保護という観点からも、不特定多数の行動を監視することに対して一定のルールが必要だと考えており、今年３月に、公共施設だけではなく商業施設など民間の施設も含めた防犯カメラの設置や管理に対するガイドラインを策定した。ガイドラインでは、管理責任者及び操作取扱者の指定、撮影された画像等の適正な管理等についての運用規程を設けてもらうこととしており、これまで適切な管理をどう行えばいいのか分からずに設置をちゅうちょしていた団体や個人、商業施設などへの設置も促進され、まち全体の犯罪に対する抑止力を高めることができるため、地域の安全活動の強化と推進につながるものと考えている。一方で、防犯対策は、犯罪を行おうとする者に地域が行っている活動を目に留めさせることが抑止力になり、最も効果的であると考えている。現在も地域では、高齢化等で活動が困難になってきている中でも、ボランティアを募って防災・防犯チームをつくり子どもたちの登下校のパトロールをするなど、工夫しながら防犯活動を行っているところもあり、地域の実情に合わせた活動が継続してできるよう支援していく。\nガイドラインの策定により防犯カメラの設置が推進されていると考えているが、一方では、町内会などでは毎年役員が替わっていく中で運用規程をしっかり引き継いでいくことが体制的に難しいという課題があり、以前市で行っていた防犯カメラの設置補助も、２年間で４団体にとどまった。設置すると、個人情報の管理に加え、適切に使用するために日々のメンテナンスや耐用年数経過による更新など、機器をしっかり管理してもらうことも重要となるが、設置を支援している他の自治体からも、団体によってはつけたらつけっ放しであったり、管理の仕方に差があるということを聞いている。こういった課題があることから、市としては、現在のところ、町内会の防犯カメラの設置に対する助成は考えていない。今年度より、まちの魅力アップ応援事業補助金を拡充し、商店街などが策定するまちづくり構想に位置づける景観や魅力等の維持、向上を図る事業を支援することとしており、その中で、通行量の多い商店街等が安全・安心の観点から防犯カメラを設置する場合は、助成の対象とした。\n議員が紹介した杉並区では、犯罪の未然防止を目的として区が防犯カメラを設置しているとともに、自治会や商店街等が設置管理している防犯カメラについても、条例の基準を満たすものは運用規程などを届け出るよう義務化している。市では現在、生涯学習施設やスポーツ施設、観光施設、駐車場、高山駅東西自由通路などに防犯カメラを設置しているほか、今年度はＪＲアンダーパスにも設置を予定しているなど、不特定多数の人が出入りする市有施設などには必要に応じて所管課が設置管理をし、協働推進課で設置した施設や台数を把握しているが、民間施設への設置状況の把握は困難であることから、一元管理を行うことはできない。継続的で管理されやすい商業施設の設置が一般的となっており、機器も安価になってきていることなどの状況も踏まえ、ガイドラインの普及と併せて民間が行う施設への設置も促進していきたいと考えている。議員の言うとおり防犯活動は地域での活動が前提であり、防犯カメラの設置だけではなく、地域や事業者、市民活動団体などが行う様々な活動を支援していくことで、地域の安全・安心につなげていきたいと考えている。",
+      "source_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406ippan.pdf#page=10",
+      "publish_status": "published"
+    },
+    {
+      "id": "352f1a13-34ed-515e-9b11-4aecbf0a3724",
+      "session_slug": "reiwa6-06-teireikai",
+      "question_type": "general",
+      "questioner_name": "益田大輔",
+      "questioner_party": "みんなで未来をつくる会",
+      "questioner_number": 4,
+      "session_day": 2,
+      "question_date": "2024-06-07",
+      "question_order": 1,
+      "summary": "2024年6月7日・1番目。消防本部の現状と持続可能性について／障がいと認定されていないひきこもり状態にある方の支援について／健診・特定健診に基づく市民の健康評価について／学びの多様性について",
+      "topics": [
+        {
+          "title": "消防本部の現状と持続可能性について",
+          "question_summary": "消防職員の退職者数と適正とされる職員数、救急救命士数について市の認識は／消防職の労働環境の特性を踏まえたメンタルヘルスの取組やハラスメントへの対応の現状は／救急救命士の搭乗率、特定行為手当等の配慮、キャリアアップの仕組みについて市の考えは／救急出動件数の推移と救急車の適正利用の取組や＃７１１９との連携、救急搬送に伴う選定療養費についての市の考えは／消防職員の業務に従事するための資格取得の個人費用負担の現状と電動ストレッチャー導入についての市の考えは",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "消防職員の退職者数と適正とされる職員数、救急救命士数について市の認識は／消防職の労働環境の特性を踏まえたメンタルヘルスの取組やハラスメントへの対応の現状は／救急救命士の搭乗率、特定行為手当等の配慮、キャリアアップの仕組みについて市の考えは／救急出動件数の推移と救急車の適正利用の取組や＃７１１９との連携、救急搬送に伴う選定療養費についての市の考えは／消防職員の業務に従事するための資格取得の個人費用負担の現状と電動ストレッチャー導入についての市の考えは",
+          "exchanges": [
+            {
+              "question": "消防職員の退職者数と適正とされる職員数、救急救命士数について市の認識は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "消防長",
+                  "answer_summary": "消防職員の退職者数は、令和３年度から令和５年度の各年度において、２名、７名、７名で定年退職や早期退職等によるものである。高山市消防本部及び高山消防署は、白川村の消防業務受託による白川出張所を含め１本部１署３分署４出張所を有し、自然災害を始め、火災、救急、救助等の対応に当たるほか、予防業務や消防行政に係る事務を執り行うために必要な職員数を１５３名として運用しており、現在、消防職員１５２名と会計年度任用職員１名の体制としている。高山消防署では、非常用を含め１２台の救急自動車を有し、そのうち９台を通常運用するために、４３名の救急救命士を搭乗させているが、研修等で搭乗できない場合もあるため、５０名を目標として、引き続き新規採用による救急救命士の確保に努める。将来に向けては、定年引上げや男性職員の育児休業の取得、人口減少などの社会情勢の変化に適応しつつ、必要な常備消防力を確保できるよう、１０年、２０年先を見据えた持続可能な消防体制の在り方について、適正な職員や救急救命士の人数を含め検討していきたいと考えている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "消防職の労働環境の特性を踏まえたメンタルヘルスの取組やハラスメントへの対応の現状は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "消防長",
+                  "answer_summary": "消防職員の労働環境の特性として、指揮、命令の系統が確立していること、安全管理のために一定の指導が徹底されること、圧倒的に男性が多いこと、長時間生活空間を同じにすることが多いことなどが挙げられ、また、消防職員は、災害現場での活動や凄惨な光景を目撃し、時として心的外傷、トラウマ体験となるような精神的負荷にさらされ、職業的救援者として惨事ストレスを受け、健康や業務に影響を及ぼすことがあると言われている。市では、全庁的にメンタルヘルスケアへの取組や、ハラスメント等の職場環境を悪化させる行為の防止及び対応を図っているところ、消防本部では、労働環境の特性や職業的救援者であることを捉え、実情に適したメンタルヘルスケアの体制を構築するため、令和３年度から外部機関の協力を得ながら取組を進めている。具体的には、日常的に行うセルフケア、また、直属の上司が部下のいつもと違う様子にいち早く気づき、声かけや相談対応を行い、職場環境改善に努めることを啓発するとともに、メンタルヘルスケア通信の配信、メンタルヘルスケア及びハラスメントに関する研修などを行っている。今年度は、新たに外部機関と連携し、メンタルヘルス不調を未然に防ぎ、働きやすい職場づくりに向け、職場環境改善支援というプログラムの試験的な実施に取り組むこととしている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "救急救命士の搭乗率、特定行為手当等の配慮、キャリアアップの仕組みについて市の考えは",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "消防長",
+                  "answer_summary": "市の消防本部の救急救命士の救急自動車への搭乗率は、令和元年から令和５年の各年において、９３％、９６％、９６％、９６％、９４％でその平均は９５％となっている。１１９番通報の段階で重症感があり、分署や出張所から出動した救急隊に救急救命士の搭乗がない場合には、高山消防署から救急救命士を乗せた別車両が支援出動し、先行する救急隊とドッキングする体制としているほか、救急救命士が不在でも迅速かつ的確な救急活動ができるよう、救急隊員教育を継続的に実施している。市では、救急出動など災害出動した場合、特殊勤務手当が支給されるが、特定行為等を行う救急救命士に限り支給される手当はなく、現実的に人材確保が困難になると予測される中において、処遇改善の視点も含め研究したいと考えている。県下消防本部に勤務する救急救命士が行う救急救命処置の質を担保するため、岐阜県メディカルコントロール協議会が教育カリキュラム等を定めており、基準とされている各年度６４単位以上を公務として取得できるよう、病院実習や各種研修への派遣などに取り組んでおり、また、この協議会が定める、気管挿管や薬剤投与などの特定行為を安全かつ確実に行うための教育訓練の履修による、各種特定行為ができる認定救急救命士の計画的な養成など、引き続き救急救命士のキャリアアップに努める。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "救急出動件数の推移と救急車の適正利用の取組や＃７１１９との連携、救急搬送に伴う選定療養費についての市の考えは",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "消防長",
+                  "answer_summary": "救急出場件数の推移は、令和元年から令和５年の各年において、４,２０５件、３,６８４件、３,８６４件、４,７４３件、４,７８０件で、令和元年から令和４年にかけては、新型コロナウイルス感染症拡大の影響と推測される減少、増加があったが、令和４年以降４,７００件を超えており、高止まりの状況にある。救急出場における軽症者の割合は、令和元年から令和５年の平均で約３３％、令和５年が約３５％と緩やかな増加傾向にあり、明らかに不適切な救急要請は把握していないが、救急車の適正利用については、搬送先となる医療機関を含め、限られた医療資源であること、真に救急車が必要な傷病者への影響が懸念されることなどから、様々な機会や広報手段により啓発に努めている。令和５年１０月から県下一斉に開始された救急安心センター事業、いわゆる＃７１１９についても救急車の適正利用と併せて普及啓発を図っており、令和５年度中の高山市内からの＃７１１９の利用状況は、相談件数が２４３件、そのうち１１９番通報を誘導したものが２２件、約９％となっており、少なからず救急車の適正利用、救急医療機関の受診の適正化などに役立っているものと捉えており、引き続き＃７１１９との連携についても取り組む。選定療養費は、専門的な治療ができる病院に軽症者が集中するのを防ぐことなどを目的に医療機関が徴収するものだが、救急車の適正利用を促すため、三重県松阪市のように市民病院など一部の医療機関において、患者の状況によっては選定療養費を徴収する事例も把握しており、市においては、医療機関とも連携を図りながら、引き続き救急車の適正利用の促進に努める。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "消防職員の業務に従事するための資格取得の個人費用負担の現状と電動ストレッチャー導入についての市の考えは",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "消防長",
+                  "answer_summary": "新規採用された消防職員は、岐阜県消防学校で消防士及び救急隊員として必要な教育訓練を受けるとともに、国家試験による陸上特殊無線技士の資格を取得し、次に、災害現場に従事するのに必要な資格等としては、はしご車や消防ポンプ自動車等を運用するための各種自動車運転免許、救助工作車に装備するクレーン等を操作する技能講習、チェーンソーや高所での作業等に従事するための特別教育があり、さらに、岐阜県メディカルコントロール協議会が定める救急救命士の教育訓練の指導者になるための資格要件があるほか、危険物取扱者試験や予防技術検定など取得が望ましい資格等がある。市では、無線技士以外の資格等については、従来自己負担による取得や、高山市職員通信教育等助成要綱による助成金の交付を受けているという状況にあったことから、令和４年度において、職務遂行に必要な資格等について整理するとともに、効率的かつ効果的な行政運営と組織を支える職員の資質向上、資格取得者の育成などを目的とした高山市消防職員人材育成方針を策定、運用しており、同年度から大型自動車運転免許、クレーン技能講習など職務に必要な資格等について、公費負担にて取得できるよう取り組んでいる。救急隊員の腰痛予防等の負担軽減に資する電動ストレッチャーについて、本年５月には実機による展示説明を受けたほか、７月には救急隊員自体に装着する腰痛予防装置の展示説明を予定しており、他都市での導入状況や効果等を調査するなど、救急隊員を始めとする消防職員の安全確保や身体的な負担軽減に向けて、引き続き研究していく。",
+                  "kind": "main"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "障がいと認定されていないひきこもり状態にある方の支援について",
+          "question_summary": "現在、障がい者基幹相談支援センターがひきこもりや８０５０問題の相談業務を引き受けているが、その前提条件として当事者が障がい者であると規定することの是非について市の見解は／生活困窮者自立支援法に基づく、ひきこもりの早期支援の可能性について市の考えは／障がいのあるなしに関わらずひきこもりの方々や家族に寄り添う継続的支援のあり方（本人の精神科通院がなくても、自立訓練や訪問ヘルパーなどを利用できる仕組みなど）について市の考えは／病気の原因の原因にアプローチするＳＤＨ（Social Determinants of Health 健康の社会的決定要因）の視点が病院の入口に立てない人々を支える上で必要と考えるが市の認識は",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "現在、障がい者基幹相談支援センターがひきこもりや８０５０問題の相談業務を引き受けているが、その前提条件として当事者が障がい者であると規定することの是非について市の見解は／生活困窮者自立支援法に基づく、ひきこもりの早期支援の可能性について市の考えは／障がいのあるなしに関わらずひきこもりの方々や家族に寄り添う継続的支援のあり方（本人の精神科通院がなくても、自立訓練や訪問ヘルパーなどを利用できる仕組みなど）について市の考えは／病気の原因の原因にアプローチするＳＤＨ（Social Determinants of Health 健康の社会的決定要因）の視点が病院の入口に立てない人々を支える上で必要と考えるが市の認識は",
+          "exchanges": [
+            {
+              "question": "現在、障がい者基幹相談支援センターがひきこもりや８０５０問題の相談業務を引き受けているが、その前提条件として当事者が障がい者であると規定することの是非について市の見解は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市民福祉部長",
+                  "answer_summary": "ひきこもりや８０５０問題については、障がい者基幹相談支援センターを含む福祉サービス総合相談支援センターが相談を受けている。同センターは、障がいに関する相談のほか、高齢者の総合相談窓口となる地域包括支援センターの機能、生活困窮者自立支援に関する相談窓口の機能を有しており、高山市社会福祉協議会に委託しており、近年、これらの課題が注目されてきたことから、令和３年度にアウトリーチや伴走型ができるよう機能を拡充した。相談の対象になる方については、障がい者のみに限定しておらず、その方の状況により、生活困窮が要因と思われる場合は生活困窮者相談支援による対応、高齢者の場合は地域包括支援センターが介護保険制度の活用も含めた総合的な対応、さらに必要な場合は医療につなげるなどしながら、同センターの中の機能と市民福祉部、こども未来部が一体となり、ひきこもりや８０５０問題に関する相談を受け止めていく。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "生活困窮者自立支援法に基づく、ひきこもりの早期支援の可能性について市の考えは",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市民福祉部長",
+                  "answer_summary": "生活困窮者自立支援法では、経済的に困窮し、最低限度の生活を維持できなくなるおそれがある方に対し、早期支援と包括的支援を行うこととしている。ひきこもり状態にある方の中には、障がい以外にも貧困を始めとする複数の要因により医療機関が受診できないようなケースもあることから、生活困窮者支援などの視点により多角的にアプローチしていくことで早期支援につながる可能性が高いと考えている。同法に基づく生活困窮相談や就労支援なども取り入れながら、早期に支援が届くようケースに合わせた対応を行っている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "障がいのあるなしに関わらずひきこもりの方々や家族に寄り添う継続的支援のあり方（本人の精神科通院がなくても、自立訓練や訪問ヘルパーなどを利用できる仕組みなど）について市の考えは",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市民福祉部長",
+                  "answer_summary": "障がい者福祉のサービスは、誰でも利用ができるわけではなく、手帳の所持や医師の診断が必要であることから、自立訓練などのサービスには利用できないものがある。しかし、その方の特性により医療につながることが難しい方や、手帳を所持するまでにはいかない、いわゆるグレーゾーンの方もおり、福祉サービス総合相談支援センターにおいては、来庁された方の相談を受けるだけではなく、アウトリーチによる支援なども行っている。また、市内には、このような当事者やその家族を支える活動を行っている団体も活躍しているため、そのような地域の団体との連携も含めた対応が必要と考えている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "病気の原因の原因にアプローチするＳＤＨ（Social Determinants of Health 健康の社会的決定要因）の視点が病院の入口に立てない人々を支える上で必要と考えるが市の認識は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市民福祉部長",
+                  "answer_summary": "ひきこもり状態の方が治療を必要とする病気の状態であるのかどうか、今は病気の診断を受けていないものの、病気である可能性があり、また、ひきこもりの状態となった理由として貧困があること、さらには、貧困だけではなくて、居場所や社会とのつながりを失い、社会的に孤立することにより病気やひきこもり状態となっている可能性もある。これらの原因や原因の原因を分析し、解決することは非常に難しいことだが、その状況を受け入れ、いろいろな視点でアプローチすることは大切であると考える。ひきこもり状態にある方が受診できていない原因は様々だが、相談を受け止め、社会的要因を含め把握し、分析することで支援の方法を増やすことが可能になる。ケースに応じた対応を多様な視点で把握し、早期に支援につなげるため、行政や福祉関係団体だけでなく、医療関係者、民間で支援している人とも連携し、柔軟に支援ができるよう取り組んでいく。",
+                  "kind": "main"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "健診・特定健診に基づく市民の健康評価について",
+          "question_summary": "健診・特定健診の目的と意義、データの活用について市の基本的な考えは／特定健診においてＨｂＡ１ｃが５．６から６．４（％）の割合が７０％と全国平均や岐阜県内の他市と比べても突出している現状が続いているが、データをどのように評価・活用しているのか／中学３年生健康診査においてＨｂＡ１ｃが５．６以上が４２．０％、肥満が７．９％、やせが４．０％であるが、データをどのように評価・活用しているのか／こどもの肥満とＡＤＨＤ、糖尿病と認知症の関連などが指摘される中、予防医学の観点からも全世代を網羅できる食育の啓発が必要と考えるが市の認識や方針は",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "健診・特定健診の目的と意義、データの活用について市の基本的な考えは／特定健診においてＨｂＡ１ｃが５．６から６．４（％）の割合が７０％と全国平均や岐阜県内の他市と比べても突出している現状が続いているが、データをどのように評価・活用しているのか／中学３年生健康診査においてＨｂＡ１ｃが５．６以上が４２．０％、肥満が７．９％、やせが４．０％であるが、データをどのように評価・活用しているのか／こどもの肥満とＡＤＨＤ、糖尿病と認知症の関連などが指摘される中、予防医学の観点からも全世代を網羅できる食育の啓発が必要と考えるが市の認識や方針は",
+          "exchanges": [
+            {
+              "question": "健診・特定健診の目的と意義、データの活用について市の基本的な考えは",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "医療保健部長",
+                  "answer_summary": "市では、中学校３年生から３９歳までの方に健康診査を、また、４０歳以上７４歳までの国民健康保険に加入している方に対し、特定健康診査を行っている。これらの健診の目的と意義は、健診によって得られたデータから自分の体の状態について知ってもらうとともに、高血圧や糖尿病などの生活習慣病や、様々な病気の早期発見、早期治療であり、特に、特定健康診査では、内臓脂肪の蓄積に着目し、心疾患や脳血管疾患などを引き起こしやすいメタボリックシンドロームの状態を発見し、食生活や運動習慣などの生活習慣を見直すための特定保健指導を行うことを主な目的の１つとしている。健診データの活用については、受診した方が自分の体の状態がどのようになっているかを理解しやすいように個々のデータの見方を含めた説明を行うとともに、個人のデータから得られた市全体の特徴を健診結果説明会で説明し、生活習慣病の発症予防に活用するなどとともに、今後の市の健康増進施策を検討する材料としている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "特定健診においてＨｂＡ１ｃが５．６から６．４（％）の割合が７０％と全国平均や岐阜県内の他市と比べても突出している現状が続いているが、データをどのように評価・活用しているのか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "医療保健部長",
+                  "answer_summary": "国保の特定健康診査において、糖尿病の指標となっているヘモグロビンＡ１ｃについては、糖尿病の境界領域と言われている、５.６から６.４％の方が健診受診者の７０％前後を占めており、県内の自治体平均おおよそ５０％程度と比べると高いほうに位置しており、課題であると捉えている。この状況について、健診検討会や糖尿病予防活動検討会において、専門医に報告し、その原因を聞いているが、明確な理由は分かっていない。ただし、ヘモグロビンＡ１ｃが上昇する原因として、一般的に糖の摂取状況が大きく関わっているので、数値に応じて家庭訪問を行い、個別指導を行っているほか、各種健康教室でバランスの取れた食事や体重の管理等について保健指導を行うとともに、糖尿病専門医による講演会や食事の学習会を実施するなど、糖尿病の発症予防に努めている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "中学３年生健康診査においてＨｂＡ１ｃが５．６以上が４２．０％、肥満が７．９％、やせが４．０％であるが、データをどのように評価・活用しているのか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "医療保健部長",
+                  "answer_summary": "市では、平成２９年度より中学校３年生を対象に健康診査を実施しているが、ヘモグロビンＡ１ｃの値が５.６％以上の割合は３０％から５０％程度で推移しており、議員から紹介があったように、令和５年度は４２.０％であった。４０歳から７４歳の国保加入者が受診している特定健康診査においても、ヘモグロビンＡ１ｃの境界領域と言われている値である方の割合が高いことが市の特徴だが、中学校３年生の健康診査結果からも、若年層において同様の傾向があることが分かり、大きな課題であると捉えている。肥満や痩身については、全国と比べて、女子は肥満、痩身ともに国と同程度だが、男子は肥満は少なく、痩身は多い傾向にあり、この時期は成長の途中であることから、肥満や痩身の生徒に限らず、全ての生徒が食を選択できる力を習得し、健全な食生活を実践できるよう、バランスのよい食生活や生活リズムについて指導をしている。精密検査が必要となった生徒については、保護者にも結果を説明し、生活背景、家庭の食事状況等を把握しながら個別で保健指導を実施するほか、市内１２中学校の会場を借りて健診結果説明会を実施し、健診の意義や健診結果に基づく健康管理の重要性などに気づき、改善のための行動ができるよう支援しており、また、校長会や養護教諭部会において健診結果の情報共有を行うとともに、健診検討会や糖尿病予防活動検討会においても、中３健診の結果について、専門医から意見や助言をもらって指導につなげている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "こどもの肥満とＡＤＨＤ、糖尿病と認知症の関連などが指摘される中、予防医学の観点からも全世代を網羅できる食育の啓発が必要と考えるが市の認識や方針は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "医療保健部長",
+                  "answer_summary": "食生活の乱れは、特に、生活習慣病の発症に大きく影響を及ぼしてくることから、子どもの頃から食生活の大切さを理解し、健全な食を実践することは大変重要なことと捉えている。特に、乳幼児期や学童期においては、親世代の食環境が大きく子どもに影響してくることから、母子健康手帳交付時など、妊娠期から、乳幼児健診や学校での試食会など、様々な機会を捉えて、保護者に対して食育の重要性について啓発を行っている。また、子どもに対してだけでなく、健康診査や健診結果説明会、健康教室などの機会においても、年齢や活動量に合わせたバランスのよい食事について指導を実施したり、高齢者の健康教室などで認知症やフレイル予防のための栄養について学ぶ場を提供したりすることで、全世代を通じて健全な食生活を実践できるよう努めている。食育は市民の健康増進に欠かせない重要な取組と考えているので、今後もあらゆる機会や手段を通じて、全ての世代に対しての啓発を続けていきたいと考えている。",
+                  "kind": "main"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "学びの多様性について",
+          "question_summary": "学びの多様化教室「にじ色」開設による教育場面の意識の変化や見えてきた課題について市の認識は／ニューロダイバーシティ（脳や神経の多様性）の視点を取り入れた教育の可能性について市の考えは／こどもまんなか社会における教育のあり方は",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "学びの多様化教室「にじ色」開設による教育場面の意識の変化や見えてきた課題について市の認識は／ニューロダイバーシティ（脳や神経の多様性）の視点を取り入れた教育の可能性について市の考えは／こどもまんなか社会における教育のあり方は",
+          "exchanges": [
+            {
+              "question": "学びの多様化教室「にじ色」開設による教育場面の意識の変化や見えてきた課題について市の認識は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "教育長",
+                  "answer_summary": "この４月に開設した学びの多様化教室にじ色は、学校に足が向かないけれど学力を身につけたい生徒に対する居場所で、このにじ色という居場所が増えたことで、市内の生徒が自分に合った居場所を選べる１つの選択肢になり、保護者の中にも、我が子に合った学びの場を求める意識が高まっている。にじ色のほかにも、各小中学校では、学校には行けるけれど教室に足が向かない児童生徒の居場所の選択肢として、相談や学習もできるスペースを設置しており、１人で学ぶ子、教室とオンラインでつなげて学ぶ子、学習指導員と一緒に学ぶ子など、その子に合った学びができるよう各学校で取り組んでいる。今後の課題は、にじ色の運営で、現在、入室している１２名の生徒それぞれの希望に耐え得る充実した指導を進めるための教員の配置、カリキュラムのさらなる工夫が必要と考えている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "ニューロダイバーシティ（脳や神経の多様性）の視点を取り入れた教育の可能性について市の考えは",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "教育長",
+                  "answer_summary": "ニューロダイバーシティは、脳や神経に由来する個人レベルでの様々な特性の違いを多様性と捉えて相互に尊重し、社会の中で生かしていこうという考え方だが、このような多様性を尊重する視点を学校でも取り入れており、全ての児童生徒の特性や個性に合わせた教育を大切に、今進めている。特に、支援が必要な児童に対しては、小学校の早期の段階から適切な支援をしていくために、専門医療の立場の方と連携を図り、学校を巡回してもらうなど、医療、学校、行政の連携、「医学官連携」による組織的な対応の可能性を検討している。また、このことが不登校対策や配慮を要する児童生徒への適切な対応などにも効果をもたらすと考えている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "こどもまんなか社会における教育のあり方は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "教育長",
+                  "answer_summary": "こどもまんなか社会における教育は常々考えているところで、これまで学校教育は、昭和から平成にかけて、ゆとりある教育の推進や確かな学力の充実など、学校段階を中心に考えた方針がほとんどだったが、目まぐるしい、ＡＩ、ＩＣＴなどのＤＸの進展やコロナウイルスのパンデミックなど変革の激しい社会、予想困難な未来社会の到来により、国も、現在の学習指導要領の趣旨に、よりよい学校教育がよりよい社会をつくると明言している。したがって、学校教育は、子どもたちが生き抜く未来社会を予想しながら、子どもたちに必要な資質、能力を身につけていかなければならないと考えている。特に、高山市は、豊かな自然や文化、歴史にあふれ、インバウンド観光を始めとする観光業や地域性を生かした地場産業があり、住みやすいまち、魅力あるまちだと考えており、この高山市の未来の担い手となる子どもたちが必要な資質、能力を身につけるためには、地域との連携は必須の条件と考えている。現在も郷土教育や学校行事等において地域の力を借りながら取り組んでおり、教育委員会としては、今後も学校と地域が連携を図り、地域の中にある学校としての教育を推進していく。",
+                  "kind": "main"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "answer_raw_text": null,
+      "search_text": "益田大輔\n消防本部の現状と持続可能性について\n消防職員の退職者数と適正とされる職員数、救急救命士数について市の認識は\n消防職の労働環境の特性を踏まえたメンタルヘルスの取組やハラスメントへの対応の現状は\n救急救命士の搭乗率、特定行為手当等の配慮、キャリアアップの仕組みについて市の考えは\n救急出動件数の推移と救急車の適正利用の取組や＃７１１９との連携、救急搬送に伴う選定療養費についての市の考えは\n消防職員の業務に従事するための資格取得の個人費用負担の現状と電動ストレッチャー導入についての市の考えは\n消防職員の退職者数は、令和３年度から令和５年度の各年度において、２名、７名、７名で定年退職や早期退職等によるものである。高山市消防本部及び高山消防署は、白川村の消防業務受託による白川出張所を含め１本部１署３分署４出張所を有し、自然災害を始め、火災、救急、救助等の対応に当たるほか、予防業務や消防行政に係る事務を執り行うために必要な職員数を１５３名として運用しており、現在、消防職員１５２名と会計年度任用職員１名の体制としている。高山消防署では、非常用を含め１２台の救急自動車を有し、そのうち９台を通常運用するために、４３名の救急救命士を搭乗させているが、研修等で搭乗できない場合もあるため、５０名を目標として、引き続き新規採用による救急救命士の確保に努める。将来に向けては、定年引上げや男性職員の育児休業の取得、人口減少などの社会情勢の変化に適応しつつ、必要な常備消防力を確保できるよう、１０年、２０年先を見据えた持続可能な消防体制の在り方について、適正な職員や救急救命士の人数を含め検討していきたいと考えている。\n消防職員の労働環境の特性として、指揮、命令の系統が確立していること、安全管理のために一定の指導が徹底されること、圧倒的に男性が多いこと、長時間生活空間を同じにすることが多いことなどが挙げられ、また、消防職員は、災害現場での活動や凄惨な光景を目撃し、時として心的外傷、トラウマ体験となるような精神的負荷にさらされ、職業的救援者として惨事ストレスを受け、健康や業務に影響を及ぼすことがあると言われている。市では、全庁的にメンタルヘルスケアへの取組や、ハラスメント等の職場環境を悪化させる行為の防止及び対応を図っているところ、消防本部では、労働環境の特性や職業的救援者であることを捉え、実情に適したメンタルヘルスケアの体制を構築するため、令和３年度から外部機関の協力を得ながら取組を進めている。具体的には、日常的に行うセルフケア、また、直属の上司が部下のいつもと違う様子にいち早く気づき、声かけや相談対応を行い、職場環境改善に努めることを啓発するとともに、メンタルヘルスケア通信の配信、メンタルヘルスケア及びハラスメントに関する研修などを行っている。今年度は、新たに外部機関と連携し、メンタルヘルス不調を未然に防ぎ、働きやすい職場づくりに向け、職場環境改善支援というプログラムの試験的な実施に取り組むこととしている。\n市の消防本部の救急救命士の救急自動車への搭乗率は、令和元年から令和５年の各年において、９３％、９６％、９６％、９６％、９４％でその平均は９５％となっている。１１９番通報の段階で重症感があり、分署や出張所から出動した救急隊に救急救命士の搭乗がない場合には、高山消防署から救急救命士を乗せた別車両が支援出動し、先行する救急隊とドッキングする体制としているほか、救急救命士が不在でも迅速かつ的確な救急活動ができるよう、救急隊員教育を継続的に実施している。市では、救急出動など災害出動した場合、特殊勤務手当が支給されるが、特定行為等を行う救急救命士に限り支給される手当はなく、現実的に人材確保が困難になると予測される中において、処遇改善の視点も含め研究したいと考えている。県下消防本部に勤務する救急救命士が行う救急救命処置の質を担保するため、岐阜県メディカルコントロール協議会が教育カリキュラム等を定めており、基準とされている各年度６４単位以上を公務として取得できるよう、病院実習や各種研修への派遣などに取り組んでおり、また、この協議会が定める、気管挿管や薬剤投与などの特定行為を安全かつ確実に行うための教育訓練の履修による、各種特定行為ができる認定救急救命士の計画的な養成など、引き続き救急救命士のキャリアアップに努める。\n救急出場件数の推移は、令和元年から令和５年の各年において、４,２０５件、３,６８４件、３,８６４件、４,７４３件、４,７８０件で、令和元年から令和４年にかけては、新型コロナウイルス感染症拡大の影響と推測される減少、増加があったが、令和４年以降４,７００件を超えており、高止まりの状況にある。救急出場における軽症者の割合は、令和元年から令和５年の平均で約３３％、令和５年が約３５％と緩やかな増加傾向にあり、明らかに不適切な救急要請は把握していないが、救急車の適正利用については、搬送先となる医療機関を含め、限られた医療資源であること、真に救急車が必要な傷病者への影響が懸念されることなどから、様々な機会や広報手段により啓発に努めている。令和５年１０月から県下一斉に開始された救急安心センター事業、いわゆる＃７１１９についても救急車の適正利用と併せて普及啓発を図っており、令和５年度中の高山市内からの＃７１１９の利用状況は、相談件数が２４３件、そのうち１１９番通報を誘導したものが２２件、約９％となっており、少なからず救急車の適正利用、救急医療機関の受診の適正化などに役立っているものと捉えており、引き続き＃７１１９との連携についても取り組む。選定療養費は、専門的な治療ができる病院に軽症者が集中するのを防ぐことなどを目的に医療機関が徴収するものだが、救急車の適正利用を促すため、三重県松阪市のように市民病院など一部の医療機関において、患者の状況によっては選定療養費を徴収する事例も把握しており、市においては、医療機関とも連携を図りながら、引き続き救急車の適正利用の促進に努める。\n新規採用された消防職員は、岐阜県消防学校で消防士及び救急隊員として必要な教育訓練を受けるとともに、国家試験による陸上特殊無線技士の資格を取得し、次に、災害現場に従事するのに必要な資格等としては、はしご車や消防ポンプ自動車等を運用するための各種自動車運転免許、救助工作車に装備するクレーン等を操作する技能講習、チェーンソーや高所での作業等に従事するための特別教育があり、さらに、岐阜県メディカルコントロール協議会が定める救急救命士の教育訓練の指導者になるための資格要件があるほか、危険物取扱者試験や予防技術検定など取得が望ましい資格等がある。市では、無線技士以外の資格等については、従来自己負担による取得や、高山市職員通信教育等助成要綱による助成金の交付を受けているという状況にあったことから、令和４年度において、職務遂行に必要な資格等について整理するとともに、効率的かつ効果的な行政運営と組織を支える職員の資質向上、資格取得者の育成などを目的とした高山市消防職員人材育成方針を策定、運用しており、同年度から大型自動車運転免許、クレーン技能講習など職務に必要な資格等について、公費負担にて取得できるよう取り組んでいる。救急隊員の腰痛予防等の負担軽減に資する電動ストレッチャーについて、本年５月には実機による展示説明を受けたほか、７月には救急隊員自体に装着する腰痛予防装置の展示説明を予定しており、他都市での導入状況や効果等を調査するなど、救急隊員を始めとする消防職員の安全確保や身体的な負担軽減に向けて、引き続き研究していく。\n障がいと認定されていないひきこもり状態にある方の支援について\n現在、障がい者基幹相談支援センターがひきこもりや８０５０問題の相談業務を引き受けているが、その前提条件として当事者が障がい者であると規定することの是非について市の見解は\n生活困窮者自立支援法に基づく、ひきこもりの早期支援の可能性について市の考えは\n障がいのあるなしに関わらずひきこもりの方々や家族に寄り添う継続的支援のあり方（本人の精神科通院がなくても、自立訓練や訪問ヘルパーなどを利用できる仕組みなど）について市の考えは\n病気の原因の原因にアプローチするＳＤＨ（Social Determinants of Health 健康の社会的決定要因）の視点が病院の入口に立てない人々を支える上で必要と考えるが市の認識は\nひきこもりや８０５０問題については、障がい者基幹相談支援センターを含む福祉サービス総合相談支援センターが相談を受けている。同センターは、障がいに関する相談のほか、高齢者の総合相談窓口となる地域包括支援センターの機能、生活困窮者自立支援に関する相談窓口の機能を有しており、高山市社会福祉協議会に委託しており、近年、これらの課題が注目されてきたことから、令和３年度にアウトリーチや伴走型ができるよう機能を拡充した。相談の対象になる方については、障がい者のみに限定しておらず、その方の状況により、生活困窮が要因と思われる場合は生活困窮者相談支援による対応、高齢者の場合は地域包括支援センターが介護保険制度の活用も含めた総合的な対応、さらに必要な場合は医療につなげるなどしながら、同センターの中の機能と市民福祉部、こども未来部が一体となり、ひきこもりや８０５０問題に関する相談を受け止めていく。\n生活困窮者自立支援法では、経済的に困窮し、最低限度の生活を維持できなくなるおそれがある方に対し、早期支援と包括的支援を行うこととしている。ひきこもり状態にある方の中には、障がい以外にも貧困を始めとする複数の要因により医療機関が受診できないようなケースもあることから、生活困窮者支援などの視点により多角的にアプローチしていくことで早期支援につながる可能性が高いと考えている。同法に基づく生活困窮相談や就労支援なども取り入れながら、早期に支援が届くようケースに合わせた対応を行っている。\n障がい者福祉のサービスは、誰でも利用ができるわけではなく、手帳の所持や医師の診断が必要であることから、自立訓練などのサービスには利用できないものがある。しかし、その方の特性により医療につながることが難しい方や、手帳を所持するまでにはいかない、いわゆるグレーゾーンの方もおり、福祉サービス総合相談支援センターにおいては、来庁された方の相談を受けるだけではなく、アウトリーチによる支援なども行っている。また、市内には、このような当事者やその家族を支える活動を行っている団体も活躍しているため、そのような地域の団体との連携も含めた対応が必要と考えている。\nひきこもり状態の方が治療を必要とする病気の状態であるのかどうか、今は病気の診断を受けていないものの、病気である可能性があり、また、ひきこもりの状態となった理由として貧困があること、さらには、貧困だけではなくて、居場所や社会とのつながりを失い、社会的に孤立することにより病気やひきこもり状態となっている可能性もある。これらの原因や原因の原因を分析し、解決することは非常に難しいことだが、その状況を受け入れ、いろいろな視点でアプローチすることは大切であると考える。ひきこもり状態にある方が受診できていない原因は様々だが、相談を受け止め、社会的要因を含め把握し、分析することで支援の方法を増やすことが可能になる。ケースに応じた対応を多様な視点で把握し、早期に支援につなげるため、行政や福祉関係団体だけでなく、医療関係者、民間で支援している人とも連携し、柔軟に支援ができるよう取り組んでいく。\n健診・特定健診に基づく市民の健康評価について\n健診・特定健診の目的と意義、データの活用について市の基本的な考えは\n特定健診においてＨｂＡ１ｃが５．６から６．４（％）の割合が７０％と全国平均や岐阜県内の他市と比べても突出している現状が続いているが、データをどのように評価・活用しているのか\n中学３年生健康診査においてＨｂＡ１ｃが５．６以上が４２．０％、肥満が７．９％、やせが４．０％であるが、データをどのように評価・活用しているのか\nこどもの肥満とＡＤＨＤ、糖尿病と認知症の関連などが指摘される中、予防医学の観点からも全世代を網羅できる食育の啓発が必要と考えるが市の認識や方針は\n市では、中学校３年生から３９歳までの方に健康診査を、また、４０歳以上７４歳までの国民健康保険に加入している方に対し、特定健康診査を行っている。これらの健診の目的と意義は、健診によって得られたデータから自分の体の状態について知ってもらうとともに、高血圧や糖尿病などの生活習慣病や、様々な病気の早期発見、早期治療であり、特に、特定健康診査では、内臓脂肪の蓄積に着目し、心疾患や脳血管疾患などを引き起こしやすいメタボリックシンドロームの状態を発見し、食生活や運動習慣などの生活習慣を見直すための特定保健指導を行うことを主な目的の１つとしている。健診データの活用については、受診した方が自分の体の状態がどのようになっているかを理解しやすいように個々のデータの見方を含めた説明を行うとともに、個人のデータから得られた市全体の特徴を健診結果説明会で説明し、生活習慣病の発症予防に活用するなどとともに、今後の市の健康増進施策を検討する材料としている。\n国保の特定健康診査において、糖尿病の指標となっているヘモグロビンＡ１ｃについては、糖尿病の境界領域と言われている、５.６から６.４％の方が健診受診者の７０％前後を占めており、県内の自治体平均おおよそ５０％程度と比べると高いほうに位置しており、課題であると捉えている。この状況について、健診検討会や糖尿病予防活動検討会において、専門医に報告し、その原因を聞いているが、明確な理由は分かっていない。ただし、ヘモグロビンＡ１ｃが上昇する原因として、一般的に糖の摂取状況が大きく関わっているので、数値に応じて家庭訪問を行い、個別指導を行っているほか、各種健康教室でバランスの取れた食事や体重の管理等について保健指導を行うとともに、糖尿病専門医による講演会や食事の学習会を実施するなど、糖尿病の発症予防に努めている。\n市では、平成２９年度より中学校３年生を対象に健康診査を実施しているが、ヘモグロビンＡ１ｃの値が５.６％以上の割合は３０％から５０％程度で推移しており、議員から紹介があったように、令和５年度は４２.０％であった。４０歳から７４歳の国保加入者が受診している特定健康診査においても、ヘモグロビンＡ１ｃの境界領域と言われている値である方の割合が高いことが市の特徴だが、中学校３年生の健康診査結果からも、若年層において同様の傾向があることが分かり、大きな課題であると捉えている。肥満や痩身については、全国と比べて、女子は肥満、痩身ともに国と同程度だが、男子は肥満は少なく、痩身は多い傾向にあり、この時期は成長の途中であることから、肥満や痩身の生徒に限らず、全ての生徒が食を選択できる力を習得し、健全な食生活を実践できるよう、バランスのよい食生活や生活リズムについて指導をしている。精密検査が必要となった生徒については、保護者にも結果を説明し、生活背景、家庭の食事状況等を把握しながら個別で保健指導を実施するほか、市内１２中学校の会場を借りて健診結果説明会を実施し、健診の意義や健診結果に基づく健康管理の重要性などに気づき、改善のための行動ができるよう支援しており、また、校長会や養護教諭部会において健診結果の情報共有を行うとともに、健診検討会や糖尿病予防活動検討会においても、中３健診の結果について、専門医から意見や助言をもらって指導につなげている。\n食生活の乱れは、特に、生活習慣病の発症に大きく影響を及ぼしてくることから、子どもの頃から食生活の大切さを理解し、健全な食を実践することは大変重要なことと捉えている。特に、乳幼児期や学童期においては、親世代の食環境が大きく子どもに影響してくることから、母子健康手帳交付時など、妊娠期から、乳幼児健診や学校での試食会など、様々な機会を捉えて、保護者に対して食育の重要性について啓発を行っている。また、子どもに対してだけでなく、健康診査や健診結果説明会、健康教室などの機会においても、年齢や活動量に合わせたバランスのよい食事について指導を実施したり、高齢者の健康教室などで認知症やフレイル予防のための栄養について学ぶ場を提供したりすることで、全世代を通じて健全な食生活を実践できるよう努めている。食育は市民の健康増進に欠かせない重要な取組と考えているので、今後もあらゆる機会や手段を通じて、全ての世代に対しての啓発を続けていきたいと考えている。\n学びの多様性について\n学びの多様化教室「にじ色」開設による教育場面の意識の変化や見えてきた課題について市の認識は\nニューロダイバーシティ（脳や神経の多様性）の視点を取り入れた教育の可能性について市の考えは\nこどもまんなか社会における教育のあり方は\nこの４月に開設した学びの多様化教室にじ色は、学校に足が向かないけれど学力を身につけたい生徒に対する居場所で、このにじ色という居場所が増えたことで、市内の生徒が自分に合った居場所を選べる１つの選択肢になり、保護者の中にも、我が子に合った学びの場を求める意識が高まっている。にじ色のほかにも、各小中学校では、学校には行けるけれど教室に足が向かない児童生徒の居場所の選択肢として、相談や学習もできるスペースを設置しており、１人で学ぶ子、教室とオンラインでつなげて学ぶ子、学習指導員と一緒に学ぶ子など、その子に合った学びができるよう各学校で取り組んでいる。今後の課題は、にじ色の運営で、現在、入室している１２名の生徒それぞれの希望に耐え得る充実した指導を進めるための教員の配置、カリキュラムのさらなる工夫が必要と考えている。\nニューロダイバーシティは、脳や神経に由来する個人レベルでの様々な特性の違いを多様性と捉えて相互に尊重し、社会の中で生かしていこうという考え方だが、このような多様性を尊重する視点を学校でも取り入れており、全ての児童生徒の特性や個性に合わせた教育を大切に、今進めている。特に、支援が必要な児童に対しては、小学校の早期の段階から適切な支援をしていくために、専門医療の立場の方と連携を図り、学校を巡回してもらうなど、医療、学校、行政の連携、「医学官連携」による組織的な対応の可能性を検討している。また、このことが不登校対策や配慮を要する児童生徒への適切な対応などにも効果をもたらすと考えている。\nこどもまんなか社会における教育は常々考えているところで、これまで学校教育は、昭和から平成にかけて、ゆとりある教育の推進や確かな学力の充実など、学校段階を中心に考えた方針がほとんどだったが、目まぐるしい、ＡＩ、ＩＣＴなどのＤＸの進展やコロナウイルスのパンデミックなど変革の激しい社会、予想困難な未来社会の到来により、国も、現在の学習指導要領の趣旨に、よりよい学校教育がよりよい社会をつくると明言している。したがって、学校教育は、子どもたちが生き抜く未来社会を予想しながら、子どもたちに必要な資質、能力を身につけていかなければならないと考えている。特に、高山市は、豊かな自然や文化、歴史にあふれ、インバウンド観光を始めとする観光業や地域性を生かした地場産業があり、住みやすいまち、魅力あるまちだと考えており、この高山市の未来の担い手となる子どもたちが必要な資質、能力を身につけるためには、地域との連携は必須の条件と考えている。現在も郷土教育や学校行事等において地域の力を借りながら取り組んでおり、教育委員会としては、今後も学校と地域が連携を図り、地域の中にある学校としての教育を推進していく。",
+      "source_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406ippan.pdf#page=11",
+      "publish_status": "published"
+    },
+    {
+      "id": "dadf86c3-26a5-5ec3-b03a-5ff7f0ffd5da",
+      "session_slug": "reiwa6-06-teireikai",
+      "question_type": "general",
+      "questioner_name": "中筬博之",
+      "questioner_party": "高山市議会公明党",
+      "questioner_number": 18,
+      "session_day": 2,
+      "question_date": "2024-06-07",
+      "question_order": 2,
+      "summary": "2024年6月7日・2番目。市民参加条例について／耳の不自由な方への窓口対応について／水道の業務継続計画（ＢＣＰ）について",
+      "topics": [
+        {
+          "title": "市民参加条例について",
+          "question_summary": "市の責務とされる「市民の意向の把握」は的確か／実施段階や評価・検証の段階における市民意見の把握が弱くないか／市民意見は政策等の形成に反映されているのか／市民以外の人の声にも耳を傾ける姿勢が大切では／これまで以上に若者や子どもの意見を聴き、参画を担保する必要があるのでは／新しい市民参加の手法について検討する考えは／市民からの信頼に応え得る情報公開や発信力強化の考えは",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "市の責務とされる「市民の意向の把握」は的確か／実施段階や評価・検証の段階における市民意見の把握が弱くないか／市民意見は政策等の形成に反映されているのか／市民以外の人の声にも耳を傾ける姿勢が大切では／これまで以上に若者や子どもの意見を聴き、参画を担保する必要があるのでは／新しい市民参加の手法について検討する考えは／市民からの信頼に応え得る情報公開や発信力強化の考えは",
+          "exchanges": [
+            {
+              "question": "市の責務とされる「市民の意向の把握」は的確か",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "総合政策部長",
+                  "answer_summary": "市民参加条例では、市の責務として、市民の意向を的確に把握し、市の政策等の形成に反映させることを規定しており、そのための方法として、パブリックコメントや審議会等、ワークショップ、市民説明会、アンケート調査から、対象事項の性質、影響、市民の関心度を考慮し、適切な方法を適切な時期に行うこととしている。市では、このことを十分に踏まえて、政策形成過程における市民参加の促進を図っており、また、これらの方法以外にも、たかやま共創ミーティングや意見箱、電子メールなど様々な方法により、積極的に市民の意向等を把握し、政策形成に反映するよう努めている。市民の意見の把握は、ここまでやれば十分であるといったような判断がなかなか難しい性質のものだが、これからも様々な方法により、できるだけ市民意見の把握に取り組んでいきたいと考えている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "実施段階や評価・検証の段階における市民意見の把握が弱くないか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "総合政策部長",
+                  "answer_summary": "市民参加は、市の政策等の立案時だけではなくて、実施や評価の各過程において、市民が意見を述べ、または提案することと定義しており、実施または評価に関して、適宜適切な方法により、市民の意見や提案をもらう機会を設け、政策等に反映するという方針で進めている。毎年の事業進捗や評価の段階における審議会や関係者との意見交換、アンケート調査、日常的な意見の把握のための意見箱の設置やホームページによる意見聴取など、様々な方法により市民参加を図っているが、政策等の立案時と比較すると、広報での周知や期限を区切った意見聴取など、市民が目にする機会が少ないことから、市民にとっては分かりにくいのではないかといった印象があるとも捉えている。今後も引き続き、事業の実施または評価の段階における市民意見の把握に努めるとともに、効果的な周知などにより、意見を出しやすくするための環境整備を進めていく。また、パブリックコメントや市民説明会、アンケート調査など、集中的に意見を聞く取組が大切とは考えているが、それとはまた別に、日頃の業務や関係者とのコミュニケーションを通して聞く意見等を政策立案等に反映することも大切であると考えている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "市民意見は政策等の形成に反映されているのか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市長",
+                  "answer_summary": "市民の様々な意見を政策に反映するということは、大変手間がかかることだと、職員時代から感じており、まず第一に、市民と接する職員の日頃の接し方というか、物の捉え方にかかっているかなと思っていて、職員には、その手間を惜しまず、しっかりと声を聞いて、直接言っている事象が行政課題なのかどうか、例えば街灯をつけるだけで市民の不安が解消されるのかということも含めて、その裏にある行政課題をしっかりと見極めた上で政策を練っていくことが必要ではないかということを、市長になってからも共有しており、恐らく、それが声なき声を聞くことにつながることだと思う。また、いろいろな場、例えば高齢者の集まる機会に行っても、そこにいるのは来られる方々ばかりで、来られない方がいるということもやはり事実なので、そういったことも含めて意識をしていく必要があるのかなと思っており、例えば、原山の公園や、最近のものではバスの実証実験も、当初３か月を予定していたが、いろいろな方の話を聞く中で、１か月半ということで、時期的にも皆さんと話をした。何が大切かといえば、やはりコミュニケーションをしっかり取ることで、手間を手間と惜しまずに、職員としてプロに徹して、市民と接していくことが一番大切じゃないかということは言っており、そういった思いが職員の中でしっかりと風通しよくなるという組織づくりも大切ではないかと考えていて、かなり意識をして、これからの市政運営をしていきたいと思っている。バスの実証実験についても、心配をしている方もいれば、医院の待合所で、ある程度年を召された方がありがとうございますと言ったこともあり、いろいろな意見をどういうふうにバランスを取って市政に反映するかは意識しており、パブリックコメントや審議会などの聞く場では、それなりの回答しかできないことがあるかもしれない、ないかもしれないが、職員とは、そういった姿勢で市民と接する中で、声なき声を聞いていくことも大切であることを、これからも共有していきたいと思っている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "市民以外の人の声にも耳を傾ける姿勢が大切では",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "総合政策部長",
+                  "answer_summary": "めでたの会の会員にかかわらず、高山市出身の方や、深く関わりを持ち続けている方が多くおり、そういった市外の方の視点から市や市政を見てもらい、意見を聞くことは大変有意義なことと捉えている。具体的な案件としては、人材確保をテーマにして昨年開催した、たかやま共創ミーティングの中で、高山市出身の学生に参加してもらったということもあり、現在進めている高山駅西まちづくりでは、市民に限らず意見をもらい、その中で、市出身の大学生などからも意見をもらっている。今後も様々な機会を設けながら、市外の方と接する機会があるので、そういったところで特定の施策や事業だけではなく、広く意見を聞くという姿勢で、市民はもとより、市民以外の人の意見も政策立案等に生かしていきたいと考えている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "これまで以上に若者や子どもの意見を聴き、参画を担保する必要があるのでは",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "総合政策部長",
+                  "answer_summary": "若者や子どもの意見を聞き、市の政策等に意見を反映させる一連のプロセスは、社会参加を促進させるとともに、若者、子どもの学びや成長にもつながるものと思っており、大変重要であると認識している。これまでも、例えば、原山市民公園の大型遊具整備において、子どもを含む市民意見を広く聞いたほか、地元小学校に公園整備をテーマに出前講座を行い、その意見を反映させ、また、若者活動支援事業補助金を活用した団体の活動報告会を開催し、意見交換を行うなど、若者や子どもの様々な意見や思いを形にしてきたと捉えている。若者や子どもの意見を聞き、市の政策等にどう反映させるかといった取組は、これまでも案件に応じて、効果的な手法を検討して実施してきているが、今後は議員が紹介した若者議会のような仕組みも含めて、若者や子どもの社会参加を担保することについて、まずは他市の事例を確認するなど研究を進めていきたいと思っている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "新しい市民参加の手法について検討する考えは",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "総合政策部長",
+                  "answer_summary": "無作為抽出型市民参加の手法は、価値観やライフスタイルが多様化する現代において、様々なバックグラウンドを持つ市民の意見を把握できるなどのメリットがある一方で、無作為抽出された市民が、市から強制されたと誤解を与えるおそれがあるため、市の市民参加方法として適切かどうかも含めて慎重に判断する必要があると思っている。なお、まちづくりアンケートや一部の計画策定のための基礎調査では、無作為抽出した市民を対象に、まちづくりに関する満足度や市民ニーズなどを把握する取組を行っており、幅広く、これまで市政に参加していない方も含め、多様な市民意見の把握に努めていきたいとは考えている。市民参加の新たな方法は、その有効性や効果を踏まえた上で検討していく必要があると捉えているが、無作為抽出についても、一定の効果があるという判断をしている自治体もあるということなので、しっかり研究をして、有効な方法であれば、市としても前向きに検討はしていきたいと思っている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "市民からの信頼に応え得る情報公開や発信力強化の考えは",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市長公室長",
+                  "answer_summary": "自らの意見や行動に責任を持って参加するように努めてもらうことは、市民参加条例でも市民の役割として規定しており、市もそうあるべきと考えている。また、市民参加しやすい環境を整備することや、市政に関する情報を市民に分かりやすく、かつ、積極的に提供することは、市民参加条例に市の責務として規定しており、こうしたことも踏まえ、市では日頃から、職員が住民とコミュニケーションを取りながら業務を進めることを大切にするとともに、各種会議等をできる限り公開で開催したり、予算編成過程や事業評価の結果を公開するなど、市民が市政に関する情報を得やすい環境づくりに取り組んでいる。市民に役立つ情報（補助金やイベント、施設利用など）や知ってもらいたい情報（防災、ごみ処理、各種規制や届出など）を広報紙やホームページを始めとした様々な媒体を活用して発信しているが、市民ニーズに合わせて効果的に提供するためには、戦略的に広報事業を展開する必要があることから、昨年度、職員が広報活動を行う上での指針となる高山市広報戦略を策定し、伝えるだけではなく、確実に伝わる広報を目指して、ＬＩＮＥやインスタグラムなど各種ＳＮＳの特性を生かしたターゲットを明確にした情報発信や、プレスリリース配信サービス（ＰＲ　ＴＩＭＥＳ）の利用、ホームページのトップページのリニューアルなどを実施している。今年度は、市民目線で高山市の魅力を広く発信するインスタアンバサダーや、広報活動に意見をもらう広報モニターの設置などにも取り組んでおり、また、全職員が広報担当という意識を持って適時適切な情報発信を行うことが大切であることから、全職員を対象とした研修なども実施しており、今後も、伝わる広報の実現に向け、戦略的に取り組んでいく。",
+                  "kind": "main"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "耳の不自由な方への窓口対応について",
+          "question_summary": "耳の不自由な方への対応の現状と課題は／軟骨伝導イヤホンを導入する考えは",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "耳の不自由な方への対応の現状と課題は／軟骨伝導イヤホンを導入する考えは",
+          "exchanges": [
+            {
+              "question": "耳の不自由な方への対応の現状と課題は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "財務部長",
+                  "answer_summary": "市民課や高年介護課、福祉課や福祉サービス総合相談支援センターなどの窓口には、時々、耳の不自由な方が来ることがあり、その際には、大きな声でゆっくりと話しかけて、コミュニケーションを円滑にしようと心がけているほか、筆談が必要な方には申し出てもらうよう耳マークを全ての窓口で表示するなど、その方に合った方法で対応している。課題としては、マスクを着用していたり、パーティション越しでのやり取りが聞こえにくいという方がいることや、聞こえにくいということで窓口で大きな声で会話すると、来庁者のプライバシー保護上よくないこと、さらには、筆談について時間がかかって少し面倒に感じる方などがいることなどと捉えている。そういったことについては、現状では、気をつけて対応することが必要として対応している。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "軟骨伝導イヤホンを導入する考えは",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "財務部長",
+                  "answer_summary": "庁舎管理をしている財務部長として、全ての窓口を統括的にどうするかという判断の中での回答となった。職員がマイクに向かって話して、軟骨伝導イヤホンで聞いてもらうのは、コミュニケーションがよりスムーズになる方法の１つと考えており、県内他市、大垣市や各務原市でも導入の事例があり、補聴器よりも聞こえやすいと喜ばれた方がいるとも聞いているし、やり取りの時間短縮にもなることも確認した。コミュニケーションの妨げになる原因はいろいろあるので、それぞれの窓口でどのような客が来て、どのような方法がその方にとってよいのか研究しながら、まずは、耳の遠い方、耳が不自由な方の頻度が高い、先ほど紹介した窓口において、軟骨伝導イヤホンを設置し、その効果を検証していきたいと考えている。",
+                  "kind": "main"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "水道の業務継続計画（ＢＣＰ）について",
+          "question_summary": "能登半島地震を受けて被害想定レベルや段階的シミュレーション、目標設定等の見直しは／市職員が現場で指揮を取るための技術習得や訓練の状況は／別立てで「受援計画」が必要なのでは／水道ＤＸの取組をさらに強化する必要があるのでは／水道の業務継続を盤石に支える経営改善にビジョンはあるか",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "能登半島地震を受けて被害想定レベルや段階的シミュレーション、目標設定等の見直しは／市職員が現場で指揮を取るための技術習得や訓練の状況は／別立てで「受援計画」が必要なのでは／水道ＤＸの取組をさらに強化する必要があるのでは／水道の業務継続を盤石に支える経営改善にビジョンはあるか",
+          "exchanges": [
+            {
+              "question": "能登半島地震を受けて被害想定レベルや段階的シミュレーション、目標設定等の見直しは",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "水道部長",
+                  "answer_summary": "高山市地域防災計画に基づき、必要な業務の継続と応急復旧に向けた体制を早期に立ち上げるための高山市上水道事業業務継続計画（上水道ＢＣＰ）を策定している。大規模な災害等で職員、庁舎、設備等に相当な被害を受けても、優先実施業務を中断させず、たとえ中断しても許容される時間内に復旧できるようにすることを目標に、業務の継続並びに早期復旧において、市民、職員、関係者の安全確保を第一優先とすることや、市民生活や地域経済活動に必要となる給水機能を優先的に回復することなどを基本方針としている。震度５強以上の地震が発生した際に、３日間給水できない地域が発生するなどの被害と業務遅延による影響を想定し、復旧と優先業務の実施に向けた、各業務ごとの対応目標時間や対応者、対策など具体的な手順及び方法を定めている。上水道ＢＣＰの見直しについては、能登半島地震における対応の課題について、国などからの情報を参考に、今後検討していく。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "市職員が現場で指揮を取るための技術習得や訓練の状況は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "水道部長",
+                  "answer_summary": "医療機関や防災関係機関、避難所などの重要施設は、優先的に給水を復旧する必要があるので、復旧工事用資材の備蓄や調達、迅速に対応ができる体制づくりが必要であると認識している。上水道ＢＣＰでは、保有している資機材の備蓄品リストや調達先のリストを整理するとともに、訓練計画を定め、市防災訓練に併せて実地訓練を行っている。研修や訓練の内容としては、緊急時給水拠点における給水訓練、指定管理者や応急給水支援組織との情報伝達訓練などを実施するとともに、ふだんより漏水など突発事案を通じて、指定管理者と連携した対応や給水車による応急給水の実施、復旧に向けた工事店への指導指示、併せて、熟練職員による若手職員への技術継承など、職員の対応力、適応力の向上に努めている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "別立てで「受援計画」が必要なのでは",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "水道部長",
+                  "answer_summary": "上水道ＢＣＰでは、被災状況の調査や復旧に関して、支援要請が必要かを判断し、支援要請を行う場合の連絡方法や受入場所の確保について定めている。支援要請先となる日本水道協会では、能登半島地震においても応急給水支援や応急復旧活動を主に担っており、市水道部の職員も延べ１８名が七尾市などの被災地において、日本水道協会の現場本部の指揮の下、応急給水を実施し、支援の基となる災害時相互応援に関する協定では、要請方法、応援体制、応援職員の受入れや費用負担なども定めていて、派遣した職員からもスムーズに支援活動に取り組むことができたとの報告を受けている。また、日本水道協会により、地震時緊急時対応の手引きが策定されており、各水道事業者による相互応援の仕組みと役割、応援活動の留意事項、報告や引継方法などが明確にマニュアル化されている。これらの協定や手引の活用により、スムーズな支援の受入れは可能であると現在のところは考えており、受援計画の策定は考えていないが、必要に応じて、業務継続計画の内容などの充実に努めていく。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "水道ＤＸの取組をさらに強化する必要があるのでは",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "水道部長",
+                  "answer_summary": "令和４年度までに整備した上水道ＧＩＳ（上水道情報管理システム）は、管路が破損し、漏水が発生した場合に、仕切り弁操作による断水区域が瞬時に把握できる機能があり、被災時においても有効に機能するものと考えており、データ化した台帳や管網図は、毎年データ更新を行うとともに、データのバックアップを行っており、消失することのないよう安全に保管している。今年度実施する、ＡＩを活用した漏水リスク調査の結果は、優先更新マップといった地図化は考えていないが、漏水調査箇所の抽出のほか、老朽管の更新を検討するに当たり、選定の参考に活用することとしている。スマートメーターは、検針業務の軽減や宅内漏水の早期発見のほか、高齢者の見守りなどに活用が期待できるとされているが、整備費用及び定期的な更新費用などを考慮すると、現時点では、高山市において面的な導入は困難であると考えており、今後、技術革新により普及が進み、安価なスマートメーターが開発されることを現在のところ期待している。なお、スマートメーターは、現在、冬季積雪などにより検針困難な箇所については、スポット的な導入を行っている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "水道の業務継続を盤石に支える経営改善にビジョンはあるか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "水道部長",
+                  "answer_summary": "水道事業を取り巻く経営環境は、急速に進む人口減少に伴う水需要の減少や、水道施設の老朽化に伴う更新需要の増加などにより大変厳しい状況にあるが、安全で良質な水道水を安定して供給するという責務を負っているので、持続可能な水道事業を構築するため、市水道ビジョン・経営戦略に基づき、水環境の保全、災害に強い施設づくり、経営基盤の強化に取り組んでいる。かつては、３億円を超える純利益があり、水道施設の耐震化や老朽化施設に必要な投資財源を確保できていたが、直近の決算では、純利益が１億円弱まで落ち込み、来年度以降は、十分な投資財源が確保できないことや、事業運営にも影響を及ぼすという厳しい状況になることを予測している。料金改定は、市民や事業者に大変な負担をかけることになるので、令和２年３月に策定した現在の市水道ビジョン・経営戦略では、計画期間の終期の令和１１年度をめどに料金改定を行うことを予定していたが、今後の社会経済情勢や、水道事業会計の収支状況を踏まえて、適切に判断していきたいと考えている。",
+                  "kind": "main"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "answer_raw_text": null,
+      "search_text": "中筬博之\n市民参加条例について\n市の責務とされる「市民の意向の把握」は的確か\n実施段階や評価・検証の段階における市民意見の把握が弱くないか\n市民意見は政策等の形成に反映されているのか\n市民以外の人の声にも耳を傾ける姿勢が大切では\nこれまで以上に若者や子どもの意見を聴き、参画を担保する必要があるのでは\n新しい市民参加の手法について検討する考えは\n市民からの信頼に応え得る情報公開や発信力強化の考えは\n市民参加条例では、市の責務として、市民の意向を的確に把握し、市の政策等の形成に反映させることを規定しており、そのための方法として、パブリックコメントや審議会等、ワークショップ、市民説明会、アンケート調査から、対象事項の性質、影響、市民の関心度を考慮し、適切な方法を適切な時期に行うこととしている。市では、このことを十分に踏まえて、政策形成過程における市民参加の促進を図っており、また、これらの方法以外にも、たかやま共創ミーティングや意見箱、電子メールなど様々な方法により、積極的に市民の意向等を把握し、政策形成に反映するよう努めている。市民の意見の把握は、ここまでやれば十分であるといったような判断がなかなか難しい性質のものだが、これからも様々な方法により、できるだけ市民意見の把握に取り組んでいきたいと考えている。\n市民参加は、市の政策等の立案時だけではなくて、実施や評価の各過程において、市民が意見を述べ、または提案することと定義しており、実施または評価に関して、適宜適切な方法により、市民の意見や提案をもらう機会を設け、政策等に反映するという方針で進めている。毎年の事業進捗や評価の段階における審議会や関係者との意見交換、アンケート調査、日常的な意見の把握のための意見箱の設置やホームページによる意見聴取など、様々な方法により市民参加を図っているが、政策等の立案時と比較すると、広報での周知や期限を区切った意見聴取など、市民が目にする機会が少ないことから、市民にとっては分かりにくいのではないかといった印象があるとも捉えている。今後も引き続き、事業の実施または評価の段階における市民意見の把握に努めるとともに、効果的な周知などにより、意見を出しやすくするための環境整備を進めていく。また、パブリックコメントや市民説明会、アンケート調査など、集中的に意見を聞く取組が大切とは考えているが、それとはまた別に、日頃の業務や関係者とのコミュニケーションを通して聞く意見等を政策立案等に反映することも大切であると考えている。\n市民の様々な意見を政策に反映するということは、大変手間がかかることだと、職員時代から感じており、まず第一に、市民と接する職員の日頃の接し方というか、物の捉え方にかかっているかなと思っていて、職員には、その手間を惜しまず、しっかりと声を聞いて、直接言っている事象が行政課題なのかどうか、例えば街灯をつけるだけで市民の不安が解消されるのかということも含めて、その裏にある行政課題をしっかりと見極めた上で政策を練っていくことが必要ではないかということを、市長になってからも共有しており、恐らく、それが声なき声を聞くことにつながることだと思う。また、いろいろな場、例えば高齢者の集まる機会に行っても、そこにいるのは来られる方々ばかりで、来られない方がいるということもやはり事実なので、そういったことも含めて意識をしていく必要があるのかなと思っており、例えば、原山の公園や、最近のものではバスの実証実験も、当初３か月を予定していたが、いろいろな方の話を聞く中で、１か月半ということで、時期的にも皆さんと話をした。何が大切かといえば、やはりコミュニケーションをしっかり取ることで、手間を手間と惜しまずに、職員としてプロに徹して、市民と接していくことが一番大切じゃないかということは言っており、そういった思いが職員の中でしっかりと風通しよくなるという組織づくりも大切ではないかと考えていて、かなり意識をして、これからの市政運営をしていきたいと思っている。バスの実証実験についても、心配をしている方もいれば、医院の待合所で、ある程度年を召された方がありがとうございますと言ったこともあり、いろいろな意見をどういうふうにバランスを取って市政に反映するかは意識しており、パブリックコメントや審議会などの聞く場では、それなりの回答しかできないことがあるかもしれない、ないかもしれないが、職員とは、そういった姿勢で市民と接する中で、声なき声を聞いていくことも大切であることを、これからも共有していきたいと思っている。\nめでたの会の会員にかかわらず、高山市出身の方や、深く関わりを持ち続けている方が多くおり、そういった市外の方の視点から市や市政を見てもらい、意見を聞くことは大変有意義なことと捉えている。具体的な案件としては、人材確保をテーマにして昨年開催した、たかやま共創ミーティングの中で、高山市出身の学生に参加してもらったということもあり、現在進めている高山駅西まちづくりでは、市民に限らず意見をもらい、その中で、市出身の大学生などからも意見をもらっている。今後も様々な機会を設けながら、市外の方と接する機会があるので、そういったところで特定の施策や事業だけではなく、広く意見を聞くという姿勢で、市民はもとより、市民以外の人の意見も政策立案等に生かしていきたいと考えている。\n若者や子どもの意見を聞き、市の政策等に意見を反映させる一連のプロセスは、社会参加を促進させるとともに、若者、子どもの学びや成長にもつながるものと思っており、大変重要であると認識している。これまでも、例えば、原山市民公園の大型遊具整備において、子どもを含む市民意見を広く聞いたほか、地元小学校に公園整備をテーマに出前講座を行い、その意見を反映させ、また、若者活動支援事業補助金を活用した団体の活動報告会を開催し、意見交換を行うなど、若者や子どもの様々な意見や思いを形にしてきたと捉えている。若者や子どもの意見を聞き、市の政策等にどう反映させるかといった取組は、これまでも案件に応じて、効果的な手法を検討して実施してきているが、今後は議員が紹介した若者議会のような仕組みも含めて、若者や子どもの社会参加を担保することについて、まずは他市の事例を確認するなど研究を進めていきたいと思っている。\n無作為抽出型市民参加の手法は、価値観やライフスタイルが多様化する現代において、様々なバックグラウンドを持つ市民の意見を把握できるなどのメリットがある一方で、無作為抽出された市民が、市から強制されたと誤解を与えるおそれがあるため、市の市民参加方法として適切かどうかも含めて慎重に判断する必要があると思っている。なお、まちづくりアンケートや一部の計画策定のための基礎調査では、無作為抽出した市民を対象に、まちづくりに関する満足度や市民ニーズなどを把握する取組を行っており、幅広く、これまで市政に参加していない方も含め、多様な市民意見の把握に努めていきたいとは考えている。市民参加の新たな方法は、その有効性や効果を踏まえた上で検討していく必要があると捉えているが、無作為抽出についても、一定の効果があるという判断をしている自治体もあるということなので、しっかり研究をして、有効な方法であれば、市としても前向きに検討はしていきたいと思っている。\n自らの意見や行動に責任を持って参加するように努めてもらうことは、市民参加条例でも市民の役割として規定しており、市もそうあるべきと考えている。また、市民参加しやすい環境を整備することや、市政に関する情報を市民に分かりやすく、かつ、積極的に提供することは、市民参加条例に市の責務として規定しており、こうしたことも踏まえ、市では日頃から、職員が住民とコミュニケーションを取りながら業務を進めることを大切にするとともに、各種会議等をできる限り公開で開催したり、予算編成過程や事業評価の結果を公開するなど、市民が市政に関する情報を得やすい環境づくりに取り組んでいる。市民に役立つ情報（補助金やイベント、施設利用など）や知ってもらいたい情報（防災、ごみ処理、各種規制や届出など）を広報紙やホームページを始めとした様々な媒体を活用して発信しているが、市民ニーズに合わせて効果的に提供するためには、戦略的に広報事業を展開する必要があることから、昨年度、職員が広報活動を行う上での指針となる高山市広報戦略を策定し、伝えるだけではなく、確実に伝わる広報を目指して、ＬＩＮＥやインスタグラムなど各種ＳＮＳの特性を生かしたターゲットを明確にした情報発信や、プレスリリース配信サービス（ＰＲ　ＴＩＭＥＳ）の利用、ホームページのトップページのリニューアルなどを実施している。今年度は、市民目線で高山市の魅力を広く発信するインスタアンバサダーや、広報活動に意見をもらう広報モニターの設置などにも取り組んでおり、また、全職員が広報担当という意識を持って適時適切な情報発信を行うことが大切であることから、全職員を対象とした研修なども実施しており、今後も、伝わる広報の実現に向け、戦略的に取り組んでいく。\n耳の不自由な方への窓口対応について\n耳の不自由な方への対応の現状と課題は\n軟骨伝導イヤホンを導入する考えは\n市民課や高年介護課、福祉課や福祉サービス総合相談支援センターなどの窓口には、時々、耳の不自由な方が来ることがあり、その際には、大きな声でゆっくりと話しかけて、コミュニケーションを円滑にしようと心がけているほか、筆談が必要な方には申し出てもらうよう耳マークを全ての窓口で表示するなど、その方に合った方法で対応している。課題としては、マスクを着用していたり、パーティション越しでのやり取りが聞こえにくいという方がいることや、聞こえにくいということで窓口で大きな声で会話すると、来庁者のプライバシー保護上よくないこと、さらには、筆談について時間がかかって少し面倒に感じる方などがいることなどと捉えている。そういったことについては、現状では、気をつけて対応することが必要として対応している。\n庁舎管理をしている財務部長として、全ての窓口を統括的にどうするかという判断の中での回答となった。職員がマイクに向かって話して、軟骨伝導イヤホンで聞いてもらうのは、コミュニケーションがよりスムーズになる方法の１つと考えており、県内他市、大垣市や各務原市でも導入の事例があり、補聴器よりも聞こえやすいと喜ばれた方がいるとも聞いているし、やり取りの時間短縮にもなることも確認した。コミュニケーションの妨げになる原因はいろいろあるので、それぞれの窓口でどのような客が来て、どのような方法がその方にとってよいのか研究しながら、まずは、耳の遠い方、耳が不自由な方の頻度が高い、先ほど紹介した窓口において、軟骨伝導イヤホンを設置し、その効果を検証していきたいと考えている。\n水道の業務継続計画（ＢＣＰ）について\n能登半島地震を受けて被害想定レベルや段階的シミュレーション、目標設定等の見直しは\n市職員が現場で指揮を取るための技術習得や訓練の状況は\n別立てで「受援計画」が必要なのでは\n水道ＤＸの取組をさらに強化する必要があるのでは\n水道の業務継続を盤石に支える経営改善にビジョンはあるか\n高山市地域防災計画に基づき、必要な業務の継続と応急復旧に向けた体制を早期に立ち上げるための高山市上水道事業業務継続計画（上水道ＢＣＰ）を策定している。大規模な災害等で職員、庁舎、設備等に相当な被害を受けても、優先実施業務を中断させず、たとえ中断しても許容される時間内に復旧できるようにすることを目標に、業務の継続並びに早期復旧において、市民、職員、関係者の安全確保を第一優先とすることや、市民生活や地域経済活動に必要となる給水機能を優先的に回復することなどを基本方針としている。震度５強以上の地震が発生した際に、３日間給水できない地域が発生するなどの被害と業務遅延による影響を想定し、復旧と優先業務の実施に向けた、各業務ごとの対応目標時間や対応者、対策など具体的な手順及び方法を定めている。上水道ＢＣＰの見直しについては、能登半島地震における対応の課題について、国などからの情報を参考に、今後検討していく。\n医療機関や防災関係機関、避難所などの重要施設は、優先的に給水を復旧する必要があるので、復旧工事用資材の備蓄や調達、迅速に対応ができる体制づくりが必要であると認識している。上水道ＢＣＰでは、保有している資機材の備蓄品リストや調達先のリストを整理するとともに、訓練計画を定め、市防災訓練に併せて実地訓練を行っている。研修や訓練の内容としては、緊急時給水拠点における給水訓練、指定管理者や応急給水支援組織との情報伝達訓練などを実施するとともに、ふだんより漏水など突発事案を通じて、指定管理者と連携した対応や給水車による応急給水の実施、復旧に向けた工事店への指導指示、併せて、熟練職員による若手職員への技術継承など、職員の対応力、適応力の向上に努めている。\n上水道ＢＣＰでは、被災状況の調査や復旧に関して、支援要請が必要かを判断し、支援要請を行う場合の連絡方法や受入場所の確保について定めている。支援要請先となる日本水道協会では、能登半島地震においても応急給水支援や応急復旧活動を主に担っており、市水道部の職員も延べ１８名が七尾市などの被災地において、日本水道協会の現場本部の指揮の下、応急給水を実施し、支援の基となる災害時相互応援に関する協定では、要請方法、応援体制、応援職員の受入れや費用負担なども定めていて、派遣した職員からもスムーズに支援活動に取り組むことができたとの報告を受けている。また、日本水道協会により、地震時緊急時対応の手引きが策定されており、各水道事業者による相互応援の仕組みと役割、応援活動の留意事項、報告や引継方法などが明確にマニュアル化されている。これらの協定や手引の活用により、スムーズな支援の受入れは可能であると現在のところは考えており、受援計画の策定は考えていないが、必要に応じて、業務継続計画の内容などの充実に努めていく。\n令和４年度までに整備した上水道ＧＩＳ（上水道情報管理システム）は、管路が破損し、漏水が発生した場合に、仕切り弁操作による断水区域が瞬時に把握できる機能があり、被災時においても有効に機能するものと考えており、データ化した台帳や管網図は、毎年データ更新を行うとともに、データのバックアップを行っており、消失することのないよう安全に保管している。今年度実施する、ＡＩを活用した漏水リスク調査の結果は、優先更新マップといった地図化は考えていないが、漏水調査箇所の抽出のほか、老朽管の更新を検討するに当たり、選定の参考に活用することとしている。スマートメーターは、検針業務の軽減や宅内漏水の早期発見のほか、高齢者の見守りなどに活用が期待できるとされているが、整備費用及び定期的な更新費用などを考慮すると、現時点では、高山市において面的な導入は困難であると考えており、今後、技術革新により普及が進み、安価なスマートメーターが開発されることを現在のところ期待している。なお、スマートメーターは、現在、冬季積雪などにより検針困難な箇所については、スポット的な導入を行っている。\n水道事業を取り巻く経営環境は、急速に進む人口減少に伴う水需要の減少や、水道施設の老朽化に伴う更新需要の増加などにより大変厳しい状況にあるが、安全で良質な水道水を安定して供給するという責務を負っているので、持続可能な水道事業を構築するため、市水道ビジョン・経営戦略に基づき、水環境の保全、災害に強い施設づくり、経営基盤の強化に取り組んでいる。かつては、３億円を超える純利益があり、水道施設の耐震化や老朽化施設に必要な投資財源を確保できていたが、直近の決算では、純利益が１億円弱まで落ち込み、来年度以降は、十分な投資財源が確保できないことや、事業運営にも影響を及ぼすという厳しい状況になることを予測している。料金改定は、市民や事業者に大変な負担をかけることになるので、令和２年３月に策定した現在の市水道ビジョン・経営戦略では、計画期間の終期の令和１１年度をめどに料金改定を行うことを予定していたが、今後の社会経済情勢や、水道事業会計の収支状況を踏まえて、適切に判断していきたいと考えている。",
+      "source_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406ippan.pdf#page=13",
+      "publish_status": "published"
+    },
+    {
+      "id": "1a8aee74-e354-5d30-af9b-539ef17e7ef7",
+      "session_slug": "reiwa6-06-teireikai",
+      "question_type": "general",
+      "questioner_name": "岩垣和彦",
+      "questioner_party": "創政・改革クラブ",
+      "questioner_number": 17,
+      "session_day": 2,
+      "question_date": "2024-06-07",
+      "question_order": 3,
+      "summary": "2024年6月7日・3番目。公契約条例の厳格な運用と補助金や委託料により事業者が発注する契約の適正確保について",
+      "topics": [
+        {
+          "title": "公契約条例の厳格な運用と補助金や委託料により事業者が発注する契約の適正確保について",
+          "question_summary": "基本理念には、公正性や透明性・競争性の確保、品質確保、労働環境の確保、社会的責任の向上、地域経済及び地域社会の健全な発展に配慮するよう努めることが明記されているが、基本理念の重要性とその認識を伺う／市の責務には、適正な予定価格の積算、適正な入札方法の採用と市内事業者の積極的活用、変更契約への対応、公契約の不正行為の排除の徹底、公契約に関する情報の公表を定めている。その中で、市内事業者の積極的活用は事業によって対応が様々で市の責務がどのように果たされているのか（指定管理者も含め）／適正な労働環境を確保するため事業者から報告書を提出することになっているが、その労働実態と適正な労働の対価の支払い実態はどうなっているのか。また、市はその報告をする考えはないのか／会計年度任用職員の一時金の支給を踏まえ、指定管理者に対しても同様に人件費分を支出されたが、令和６年度においても増額分を指定管理料に上乗せする考えはあるのか／補助金や委託料を市が支出しその財源で事業者側が高額な契約を行う事例は、どの程度あるのか（金額と件数）／補助金や委託料を原資として事業者側が契約を締結する場合に、補助金や委託料の額の適正価格についてどういった判断がされて支出されているのか。また、その後の監視体制はどうなっているのか／市は補助金や委託料の予算執行にあたっては、市民から徴収された税金等の貴重な財源で賄われていることに配慮し、補助金や委託料が公正かつ効率的に使用されるよう、補助金等適正化に関する条例の制定も必要ではないか",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "基本理念には、公正性や透明性・競争性の確保、品質確保、労働環境の確保、社会的責任の向上、地域経済及び地域社会の健全な発展に配慮するよう努めることが明記されているが、基本理念の重要性とその認識を伺う／市の責務には、適正な予定価格の積算、適正な入札方法の採用と市内事業者の積極的活用、変更契約への対応、公契約の不正行為の排除の徹底、公契約に関する情報の公表を定めている。その中で、市内事業者の積極的活用は事業によって対応が様々で市の責務がどのように果たされているのか（指定管理者も含め）／適正な労働環境を確保するため事業者から報告書を提出することになっているが、その労働実態と適正な労働の対価の支払い実態はどうなっているのか。また、市はその報告をする考えはないのか／会計年度任用職員の一時金の支給を踏まえ、指定管理者に対しても同様に人件費分を支出されたが、令和６年度においても増額分を指定管理料に上乗せする考えはあるのか／補助金や委託料を市が支出しその財源で事業者側が高額な契約を行う事例は、どの程度あるのか（金額と件数）／補助金や委託料を原資として事業者側が契約を締結する場合に、補助金や委託料の額の適正価格についてどういった判断がされて支出されているのか。また、その後の監視体制はどうなっているのか／市は補助金や委託料の予算執行にあたっては、市民から徴収された税金等の貴重な財源で賄われていることに配慮し、補助金や委託料が公正かつ効率的に使用されるよう、補助金等適正化に関する条例の制定も必要ではないか",
+          "exchanges": [
+            {
+              "question": "基本理念には、公正性や透明性・競争性の確保、品質確保、労働環境の確保、社会的責任の向上、地域経済及び地域社会の健全な発展に配慮するよう努めることが明記されているが、基本理念の重要性とその認識を伺う",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "財務部長",
+                  "answer_summary": "公契約における基本的な考え方の明確化、適正な労働環境の確保等を目的とした制度として、公契約条例における基本理念は重要であると認識している。市は、基本理念にのっとり、国が設定する労務単価や経済社会情勢の変化及び市場における取引価格等を考慮した積算、建設工事での価格だけでなく総合的に優れた調達を目的とする総合評価落札方式の導入といった契約方法の採用、土木一式工事などを対象に市民の安心・安全を守るための市内企業育成を目的とした市内本店優先発注、物価高騰や不測の事態に起因する適正な変更契約の実施、法令違反による指名停止の適正な実施など不正行為の排除の徹底、発注見通しや入札結果の公表など公契約に関する情報の公開を実施してきた。事業者においても、事業者の責務として労働基準法等関係法令の遵守、福利厚生の増進や適切な賃金の支払いなど労働環境の確保が行われていることが、労働実態調査から確認されており、事業者が条例に違反している場合は申し出ることができることとなっているが、これまでそのような申出はなく、事業者においても公契約条例の基本理念が浸透してきていると考えている。引き続き、基本理念が適切に推進されるよう取り組んでいく。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "市の責務には、適正な予定価格の積算、適正な入札方法の採用と市内事業者の積極的活用、変更契約への対応、公契約の不正行為の排除の徹底、公契約に関する情報の公表を定めている。その中で、市内事業者の積極的活用は事業によって対応が様々で市の責務がどのように果たされているのか（指定管理者も含め）",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "財務部長",
+                  "answer_summary": "公契約条例には、基本理念に地域経済及び地域社会の健全な発展に配慮するよう努めることとの規定が、市の責務に市内事業者の積極的な活用を図ることとの規定があり、これらは、他市で市内事業者に限定した発注は違法とされた判例があることも踏まえながら、市外事業者を完全に排除するのでなく、市内事業者の活用について配慮するよう定めたものである。市の発注する業務では、この規定を念頭に、可能な範囲において市内事業者への優先発注に努めており、特に建設工事では、災害時の対応に備えた事業者の育成という観点から市内事業者への優先発注を行っているが、建設工事以外については、基本理念と市の責務にのっとった対応をしている。指定管理業務も同様の考え方に基づき、施設の特性を踏まえ、豊富で専門的な管理、運営能力を必要とする施設に限定して全国公募を行うものとし、指定管理選考委員会で審議の上、決定している。引き続き、市内事業者の積極的な活用について適切に実施していく。",
+                  "kind": "main"
+                },
+                {
+                  "answerer_role": "財務部長",
+                  "answer_summary": "議員の言うように、基本理念に地域経済及び地域社会の健全な発展に配慮するよう努めることとあるので、まずそこにのっとり、市の責務として市内事業者の積極的な活用を図るという規定があるので、そのように実施していきたいと思っている。",
+                  "kind": "re"
+                }
+              ]
+            },
+            {
+              "question": "適正な労働環境を確保するため事業者から報告書を提出することになっているが、その労働実態と適正な労働の対価の支払い実態はどうなっているのか。また、市はその報告をする考えはないのか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "財務部長",
+                  "answer_summary": "平成３０年の条例施行以来、高山市公契約条例に基づき、市の発注工事や委託に対し、受注企業の労働条件や労働環境を調査しており、今までの調査で労働者の賃金が最低賃金を下回ったことはなく、労働環境報告書を集計した結果、有給休暇が取りやすい事業所が増えるなど、労働環境の改善にも一定の成果があるものと捉えている。事業者が適切な賃金を支給しないなど条例に違反しているときは、労働者が市に申出できることになっているが、今までそのような申出はなく、事業者の責務である労働者の適正な労働環境の確保について、事業者において適切な実施がされていると考えている。労働環境報告書は毎年集計し、結果は公契約懇話会で報告しており、市民に対しては窓口でも閲覧可能となっている。今後も、条例の目的が達成できるよう、労働者の適正な労働環境が確保されるよう取り組んでいく。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "会計年度任用職員の一時金の支給を踏まえ、指定管理者に対しても同様に人件費分を支出されたが、令和６年度においても増額分を指定管理料に上乗せする考えはあるのか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "総務部長",
+                  "answer_summary": "令和５年度の指定管理料については、市の会計年度任用職員の賃金上昇等に合わせて、指定管理者の賃金職員の処遇改善を図ることなどを目的に、令和５年度の３月補正で指定管理料の増額対応をした。令和６年度については、令和６年度当初予算で、令和５年度３月補正で対応した増額分も反映した形で予算計上している。加えて、令和６年度より開始する会計年度任用職員の勤勉手当の支給分も、指定管理者の賃金に反映した形で予算計上しており、指定管理者にはその旨を通知し、賃金職員の処遇改善等に努めてもらいたいと考えている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "補助金や委託料を市が支出しその財源で事業者側が高額な契約を行う事例は、どの程度あるのか（金額と件数）",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "財務部長",
+                  "answer_summary": "補助金は、地方自治法の規定に基づき、市が要綱等を定め、特定の事業等に対し、助成するため、あるいは奨励するために、財政的な援助として公益上の必要があると認めた場合に反対給付を求めずに支出するもので、委託料は、本質的に地方公共団体自身が行わなければならないもの以外の事務事業を、他の機関あるいは特定の者に委託して行わせることができるもので、一般的には直接実施するよりも他の者に委託して実施するほうが効率的であるものなどを委託契約により実施している。補助事業者または受託事業者側での契約の金額が大きくなるものとしては、補助金では施設や設備の整備、車両の購入に対する助成などがあり、委託料では新型コロナワクチン接種会場運営業務など、複合した業務を一体的に委託する場合が考えられる。いずれも、事業者において事業の全部または一部を契約する場合や複数契約する場合など様々な形態があり、市は事業者同士で結ばれる契約の取りまとめまでは行っておらず、金額と件数は把握していない。補助金や委託料の金額は大小様々だが、いずれも公金を支出するという性格は同じであり、補助金は補助要綱等で補助対象となる額などを定め、補助事業の実績により額を確定し、委託料は市が必要とする仕様において適正な額を積算し契約するなど、適正な執行に努めている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "補助金や委託料を原資として事業者側が契約を締結する場合に、補助金や委託料の額の適正価格についてどういった判断がされて支出されているのか。また、その後の監視体制はどうなっているのか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "財務部長",
+                  "answer_summary": "補助事業者側での契約のことについては、いわゆる実績報告をもって確認している。委託料については、いわゆる完了報告、検査の中で確認している。",
+                  "kind": "main"
+                },
+                {
+                  "answerer_role": "財務部長",
+                  "answer_summary": "市から補助事業者に交付する場合は、まず事前に補助申請という形で事業計画を出してもらい、交付要綱に沿ったものかどうか審査をして決定し、事業実施の完了後に完了報告を出してもらう。完了報告は、最初に事業実施をする状態のものがどのように実施されたかというものなので、議員が言われるように、その先の民間と民間、さらに民間と民間という形のものについて全てを把握することは難しく、現在のところ、市としては、事業計画、事業報告について適正なものかどうかを判断して補助金等を支出している。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "市は補助金や委託料の予算執行にあたっては、市民から徴収された税金等の貴重な財源で賄われていることに配慮し、補助金や委託料が公正かつ効率的に使用されるよう、補助金等適正化に関する条例の制定も必要ではないか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "財務部長",
+                  "answer_summary": "補助金や委託料の予算執行については、他市で補助金等の執行に関する条例制定の事例があることは認識している。市では、条例によらず、補助金交付規則や契約規則を設けて必要となる条項を規定し、また、公契約条例で市の責務として市の発注する契約では適正な予定価格を定めるよう規定するなどにより、適正に執行している。そのため、現時点ではあるが、条例を制定する考えはないが、議員が言われたことについては、しっかり研究したいと考えている。",
+                  "kind": "main"
+                },
+                {
+                  "answerer_role": "市長",
+                  "answer_summary": "議員が指摘の点は、かなり難しい部分があると思う。補助金にはいろいろな補助金があり、額も違い、補助金を出すことで事業自体を推奨するものや、業者が補助金があることを推奨することでその事業を展開していくもの、いろいろなパターンがあると思っており、国の観光庁の補助金では、しっかりと見積りを、しかも複数のところから取って、添付して安いほうで出すというような手法があるが、高山はまだ取っておらず、ある程度そういった厳格な対応を求めることは必要だと思っている。ただ、あまり求め過ぎると、補助金を受け取る側が物すごく煩雑になり、補助金が使いにくいという声も以前あったかと思うので、そのバランスをどう取るかだと思う。一番の心配は、「補助金を支出した側」が、公金として物品を購入するに当たっても、ただ形式上に買うだけでなく、どこかの利害につながるようなことがあるかどうかということだと思っているので、ちょっと研究させてもらい、今この場でどういった方策が必要かどうかはちょっと申し上げられないが、貴重な指摘として受け止め、引き続き研究して、財務部長が答えたような対応をしたい。",
+                  "kind": "main"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "answer_raw_text": null,
+      "search_text": "岩垣和彦\n公契約条例の厳格な運用と補助金や委託料により事業者が発注する契約の適正確保について\n基本理念には、公正性や透明性・競争性の確保、品質確保、労働環境の確保、社会的責任の向上、地域経済及び地域社会の健全な発展に配慮するよう努めることが明記されているが、基本理念の重要性とその認識を伺う\n市の責務には、適正な予定価格の積算、適正な入札方法の採用と市内事業者の積極的活用、変更契約への対応、公契約の不正行為の排除の徹底、公契約に関する情報の公表を定めている。その中で、市内事業者の積極的活用は事業によって対応が様々で市の責務がどのように果たされているのか（指定管理者も含め）\n適正な労働環境を確保するため事業者から報告書を提出することになっているが、その労働実態と適正な労働の対価の支払い実態はどうなっているのか。また、市はその報告をする考えはないのか\n会計年度任用職員の一時金の支給を踏まえ、指定管理者に対しても同様に人件費分を支出されたが、令和６年度においても増額分を指定管理料に上乗せする考えはあるのか\n補助金や委託料を市が支出しその財源で事業者側が高額な契約を行う事例は、どの程度あるのか（金額と件数）\n補助金や委託料を原資として事業者側が契約を締結する場合に、補助金や委託料の額の適正価格についてどういった判断がされて支出されているのか。また、その後の監視体制はどうなっているのか\n市は補助金や委託料の予算執行にあたっては、市民から徴収された税金等の貴重な財源で賄われていることに配慮し、補助金や委託料が公正かつ効率的に使用されるよう、補助金等適正化に関する条例の制定も必要ではないか\n公契約における基本的な考え方の明確化、適正な労働環境の確保等を目的とした制度として、公契約条例における基本理念は重要であると認識している。市は、基本理念にのっとり、国が設定する労務単価や経済社会情勢の変化及び市場における取引価格等を考慮した積算、建設工事での価格だけでなく総合的に優れた調達を目的とする総合評価落札方式の導入といった契約方法の採用、土木一式工事などを対象に市民の安心・安全を守るための市内企業育成を目的とした市内本店優先発注、物価高騰や不測の事態に起因する適正な変更契約の実施、法令違反による指名停止の適正な実施など不正行為の排除の徹底、発注見通しや入札結果の公表など公契約に関する情報の公開を実施してきた。事業者においても、事業者の責務として労働基準法等関係法令の遵守、福利厚生の増進や適切な賃金の支払いなど労働環境の確保が行われていることが、労働実態調査から確認されており、事業者が条例に違反している場合は申し出ることができることとなっているが、これまでそのような申出はなく、事業者においても公契約条例の基本理念が浸透してきていると考えている。引き続き、基本理念が適切に推進されるよう取り組んでいく。\n公契約条例には、基本理念に地域経済及び地域社会の健全な発展に配慮するよう努めることとの規定が、市の責務に市内事業者の積極的な活用を図ることとの規定があり、これらは、他市で市内事業者に限定した発注は違法とされた判例があることも踏まえながら、市外事業者を完全に排除するのでなく、市内事業者の活用について配慮するよう定めたものである。市の発注する業務では、この規定を念頭に、可能な範囲において市内事業者への優先発注に努めており、特に建設工事では、災害時の対応に備えた事業者の育成という観点から市内事業者への優先発注を行っているが、建設工事以外については、基本理念と市の責務にのっとった対応をしている。指定管理業務も同様の考え方に基づき、施設の特性を踏まえ、豊富で専門的な管理、運営能力を必要とする施設に限定して全国公募を行うものとし、指定管理選考委員会で審議の上、決定している。引き続き、市内事業者の積極的な活用について適切に実施していく。\n議員の言うように、基本理念に地域経済及び地域社会の健全な発展に配慮するよう努めることとあるので、まずそこにのっとり、市の責務として市内事業者の積極的な活用を図るという規定があるので、そのように実施していきたいと思っている。\n平成３０年の条例施行以来、高山市公契約条例に基づき、市の発注工事や委託に対し、受注企業の労働条件や労働環境を調査しており、今までの調査で労働者の賃金が最低賃金を下回ったことはなく、労働環境報告書を集計した結果、有給休暇が取りやすい事業所が増えるなど、労働環境の改善にも一定の成果があるものと捉えている。事業者が適切な賃金を支給しないなど条例に違反しているときは、労働者が市に申出できることになっているが、今までそのような申出はなく、事業者の責務である労働者の適正な労働環境の確保について、事業者において適切な実施がされていると考えている。労働環境報告書は毎年集計し、結果は公契約懇話会で報告しており、市民に対しては窓口でも閲覧可能となっている。今後も、条例の目的が達成できるよう、労働者の適正な労働環境が確保されるよう取り組んでいく。\n令和５年度の指定管理料については、市の会計年度任用職員の賃金上昇等に合わせて、指定管理者の賃金職員の処遇改善を図ることなどを目的に、令和５年度の３月補正で指定管理料の増額対応をした。令和６年度については、令和６年度当初予算で、令和５年度３月補正で対応した増額分も反映した形で予算計上している。加えて、令和６年度より開始する会計年度任用職員の勤勉手当の支給分も、指定管理者の賃金に反映した形で予算計上しており、指定管理者にはその旨を通知し、賃金職員の処遇改善等に努めてもらいたいと考えている。\n補助金は、地方自治法の規定に基づき、市が要綱等を定め、特定の事業等に対し、助成するため、あるいは奨励するために、財政的な援助として公益上の必要があると認めた場合に反対給付を求めずに支出するもので、委託料は、本質的に地方公共団体自身が行わなければならないもの以外の事務事業を、他の機関あるいは特定の者に委託して行わせることができるもので、一般的には直接実施するよりも他の者に委託して実施するほうが効率的であるものなどを委託契約により実施している。補助事業者または受託事業者側での契約の金額が大きくなるものとしては、補助金では施設や設備の整備、車両の購入に対する助成などがあり、委託料では新型コロナワクチン接種会場運営業務など、複合した業務を一体的に委託する場合が考えられる。いずれも、事業者において事業の全部または一部を契約する場合や複数契約する場合など様々な形態があり、市は事業者同士で結ばれる契約の取りまとめまでは行っておらず、金額と件数は把握していない。補助金や委託料の金額は大小様々だが、いずれも公金を支出するという性格は同じであり、補助金は補助要綱等で補助対象となる額などを定め、補助事業の実績により額を確定し、委託料は市が必要とする仕様において適正な額を積算し契約するなど、適正な執行に努めている。\n補助事業者側での契約のことについては、いわゆる実績報告をもって確認している。委託料については、いわゆる完了報告、検査の中で確認している。\n市から補助事業者に交付する場合は、まず事前に補助申請という形で事業計画を出してもらい、交付要綱に沿ったものかどうか審査をして決定し、事業実施の完了後に完了報告を出してもらう。完了報告は、最初に事業実施をする状態のものがどのように実施されたかというものなので、議員が言われるように、その先の民間と民間、さらに民間と民間という形のものについて全てを把握することは難しく、現在のところ、市としては、事業計画、事業報告について適正なものかどうかを判断して補助金等を支出している。\n補助金や委託料の予算執行については、他市で補助金等の執行に関する条例制定の事例があることは認識している。市では、条例によらず、補助金交付規則や契約規則を設けて必要となる条項を規定し、また、公契約条例で市の責務として市の発注する契約では適正な予定価格を定めるよう規定するなどにより、適正に執行している。そのため、現時点ではあるが、条例を制定する考えはないが、議員が言われたことについては、しっかり研究したいと考えている。\n議員が指摘の点は、かなり難しい部分があると思う。補助金にはいろいろな補助金があり、額も違い、補助金を出すことで事業自体を推奨するものや、業者が補助金があることを推奨することでその事業を展開していくもの、いろいろなパターンがあると思っており、国の観光庁の補助金では、しっかりと見積りを、しかも複数のところから取って、添付して安いほうで出すというような手法があるが、高山はまだ取っておらず、ある程度そういった厳格な対応を求めることは必要だと思っている。ただ、あまり求め過ぎると、補助金を受け取る側が物すごく煩雑になり、補助金が使いにくいという声も以前あったかと思うので、そのバランスをどう取るかだと思う。一番の心配は、「補助金を支出した側」が、公金として物品を購入するに当たっても、ただ形式上に買うだけでなく、どこかの利害につながるようなことがあるかどうかということだと思っているので、ちょっと研究させてもらい、今この場でどういった方策が必要かどうかはちょっと申し上げられないが、貴重な指摘として受け止め、引き続き研究して、財務部長が答えたような対応をしたい。",
+      "source_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406ippan.pdf#page=14",
+      "publish_status": "published"
+    },
+    {
+      "id": "785dd082-ac98-5ebf-996a-df786c82527c",
+      "session_slug": "reiwa6-06-teireikai",
+      "question_type": "general",
+      "questioner_name": "倉田博之",
+      "questioner_party": "創政・改革クラブ",
+      "questioner_number": 19,
+      "session_day": 2,
+      "question_date": "2024-06-07",
+      "question_order": 4,
+      "summary": "2024年6月7日・4番目。３月議会において承認された補正予算“指定管理料の人件費分増額”の正しい執行、及び指定管理料の公金意識などにおける指定管理受託事業者の適格性について／「公益通報者の保護」に関し、市役所内の現行体制や取組の状況と空気感の醸成、及び指定管理施設の職場環境の監視と内部への責任ある立ち入りについて",
+      "topics": [
+        {
+          "title": "３月議会において承認された補正予算“指定管理料の人件費分増額”の正しい執行、及び指定管理料の公金意識などにおける指定管理受託事業者の適格性について",
+          "question_summary": "令和６年第１回高山市議会定例会において、議第３４号令和５年度高山市一般会計補正予算（第１２号）により、人事院勧告を踏まえた指定管理料の人件費分の増額３，１３０万円が上程され、３月２６日全員一致で承認された。しかしながら、一部の指定管理者に対し市が過分な金額を振り込み、相手先の被雇用者に指摘されて、市が受託者に対し差額の返還請求を行っているケースがあるという情報を「一般社団法人市民総合政策フォーラム」が巷間から聞き及び、その真偽の調査依頼があった。現場の聞き取りなど行っている中、５月２８日の中日新聞岐阜県版で「飛騨高山まちの体験交流館」の指定管理料の取り扱いに関する事件が報じられたが、まずはその端緒である市の不手際の有無と各施設に支出された金額の積算根拠についてお尋ねする。また情報どおりであるなら、なぜそういった間違いが起きたのかも併せてお尋ねする／当該補正額については議決後速やかに各施設に支出されたと認識しているが、支出先の「飛騨高山まちの体験交流館」において被雇用者に給付されておらず、被雇用者から抗議が相次いでいるという情報を市民フォーラムから提供されており、その後新聞報道で同内容とその後の受託本社の給付意志を確認した。しかしながら問題発覚以前は、給付を求める被雇用者に対し域外本社の受託事業者は、「給付を行わず、本社の社内留保とする」旨をはっきり伝えたことも調査で分かっている。このことは指定管理料の目的外流用を意図的に企てたものであるだけでなく、労働基準法や刑法など、さまざまな法令にも抵触する可能性がある。市側から支出相手方を見ても公金の不正受給であり、刑事罰の対象にもなりえると考えるものだが、市はどういった見解をもってこの事件に対応しているのか／修正されて事業者に支出された賃金増額分が、正しく被雇用者に渡されているかを市は把握をしているか。現代社会において、コンプライアンス意識や職場環境などに基づく企業体質の評価は、事業品質の評価を形成する大きな要素になっている。本件に顧み、市において、飛騨高山まちの体験交流館の指定管理受託事業者のコンプライアンス意識や指定管理料に対する公金意識、及び経理や職場環境などを再度調査確認し、公有施設を管理する事業体としての信頼度や適格性を今一度判断する必要性を強く感じている。またその結果は各種のルールに照らし、不当事実の存在を認めた時は、高山市公の施設における指定管理者の指定の手続等に関する条例第１０条及び基本協定第９章における「指定の取り消し等」の適用など、毅然たる対応をもってしかるべき案件だと捉えているが、市の見解はいかがなものか",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "令和６年第１回高山市議会定例会において、議第３４号令和５年度高山市一般会計補正予算（第１２号）により、人事院勧告を踏まえた指定管理料の人件費分の増額３，１３０万円が上程され、３月２６日全員一致で承認された。しかしながら、一部の指定管理者に対し市が過分な金額を振り込み、相手先の被雇用者に指摘されて、市が受託者に対し差額の返還請求を行っているケースがあるという情報を「一般社団法人市民総合政策フォーラム」が巷間から聞き及び、その真偽の調査依頼があった。現場の聞き取りなど行っている中、５月２８日の中日新聞岐阜県版で「飛騨高山まちの体験交流館」の指定管理料の取り扱いに関する事件が報じられたが、まずはその端緒である市の不手際の有無と各施設に支出された金額の積算根拠についてお尋ねする。また情報どおりであるなら、なぜそういった間違いが起きたのかも併せてお尋ねする／当該補正額については議決後速やかに各施設に支出されたと認識しているが、支出先の「飛騨高山まちの体験交流館」において被雇用者に給付されておらず、被雇用者から抗議が相次いでいるという情報を市民フォーラムから提供されており、その後新聞報道で同内容とその後の受託本社の給付意志を確認した。しかしながら問題発覚以前は、給付を求める被雇用者に対し域外本社の受託事業者は、「給付を行わず、本社の社内留保とする」旨をはっきり伝えたことも調査で分かっている。このことは指定管理料の目的外流用を意図的に企てたものであるだけでなく、労働基準法や刑法など、さまざまな法令にも抵触する可能性がある。市側から支出相手方を見ても公金の不正受給であり、刑事罰の対象にもなりえると考えるものだが、市はどういった見解をもってこの事件に対応しているのか／修正されて事業者に支出された賃金増額分が、正しく被雇用者に渡されているかを市は把握をしているか。現代社会において、コンプライアンス意識や職場環境などに基づく企業体質の評価は、事業品質の評価を形成する大きな要素になっている。本件に顧み、市において、飛騨高山まちの体験交流館の指定管理受託事業者のコンプライアンス意識や指定管理料に対する公金意識、及び経理や職場環境などを再度調査確認し、公有施設を管理する事業体としての信頼度や適格性を今一度判断する必要性を強く感じている。またその結果は各種のルールに照らし、不当事実の存在を認めた時は、高山市公の施設における指定管理者の指定の手続等に関する条例第１０条及び基本協定第９章における「指定の取り消し等」の適用など、毅然たる対応をもってしかるべき案件だと捉えているが、市の見解はいかがなものか",
+          "exchanges": [
+            {
+              "question": "令和６年第１回高山市議会定例会において、議第３４号令和５年度高山市一般会計補正予算（第１２号）により、人事院勧告を踏まえた指定管理料の人件費分の増額３，１３０万円が上程され、３月２６日全員一致で承認された。しかしながら、一部の指定管理者に対し市が過分な金額を振り込み、相手先の被雇用者に指摘されて、市が受託者に対し差額の返還請求を行っているケースがあるという情報を「一般社団法人市民総合政策フォーラム」が巷間から聞き及び、その真偽の調査依頼があった。現場の聞き取りなど行っている中、５月２８日の中日新聞岐阜県版で「飛騨高山まちの体験交流館」の指定管理料の取り扱いに関する事件が報じられたが、まずはその端緒である市の不手際の有無と各施設に支出された金額の積算根拠についてお尋ねする。また情報どおりであるなら、なぜそういった間違いが起きたのかも併せてお尋ねする",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "教育委員会事務局長",
+                  "answer_summary": "今回の指定管理料の増額は、昨今の最低賃金の上昇や人員不足、労働者の処遇改善等の課題に対応するために実施したもので、積算根拠は、市の令和５年１２月の会計年度任用職員の給与の増額改定に伴い、指定管理者の非常勤職員の給与についても、市の積算における単価の置き換えにより再算定し、差額を増額支給したものである。飛騨高山まちの体験交流館では、増額分の人件費積算を行う際に、変更する必要のない勤務時間数を増やしてしまっていたことにより、増額の対象ではない費用まで誤って計上し、正しくは７８万９,０００円を支払うべきところ、２００万５,０００円として過大に支払いを行っていた。過大になっている分は、指定管理者との協議の上、既に返還を受けている。このような間違いをしたことにより、指定管理者を始め関係者に迷惑をかけたことを深くわびたい。",
+                  "kind": "main"
+                },
+                {
+                  "answerer_role": "教育委員会事務局長",
+                  "answer_summary": "金額の誤りは、指定管理施設に勤めている方からの指摘ではなく、別の案件の話の中でいろいろなところを精査する中で市のほうで発見したもので、市の事務の誤りで過大な金額を支出したことが発覚したので、それに伴う事務をしたというところであり、そこの部分は認識の違いというか、事実はそういったところなので、理解してほしい。",
+                  "kind": "re"
+                },
+                {
+                  "answerer_role": "市長",
+                  "answer_summary": "この件は、教育委員会の担当課から報告は受けており、それは議会の開会の前で、報道される前だった。今のやり取りを含めて詳細なことは伺っておらず、実際に申し出られた方が指定管理者の雇用主となる方とどういうやり取りをされたかも、その時点では承知していなかったので、改めて詳細を調査し、不適切なことがあれば、指定管理者であるとか、あるいは職員側であれば、しっかりとそれなりの対応をするつもりでいる。",
+                  "kind": "re"
+                },
+                {
+                  "answerer_role": "教育委員会事務局長",
+                  "answer_summary": "増額をした部分の支給がされていないという話をもらったことをもって調査等をする中で、過大な支出の誤りがあったことを発見したもので、誤りがあることをその方から指摘されたわけではない。額が間違っていたところを本人から指摘を受けたということはない。",
+                  "kind": "re"
+                },
+                {
+                  "answerer_role": "市長",
+                  "answer_summary": "そういった心配をしてもらうことに対して申し訳ないと思っており、全くそういう事実はない。今の指定管理者の方とは職員時代から交流はあり、また、市長自身が立ち上げた会社は、その指定管理者の方が管理しているお店の２階を間借りしているが、だからといって、今回の事案に関して恣意的なものがあったということは全くない。このことを話せたことについては、感謝している。",
+                  "kind": "re"
+                }
+              ]
+            },
+            {
+              "question": "当該補正額については議決後速やかに各施設に支出されたと認識しているが、支出先の「飛騨高山まちの体験交流館」において被雇用者に給付されておらず、被雇用者から抗議が相次いでいるという情報を市民フォーラムから提供されており、その後新聞報道で同内容とその後の受託本社の給付意志を確認した。しかしながら問題発覚以前は、給付を求める被雇用者に対し域外本社の受託事業者は、「給付を行わず、本社の社内留保とする」旨をはっきり伝えたことも調査で分かっている。このことは指定管理料の目的外流用を意図的に企てたものであるだけでなく、労働基準法や刑法など、さまざまな法令にも抵触する可能性がある。市側から支出相手方を見ても公金の不正受給であり、刑事罰の対象にもなりえると考えるものだが、市はどういった見解をもってこの事件に対応しているのか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "教育委員会事務局長",
+                  "answer_summary": "指定管理施設の管理運営は、市と指定管理者双方の意識や考え方に差異が生じないように十分な意思疎通を図るとともに対等な協力関係の下で行うこととしており、問題が発生する可能性がある場合は早期に協議、対応することとしている。今回の件も、課題を認識した時点で指定管理者と協議を行い、双方確認、理解の上で対応してもらい、令和５年度の勤務時間に応じて一律のベースアップ分の手当を支払ったという報告は受けている。既に賃金の上昇に対応している状況がないか、給料の支払い状況も確認したところ、賃金職員の時給が令和５年度中に増額されていたり、令和４年度には支払われていなかった賞与が指定管理者独自の判断で支払われていたりして、雇用条件の改善が行われていたことは確認しており、今回の件は指定管理料の増額に対応してもらったものと捉えている。ただ、議員の言うとおり、しっかりその金額を支払うようにといった部分の確認について怠っていた部分もあるかと思うので、反省して、今後しっかり指定管理者と連絡を取り、意思疎通を図りながら業務実施をしていかなければならないと思っている。",
+                  "kind": "main"
+                },
+                {
+                  "answerer_role": "総務部長",
+                  "answer_summary": "議員の指摘のように、今回の指定管理料の増額に当たっては変更協議をしており、その協議書では、明確に非正規職員にというような部分が確かに書いていない部分もある。担当部局には丁寧に直接のやり取りもするよう言っていたが、文章だけでやっている部分もあり、誤解があったり適切な対応ができない部分もあったかと思うので、その部分も市として改めたいと思っており、申し訳なかった。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "修正されて事業者に支出された賃金増額分が、正しく被雇用者に渡されているかを市は把握をしているか。現代社会において、コンプライアンス意識や職場環境などに基づく企業体質の評価は、事業品質の評価を形成する大きな要素になっている。本件に顧み、市において、飛騨高山まちの体験交流館の指定管理受託事業者のコンプライアンス意識や指定管理料に対する公金意識、及び経理や職場環境などを再度調査確認し、公有施設を管理する事業体としての信頼度や適格性を今一度判断する必要性を強く感じている。またその結果は各種のルールに照らし、不当事実の存在を認めた時は、高山市公の施設における指定管理者の指定の手続等に関する条例第１０条及び基本協定第９章における「指定の取り消し等」の適用など、毅然たる対応をもってしかるべき案件だと捉えているが、市の見解はいかがなものか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "副市長",
+                  "answer_summary": "一般論として、指定管理者によっては、最低賃金が上昇した時点で既にその対応をしており、先んじて処遇改善を行った分については今回の支給分の振替を認めており、指摘の事業者についても、年度の当初なのか途中なのか、ちょっと把握していないが、市から追加で出す以前から既に処遇改善を行っていたが、市が支払った七十何万円に対してそこまでの処遇改善はしていなかったので、差額については最後に一時金として支給されたと伺っている。給付を行わずに会社の社内留保にするというようなやり取りなど、指定管理者の方と従業員とのやり取りについては、具体的に事実確認をまだ行っていないので、そういったところもしっかりと確認した上で、市長が言ったように、しっかりと調査をして、指摘のような対応も含めて、今後の対応については適正に対応したい。指摘のあった市の内部の対応についても、しっかりとちょっと調査をして、また明らかにしていきたいと思っている。",
+                  "kind": "main"
+                },
+                {
+                  "answerer_role": "総務部長",
+                  "answer_summary": "指定管理は、正確に言うと契約ではなく協定を結ぶ中で指定管理料を定めるもので、人件費に幾らといった使途は限定しないこととなっており、市が求めるサービス水準をしっかり担保してもらう中で、業務の効率化であるとか何かということで、人員体制や賃金単価は自由裁量となっており、市が賃金で設定したのに正職員でやるという逆のようなこともしている指定管理者もある。市の指定管理業務に携わっている本社の職員などがいた場合も、人工で計算することは認めており、指定管理業務に携わっている業務量に応じて、人工で０.何人工分は指定管理料から支払いができるということは認める。間接経費とか、本社職員が関わっていないのにというような部分は、多分認められない部分があると思うし、コピー代などについても、適正な説明ができる範囲ということになると思っている。",
+                  "kind": "re"
+                },
+                {
+                  "answerer_role": "総務部長",
+                  "answer_summary": "指定管理の仕事以外の本社業務を別給料ももらわずに命じられるという形だと、ちょっと認められる形にはならない。",
+                  "kind": "re"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "「公益通報者の保護」に関し、市役所内の現行体制や取組の状況と空気感の醸成、及び指定管理施設の職場環境の監視と内部への責任ある立ち入りについて",
+          "question_summary": "様々な媒体で「公益通報者をどう守るのか」といった視点が取り上げられている。それらによると、「公益通報者保護法」があるにもかかわらず、公益通報者の約３割が通報したことで不利益を被ったという訴えが各地で起きているという。国は、企業が企業内の不正を早期に発見して従業員と企業自身とを守るため、組織内において不正行為に関する通報・相談を受け付け、調査・是正を行う「内部通報制度」を社内に設置することを奨励しており、すでに積極的に取り組んだ民間企業では、むしろ通報を奨励することにより、企業体質や働き方の改善につながって業績もアップしたとの報告があるとのことだ。地方公共団体に対しても、国は通報対応のガイドラインを示し、窓口の設置や対応業務従事者の配置や育成を薦めている。ただし、これについては、既存の市民相談窓口で対応するといった形骸ではなく、様々な方面からの干渉を受けずに調査・判断等を行える環境でなければ、設置だけでは意味がない。高山市役所内における、公益通報者保護の現行体制や取組状況はどうか。また平素より、幹部が進んでその空気感を醸成させていくことが何より大切だと考えるし、加えて通報の内容に関しても外部に開示されなくては、結局は隠蔽の温床になる。その見解も併せて求める／公益通報者保護の取組を市役所内部だけでなく、市が市内の民間企業に働きかけていくということについては、それを可能にする条例制定等の検討も必要になってくると思われる。しかしながら現況でも、市が契約行為を行う指定管理制度にあっては、市有施設の管理を中期的に請け負う相手方に公益通報者の保護を求めることは、企業品質として社会通念的に必要な概念であるとともに義務的な基準でもある。それができていない受託者は、業務品質も低評価に値する。指定管理協定にあって市は直接の当事者であり、受託事業者への指導責任も確実にある。通報事例の有事の際は、積極的な関与を行ない適切な指導を行う責務があるはずだが、市はどう考えるか。「公益通報者保護法」第１３条では、行政機関が通報を受け取った際は必要な調査を行い、通報対象事実の存在を認めた時は法令に基づく適当な措置を取る義務があるとしている",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "様々な媒体で「公益通報者をどう守るのか」といった視点が取り上げられている。それらによると、「公益通報者保護法」があるにもかかわらず、公益通報者の約３割が通報したことで不利益を被ったという訴えが各地で起きているという。国は、企業が企業内の不正を早期に発見して従業員と企業自身とを守るため、組織内において不正行為に関する通報・相談を受け付け、調査・是正を行う「内部通報制度」を社内に設置することを奨励しており、すでに積極的に取り組んだ民間企業では、むしろ通報を奨励することにより、企業体質や働き方の改善につながって業績もアップしたとの報告があるとのことだ。地方公共団体に対しても、国は通報対応のガイドラインを示し、窓口の設置や対応業務従事者の配置や育成を薦めている。ただし、これについては、既存の市民相談窓口で対応するといった形骸ではなく、様々な方面からの干渉を受けずに調査・判断等を行える環境でなければ、設置だけでは意味がない。高山市役所内における、公益通報者保護の現行体制や取組状況はどうか。また平素より、幹部が進んでその空気感を醸成させていくことが何より大切だと考えるし、加えて通報の内容に関しても外部に開示されなくては、結局は隠蔽の温床になる。その見解も併せて求める／公益通報者保護の取組を市役所内部だけでなく、市が市内の民間企業に働きかけていくということについては、それを可能にする条例制定等の検討も必要になってくると思われる。しかしながら現況でも、市が契約行為を行う指定管理制度にあっては、市有施設の管理を中期的に請け負う相手方に公益通報者の保護を求めることは、企業品質として社会通念的に必要な概念であるとともに義務的な基準でもある。それができていない受託者は、業務品質も低評価に値する。指定管理協定にあって市は直接の当事者であり、受託事業者への指導責任も確実にある。通報事例の有事の際は、積極的な関与を行ない適切な指導を行う責務があるはずだが、市はどう考えるか。「公益通報者保護法」第１３条では、行政機関が通報を受け取った際は必要な調査を行い、通報対象事実の存在を認めた時は法令に基づく適当な措置を取る義務があるとしている",
+          "exchanges": [
+            {
+              "question": "様々な媒体で「公益通報者をどう守るのか」といった視点が取り上げられている。それらによると、「公益通報者保護法」があるにもかかわらず、公益通報者の約３割が通報したことで不利益を被ったという訴えが各地で起きているという。国は、企業が企業内の不正を早期に発見して従業員と企業自身とを守るため、組織内において不正行為に関する通報・相談を受け付け、調査・是正を行う「内部通報制度」を社内に設置することを奨励しており、すでに積極的に取り組んだ民間企業では、むしろ通報を奨励することにより、企業体質や働き方の改善につながって業績もアップしたとの報告があるとのことだ。地方公共団体に対しても、国は通報対応のガイドラインを示し、窓口の設置や対応業務従事者の配置や育成を薦めている。ただし、これについては、既存の市民相談窓口で対応するといった形骸ではなく、様々な方面からの干渉を受けずに調査・判断等を行える環境でなければ、設置だけでは意味がない。高山市役所内における、公益通報者保護の現行体制や取組状況はどうか。また平素より、幹部が進んでその空気感を醸成させていくことが何より大切だと考えるし、加えて通報の内容に関しても外部に開示されなくては、結局は隠蔽の温床になる。その見解も併せて求める",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市長",
+                  "answer_summary": "市職員の公益通報制度は、市内の事業所労働者と同様に、独立した行政機関である監査委員事務局に設置しており、一義的には事務局の職員が通報や相談を受け付ける体制で、公益通報者の保護法に基づいて、職員が内部通報したことを理由として懲戒処分のほか不利益な取扱いとならないこととし、通報者の保護を徹底しながら相談体制を整えている。職員の不祥事防止対策マニュアルでも、不祥事等を発見した場合の内部通報などについて明記して職員に周知しており、市長としては、公益通報制度をいま一度周知して奨励するとともに、通報者が不利益な取扱いを受けることがあってはならないと考えている。本来であれば、法令に違反するようなことをやってしまったら自ら申し出るのが一番理想だと思っているが、なかなかそれがいかない場合は、恐らく周りの気づいた方がやるという制度なので、日頃から市長を含め上司に相談や報告ができる風通しのよい職場づくりや隠蔽につながらない組織づくりが重要であると認識しており、ただ、萎縮し過ぎて仕事ができないといったことにもならないよう気をつけなければいけないと思っている。職員から不適切な事案の報告や通報があった場合は、通報者の保護を図りながら、事実の調査確認や対応を庁内でしっかりと行い、問題の是正や解決に向けて組織として対応していく。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "公益通報者保護の取組を市役所内部だけでなく、市が市内の民間企業に働きかけていくということについては、それを可能にする条例制定等の検討も必要になってくると思われる。しかしながら現況でも、市が契約行為を行う指定管理制度にあっては、市有施設の管理を中期的に請け負う相手方に公益通報者の保護を求めることは、企業品質として社会通念的に必要な概念であるとともに義務的な基準でもある。それができていない受託者は、業務品質も低評価に値する。指定管理協定にあって市は直接の当事者であり、受託事業者への指導責任も確実にある。通報事例の有事の際は、積極的な関与を行ない適切な指導を行う責務があるはずだが、市はどう考えるか。「公益通報者保護法」第１３条では、行政機関が通報を受け取った際は必要な調査を行い、通報対象事実の存在を認めた時は法令に基づく適当な措置を取る義務があるとしている",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "総務部長",
+                  "answer_summary": "指定管理施設に関する公益通報が行われた場合の通報者の保護については、施設の所有者、設置者である市の責務として、しっかり当該指定管理者に対し、公益通報者保護法に規定されているように、通報者の解雇やその他不利益な取扱いが行われないよう求めていく必要があると考えている。",
+                  "kind": "main"
+                },
+                {
+                  "answerer_role": "教育委員会事務局長",
+                  "answer_summary": "今回の事案について、当該指定管理者には、内容確認と協議をした際に、そういった話をした方に不利益な取扱いがないようにという話はした。",
+                  "kind": "re"
+                },
+                {
+                  "answerer_role": "市長",
+                  "answer_summary": "今回の指定管理料のかさ上げ分の使途や、それがどうしてそういう計算になったか、それに基づいて内部通報者と言われるような方が不当な扱いを受けたということであれば、しっかりと調査をした上で、もし法律や例規に違反するようなことがあれば、指定管理の契約の破棄も視野に入れた中で対応していく。今回のかさ上げは、指定管理のところで働いている従業員の方々を思って市がやったことで、それが適切に反映されていないということであれば、制度設計が悪かったのか、単なる通知が悪かったのか、いろいろあると思うが、それも含めて不本意なので、しっかりと受け止めた上で適切な対応を取る。そのことについては、議会にも報告する。",
+                  "kind": "re"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "answer_raw_text": null,
+      "search_text": "倉田博之\n３月議会において承認された補正予算“指定管理料の人件費分増額”の正しい執行、及び指定管理料の公金意識などにおける指定管理受託事業者の適格性について\n令和６年第１回高山市議会定例会において、議第３４号令和５年度高山市一般会計補正予算（第１２号）により、人事院勧告を踏まえた指定管理料の人件費分の増額３，１３０万円が上程され、３月２６日全員一致で承認された。しかしながら、一部の指定管理者に対し市が過分な金額を振り込み、相手先の被雇用者に指摘されて、市が受託者に対し差額の返還請求を行っているケースがあるという情報を「一般社団法人市民総合政策フォーラム」が巷間から聞き及び、その真偽の調査依頼があった。現場の聞き取りなど行っている中、５月２８日の中日新聞岐阜県版で「飛騨高山まちの体験交流館」の指定管理料の取り扱いに関する事件が報じられたが、まずはその端緒である市の不手際の有無と各施設に支出された金額の積算根拠についてお尋ねする。また情報どおりであるなら、なぜそういった間違いが起きたのかも併せてお尋ねする\n当該補正額については議決後速やかに各施設に支出されたと認識しているが、支出先の「飛騨高山まちの体験交流館」において被雇用者に給付されておらず、被雇用者から抗議が相次いでいるという情報を市民フォーラムから提供されており、その後新聞報道で同内容とその後の受託本社の給付意志を確認した。しかしながら問題発覚以前は、給付を求める被雇用者に対し域外本社の受託事業者は、「給付を行わず、本社の社内留保とする」旨をはっきり伝えたことも調査で分かっている。このことは指定管理料の目的外流用を意図的に企てたものであるだけでなく、労働基準法や刑法など、さまざまな法令にも抵触する可能性がある。市側から支出相手方を見ても公金の不正受給であり、刑事罰の対象にもなりえると考えるものだが、市はどういった見解をもってこの事件に対応しているのか\n修正されて事業者に支出された賃金増額分が、正しく被雇用者に渡されているかを市は把握をしているか。現代社会において、コンプライアンス意識や職場環境などに基づく企業体質の評価は、事業品質の評価を形成する大きな要素になっている。本件に顧み、市において、飛騨高山まちの体験交流館の指定管理受託事業者のコンプライアンス意識や指定管理料に対する公金意識、及び経理や職場環境などを再度調査確認し、公有施設を管理する事業体としての信頼度や適格性を今一度判断する必要性を強く感じている。またその結果は各種のルールに照らし、不当事実の存在を認めた時は、高山市公の施設における指定管理者の指定の手続等に関する条例第１０条及び基本協定第９章における「指定の取り消し等」の適用など、毅然たる対応をもってしかるべき案件だと捉えているが、市の見解はいかがなものか\n今回の指定管理料の増額は、昨今の最低賃金の上昇や人員不足、労働者の処遇改善等の課題に対応するために実施したもので、積算根拠は、市の令和５年１２月の会計年度任用職員の給与の増額改定に伴い、指定管理者の非常勤職員の給与についても、市の積算における単価の置き換えにより再算定し、差額を増額支給したものである。飛騨高山まちの体験交流館では、増額分の人件費積算を行う際に、変更する必要のない勤務時間数を増やしてしまっていたことにより、増額の対象ではない費用まで誤って計上し、正しくは７８万９,０００円を支払うべきところ、２００万５,０００円として過大に支払いを行っていた。過大になっている分は、指定管理者との協議の上、既に返還を受けている。このような間違いをしたことにより、指定管理者を始め関係者に迷惑をかけたことを深くわびたい。\n金額の誤りは、指定管理施設に勤めている方からの指摘ではなく、別の案件の話の中でいろいろなところを精査する中で市のほうで発見したもので、市の事務の誤りで過大な金額を支出したことが発覚したので、それに伴う事務をしたというところであり、そこの部分は認識の違いというか、事実はそういったところなので、理解してほしい。\nこの件は、教育委員会の担当課から報告は受けており、それは議会の開会の前で、報道される前だった。今のやり取りを含めて詳細なことは伺っておらず、実際に申し出られた方が指定管理者の雇用主となる方とどういうやり取りをされたかも、その時点では承知していなかったので、改めて詳細を調査し、不適切なことがあれば、指定管理者であるとか、あるいは職員側であれば、しっかりとそれなりの対応をするつもりでいる。\n増額をした部分の支給がされていないという話をもらったことをもって調査等をする中で、過大な支出の誤りがあったことを発見したもので、誤りがあることをその方から指摘されたわけではない。額が間違っていたところを本人から指摘を受けたということはない。\nそういった心配をしてもらうことに対して申し訳ないと思っており、全くそういう事実はない。今の指定管理者の方とは職員時代から交流はあり、また、市長自身が立ち上げた会社は、その指定管理者の方が管理しているお店の２階を間借りしているが、だからといって、今回の事案に関して恣意的なものがあったということは全くない。このことを話せたことについては、感謝している。\n指定管理施設の管理運営は、市と指定管理者双方の意識や考え方に差異が生じないように十分な意思疎通を図るとともに対等な協力関係の下で行うこととしており、問題が発生する可能性がある場合は早期に協議、対応することとしている。今回の件も、課題を認識した時点で指定管理者と協議を行い、双方確認、理解の上で対応してもらい、令和５年度の勤務時間に応じて一律のベースアップ分の手当を支払ったという報告は受けている。既に賃金の上昇に対応している状況がないか、給料の支払い状況も確認したところ、賃金職員の時給が令和５年度中に増額されていたり、令和４年度には支払われていなかった賞与が指定管理者独自の判断で支払われていたりして、雇用条件の改善が行われていたことは確認しており、今回の件は指定管理料の増額に対応してもらったものと捉えている。ただ、議員の言うとおり、しっかりその金額を支払うようにといった部分の確認について怠っていた部分もあるかと思うので、反省して、今後しっかり指定管理者と連絡を取り、意思疎通を図りながら業務実施をしていかなければならないと思っている。\n議員の指摘のように、今回の指定管理料の増額に当たっては変更協議をしており、その協議書では、明確に非正規職員にというような部分が確かに書いていない部分もある。担当部局には丁寧に直接のやり取りもするよう言っていたが、文章だけでやっている部分もあり、誤解があったり適切な対応ができない部分もあったかと思うので、その部分も市として改めたいと思っており、申し訳なかった。\n一般論として、指定管理者によっては、最低賃金が上昇した時点で既にその対応をしており、先んじて処遇改善を行った分については今回の支給分の振替を認めており、指摘の事業者についても、年度の当初なのか途中なのか、ちょっと把握していないが、市から追加で出す以前から既に処遇改善を行っていたが、市が支払った七十何万円に対してそこまでの処遇改善はしていなかったので、差額については最後に一時金として支給されたと伺っている。給付を行わずに会社の社内留保にするというようなやり取りなど、指定管理者の方と従業員とのやり取りについては、具体的に事実確認をまだ行っていないので、そういったところもしっかりと確認した上で、市長が言ったように、しっかりと調査をして、指摘のような対応も含めて、今後の対応については適正に対応したい。指摘のあった市の内部の対応についても、しっかりとちょっと調査をして、また明らかにしていきたいと思っている。\n指定管理は、正確に言うと契約ではなく協定を結ぶ中で指定管理料を定めるもので、人件費に幾らといった使途は限定しないこととなっており、市が求めるサービス水準をしっかり担保してもらう中で、業務の効率化であるとか何かということで、人員体制や賃金単価は自由裁量となっており、市が賃金で設定したのに正職員でやるという逆のようなこともしている指定管理者もある。市の指定管理業務に携わっている本社の職員などがいた場合も、人工で計算することは認めており、指定管理業務に携わっている業務量に応じて、人工で０.何人工分は指定管理料から支払いができるということは認める。間接経費とか、本社職員が関わっていないのにというような部分は、多分認められない部分があると思うし、コピー代などについても、適正な説明ができる範囲ということになると思っている。\n指定管理の仕事以外の本社業務を別給料ももらわずに命じられるという形だと、ちょっと認められる形にはならない。\n「公益通報者の保護」に関し、市役所内の現行体制や取組の状況と空気感の醸成、及び指定管理施設の職場環境の監視と内部への責任ある立ち入りについて\n様々な媒体で「公益通報者をどう守るのか」といった視点が取り上げられている。それらによると、「公益通報者保護法」があるにもかかわらず、公益通報者の約３割が通報したことで不利益を被ったという訴えが各地で起きているという。国は、企業が企業内の不正を早期に発見して従業員と企業自身とを守るため、組織内において不正行為に関する通報・相談を受け付け、調査・是正を行う「内部通報制度」を社内に設置することを奨励しており、すでに積極的に取り組んだ民間企業では、むしろ通報を奨励することにより、企業体質や働き方の改善につながって業績もアップしたとの報告があるとのことだ。地方公共団体に対しても、国は通報対応のガイドラインを示し、窓口の設置や対応業務従事者の配置や育成を薦めている。ただし、これについては、既存の市民相談窓口で対応するといった形骸ではなく、様々な方面からの干渉を受けずに調査・判断等を行える環境でなければ、設置だけでは意味がない。高山市役所内における、公益通報者保護の現行体制や取組状況はどうか。また平素より、幹部が進んでその空気感を醸成させていくことが何より大切だと考えるし、加えて通報の内容に関しても外部に開示されなくては、結局は隠蔽の温床になる。その見解も併せて求める\n公益通報者保護の取組を市役所内部だけでなく、市が市内の民間企業に働きかけていくということについては、それを可能にする条例制定等の検討も必要になってくると思われる。しかしながら現況でも、市が契約行為を行う指定管理制度にあっては、市有施設の管理を中期的に請け負う相手方に公益通報者の保護を求めることは、企業品質として社会通念的に必要な概念であるとともに義務的な基準でもある。それができていない受託者は、業務品質も低評価に値する。指定管理協定にあって市は直接の当事者であり、受託事業者への指導責任も確実にある。通報事例の有事の際は、積極的な関与を行ない適切な指導を行う責務があるはずだが、市はどう考えるか。「公益通報者保護法」第１３条では、行政機関が通報を受け取った際は必要な調査を行い、通報対象事実の存在を認めた時は法令に基づく適当な措置を取る義務があるとしている\n市職員の公益通報制度は、市内の事業所労働者と同様に、独立した行政機関である監査委員事務局に設置しており、一義的には事務局の職員が通報や相談を受け付ける体制で、公益通報者の保護法に基づいて、職員が内部通報したことを理由として懲戒処分のほか不利益な取扱いとならないこととし、通報者の保護を徹底しながら相談体制を整えている。職員の不祥事防止対策マニュアルでも、不祥事等を発見した場合の内部通報などについて明記して職員に周知しており、市長としては、公益通報制度をいま一度周知して奨励するとともに、通報者が不利益な取扱いを受けることがあってはならないと考えている。本来であれば、法令に違反するようなことをやってしまったら自ら申し出るのが一番理想だと思っているが、なかなかそれがいかない場合は、恐らく周りの気づいた方がやるという制度なので、日頃から市長を含め上司に相談や報告ができる風通しのよい職場づくりや隠蔽につながらない組織づくりが重要であると認識しており、ただ、萎縮し過ぎて仕事ができないといったことにもならないよう気をつけなければいけないと思っている。職員から不適切な事案の報告や通報があった場合は、通報者の保護を図りながら、事実の調査確認や対応を庁内でしっかりと行い、問題の是正や解決に向けて組織として対応していく。\n指定管理施設に関する公益通報が行われた場合の通報者の保護については、施設の所有者、設置者である市の責務として、しっかり当該指定管理者に対し、公益通報者保護法に規定されているように、通報者の解雇やその他不利益な取扱いが行われないよう求めていく必要があると考えている。\n今回の事案について、当該指定管理者には、内容確認と協議をした際に、そういった話をした方に不利益な取扱いがないようにという話はした。\n今回の指定管理料のかさ上げ分の使途や、それがどうしてそういう計算になったか、それに基づいて内部通報者と言われるような方が不当な扱いを受けたということであれば、しっかりと調査をした上で、もし法律や例規に違反するようなことがあれば、指定管理の契約の破棄も視野に入れた中で対応していく。今回のかさ上げは、指定管理のところで働いている従業員の方々を思って市がやったことで、それが適切に反映されていないということであれば、制度設計が悪かったのか、単なる通知が悪かったのか、いろいろあると思うが、それも含めて不本意なので、しっかりと受け止めた上で適切な対応を取る。そのことについては、議会にも報告する。",
+      "source_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406ippan.pdf#page=15",
+      "publish_status": "published"
+    },
+    {
+      "id": "806375ec-bab2-57d8-9fb4-6eb2ef9bd9fd",
+      "session_slug": "reiwa6-06-teireikai",
+      "question_type": "general",
+      "questioner_name": "片野晶子",
+      "questioner_party": "無会派",
+      "questioner_number": 7,
+      "session_day": 2,
+      "question_date": "2024-06-07",
+      "question_order": 5,
+      "summary": "2024年6月7日・5番目。不登校児童生徒や保護者の安心のためにできること／地方自治法の改正案について／地域の在来種を含む種苗の確保について",
+      "topics": [
+        {
+          "title": "不登校児童生徒や保護者の安心のためにできること",
+          "question_summary": "令和６年５月時点での不登校児童生徒及び学校が登校に関して配慮を要する児童生徒の数や状況は／市でも様々な取組をしているが不登校児童生徒は毎年増加している。一年後の状況をどのように予測しているのか／不登校児童生徒の意思について「学校に行きたくても行けない」、「学校に行く意思はない」など多様であると思うが、教育委員会は児童生徒の状況を把握しているか。また、「学校に行かない選択」をした児童生徒が全国的に増加している状況と市の状況をどのように考えるか／昨年度立ち上げた不登校対応連携会議について、今後の方針や次回開催時期についてどのような議論があるか／こども未来部も不登校児童生徒の居場所づくりに取り組むべきと考える。そのためにまず児童生徒の実態を調査する必要があると考えるがどうか。また、その調査結果をもとに「居場所づくり」について民間との連携協議の場（協議会など）をこども未来部にも作るべきと考えるがどうか",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "令和６年５月時点での不登校児童生徒及び学校が登校に関して配慮を要する児童生徒の数や状況は／市でも様々な取組をしているが不登校児童生徒は毎年増加している。一年後の状況をどのように予測しているのか／不登校児童生徒の意思について「学校に行きたくても行けない」、「学校に行く意思はない」など多様であると思うが、教育委員会は児童生徒の状況を把握しているか。また、「学校に行かない選択」をした児童生徒が全国的に増加している状況と市の状況をどのように考えるか／昨年度立ち上げた不登校対応連携会議について、今後の方針や次回開催時期についてどのような議論があるか／こども未来部も不登校児童生徒の居場所づくりに取り組むべきと考える。そのためにまず児童生徒の実態を調査する必要があると考えるがどうか。また、その調査結果をもとに「居場所づくり」について民間との連携協議の場（協議会など）をこども未来部にも作るべきと考えるがどうか",
+          "exchanges": [
+            {
+              "question": "令和６年５月時点での不登校児童生徒及び学校が登校に関して配慮を要する児童生徒の数や状況は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "教育委員会事務局長",
+                  "answer_summary": "令和６年５月時点の取りまとめがまだできていないので、３月末時点の数値で答える。令和６年３月末時点の不登校児童生徒数は、小学校が６４名、全体の１.５６％、中学校が１０９名、４.６８％、合計で１７３名で、全体の２.７％となっており、登校に関して学校の配慮等を要する児童生徒数は、小学校で５９名、１.４４％、中学校で５１名、２.１９％、合計１１０名で、全体の１.７１％となっている。令和５年３月末の状況と比べると、不登校の児童生徒数は、小学校では２２名の増加、中学校では５名の減少となっている。傾向としては、小学校１、２年生の低学年における不登校について、一昨年より増加の傾向が見られる。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "市でも様々な取組をしているが不登校児童生徒は毎年増加している。一年後の状況をどのように予測しているのか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "教育委員会事務局長",
+                  "answer_summary": "ここ数年の不登校児童生徒数の推移は、小学校では、平成２７年が１６名、全体の０.３２％、平成２８年が１７名、平成２９年が１８名、平成３０年が２６名と、微増であるが年々増加しており、令和に入っても年々増加して、令和４年が４２名で０.９９％、令和５年が６４名で１.５６％となっている。中学校では、平成２７年が９４名で３.３１％、平成２８年には６８名と減少、平成２９年も６１人とさらに減少し、平成３０年が６９人で増加しており、令和に入っても小学校と比べて数、割合等は多い状況が続いているが、令和４年が１１４名で４.８１％、令和５年は減少して１０９人、４.６８％というような数字になっており、中学校については、年々増加しているとは言い切れない。このような状況なので、１年後の状況の予測は非常に困難であるが、人数、状況に応じて、適切に対応していきたいと考えている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "不登校児童生徒の意思について「学校に行きたくても行けない」、「学校に行く意思はない」など多様であると思うが、教育委員会は児童生徒の状況を把握しているか。また、「学校に行かない選択」をした児童生徒が全国的に増加している状況と市の状況をどのように考えるか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "教育長",
+                  "answer_summary": "不登校児童生徒の把握については、各学校は毎月、心のアンケートで、児童生徒の心の変化や困り事、いじめなどについて把握し、問題が深刻化しないように努めており、それを受け、毎月、各学校から、不登校傾向の児童生徒について、学校に行きたくても行けない、学校に行く意思はないなどを含め、一人一人の様子やその対応等が教育委員会へ報告されている。また、急な欠席が続き、気になる場合は、その都度、教育委員会へ報告、相談がある。学校に行かない選択をした児童生徒は、全国的には増加傾向だが、高山市では、令和４年度は１１名、令和５年度は１０名となっており、大きな増減は見られない。今後は、早期発見、早期対応などで深刻化しないように努めるとともに、専門医療の力を借りながら、学校、行政が連携した医・学・官の組織的対応の可能性を検討しており、専門医療からも、要因は多様で複合的だが、学業不振から入ることが多いとも聞いているので、常にどの子もが分かる、楽しい授業に心がけていき、学校に行かない選択をした児童生徒については、現在実施しているオンラインでのつながりに加え、さらに精度を上げたメタバースによるつながりを検討している。",
+                  "kind": "main"
+                },
+                {
+                  "answerer_role": "教育長",
+                  "answer_summary": "心のアンケートは、全児童生徒を対象としたものである。",
+                  "kind": "re"
+                }
+              ]
+            },
+            {
+              "question": "昨年度立ち上げた不登校対応連携会議について、今後の方針や次回開催時期についてどのような議論があるか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "教育長",
+                  "answer_summary": "高山市教育委員会が開催する不登校対応連携会議は、現在、こども未来部、市の施設である学びの多様化教室「にじ色」や、であい塾、そして、フリースクールを開設している民間団体の代表で構成し、お互いに情報提供をしながら、自分に合った居場所を求めている児童生徒について考えていく組織である。会議は、年に２回の開催を予定しており、昨年度は、にじ色や、であい塾及び２つのフリースクールの活動内容をまとめたチラシを作成し、不登校の児童生徒や保護者に周知してきた。今後の見通し、予定としては、児童生徒の一人一人の自分に合った居場所を選択できるよう、さらなる教育環境の充実と整備に向けて、情報を共有しながら進めていきたいと考えている。なお、今年度は、県でも同様の会議を予定し、県内の施設代表者に周知すると伺っている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "こども未来部も不登校児童生徒の居場所づくりに取り組むべきと考える。そのためにまず児童生徒の実態を調査する必要があると考えるがどうか。また、その調査結果をもとに「居場所づくり」について民間との連携協議の場（協議会など）をこども未来部にも作るべきと考えるがどうか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "こども未来部長",
+                  "answer_summary": "居場所づくりについては、不登校児童生徒に限らず、子どもたちが心から安心でき、また、自分らしく過ごせるような居心地のよい場所や、心のよりどころとなる関係性が持てるような環境づくりを進めていきたいと考えており、そこが安心できる居場所かどうかは子ども自身が決めるもので、様々な要因によって学校の環境に合わない児童生徒の居場所づくりなど、個に応じた支援が求められていると認識している。教育委員会や学校等で一人一人の状況を把握し、子どもに寄り添いながら、丁寧に、継続的に対応しており、市でも、今年度、こども未来部を立ち上げ、こども家庭センターに教育委員会の指導主事を兼務とするなど、これまで以上に、教育委員会部局と一緒になって、切れ目のない支援に取り組んでいる。現在、新たなこども計画（仮称）の策定を進めており、子どもの居場所づくりは大きなテーマの１つと捉えており、市が設置する支援員等を置いた様々な居場所のほか、地域でも、学校以外で子どもの育ちを支える場を担っているまちづくり協議会や、民間団体等が運営するサロンや子ども食堂、フリースクールなど、多様な居場所づくりの取組が行われている。こども未来部としても、不登校対応連携会議に関係する民間団体とともに参画しており、議員提案の連携協議の場に限らず、子どもや保護者など当事者のニーズをしっかりと把握し、様々な支援者と連携を深め、官民で手を携えて、子どもたちの健やかな育ちを支えられるよう、より一層取り組んでいく。",
+                  "kind": "main"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "地方自治法の改正案について",
+          "question_summary": "大規模な感染症などの事態に国が閣議決定のみで自治体へ対応を指示できるようにする地方自治法改正案について、地方側から「国と地方の対等な関係が損なわれる」などといった懸念が出され、全国知事会が「現場の実情を踏まえた指示となること」などを求める提言書を出した。この内容について市長の考えは",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "大規模な感染症などの事態に国が閣議決定のみで自治体へ対応を指示できるようにする地方自治法改正案について、地方側から「国と地方の対等な関係が損なわれる」などといった懸念が出され、全国知事会が「現場の実情を踏まえた指示となること」などを求める提言書を出した。この内容について市長の考えは",
+          "exchanges": [
+            {
+              "question": "大規模な感染症などの事態に国が閣議決定のみで自治体へ対応を指示できるようにする地方自治法改正案について、地方側から「国と地方の対等な関係が損なわれる」などといった懸念が出され、全国知事会が「現場の実情を踏まえた指示となること」などを求める提言書を出した。この内容について市長の考えは",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市長",
+                  "answer_summary": "改正案で特に議論となっているのは、補充的な指示を行う想定外の事態が、具体的にどのような範囲まで適用されて、その範囲や指示の内容によっては、国と地方の対等な関係が損なわれるおそれがあるのではないかということであると考えている。参議院で審議されているということはあるが、法案が可決、施行された場合は、全国市長会が加わる地方６団体は、今、国と協議を行っているように、国の補充的な指示については必要最小限度の範囲として、現場の実情を適切に踏まえた措置となるような、事前に、地方に対して、適切に協議や調整を行う運用とすることを望んでいる。国も、その辺りは、慎重、丁寧に対応されると考えており、そう願っているが、今回の法案の動向や、国が示す具体的な運用方針などを注視して、必要に応じて、ほかの自治体の首長と一緒に連携して、適切な対応を国に求めていきたいと考えている。",
+                  "kind": "main"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "地域の在来種を含む種苗の確保について",
+          "question_summary": "高山市の農業生産物について、米・トマト・ホウレンソウや在来種といわれる野菜などの種苗はどこで生産され、調達されたものか／地域農業の安定した継続や地域の食文化を守るために、米などの農業生産物、そして高山の在来種の種苗を地域で確保する必要があると考える。行政が主導して取り組む必要があると考えるがどうか／市内の事業者や個人で地域の種苗生産を希望する方がいた場合、農政部は協力的に対応してもらえるか。また、その収集・生産・販売への支援、補助金などは検討できるか／オーガニック給食について実施する自治体が増え始めている。高山市で実現するにはまだハードルが高いと思うが、地元の有機ＪＡＳ認定農家の農産物を少しでも給食に使える取組をすれば、児童生徒の健康、有機・無農薬栽培農家の取引先確保と有機農業の普及につながると思うがどうか。行政としての支援は可能か",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "高山市の農業生産物について、米・トマト・ホウレンソウや在来種といわれる野菜などの種苗はどこで生産され、調達されたものか／地域農業の安定した継続や地域の食文化を守るために、米などの農業生産物、そして高山の在来種の種苗を地域で確保する必要があると考える。行政が主導して取り組む必要があると考えるがどうか／市内の事業者や個人で地域の種苗生産を希望する方がいた場合、農政部は協力的に対応してもらえるか。また、その収集・生産・販売への支援、補助金などは検討できるか／オーガニック給食について実施する自治体が増え始めている。高山市で実現するにはまだハードルが高いと思うが、地元の有機ＪＡＳ認定農家の農産物を少しでも給食に使える取組をすれば、児童生徒の健康、有機・無農薬栽培農家の取引先確保と有機農業の普及につながると思うがどうか。行政としての支援は可能か",
+          "exchanges": [
+            {
+              "question": "高山市の農業生産物について、米・トマト・ホウレンソウや在来種といわれる野菜などの種苗はどこで生産され、調達されたものか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "農政部長",
+                  "answer_summary": "飛騨地域の主食用米のコシヒカリ、モチ米のたかやまもち、酒米のひだほまれは、岐阜県主要農作物種子条例により、優良な種子の必要量などを定めた生産計画を策定し、その計画に基づき、県内で採種圃場を審査、決定し、その圃場で生産された種子は、農家に安定的に供給される仕組みになっている。トマトやホウレンソウは、ほぼ全ての農家が、種苗会社で生産された種子を購入したり、市内で育苗した苗を調達している現状で、種苗会社の種子は、安定的な種子を確保するため、気象条件や周りの環境条件に影響されにくい、国内外の場所で生産されている。伝統野菜などの在来種である、飛騨ねぎ、飛騨紅かぶ、あきしまささげ、国府なすなどは、農家が自家採種する場合や、農家の望む安定した種子を種苗会社に委託し、それを調達する場合もある。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "地域農業の安定した継続や地域の食文化を守るために、米などの農業生産物、そして高山の在来種の種苗を地域で確保する必要があると考える。行政が主導して取り組む必要があると考えるがどうか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "農政部長",
+                  "answer_summary": "米などの主要農産物は、先ほど答弁したとおり、県条例により、優良な種子が確保されている。一方で、伝統野菜などの在来種は、農家の自家採種や、地域の種苗会社で生産されているものの、県条例などの対象とはなっておらず、地域の食文化と密接に結びついているものが多く、大切な地域資源であることから、県や種苗会社と連携して、優良種子の選定や保存、生産に努めている。市では、主要農産物や伝統野菜などの種子や苗が安定的に確保され、これまで同様に地域で農産物が生産され、「どれだけでも」地産地消や食文化の継承が進むよう、取り組んでいく。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "市内の事業者や個人で地域の種苗生産を希望する方がいた場合、農政部は協力的に対応してもらえるか。また、その収集・生産・販売への支援、補助金などは検討できるか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "農政部長",
+                  "answer_summary": "種苗生産については、市の地域特産物振興事業にて支援している。この事業は、地域の特色ある農産物の選定、種子の確保等に係る取組を支援する発掘事業、生産拡大や高品質化を目指す取組を支援する育成事業、販売促進活動や新商品開発に係る取組を支援する振興事業と、地域の特色ある農産物の状況に応じてステップアップできる仕組みとなっている。例えば、昨年、県の飛騨・美濃伝統野菜に指定された国府なすについては、生産者から、維持拡大を目指すため、種子の確保や栽培体系の確立について相談をされたため、本事業を提案し、取組を進めている。今後も、これらの支援等を通じて、種子や苗の確保を含め、地域での生産が広がり、特色ある野菜などの生産振興が図られるよう取り組んでいく。",
+                  "kind": "main"
+                },
+                {
+                  "answerer_role": "農政部長",
+                  "answer_summary": "地域特産物の振興事業については、改良組合長会議などで、主要事業をまとめた冊子などを渡して、地域の中でこういった事業があるので、取り組みたい方には周知してほしいと伝えており、また、毎年いろいろな相談が来るので、この事業を紹介しながら、取り組んでもらうようにしている。",
+                  "kind": "re"
+                }
+              ]
+            },
+            {
+              "question": "オーガニック給食について実施する自治体が増え始めている。高山市で実現するにはまだハードルが高いと思うが、地元の有機ＪＡＳ認定農家の農産物を少しでも給食に使える取組をすれば、児童生徒の健康、有機・無農薬栽培農家の取引先確保と有機農業の普及につながると思うがどうか。行政としての支援は可能か",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "教育委員会事務局長",
+                  "answer_summary": "学校給食では、日々、６,７００食程度の給食を供給しており、野菜などの農産物は、安定的に、まとまった量を仕入れる必要がある。市内における有機農産物は、生産量が限られており、安定した調達が難しいと認識しており、また、価格の面でも課題があると考えている。また、学校給食で使用している農産物は、化学肥料や農薬の安全使用基準を順守して生産された、安全で安心な農産物であるということも含めて、現在のところ、学校給食での有機農産物の使用は考えていない。今後、有機農産物の生産が拡大され、生産量の課題等が解決された場合は、使用について検討等を進めていければと思っている。",
+                  "kind": "main"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "answer_raw_text": null,
+      "search_text": "片野晶子\n不登校児童生徒や保護者の安心のためにできること\n令和６年５月時点での不登校児童生徒及び学校が登校に関して配慮を要する児童生徒の数や状況は\n市でも様々な取組をしているが不登校児童生徒は毎年増加している。一年後の状況をどのように予測しているのか\n不登校児童生徒の意思について「学校に行きたくても行けない」、「学校に行く意思はない」など多様であると思うが、教育委員会は児童生徒の状況を把握しているか。また、「学校に行かない選択」をした児童生徒が全国的に増加している状況と市の状況をどのように考えるか\n昨年度立ち上げた不登校対応連携会議について、今後の方針や次回開催時期についてどのような議論があるか\nこども未来部も不登校児童生徒の居場所づくりに取り組むべきと考える。そのためにまず児童生徒の実態を調査する必要があると考えるがどうか。また、その調査結果をもとに「居場所づくり」について民間との連携協議の場（協議会など）をこども未来部にも作るべきと考えるがどうか\n令和６年５月時点の取りまとめがまだできていないので、３月末時点の数値で答える。令和６年３月末時点の不登校児童生徒数は、小学校が６４名、全体の１.５６％、中学校が１０９名、４.６８％、合計で１７３名で、全体の２.７％となっており、登校に関して学校の配慮等を要する児童生徒数は、小学校で５９名、１.４４％、中学校で５１名、２.１９％、合計１１０名で、全体の１.７１％となっている。令和５年３月末の状況と比べると、不登校の児童生徒数は、小学校では２２名の増加、中学校では５名の減少となっている。傾向としては、小学校１、２年生の低学年における不登校について、一昨年より増加の傾向が見られる。\nここ数年の不登校児童生徒数の推移は、小学校では、平成２７年が１６名、全体の０.３２％、平成２８年が１７名、平成２９年が１８名、平成３０年が２６名と、微増であるが年々増加しており、令和に入っても年々増加して、令和４年が４２名で０.９９％、令和５年が６４名で１.５６％となっている。中学校では、平成２７年が９４名で３.３１％、平成２８年には６８名と減少、平成２９年も６１人とさらに減少し、平成３０年が６９人で増加しており、令和に入っても小学校と比べて数、割合等は多い状況が続いているが、令和４年が１１４名で４.８１％、令和５年は減少して１０９人、４.６８％というような数字になっており、中学校については、年々増加しているとは言い切れない。このような状況なので、１年後の状況の予測は非常に困難であるが、人数、状況に応じて、適切に対応していきたいと考えている。\n不登校児童生徒の把握については、各学校は毎月、心のアンケートで、児童生徒の心の変化や困り事、いじめなどについて把握し、問題が深刻化しないように努めており、それを受け、毎月、各学校から、不登校傾向の児童生徒について、学校に行きたくても行けない、学校に行く意思はないなどを含め、一人一人の様子やその対応等が教育委員会へ報告されている。また、急な欠席が続き、気になる場合は、その都度、教育委員会へ報告、相談がある。学校に行かない選択をした児童生徒は、全国的には増加傾向だが、高山市では、令和４年度は１１名、令和５年度は１０名となっており、大きな増減は見られない。今後は、早期発見、早期対応などで深刻化しないように努めるとともに、専門医療の力を借りながら、学校、行政が連携した医・学・官の組織的対応の可能性を検討しており、専門医療からも、要因は多様で複合的だが、学業不振から入ることが多いとも聞いているので、常にどの子もが分かる、楽しい授業に心がけていき、学校に行かない選択をした児童生徒については、現在実施しているオンラインでのつながりに加え、さらに精度を上げたメタバースによるつながりを検討している。\n心のアンケートは、全児童生徒を対象としたものである。\n高山市教育委員会が開催する不登校対応連携会議は、現在、こども未来部、市の施設である学びの多様化教室「にじ色」や、であい塾、そして、フリースクールを開設している民間団体の代表で構成し、お互いに情報提供をしながら、自分に合った居場所を求めている児童生徒について考えていく組織である。会議は、年に２回の開催を予定しており、昨年度は、にじ色や、であい塾及び２つのフリースクールの活動内容をまとめたチラシを作成し、不登校の児童生徒や保護者に周知してきた。今後の見通し、予定としては、児童生徒の一人一人の自分に合った居場所を選択できるよう、さらなる教育環境の充実と整備に向けて、情報を共有しながら進めていきたいと考えている。なお、今年度は、県でも同様の会議を予定し、県内の施設代表者に周知すると伺っている。\n居場所づくりについては、不登校児童生徒に限らず、子どもたちが心から安心でき、また、自分らしく過ごせるような居心地のよい場所や、心のよりどころとなる関係性が持てるような環境づくりを進めていきたいと考えており、そこが安心できる居場所かどうかは子ども自身が決めるもので、様々な要因によって学校の環境に合わない児童生徒の居場所づくりなど、個に応じた支援が求められていると認識している。教育委員会や学校等で一人一人の状況を把握し、子どもに寄り添いながら、丁寧に、継続的に対応しており、市でも、今年度、こども未来部を立ち上げ、こども家庭センターに教育委員会の指導主事を兼務とするなど、これまで以上に、教育委員会部局と一緒になって、切れ目のない支援に取り組んでいる。現在、新たなこども計画（仮称）の策定を進めており、子どもの居場所づくりは大きなテーマの１つと捉えており、市が設置する支援員等を置いた様々な居場所のほか、地域でも、学校以外で子どもの育ちを支える場を担っているまちづくり協議会や、民間団体等が運営するサロンや子ども食堂、フリースクールなど、多様な居場所づくりの取組が行われている。こども未来部としても、不登校対応連携会議に関係する民間団体とともに参画しており、議員提案の連携協議の場に限らず、子どもや保護者など当事者のニーズをしっかりと把握し、様々な支援者と連携を深め、官民で手を携えて、子どもたちの健やかな育ちを支えられるよう、より一層取り組んでいく。\n地方自治法の改正案について\n大規模な感染症などの事態に国が閣議決定のみで自治体へ対応を指示できるようにする地方自治法改正案について、地方側から「国と地方の対等な関係が損なわれる」などといった懸念が出され、全国知事会が「現場の実情を踏まえた指示となること」などを求める提言書を出した。この内容について市長の考えは\n改正案で特に議論となっているのは、補充的な指示を行う想定外の事態が、具体的にどのような範囲まで適用されて、その範囲や指示の内容によっては、国と地方の対等な関係が損なわれるおそれがあるのではないかということであると考えている。参議院で審議されているということはあるが、法案が可決、施行された場合は、全国市長会が加わる地方６団体は、今、国と協議を行っているように、国の補充的な指示については必要最小限度の範囲として、現場の実情を適切に踏まえた措置となるような、事前に、地方に対して、適切に協議や調整を行う運用とすることを望んでいる。国も、その辺りは、慎重、丁寧に対応されると考えており、そう願っているが、今回の法案の動向や、国が示す具体的な運用方針などを注視して、必要に応じて、ほかの自治体の首長と一緒に連携して、適切な対応を国に求めていきたいと考えている。\n地域の在来種を含む種苗の確保について\n高山市の農業生産物について、米・トマト・ホウレンソウや在来種といわれる野菜などの種苗はどこで生産され、調達されたものか\n地域農業の安定した継続や地域の食文化を守るために、米などの農業生産物、そして高山の在来種の種苗を地域で確保する必要があると考える。行政が主導して取り組む必要があると考えるがどうか\n市内の事業者や個人で地域の種苗生産を希望する方がいた場合、農政部は協力的に対応してもらえるか。また、その収集・生産・販売への支援、補助金などは検討できるか\nオーガニック給食について実施する自治体が増え始めている。高山市で実現するにはまだハードルが高いと思うが、地元の有機ＪＡＳ認定農家の農産物を少しでも給食に使える取組をすれば、児童生徒の健康、有機・無農薬栽培農家の取引先確保と有機農業の普及につながると思うがどうか。行政としての支援は可能か\n飛騨地域の主食用米のコシヒカリ、モチ米のたかやまもち、酒米のひだほまれは、岐阜県主要農作物種子条例により、優良な種子の必要量などを定めた生産計画を策定し、その計画に基づき、県内で採種圃場を審査、決定し、その圃場で生産された種子は、農家に安定的に供給される仕組みになっている。トマトやホウレンソウは、ほぼ全ての農家が、種苗会社で生産された種子を購入したり、市内で育苗した苗を調達している現状で、種苗会社の種子は、安定的な種子を確保するため、気象条件や周りの環境条件に影響されにくい、国内外の場所で生産されている。伝統野菜などの在来種である、飛騨ねぎ、飛騨紅かぶ、あきしまささげ、国府なすなどは、農家が自家採種する場合や、農家の望む安定した種子を種苗会社に委託し、それを調達する場合もある。\n米などの主要農産物は、先ほど答弁したとおり、県条例により、優良な種子が確保されている。一方で、伝統野菜などの在来種は、農家の自家採種や、地域の種苗会社で生産されているものの、県条例などの対象とはなっておらず、地域の食文化と密接に結びついているものが多く、大切な地域資源であることから、県や種苗会社と連携して、優良種子の選定や保存、生産に努めている。市では、主要農産物や伝統野菜などの種子や苗が安定的に確保され、これまで同様に地域で農産物が生産され、「どれだけでも」地産地消や食文化の継承が進むよう、取り組んでいく。\n種苗生産については、市の地域特産物振興事業にて支援している。この事業は、地域の特色ある農産物の選定、種子の確保等に係る取組を支援する発掘事業、生産拡大や高品質化を目指す取組を支援する育成事業、販売促進活動や新商品開発に係る取組を支援する振興事業と、地域の特色ある農産物の状況に応じてステップアップできる仕組みとなっている。例えば、昨年、県の飛騨・美濃伝統野菜に指定された国府なすについては、生産者から、維持拡大を目指すため、種子の確保や栽培体系の確立について相談をされたため、本事業を提案し、取組を進めている。今後も、これらの支援等を通じて、種子や苗の確保を含め、地域での生産が広がり、特色ある野菜などの生産振興が図られるよう取り組んでいく。\n地域特産物の振興事業については、改良組合長会議などで、主要事業をまとめた冊子などを渡して、地域の中でこういった事業があるので、取り組みたい方には周知してほしいと伝えており、また、毎年いろいろな相談が来るので、この事業を紹介しながら、取り組んでもらうようにしている。\n学校給食では、日々、６,７００食程度の給食を供給しており、野菜などの農産物は、安定的に、まとまった量を仕入れる必要がある。市内における有機農産物は、生産量が限られており、安定した調達が難しいと認識しており、また、価格の面でも課題があると考えている。また、学校給食で使用している農産物は、化学肥料や農薬の安全使用基準を順守して生産された、安全で安心な農産物であるということも含めて、現在のところ、学校給食での有機農産物の使用は考えていない。今後、有機農産物の生産が拡大され、生産量の課題等が解決された場合は、使用について検討等を進めていければと思っている。",
+      "source_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406ippan.pdf#page=18",
+      "publish_status": "published"
+    },
+    {
+      "id": "e8acfd20-6e92-5732-80fd-5c1347d633c7",
+      "session_slug": "reiwa6-06-teireikai",
+      "question_type": "general",
+      "questioner_name": "小井戸真人",
+      "questioner_party": "無会派",
+      "questioner_number": 24,
+      "session_day": 2,
+      "question_date": "2024-06-07",
+      "question_order": 6,
+      "summary": "2024年6月7日・6番目。再犯防止の取組について／３５人学級への移行と教員のなり手不足について",
+      "topics": [
+        {
+          "title": "再犯防止の取組について",
+          "question_summary": "国は再犯の防止等の推進に関する法律を制定し、再犯の防止等に関する施策を総合的かつ計画的に推進し、国民が犯罪による被害を受けることを防止し、安全で安心して暮らせる社会の実現を目指すこととしている。安心して暮らせる地域づくりのための再犯防止の取組の必要性は／国は再犯の防止等の推進に関する法律において、各地方自治体に再犯防止推進計画の策定を努力義務としている中で市の計画策定の考えは／再犯防止推進計画では国と地方公共団体は相互に連携しながら再犯防止等に向けた取組を推進することとされ、市区町村の役割も示されているが、市ではどのような取組を進めているのか／国の第二次再犯防止推進計画において学校における非行未然防止、性犯罪防止、薬物乱用未然防止のための教育の充実が取り上げられている中で、学校における取組の必要性は／毎年７月は社会を明るくする運動の強調月間とされており、市民に広く周知し、理解を深めることが重要であるが、どのように取り組まれるのか",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "国は再犯の防止等の推進に関する法律を制定し、再犯の防止等に関する施策を総合的かつ計画的に推進し、国民が犯罪による被害を受けることを防止し、安全で安心して暮らせる社会の実現を目指すこととしている。安心して暮らせる地域づくりのための再犯防止の取組の必要性は／国は再犯の防止等の推進に関する法律において、各地方自治体に再犯防止推進計画の策定を努力義務としている中で市の計画策定の考えは／再犯防止推進計画では国と地方公共団体は相互に連携しながら再犯防止等に向けた取組を推進することとされ、市区町村の役割も示されているが、市ではどのような取組を進めているのか／国の第二次再犯防止推進計画において学校における非行未然防止、性犯罪防止、薬物乱用未然防止のための教育の充実が取り上げられている中で、学校における取組の必要性は／毎年７月は社会を明るくする運動の強調月間とされており、市民に広く周知し、理解を深めることが重要であるが、どのように取り組まれるのか",
+          "exchanges": [
+            {
+              "question": "国は再犯の防止等の推進に関する法律を制定し、再犯の防止等に関する施策を総合的かつ計画的に推進し、国民が犯罪による被害を受けることを防止し、安全で安心して暮らせる社会の実現を目指すこととしている。安心して暮らせる地域づくりのための再犯防止の取組の必要性は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市長",
+                  "answer_summary": "全国の犯罪検挙者数に占める再犯の割合は議員の紹介のとおりで、犯罪そのものは、検挙の数は減少だけれども、再犯率は増えている。刑期を終えて、社会で暮らしていこうと決心した方が、また犯罪に走ってしまうような状況はないにこしたことはなく、防止策を効果的に行うことで犯罪の検挙数が減少する可能性が高いということもあるので、安全・安心なまちづくりを進める上では、大変重要な取組であると思っている。刑期を終えた方の住居や仕事、あるいは居場所をつくることが難しいという声もあり、それを理由とした暮らしにくさから、また再犯に至るといった悪循環も多いと聞いている。議員も議長も保護司であり、保護区の保護司会の方や、「高山地区の更生保護司会」の皆様と連携するだけではなく、もっと会話を持って、市として何ができるのかをしっかりと把握した上で、再犯防止のための必要な支援を行っていきたいので、違った立場でもいろいろアドバイスをもらいたい。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "国は再犯の防止等の推進に関する法律において、各地方自治体に再犯防止推進計画の策定を努力義務としている中で市の計画策定の考えは",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市民福祉部長",
+                  "answer_summary": "市では、現在、再犯防止を推進するための個別の計画は作成していないが、第４期高山市地域福祉計画の中で、刑を終えた人への支援として、再犯防止に関する取組を位置づけている。この地域福祉計画の計画期間が今年度末までとなっていることから、現在、次期計画の策定に向けて取り組んでおり、保護司会の意見を伺うなどしながら、地域福祉計画の中に、再犯防止を推進するための内容を包含した計画となるように、検討している。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "再犯防止推進計画では国と地方公共団体は相互に連携しながら再犯防止等に向けた取組を推進することとされ、市区町村の役割も示されているが、市ではどのような取組を進めているのか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市民福祉部長",
+                  "answer_summary": "国が令和５年度に策定した第二次再犯防止推進計画では、市町村の役割として、適切なサービス提供など、基礎自治体として期待される役割が記載されている。高山市では、福祉課に設置している福祉サービス総合相談支援センターで様々な相談支援を実施しており、刑を終えた方に対しても、立ち直りに向け、総合的に適切な支援を行うよう努めている。令和５年度より、県の指示により、飛騨圏域の保護観察終了者からの相談については、保護司会が運営している高山更生保護サポートセンターが自立更生者相談業務として受けることとなっている。市としても、総合相談窓口で行う就労支援業務と連携しながら、就業などの必要なサポートが行われるよう取り組んでいく。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "国の第二次再犯防止推進計画において学校における非行未然防止、性犯罪防止、薬物乱用未然防止のための教育の充実が取り上げられている中で、学校における取組の必要性は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "教育長",
+                  "answer_summary": "高山市の小中学校では、学校の希望制で講師派遣を依頼し、保護司による再犯防止教室や、薬剤師による薬物乱用防止教室を行っており、令和５年度は、小学校１校を除く、全ての小中学校３０校で実施されている。再犯防止については、再犯率が高くなっている現状を知ったり、再犯の要因について学んだりしており、また、薬物乱用については、薬の多量摂取や麻薬の体への影響などについて学んでいる。このように、専門家を通して話を聞くことは、これから大人になっていく小中学生にとって、必要な知識を身につけるよい機会になり、様々な非行や犯罪等の未然防止、さらには再犯防止にもつながることから、今後も推進していく。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "毎年７月は社会を明るくする運動の強調月間とされており、市民に広く周知し、理解を深めることが重要であるが、どのように取り組まれるのか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市長",
+                  "answer_summary": "推進委員の委員長の立場もあるので答弁する。７月、社会を明るくする運動の強調月間としているので、当然、広報や、施設へのポスター掲示、懸垂幕などで啓発は行うようにしており、ホームページや、今はＳＮＳ、市のＳＮＳや市長自身のＳＮＳもあるので、そういったものでしっかりと周知をしたいと思っている。今月末には、保護司会の方々や、更生保護女性会の皆様の啓発活動もあるので、そういったことも併せて、市としても、全面的に啓発をするつもりでいる。",
+                  "kind": "main"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "３５人学級への移行と教員のなり手不足について",
+          "question_summary": "国は令和３年度より段階的に３５人学級への移行を進め、令和７年度に小学校６年生までを３５人学級とする取組を進めている。３５人学級への移行の状況と効果についてどのように捉えているのか／教員のなり手不足が問題視される中で、市の状況と今後の課題は",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "国は令和３年度より段階的に３５人学級への移行を進め、令和７年度に小学校６年生までを３５人学級とする取組を進めている。３５人学級への移行の状況と効果についてどのように捉えているのか／教員のなり手不足が問題視される中で、市の状況と今後の課題は",
+          "exchanges": [
+            {
+              "question": "国は令和３年度より段階的に３５人学級への移行を進め、令和７年度に小学校６年生までを３５人学級とする取組を進めている。３５人学級への移行の状況と効果についてどのように捉えているのか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "教育長",
+                  "answer_summary": "岐阜県では、国より早く、３５人学級への移行を進めており、令和元年には小学校１、２、３年生と中学校１年生、令和３年には小学校４年生、令和４年には小学校５年生と中学校２年生、令和５年には小学校６年生と中学３年生を行い、国より２年早く、全ての学年において３５人学級が実現した。３５人学級となったことで、教員数の増加については、令和４年度は１０人、令和５年度は９人、令和６年度はゼロ人であり、教員不足に大きな影響はなかった。３５人学級での効果について、教職員からは、子どもたちの発表など、一人一人の活躍する機会が増えた、担当する人数が減ることで、一人一人の子どもに向き合う時間が増え、きめ細かな指導を行うことができ、子どもが抱える学習のつまずきを解消しやすくなった、「問題を抱える子どもの対応を素早く行うことができるようなった」など、効果を実感する声を聞いている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "教員のなり手不足が問題視される中で、市の状況と今後の課題は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "教育長",
+                  "answer_summary": "高山市出身者の教員採用状況については、平成２８年度中学校卒業者数から、本年度新規採用になった教員数の割合で見てみると、高山市は県の平均を大きく上回っている。全国的に教員不足で、４月の年度初めに定足数どおり教員配置ができていないところもある中、高山市では、２年連続、全学校に定足数どおり配置することができており、充足されている状況の要因の１つに、定年延長制度による、６０歳の退職後も延長して勤務される教員が他の市町村よりも多くいること、また、子どもたちの教員志望が比較的多く、若手教員も、高山市出身者が今なお多く維持できている状況であり、この先も教職員未配置・未補充とはならないと見込んでいる。今後の課題については、教職員未配置・未補充とはなっていないが、病休、産休、育休に入る教員に代わって学校に入る、常勤講師の確保が難しくなっており、このことについては、岐阜県教育委員会と連携しながら、制度改正等を行い、対応していきたいと考えている。また、教員の成り手が不足している中、次の世代を担う子どもたちに教員の魅力が伝わるよう、努めていきたいと考えている。",
+                  "kind": "main"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "answer_raw_text": null,
+      "search_text": "小井戸真人\n再犯防止の取組について\n国は再犯の防止等の推進に関する法律を制定し、再犯の防止等に関する施策を総合的かつ計画的に推進し、国民が犯罪による被害を受けることを防止し、安全で安心して暮らせる社会の実現を目指すこととしている。安心して暮らせる地域づくりのための再犯防止の取組の必要性は\n国は再犯の防止等の推進に関する法律において、各地方自治体に再犯防止推進計画の策定を努力義務としている中で市の計画策定の考えは\n再犯防止推進計画では国と地方公共団体は相互に連携しながら再犯防止等に向けた取組を推進することとされ、市区町村の役割も示されているが、市ではどのような取組を進めているのか\n国の第二次再犯防止推進計画において学校における非行未然防止、性犯罪防止、薬物乱用未然防止のための教育の充実が取り上げられている中で、学校における取組の必要性は\n毎年７月は社会を明るくする運動の強調月間とされており、市民に広く周知し、理解を深めることが重要であるが、どのように取り組まれるのか\n全国の犯罪検挙者数に占める再犯の割合は議員の紹介のとおりで、犯罪そのものは、検挙の数は減少だけれども、再犯率は増えている。刑期を終えて、社会で暮らしていこうと決心した方が、また犯罪に走ってしまうような状況はないにこしたことはなく、防止策を効果的に行うことで犯罪の検挙数が減少する可能性が高いということもあるので、安全・安心なまちづくりを進める上では、大変重要な取組であると思っている。刑期を終えた方の住居や仕事、あるいは居場所をつくることが難しいという声もあり、それを理由とした暮らしにくさから、また再犯に至るといった悪循環も多いと聞いている。議員も議長も保護司であり、保護区の保護司会の方や、「高山地区の更生保護司会」の皆様と連携するだけではなく、もっと会話を持って、市として何ができるのかをしっかりと把握した上で、再犯防止のための必要な支援を行っていきたいので、違った立場でもいろいろアドバイスをもらいたい。\n市では、現在、再犯防止を推進するための個別の計画は作成していないが、第４期高山市地域福祉計画の中で、刑を終えた人への支援として、再犯防止に関する取組を位置づけている。この地域福祉計画の計画期間が今年度末までとなっていることから、現在、次期計画の策定に向けて取り組んでおり、保護司会の意見を伺うなどしながら、地域福祉計画の中に、再犯防止を推進するための内容を包含した計画となるように、検討している。\n国が令和５年度に策定した第二次再犯防止推進計画では、市町村の役割として、適切なサービス提供など、基礎自治体として期待される役割が記載されている。高山市では、福祉課に設置している福祉サービス総合相談支援センターで様々な相談支援を実施しており、刑を終えた方に対しても、立ち直りに向け、総合的に適切な支援を行うよう努めている。令和５年度より、県の指示により、飛騨圏域の保護観察終了者からの相談については、保護司会が運営している高山更生保護サポートセンターが自立更生者相談業務として受けることとなっている。市としても、総合相談窓口で行う就労支援業務と連携しながら、就業などの必要なサポートが行われるよう取り組んでいく。\n高山市の小中学校では、学校の希望制で講師派遣を依頼し、保護司による再犯防止教室や、薬剤師による薬物乱用防止教室を行っており、令和５年度は、小学校１校を除く、全ての小中学校３０校で実施されている。再犯防止については、再犯率が高くなっている現状を知ったり、再犯の要因について学んだりしており、また、薬物乱用については、薬の多量摂取や麻薬の体への影響などについて学んでいる。このように、専門家を通して話を聞くことは、これから大人になっていく小中学生にとって、必要な知識を身につけるよい機会になり、様々な非行や犯罪等の未然防止、さらには再犯防止にもつながることから、今後も推進していく。\n推進委員の委員長の立場もあるので答弁する。７月、社会を明るくする運動の強調月間としているので、当然、広報や、施設へのポスター掲示、懸垂幕などで啓発は行うようにしており、ホームページや、今はＳＮＳ、市のＳＮＳや市長自身のＳＮＳもあるので、そういったものでしっかりと周知をしたいと思っている。今月末には、保護司会の方々や、更生保護女性会の皆様の啓発活動もあるので、そういったことも併せて、市としても、全面的に啓発をするつもりでいる。\n３５人学級への移行と教員のなり手不足について\n国は令和３年度より段階的に３５人学級への移行を進め、令和７年度に小学校６年生までを３５人学級とする取組を進めている。３５人学級への移行の状況と効果についてどのように捉えているのか\n教員のなり手不足が問題視される中で、市の状況と今後の課題は\n岐阜県では、国より早く、３５人学級への移行を進めており、令和元年には小学校１、２、３年生と中学校１年生、令和３年には小学校４年生、令和４年には小学校５年生と中学校２年生、令和５年には小学校６年生と中学３年生を行い、国より２年早く、全ての学年において３５人学級が実現した。３５人学級となったことで、教員数の増加については、令和４年度は１０人、令和５年度は９人、令和６年度はゼロ人であり、教員不足に大きな影響はなかった。３５人学級での効果について、教職員からは、子どもたちの発表など、一人一人の活躍する機会が増えた、担当する人数が減ることで、一人一人の子どもに向き合う時間が増え、きめ細かな指導を行うことができ、子どもが抱える学習のつまずきを解消しやすくなった、「問題を抱える子どもの対応を素早く行うことができるようなった」など、効果を実感する声を聞いている。\n高山市出身者の教員採用状況については、平成２８年度中学校卒業者数から、本年度新規採用になった教員数の割合で見てみると、高山市は県の平均を大きく上回っている。全国的に教員不足で、４月の年度初めに定足数どおり教員配置ができていないところもある中、高山市では、２年連続、全学校に定足数どおり配置することができており、充足されている状況の要因の１つに、定年延長制度による、６０歳の退職後も延長して勤務される教員が他の市町村よりも多くいること、また、子どもたちの教員志望が比較的多く、若手教員も、高山市出身者が今なお多く維持できている状況であり、この先も教職員未配置・未補充とはならないと見込んでいる。今後の課題については、教職員未配置・未補充とはなっていないが、病休、産休、育休に入る教員に代わって学校に入る、常勤講師の確保が難しくなっており、このことについては、岐阜県教育委員会と連携しながら、制度改正等を行い、対応していきたいと考えている。また、教員の成り手が不足している中、次の世代を担う子どもたちに教員の魅力が伝わるよう、努めていきたいと考えている。",
+      "source_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406ippan.pdf#page=20",
+      "publish_status": "published"
+    },
+    {
+      "id": "57eb2bd3-23a8-5343-9a02-e3b51197fd53",
+      "session_slug": "reiwa6-06-teireikai",
+      "question_type": "general",
+      "questioner_name": "坂下美千代",
+      "questioner_party": "日本共産党高山市議団",
+      "questioner_number": 5,
+      "session_day": 3,
+      "question_date": "2024-06-10",
+      "question_order": 1,
+      "summary": "2024年6月10日・1番目。介護現場の現状と支援について／小規模建築事業者への支援について",
+      "topics": [
+        {
+          "title": "介護現場の現状と支援について",
+          "question_summary": "人材不足のため、デイサービス（通所介護）を休止する事業所等の現状把握は／訪問介護の報酬単価の引き下げの影響は／困難に陥る事業者に市はどう支援するのか",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "人材不足のため、デイサービス（通所介護）を休止する事業所等の現状把握は／訪問介護の報酬単価の引き下げの影響は／困難に陥る事業者に市はどう支援するのか",
+          "exchanges": [
+            {
+              "question": "人材不足のため、デイサービス（通所介護）を休止する事業所等の現状把握は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市民福祉部長",
+                  "answer_summary": "幾つかのデイサービス事業所が人材不足等により、やむなく事業の廃止等をしており、昨年度以降、事業を廃止した事業所が２事業所、定員を縮小した事業所が３事業所となっている。今後、１事業所が休止を予定していることを確認している。なお、デイサービスを休止または廃止する場合には、利用者が他の事業所を利用できるよう調整しており、サービス計画を策定するケアマネジャーからは、デイサービスを利用できないといった相談は受けていない。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "訪問介護の報酬単価の引き下げの影響は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市民福祉部長",
+                  "answer_summary": "議員の言うとおり、今年４月に介護報酬の改定が行われたが、近年の訪問介護サービスの利益率が全介護サービスの平均を大きく上回っていたため、訪問介護サービスの基本報酬が引き下げられることとなった。今回の報酬改定では、介護報酬全体として１.５９％引き上げ、うち０.９８％を処遇改善加算の拡充に充て、残り０.６１％を使って、多職種の処遇改善を行う考えを打ち出しており、厚生労働省は、基本報酬が減っても加算分を受け取ることができるとの見解を示している。そのため、この４月の介護報酬の実績については、６月に確認ができることから、どれほどの影響が生じるのかについては、結果を確認した中で、事業所の意見なども聞きたいと考えている。なお、市では、支所地域など事務所から離れた地域を訪問する場合に、議員の指摘のように移動に要する時間や経費が負担となることから、令和４年度より市が独自に補助することとしており、引き続き事業者に対し、必要な支援を行うなどしていく。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "困難に陥る事業者に市はどう支援するのか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市民福祉部長",
+                  "answer_summary": "事業所の事業継続に対する支援については、まず、介護人材の不足が大きな課題であると捉えており、市としても様々な取組を行っている。具体的に、介護に関する資格取得のための助成や、学生の育成につながる支援など、様々な事業に取り組んできた。令和６年度から、介護職を目指す学生の育成などの支援を拡充し、介護実習に参加する費用を助成の対象とするなど、卒業後に市内介護事業所に就職、就業してもらえるきっかけとなるような新たな取組を始めた。今後も介護事業所と連携を図りながら、人材の確保に向けた取組を実施していく。",
+                  "kind": "main"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "小規模建築事業者への支援について",
+          "question_summary": "景気動向調査の結果から建設・土木業では、近年「販売高ＤＩ値」がマイナスであり、前年同期と比較して減少したとする事業者が多い状況が続いているが、市はこの現状をどのように捉えているのか。小規模建築事業者においても同様の事が言えるのか／小規模建築事業者に対する景気対策に、市はどのように取り組んでいるのか／小規模建築事業者への対応策として建築物耐震対策事業の拡充を検討できないか／リフォーム助成の対象者等の拡充についても検討できないか",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "景気動向調査の結果から建設・土木業では、近年「販売高ＤＩ値」がマイナスであり、前年同期と比較して減少したとする事業者が多い状況が続いているが、市はこの現状をどのように捉えているのか。小規模建築事業者においても同様の事が言えるのか／小規模建築事業者に対する景気対策に、市はどのように取り組んでいるのか／小規模建築事業者への対応策として建築物耐震対策事業の拡充を検討できないか／リフォーム助成の対象者等の拡充についても検討できないか",
+          "exchanges": [
+            {
+              "question": "景気動向調査の結果から建設・土木業では、近年「販売高ＤＩ値」がマイナスであり、前年同期と比較して減少したとする事業者が多い状況が続いているが、市はこの現状をどのように捉えているのか。小規模建築事業者においても同様の事が言えるのか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "商工労働部長",
+                  "answer_summary": "高山市の景気動向調査結果における建設・土木業の前年同期比の販売高ＤＩ値は、令和４年４月から６月期以降、前年同期と比較して売上げが減少したと回答する事業者が、増加したと回答する事業者を上回っている状態が続いている。直近の令和５年１０月から１２月期の建設・土木業の前年同期比の販売高ＤＩ値は、増加したと回答した事業者の割合１１.８％から、減少したと回答した事業者の割合５５.９％を差し引いた、マイナス４４.１ポイントとなっており、前回の令和５年７月から９月期よりも２５.９ポイント減少している状況で、自由意見欄では、減少している理由として、受注件数が減少したこと、また、災害復旧工事が完了したことなどが挙げられている。この景気動向調査は、市内企業のうち無作為に抽出した５００社を対象にアンケート調査を実施するもので、建設・土木業では、建設事業者や土木事業者、設備事業者など様々な事業者を対象に調査を行っており、経営規模も様々な事業者から回答を得ている。そうしたことから、調査結果からは、議員の言うような小規模な建築事業者の状況に限定した状況は把握することはできないと考えているが、市内事業者にヒアリングをしている中では、受注量が減少している小規模な建築事業者があることも認識している。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "小規模建築事業者に対する景気対策に、市はどのように取り組んでいるのか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "都市政策部長",
+                  "answer_summary": "市が発注する公共工事においては、予定価格に応じて入札参加資格区分を設けることで、様々な事業者に受注機会を提供する仕組みとしているほか、受注業者が下請業者と契約を締結する際には、可能な限り市内事業者の中から選定することを求めるなど、小規模建築事業者にも配慮をしている。また、市で行っている各種住宅建築工事に対する補助制度のうち、伝統的大工技術等継承事業や、まちなか定住促進事業等については、補助の要件に工事の施工業者が市内事業者であることを規定しており、市内小規模建築事業者の受注機会の拡大と市内産業の活性化に資する施策を展開している。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "小規模建築事業者への対応策として建築物耐震対策事業の拡充を検討できないか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "都市政策部長",
+                  "answer_summary": "市では、無料耐震診断の実施や耐震改修工事に補助することにより、耐震化率の向上を目指して取り組んでいる。改修工事については、国と県の補助基準額に６０万円を市独自に上乗せすることで、１８０万円まで補助しており、他市と比較しても手厚い支援制度であると考えている。現時点では、これ以上の補助限度額の増額を行うことは検討していないが、現行の制度の内容をより多くの市民に知ってもらえるよう、今年度は、耐震ローラー作戦と銘打った、戸別訪問による啓発活動を拡大して実施するなど、周知に努める予定としている。また、現在多くの申込みがある耐震診断の結果を踏まえ、より円滑に改修工事に進んでもらえるよう、住宅所有者に対する案内を丁寧に行うことで、民間工事の発注増につなげていきたいと考えている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "リフォーム助成の対象者等の拡充についても検討できないか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "都市政策部長",
+                  "answer_summary": "リフォーム工事に関する補助制度は複数の所管にまたがっているが、住宅に限定した質問なので、都市政策部で回答する。住宅のリフォーム工事の発注が増えることにより、市内の中小規模の建築工事業を営む事業者の受注する機会が増えることは市としても想定している。先ほど説明したとおり、これまでも一部の補助制度において、市が補助する際に、市内事業者の施工であることを補助の要件とするなど、取組を進めてきた。景気対策のみに特化した新たなリフォーム補助制度の創設は予定していないが、今後とも可能な限り、現行制度に市内事業者要件を設定するなどの配慮を行うほか、国が行っている住宅省エネのリフォーム工事補助制度を十分に活用してもらえるよう、市民や事業者への周知にも努めていきたいと考えている。",
+                  "kind": "main"
+                },
+                {
+                  "answerer_role": "市長",
+                  "answer_summary": "小規模建築事業者への支援について、公共事業として、市としてもかなりの部分、今回は公共施設を建設するに当たって多く工事は出していると考えているが、それがどう小規模の建設事業者に流れていくのかということもあるので、一応ヒアリングをして、検証する中で、今行っている公共事業がそういった事業者にどういうふうに流れて、どういった効果をもたらしているかは検証したいと思っている。建設、建築関係は景気に左右されることや人手不足もあり、住宅の建築の工法が変わって従来の技術を使いにくくなり、そういったところに発注が行きにくくなっていることもあって、行政として、大きな流れの中で、なかなかどうしても効果的な施策が打てないという実情もあることはある。だからといって手をこまねいておくわけではなく、特に建築・土木については、景気対策という側面も大きい部分がこれまでもあったので、これからもしっかりと声を聞いて、どういったところに課題があるのかも視野に入れて今後やっていくつもりである。また、ほかの議員の質問でも言われた声なき声を聞くということで、先ほどの介護もそうだが、市が出向いていって声をしっかり聞いて、何が課題かはっきりさせた上で、できる施策を打っていくように進めていく。",
+                  "kind": "main"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "answer_raw_text": null,
+      "search_text": "坂下美千代\n介護現場の現状と支援について\n人材不足のため、デイサービス（通所介護）を休止する事業所等の現状把握は\n訪問介護の報酬単価の引き下げの影響は\n困難に陥る事業者に市はどう支援するのか\n幾つかのデイサービス事業所が人材不足等により、やむなく事業の廃止等をしており、昨年度以降、事業を廃止した事業所が２事業所、定員を縮小した事業所が３事業所となっている。今後、１事業所が休止を予定していることを確認している。なお、デイサービスを休止または廃止する場合には、利用者が他の事業所を利用できるよう調整しており、サービス計画を策定するケアマネジャーからは、デイサービスを利用できないといった相談は受けていない。\n議員の言うとおり、今年４月に介護報酬の改定が行われたが、近年の訪問介護サービスの利益率が全介護サービスの平均を大きく上回っていたため、訪問介護サービスの基本報酬が引き下げられることとなった。今回の報酬改定では、介護報酬全体として１.５９％引き上げ、うち０.９８％を処遇改善加算の拡充に充て、残り０.６１％を使って、多職種の処遇改善を行う考えを打ち出しており、厚生労働省は、基本報酬が減っても加算分を受け取ることができるとの見解を示している。そのため、この４月の介護報酬の実績については、６月に確認ができることから、どれほどの影響が生じるのかについては、結果を確認した中で、事業所の意見なども聞きたいと考えている。なお、市では、支所地域など事務所から離れた地域を訪問する場合に、議員の指摘のように移動に要する時間や経費が負担となることから、令和４年度より市が独自に補助することとしており、引き続き事業者に対し、必要な支援を行うなどしていく。\n事業所の事業継続に対する支援については、まず、介護人材の不足が大きな課題であると捉えており、市としても様々な取組を行っている。具体的に、介護に関する資格取得のための助成や、学生の育成につながる支援など、様々な事業に取り組んできた。令和６年度から、介護職を目指す学生の育成などの支援を拡充し、介護実習に参加する費用を助成の対象とするなど、卒業後に市内介護事業所に就職、就業してもらえるきっかけとなるような新たな取組を始めた。今後も介護事業所と連携を図りながら、人材の確保に向けた取組を実施していく。\n小規模建築事業者への支援について\n景気動向調査の結果から建設・土木業では、近年「販売高ＤＩ値」がマイナスであり、前年同期と比較して減少したとする事業者が多い状況が続いているが、市はこの現状をどのように捉えているのか。小規模建築事業者においても同様の事が言えるのか\n小規模建築事業者に対する景気対策に、市はどのように取り組んでいるのか\n小規模建築事業者への対応策として建築物耐震対策事業の拡充を検討できないか\nリフォーム助成の対象者等の拡充についても検討できないか\n高山市の景気動向調査結果における建設・土木業の前年同期比の販売高ＤＩ値は、令和４年４月から６月期以降、前年同期と比較して売上げが減少したと回答する事業者が、増加したと回答する事業者を上回っている状態が続いている。直近の令和５年１０月から１２月期の建設・土木業の前年同期比の販売高ＤＩ値は、増加したと回答した事業者の割合１１.８％から、減少したと回答した事業者の割合５５.９％を差し引いた、マイナス４４.１ポイントとなっており、前回の令和５年７月から９月期よりも２５.９ポイント減少している状況で、自由意見欄では、減少している理由として、受注件数が減少したこと、また、災害復旧工事が完了したことなどが挙げられている。この景気動向調査は、市内企業のうち無作為に抽出した５００社を対象にアンケート調査を実施するもので、建設・土木業では、建設事業者や土木事業者、設備事業者など様々な事業者を対象に調査を行っており、経営規模も様々な事業者から回答を得ている。そうしたことから、調査結果からは、議員の言うような小規模な建築事業者の状況に限定した状況は把握することはできないと考えているが、市内事業者にヒアリングをしている中では、受注量が減少している小規模な建築事業者があることも認識している。\n市が発注する公共工事においては、予定価格に応じて入札参加資格区分を設けることで、様々な事業者に受注機会を提供する仕組みとしているほか、受注業者が下請業者と契約を締結する際には、可能な限り市内事業者の中から選定することを求めるなど、小規模建築事業者にも配慮をしている。また、市で行っている各種住宅建築工事に対する補助制度のうち、伝統的大工技術等継承事業や、まちなか定住促進事業等については、補助の要件に工事の施工業者が市内事業者であることを規定しており、市内小規模建築事業者の受注機会の拡大と市内産業の活性化に資する施策を展開している。\n市では、無料耐震診断の実施や耐震改修工事に補助することにより、耐震化率の向上を目指して取り組んでいる。改修工事については、国と県の補助基準額に６０万円を市独自に上乗せすることで、１８０万円まで補助しており、他市と比較しても手厚い支援制度であると考えている。現時点では、これ以上の補助限度額の増額を行うことは検討していないが、現行の制度の内容をより多くの市民に知ってもらえるよう、今年度は、耐震ローラー作戦と銘打った、戸別訪問による啓発活動を拡大して実施するなど、周知に努める予定としている。また、現在多くの申込みがある耐震診断の結果を踏まえ、より円滑に改修工事に進んでもらえるよう、住宅所有者に対する案内を丁寧に行うことで、民間工事の発注増につなげていきたいと考えている。\nリフォーム工事に関する補助制度は複数の所管にまたがっているが、住宅に限定した質問なので、都市政策部で回答する。住宅のリフォーム工事の発注が増えることにより、市内の中小規模の建築工事業を営む事業者の受注する機会が増えることは市としても想定している。先ほど説明したとおり、これまでも一部の補助制度において、市が補助する際に、市内事業者の施工であることを補助の要件とするなど、取組を進めてきた。景気対策のみに特化した新たなリフォーム補助制度の創設は予定していないが、今後とも可能な限り、現行制度に市内事業者要件を設定するなどの配慮を行うほか、国が行っている住宅省エネのリフォーム工事補助制度を十分に活用してもらえるよう、市民や事業者への周知にも努めていきたいと考えている。\n小規模建築事業者への支援について、公共事業として、市としてもかなりの部分、今回は公共施設を建設するに当たって多く工事は出していると考えているが、それがどう小規模の建設事業者に流れていくのかということもあるので、一応ヒアリングをして、検証する中で、今行っている公共事業がそういった事業者にどういうふうに流れて、どういった効果をもたらしているかは検証したいと思っている。建設、建築関係は景気に左右されることや人手不足もあり、住宅の建築の工法が変わって従来の技術を使いにくくなり、そういったところに発注が行きにくくなっていることもあって、行政として、大きな流れの中で、なかなかどうしても効果的な施策が打てないという実情もあることはある。だからといって手をこまねいておくわけではなく、特に建築・土木については、景気対策という側面も大きい部分がこれまでもあったので、これからもしっかりと声を聞いて、どういったところに課題があるのかも視野に入れて今後やっていくつもりである。また、ほかの議員の質問でも言われた声なき声を聞くということで、先ほどの介護もそうだが、市が出向いていって声をしっかり聞いて、何が課題かはっきりさせた上で、できる施策を打っていくように進めていく。",
+      "source_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406ippan.pdf#page=21",
+      "publish_status": "published"
+    },
+    {
+      "id": "2a2b330b-b043-5b42-a56a-d125c16d8d0e",
+      "session_slug": "reiwa6-06-teireikai",
+      "question_type": "general",
+      "questioner_name": "上嶋希代子",
+      "questioner_party": "日本共産党高山市議団",
+      "questioner_number": 21,
+      "session_day": 3,
+      "question_date": "2024-06-10",
+      "question_order": 2,
+      "summary": "2024年6月10日・2番目。荘川地区の産廃処分場計画について／安心・安全な学校給食について／まちの体験交流館における従業員の賃金について",
+      "topics": [
+        {
+          "title": "荘川地区の産廃処分場計画について",
+          "question_summary": "市長は、産廃処分場の計画予定地を直接視察されたのか。どういった地元の意見を聞いているのか／産廃計画について市は県にどのような意見を伝えているのか／産廃計画を中止するためには、市が率先して意思表示を行い行動することが求められると考えるが、市の考えは",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "市長は、産廃処分場の計画予定地を直接視察されたのか。どういった地元の意見を聞いているのか／産廃計画について市は県にどのような意見を伝えているのか／産廃計画を中止するためには、市が率先して意思表示を行い行動することが求められると考えるが、市の考えは",
+          "exchanges": [
+            {
+              "question": "市長は、産廃処分場の計画予定地を直接視察されたのか。どういった地元の意見を聞いているのか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市長",
+                  "answer_summary": "荘川で計画されている「産業廃棄物最終処理場」の事業計画は、現在その許可をする権限を持っている県でしっかりと条例に基づいた審査が進められていることや、その計画地は民有地であることもあり、市長自身がその現地に出向いて、調査を行ったことは今まではない。ただ、市長に就任以来、複数回にわたって荘川には出向いており、その都度住民の声を聞いているほか、商工会やまち協などの場面でも話題になっているので、そこでいろいろな話は聞いている。その中では、美しい自然環境の保全や、頻発する自然災害に対する安全性、風評被害の発生、下流域の自治体、または多くの住民への影響など多くの懸念事項をもらっており、そのことをしっかりと県に届けて、伝えてほしいという意見もある。思いは、先日のほかの議員への回答の中でも述べたが、住民と同じ思いでおり、しっかりと県にはそのことは伝えていくということは皆に伝えている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "産廃計画について市は県にどのような意見を伝えているのか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "森林・環境政策部長",
+                  "answer_summary": "岐阜県による岐阜県廃棄物処理施設の設置に係る手続の適正化等に関する条例手続の中で、県から市に対して、事業計画書及び周知計画書に対する意見照会があった。市から、事業計画に対しては、水質汚濁、大気汚染、悪臭、騒音などの生活環境への影響、生態系や景観などの自然環境への影響、豪雨や地震などの防災上の懸念、盛土による土石流災害の危険性などに加え、地域の自然環境を基盤とする産業への影響などについて、市の考えを県に提出するとともに、地域の合意形成が極めて困難であることも伝えている。また、周知計画に対しては、地域に住む人や事業者及び利害関係者等に対して、計画内容を周知する上で、産業廃棄物最終処分場の仕組み、運営方法、環境保全及び安全対策など、多くの懸念事項について分かりやすく丁寧に説明することや、質問、意見書への対応を真摯に行うことなどの意見を県に提出している。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "産廃計画を中止するためには、市が率先して意思表示を行い行動することが求められると考えるが、市の考えは",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市長",
+                  "answer_summary": "今計画されている最終処分場については、これまで何度も議会の場などで言っているとおり、まず１つ目に、荘川地域の豊かな自然を背景にした地域の産業、文化、人々の営みに対して合致するものではないこと、２つ目が、積雪寒冷地であることと、雨量が多い自然環境における埋立処分地の維持管理、適正運営の懸念があること、３つ目が、水質、大気汚染、振動、騒音、悪臭などによる生活環境の悪化が懸念されること、また、富山県を含む広大な下流域に風評被害が発生するおそれがあることに加え、地元の住民を含む関係者の合意形成が極めて困難であることを考え、最終処分場の建設については適地ではないとはっきり言っている。今、この件は県の条例等でしっかりと進められているが、市のこの考えは県の幹部にもしっかり声は届いていると市長自身は認識しており、その思いに沿った対応はしてもらえるんじゃないかと期待しているし、そうなるように信じている。当然住民と一緒に、思いを受け止めた上で、県にしっかり伝えていく、あるいは内外に伝えていくということはしており、これからも引き続きやっていく。",
+                  "kind": "main"
+                },
+                {
+                  "answerer_role": "市長",
+                  "answer_summary": "議員も知っているとおり、高山市もやはり行政機関の１つであり、今回の処分場については、県が「任命権者」である。その中で、高山市が直接的に反対という声を上げることは、今の行政システム上、いろいろなそごが生じる場合があるので、皆の声をまとめて、一緒になって反対ということで意思表示をすることについては、少しやはりちゅうちょする部分もあり、ちゅうちょするというか、そういった機能を持ち得ていないというのが実情である。ただ、そういった反対の声があることをまとめて、市長自身もこれまで適地ではないと言っているので、それをまとめた上で、住民の声として県に伝えていくということはしっかりとやっていくので、理解してほしい。",
+                  "kind": "main"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "安心・安全な学校給食について",
+          "question_summary": "「おいしくて、安心・安全、質の良い学校給食を」という市長の発言があったが、その後どのように取り組まれてきたのか／安心・安全な食材を求めようとすれば、輸入小麦ではなく、地産地消の観点からも、地元産の小麦に切り替えることが必要では／地産地消で安全な食材を取り入れるには、大規模な給食センターではなく、小規模化が必要と考えるがどうか",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "「おいしくて、安心・安全、質の良い学校給食を」という市長の発言があったが、その後どのように取り組まれてきたのか／安心・安全な食材を求めようとすれば、輸入小麦ではなく、地産地消の観点からも、地元産の小麦に切り替えることが必要では／地産地消で安全な食材を取り入れるには、大規模な給食センターではなく、小規模化が必要と考えるがどうか",
+          "exchanges": [
+            {
+              "question": "「おいしくて、安心・安全、質の良い学校給食を」という市長の発言があったが、その後どのように取り組まれてきたのか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "教育委員会事務局長",
+                  "answer_summary": "市では、安心・安全で、質の高い学校給食を提供するために、令和５年度から米飯の調達に係る費用の一部を市が負担し、主菜や副菜の充実を図っている。令和４年度及び５年度には、食材の急激な物価高騰に対して、市が高騰分を負担することにより、質の維持向上に努めてきた。また、市長が学校を訪問し、児童生徒と一緒に給食を食べながら、好きな献立など、意見を聞く機会を設けるといったこともしている。今後もこういった取組を通じて、子どもたちに安全・安心で、おいしい給食を食べてもらえるよう努めていきたいと考えている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "安心・安全な食材を求めようとすれば、輸入小麦ではなく、地産地消の観点からも、地元産の小麦に切り替えることが必要では",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "教育委員会事務局長",
+                  "answer_summary": "学校給食で提供しているパン類、麺類など、小麦を原料とする主食は、岐阜県学校給食会より購入しており、麺類のうちうどんは、１００％岐阜県産の小麦を、パン類及びソフト麺は、岐阜県産の小麦と外国産の小麦をそれぞれ５０％を使用している。パン等に外国産の小麦を使用する理由は、岐阜県産の小麦は、製粉をすると中力粉という分類にされ、うどん等の製造には適しているが、グルテン、たんぱく質の含有量が少なく、パン類やソフト麺には不向きなため、グルテン含有量が多い外国産小麦の強力粉を半量使用している。強力粉は、強力粉となる小麦の国内生産量が少ないことから、農林水産省が輸入する食品衛生法等の基準に適合した安全な外国産の小麦から作られた強力粉を使用している。飛騨地域は、小麦の栽培には適していないというところで、生産量が非常に僅かであるというところで、学校給食での使用については難しいと認識している。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "地産地消で安全な食材を取り入れるには、大規模な給食センターではなく、小規模化が必要と考えるがどうか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "農政部長",
+                  "answer_summary": "有機のことについては、今までも議会の中でいろいろと質問をもらっている。今、飛騨３市１村で飛騨地域農業再生協議会というところで、２０５０年に向けた取組をどのようにしていくかという栽培マニュアルとロードマップを作成しており、いきなり有機に転換することは、今までの経営の中ではリスクも多く、耕地が荒れてしまうとか、経営が成り立たなくなる場合もあるので、そういったことを加味しながら、農家と一緒に取り組んでいこうとしており、いきなりということはやはりちょっと難しいかなとしている。小さな農家などで有機に取り組んでいきたいという人は、今、有機のアドバイザーなどを入れながら、増やしていこうという姿勢で向かっており、そういったことを両方しながら、２０５０年には高山でも２５％になるような取組は進めていきたいと思っている。ただ、今すぐこの有機野菜を給食センターのほうにというのは、量的な物量の問題などがあるので、少しでも消費者が安心・安全できるようなことは担保しながら取り組んでいくので、理解してほしい。",
+                  "kind": "main"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "まちの体験交流館における従業員の賃金について",
+          "question_summary": "新聞報道にあったように、従業員への８０万円の積算根拠は",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "新聞報道にあったように、従業員への８０万円の積算根拠は",
+          "exchanges": [
+            {
+              "question": "新聞報道にあったように、従業員への８０万円の積算根拠は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "教育委員会事務局長",
+                  "answer_summary": "報告時期等は明言はできないが、速やかに調査を実施し、その結果を議会を含め、しかるべき方法で報告する。",
+                  "kind": "main"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "answer_raw_text": null,
+      "search_text": "上嶋希代子\n荘川地区の産廃処分場計画について\n市長は、産廃処分場の計画予定地を直接視察されたのか。どういった地元の意見を聞いているのか\n産廃計画について市は県にどのような意見を伝えているのか\n産廃計画を中止するためには、市が率先して意思表示を行い行動することが求められると考えるが、市の考えは\n荘川で計画されている「産業廃棄物最終処理場」の事業計画は、現在その許可をする権限を持っている県でしっかりと条例に基づいた審査が進められていることや、その計画地は民有地であることもあり、市長自身がその現地に出向いて、調査を行ったことは今まではない。ただ、市長に就任以来、複数回にわたって荘川には出向いており、その都度住民の声を聞いているほか、商工会やまち協などの場面でも話題になっているので、そこでいろいろな話は聞いている。その中では、美しい自然環境の保全や、頻発する自然災害に対する安全性、風評被害の発生、下流域の自治体、または多くの住民への影響など多くの懸念事項をもらっており、そのことをしっかりと県に届けて、伝えてほしいという意見もある。思いは、先日のほかの議員への回答の中でも述べたが、住民と同じ思いでおり、しっかりと県にはそのことは伝えていくということは皆に伝えている。\n岐阜県による岐阜県廃棄物処理施設の設置に係る手続の適正化等に関する条例手続の中で、県から市に対して、事業計画書及び周知計画書に対する意見照会があった。市から、事業計画に対しては、水質汚濁、大気汚染、悪臭、騒音などの生活環境への影響、生態系や景観などの自然環境への影響、豪雨や地震などの防災上の懸念、盛土による土石流災害の危険性などに加え、地域の自然環境を基盤とする産業への影響などについて、市の考えを県に提出するとともに、地域の合意形成が極めて困難であることも伝えている。また、周知計画に対しては、地域に住む人や事業者及び利害関係者等に対して、計画内容を周知する上で、産業廃棄物最終処分場の仕組み、運営方法、環境保全及び安全対策など、多くの懸念事項について分かりやすく丁寧に説明することや、質問、意見書への対応を真摯に行うことなどの意見を県に提出している。\n今計画されている最終処分場については、これまで何度も議会の場などで言っているとおり、まず１つ目に、荘川地域の豊かな自然を背景にした地域の産業、文化、人々の営みに対して合致するものではないこと、２つ目が、積雪寒冷地であることと、雨量が多い自然環境における埋立処分地の維持管理、適正運営の懸念があること、３つ目が、水質、大気汚染、振動、騒音、悪臭などによる生活環境の悪化が懸念されること、また、富山県を含む広大な下流域に風評被害が発生するおそれがあることに加え、地元の住民を含む関係者の合意形成が極めて困難であることを考え、最終処分場の建設については適地ではないとはっきり言っている。今、この件は県の条例等でしっかりと進められているが、市のこの考えは県の幹部にもしっかり声は届いていると市長自身は認識しており、その思いに沿った対応はしてもらえるんじゃないかと期待しているし、そうなるように信じている。当然住民と一緒に、思いを受け止めた上で、県にしっかり伝えていく、あるいは内外に伝えていくということはしており、これからも引き続きやっていく。\n議員も知っているとおり、高山市もやはり行政機関の１つであり、今回の処分場については、県が「任命権者」である。その中で、高山市が直接的に反対という声を上げることは、今の行政システム上、いろいろなそごが生じる場合があるので、皆の声をまとめて、一緒になって反対ということで意思表示をすることについては、少しやはりちゅうちょする部分もあり、ちゅうちょするというか、そういった機能を持ち得ていないというのが実情である。ただ、そういった反対の声があることをまとめて、市長自身もこれまで適地ではないと言っているので、それをまとめた上で、住民の声として県に伝えていくということはしっかりとやっていくので、理解してほしい。\n安心・安全な学校給食について\n「おいしくて、安心・安全、質の良い学校給食を」という市長の発言があったが、その後どのように取り組まれてきたのか\n安心・安全な食材を求めようとすれば、輸入小麦ではなく、地産地消の観点からも、地元産の小麦に切り替えることが必要では\n地産地消で安全な食材を取り入れるには、大規模な給食センターではなく、小規模化が必要と考えるがどうか\n市では、安心・安全で、質の高い学校給食を提供するために、令和５年度から米飯の調達に係る費用の一部を市が負担し、主菜や副菜の充実を図っている。令和４年度及び５年度には、食材の急激な物価高騰に対して、市が高騰分を負担することにより、質の維持向上に努めてきた。また、市長が学校を訪問し、児童生徒と一緒に給食を食べながら、好きな献立など、意見を聞く機会を設けるといったこともしている。今後もこういった取組を通じて、子どもたちに安全・安心で、おいしい給食を食べてもらえるよう努めていきたいと考えている。\n学校給食で提供しているパン類、麺類など、小麦を原料とする主食は、岐阜県学校給食会より購入しており、麺類のうちうどんは、１００％岐阜県産の小麦を、パン類及びソフト麺は、岐阜県産の小麦と外国産の小麦をそれぞれ５０％を使用している。パン等に外国産の小麦を使用する理由は、岐阜県産の小麦は、製粉をすると中力粉という分類にされ、うどん等の製造には適しているが、グルテン、たんぱく質の含有量が少なく、パン類やソフト麺には不向きなため、グルテン含有量が多い外国産小麦の強力粉を半量使用している。強力粉は、強力粉となる小麦の国内生産量が少ないことから、農林水産省が輸入する食品衛生法等の基準に適合した安全な外国産の小麦から作られた強力粉を使用している。飛騨地域は、小麦の栽培には適していないというところで、生産量が非常に僅かであるというところで、学校給食での使用については難しいと認識している。\n有機のことについては、今までも議会の中でいろいろと質問をもらっている。今、飛騨３市１村で飛騨地域農業再生協議会というところで、２０５０年に向けた取組をどのようにしていくかという栽培マニュアルとロードマップを作成しており、いきなり有機に転換することは、今までの経営の中ではリスクも多く、耕地が荒れてしまうとか、経営が成り立たなくなる場合もあるので、そういったことを加味しながら、農家と一緒に取り組んでいこうとしており、いきなりということはやはりちょっと難しいかなとしている。小さな農家などで有機に取り組んでいきたいという人は、今、有機のアドバイザーなどを入れながら、増やしていこうという姿勢で向かっており、そういったことを両方しながら、２０５０年には高山でも２５％になるような取組は進めていきたいと思っている。ただ、今すぐこの有機野菜を給食センターのほうにというのは、量的な物量の問題などがあるので、少しでも消費者が安心・安全できるようなことは担保しながら取り組んでいくので、理解してほしい。\nまちの体験交流館における従業員の賃金について\n新聞報道にあったように、従業員への８０万円の積算根拠は\n報告時期等は明言はできないが、速やかに調査を実施し、その結果を議会を含め、しかるべき方法で報告する。",
+      "source_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406ippan.pdf#page=22",
+      "publish_status": "published"
+    },
+    {
+      "id": "d2a83800-27e5-53eb-b94d-16cbde2b339a",
+      "session_slug": "reiwa6-06-teireikai",
+      "question_type": "general",
+      "questioner_name": "松山篤夫",
+      "questioner_party": "未来",
+      "questioner_number": 20,
+      "session_day": 3,
+      "question_date": "2024-06-10",
+      "question_order": 3,
+      "summary": "2024年6月10日・3番目。歴史的な木造建造物を守り伝えるための技術継承について／経済成長と持続的な社会保障制度について／高山市産業振興計画の見直しについて／観光政策について／学校部活動の安全管理と責任について",
+      "topics": [
+        {
+          "title": "歴史的な木造建造物を守り伝えるための技術継承について",
+          "question_summary": "木造建築や木工など伝統技術の現場における課題解決に向けて、県内外の職人と行政などの関係者をつなぐ中間支援組織として、今年２月に一般社団法人「技の環」が設立された。伝統技術の現場では、後継者の人材育成、原材料不足、道具の確保などで課題に直面している。市としては、この組織との連携を含め、伝統技術の現場を支援する仕組みづくりについて、どのような取組が可能か、また、これまでの成果と今後の展望を伺いたい／高山陣屋では榑葺き屋根の技術を継承する「高山陣屋榑へぎ技術研究会」が発足したが、諸般の事情により取組が停滞した状態にあると聞いている。一方、飛騨民俗村（飛騨の里）では茅葺きを専門とする職人さんが保存修理に当たっており、現在のところは職人個人の技術力や努力によって対応できているが、これまで受け継がれてきた榑板づくり「榑へぎ」や屋根葺き替えについて、市として人材育成や技術継承について更に支援が必要と考えるが、市の考えは／現在、飛騨地域で文化財に指定されている寺社建築のうち、「こけら葺き」という「榑葺き」より精緻な板葺き屋根の保存修理の現場においては、実際の施工にあたっては岐阜市・中津川市・岡山市など、市外の業者が入ることが多いと聞いている。高山市は平成２８年度に文化庁から日本遺産として「飛騨匠の技・こころ」のストーリーが認定を受けているが、飛騨匠の本流である木造建築とりわけ寺社建築の修理現場では、飛騨の技術者が必ずしも十分に活躍できていないのではないか。「飛騨匠の技・こころ」を未来に伝えていくためにも、木造建造物を手がける真の「飛騨匠」を育成するような取組に期待したいが、市の考えは",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "木造建築や木工など伝統技術の現場における課題解決に向けて、県内外の職人と行政などの関係者をつなぐ中間支援組織として、今年２月に一般社団法人「技の環」が設立された。伝統技術の現場では、後継者の人材育成、原材料不足、道具の確保などで課題に直面している。市としては、この組織との連携を含め、伝統技術の現場を支援する仕組みづくりについて、どのような取組が可能か、また、これまでの成果と今後の展望を伺いたい／高山陣屋では榑葺き屋根の技術を継承する「高山陣屋榑へぎ技術研究会」が発足したが、諸般の事情により取組が停滞した状態にあると聞いている。一方、飛騨民俗村（飛騨の里）では茅葺きを専門とする職人さんが保存修理に当たっており、現在のところは職人個人の技術力や努力によって対応できているが、これまで受け継がれてきた榑板づくり「榑へぎ」や屋根葺き替えについて、市として人材育成や技術継承について更に支援が必要と考えるが、市の考えは／現在、飛騨地域で文化財に指定されている寺社建築のうち、「こけら葺き」という「榑葺き」より精緻な板葺き屋根の保存修理の現場においては、実際の施工にあたっては岐阜市・中津川市・岡山市など、市外の業者が入ることが多いと聞いている。高山市は平成２８年度に文化庁から日本遺産として「飛騨匠の技・こころ」のストーリーが認定を受けているが、飛騨匠の本流である木造建築とりわけ寺社建築の修理現場では、飛騨の技術者が必ずしも十分に活躍できていないのではないか。「飛騨匠の技・こころ」を未来に伝えていくためにも、木造建造物を手がける真の「飛騨匠」を育成するような取組に期待したいが、市の考えは",
+          "exchanges": [
+            {
+              "question": "木造建築や木工など伝統技術の現場における課題解決に向けて、県内外の職人と行政などの関係者をつなぐ中間支援組織として、今年２月に一般社団法人「技の環」が設立された。伝統技術の現場では、後継者の人材育成、原材料不足、道具の確保などで課題に直面している。市としては、この組織との連携を含め、伝統技術の現場を支援する仕組みづくりについて、どのような取組が可能か、また、これまでの成果と今後の展望を伺いたい",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "副市長",
+                  "answer_summary": "市では、地域の伝統的な技法を用いた建造物の新築等にかかる費用に補助をすることで、伝統的な技法の継承に取り組んでおり、令和２年の制度創設以来７８件、２,９９８万８,０００円の補助を交付し、この補助が呼び水となることで、建築や建具、左官工事などの民間の工事が発注されていると認識している。後継者の育成支援に関しては、伝統的な木造建築に関わる技術を保有、活用している事業者が研修生を受け入れた場合に、研修者１人に対して、事業所に月額２万円、研修者に月額５万円の助成をしており、建築大工については、平成２７年度から令和５年度末までの期間に、１３事業所、１４名の方に交付している。また、高山祭屋台の保存技術の継承を図るため、当該保存技術の伝承者養成事業所と研修者に助成を行っており、令和２年度から、木工関係で１件の事業所及び研修者に補助しているほか、補助金以外でも、昨年度は城山公園の公衆便所や朝日の消防団車庫の建築に伝統技術を用いた工法を取り入れるといった取組も行ってきた。今後もこれらの補助制度の有効活用や、伝統技法を積極的に公共建築工事に取り入れるなどの取組を進めるとともに、中間支援組織である一般社団法人技の環などの関係機関との連携を図りながら、技術者の育成、技術の継承に努めていく。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "高山陣屋では榑葺き屋根の技術を継承する「高山陣屋榑へぎ技術研究会」が発足したが、諸般の事情により取組が停滞した状態にあると聞いている。一方、飛騨民俗村（飛騨の里）では茅葺きを専門とする職人さんが保存修理に当たっており、現在のところは職人個人の技術力や努力によって対応できているが、これまで受け継がれてきた榑板づくり「榑へぎ」や屋根葺き替えについて、市として人材育成や技術継承について更に支援が必要と考えるが、市の考えは",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "教育委員会事務局長",
+                  "answer_summary": "榑ぶきの屋根は、かつては高山市の中心部やその近郊では一般的なものだったが、トタン等の不燃材の屋根が普及することで徐々に減少し、現在では一般の住宅ではほとんど見ることができず、榑ぶき屋根が実際に見られるのは、飛騨民俗村や高山陣屋など文化財の建物に限られる状況になっている。しかしながら、これらの技術は高山の建築の歴史をたどる上では必要不可欠なものであり、今後も残すよう取り組んでいく必要があると考えている。技の環や岐阜県、飛騨民俗村の指定管理者などと協議を進めながら、榑へぎの技術に関連した調査、普及啓発への協力、文化財の修理現場での技術継承の支援など、榑ぶき屋根の技術を残していけるよう取り組んでいきたいと考えている。",
+                  "kind": "main"
+                },
+                {
+                  "answerer_role": "教育委員会事務局長",
+                  "answer_summary": "人員体制については、いま明確に答えられる資料を持ち合わせていないが、適切に管理ができる人員体制を整えて対応している。",
+                  "kind": "re"
+                },
+                {
+                  "answerer_role": "教育委員会事務局長",
+                  "answer_summary": "人材確保については、施工されている箇所が文化財に限られる等、施工のところが少ないというようなところもあるが、市でも、文化財の修理に当たっては、継続して榑ぶきの屋根等の修繕を継続しながら、「どれだけでも工事を実施する」ということで、「技術の継承の提供の場」を確保するというところが一番大事なところかと思っているので、そういったところを進めたいと考えている。",
+                  "kind": "re"
+                }
+              ]
+            },
+            {
+              "question": "現在、飛騨地域で文化財に指定されている寺社建築のうち、「こけら葺き」という「榑葺き」より精緻な板葺き屋根の保存修理の現場においては、実際の施工にあたっては岐阜市・中津川市・岡山市など、市外の業者が入ることが多いと聞いている。高山市は平成２８年度に文化庁から日本遺産として「飛騨匠の技・こころ」のストーリーが認定を受けているが、飛騨匠の本流である木造建築とりわけ寺社建築の修理現場では、飛騨の技術者が必ずしも十分に活躍できていないのではないか。「飛騨匠の技・こころ」を未来に伝えていくためにも、木造建造物を手がける真の「飛騨匠」を育成するような取組に期待したいが、市の考えは",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "教育委員会事務局長",
+                  "answer_summary": "飛騨匠という点で言えば、建造物とは関連が薄いが、市では屋台修理技術者の認定を行っており、認定を受けた技術者が高山・祭屋台保存技術協同組合を結成し、屋台の修理に当たっている。この組合は、高山の屋台だけの修理にとどまらず、全国各地の屋台の修理などに腕を振るっており、飛騨匠の技術の伝承という一端を担ってもらっているのではないかと考えている。こけらぶきの屋根の修理は、平成２４年に荒城神社の本殿、平成２７年に飯山寺弁天社などで行ってきており、それほど大きな工事ではなかったが、村半の中庭に面したひさしの修理もこけらぶきの技法で補修した。先ほど副市長の答弁にもあった、「公共技術」の中に古くからの在来工法を入れることや、文化財の修理に際しても飛騨の伝統技術を生かすような工事方法を取り入れるなどして、市内の技術者が活躍できる場をつくっていくように取り組んでいきたいと考えている。",
+                  "kind": "main"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "経済成長と持続的な社会保障制度について",
+          "question_summary": "経済は、人口増加とイノベーションによる賃上げの２つの要因がエンジンとなって成長する。歴史的には、この２つの要因が経済成長に寄与する割合はおよそ半分ずつであった。ＧＤＰは「人口×労働参加率×労働生産性」という数式で表せる。人口×労働参加率という量で成長するか、イノベーションという質で成長するか、そのいずれしかない。懸念しなくてはいけない最大の問題は社会保障である。社会負担の大幅な増に対応するためには、全力で生産性と賃金を上げて、税収を増やす必要がある。市の考えと対応策は",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "経済は、人口増加とイノベーションによる賃上げの２つの要因がエンジンとなって成長する。歴史的には、この２つの要因が経済成長に寄与する割合はおよそ半分ずつであった。ＧＤＰは「人口×労働参加率×労働生産性」という数式で表せる。人口×労働参加率という量で成長するか、イノベーションという質で成長するか、そのいずれしかない。懸念しなくてはいけない最大の問題は社会保障である。社会負担の大幅な増に対応するためには、全力で生産性と賃金を上げて、税収を増やす必要がある。市の考えと対応策は",
+          "exchanges": [
+            {
+              "question": "経済は、人口増加とイノベーションによる賃上げの２つの要因がエンジンとなって成長する。歴史的には、この２つの要因が経済成長に寄与する割合はおよそ半分ずつであった。ＧＤＰは「人口×労働参加率×労働生産性」という数式で表せる。人口×労働参加率という量で成長するか、イノベーションという質で成長するか、そのいずれしかない。懸念しなくてはいけない最大の問題は社会保障である。社会負担の大幅な増に対応するためには、全力で生産性と賃金を上げて、税収を増やす必要がある。市の考えと対応策は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "商工労働部長",
+                  "answer_summary": "経済成長のためには、労働力人口の維持、増加とイノベーションによる新たな価値創造、生産性の向上を図ることが大変重要であると考えている。国内の生産年齢人口が減少していく中で、労働力人口を増加させることは大変難しいと考えているが、移住の促進や、女性や高齢者、短期人材、外国人を始め多様な人材が働きやすい環境をまず整備することが重要であると考えており、働き方改革のセミナーの開催や、今年度から新たにスタートさせる外国人材の雇用促進事業補助金などの支援に取り組んでいる。一方で、生産性の向上やイノベーションの促進のためにはデジタル人材の育成、ＤＸの推進、起業家の確保、育成が重要であると考えており、ＩＴリスキリングセミナーの開催や、デジタル技術活用促進支援事業補助金、特定創業支援事業補助金などによる支援に取り組んでおり、こうした取組を通じて市内事業者の商品やサービスの付加価値を高め、利益を伸ばしていくことで、賃金水準の向上につながるものと考えている。経済成長を持続的なものとし、将来にわたり安定した税収を確保していくためには、これらの施策をバランスよく進めていくことが重要であると考えており、国、県の動向も注視しながら、よろず支援拠点、金融機関、商工会議所、商工会などの関係機関とも連携を深め、市ができることを一つ一つ積み重ねていきたいと考えている。",
+                  "kind": "main"
+                },
+                {
+                  "answerer_role": "商工労働部長",
+                  "answer_summary": "女性の活躍は大変重要なことであると考えており、女性が活躍するためには、いろいろな切り口でやっていかなければいけないと思っている。子育てしながらの人であれば、例えば隙間時間を使った仕事の切り出しを企業にも考えてもらうことや、仕事の質という面では、高山にはまだ不足しているデザインとかそういうクリエーティブな仕事を企業の中で内製化していくことを、地道な作業だが少しずつ高めていき、女性ならではのセンスを生かした仕事ができる環境も整えていくことが大事だと考えている。これをやれば女性が活躍できるという一面だけではなく、いろいろな取組を進めながら、市内事業者と連携を深めて取組を進めてもらいたいと考えている。",
+                  "kind": "re"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "高山市産業振興計画の見直しについて",
+          "question_summary": "ＥＵには「小企業憲章」があり、その中に「小企業はヨーロッパ経済の背骨である」という有名な言葉がある。「立場の弱い小企業を第一に考えた政策」にしなさいということである。市も「地産地消」という仕組み、また組織づくりが急がれている。個人事業主も含め市内の地元企業・業者は地域内再投資力もしくは地域内経済循環の担い手である。市には産業振興基本条例が制定されており、今年度、産業振興計画の見直しが予定されているが、見直しの重要課題は",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "ＥＵには「小企業憲章」があり、その中に「小企業はヨーロッパ経済の背骨である」という有名な言葉がある。「立場の弱い小企業を第一に考えた政策」にしなさいということである。市も「地産地消」という仕組み、また組織づくりが急がれている。個人事業主も含め市内の地元企業・業者は地域内再投資力もしくは地域内経済循環の担い手である。市には産業振興基本条例が制定されており、今年度、産業振興計画の見直しが予定されているが、見直しの重要課題は",
+          "exchanges": [
+            {
+              "question": "ＥＵには「小企業憲章」があり、その中に「小企業はヨーロッパ経済の背骨である」という有名な言葉がある。「立場の弱い小企業を第一に考えた政策」にしなさいということである。市も「地産地消」という仕組み、また組織づくりが急がれている。個人事業主も含め市内の地元企業・業者は地域内再投資力もしくは地域内経済循環の担い手である。市には産業振興基本条例が制定されており、今年度、産業振興計画の見直しが予定されているが、見直しの重要課題は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "商工労働部長",
+                  "answer_summary": "議員は産業振興基本条例の見直しを今年度予定されていると言ったが、産業振興計画である。高山市産業振興基本条例は、本市の産業の振興に関する基本理念や産業振興計画の策定、関係者の役割分担を定めることにより、市内経済の活性化や市民生活の向上に寄与することを目的に平成２１年に制定し、その後、令和２年から令和６年度までを計画期間とする現行の産業振興計画の策定に当たって、条例との連動性を図り、市民や事業者の理解や協力を得て、条例をより実効性あるものとしていくため、令和２年３月に改正し、資金循環の仕組みの明確化、産業振興団体や金融機関、大学等との連携の強化、中小企業の振興、域外資本企業との共生という観点を新たに位置づけた。特に条例第５条、市の役割では、中小企業者等の実態を把握し、中小企業者等の振興に関する施策を効果的かつ効率的に実施するものと明確に位置づけており、こうしたことを踏まえ、昨年度から各支所地域も含めた市内事業者ときめ細かく意見交換を重ね、様々な意見をもらっている。今年度、次期産業振興計画の策定を行うが、意見交換等でもらった事業者の意見もしっかり参考としながら、農業など各産業分野の連携による取組などにも留意しながら、計画策定の作業を進めていきたいと考えている。",
+                  "kind": "main"
+                },
+                {
+                  "answerer_role": "市長",
+                  "answer_summary": "２番目の質問にも当たるかと思うが、以前も議会でもいろいろと議論がある中で、人口減少、少子高齢化がますます進む中で、これまで成長を機軸としてきた施策を賢く縮める方向にする必要があるのではないかという議論はあり、自分もそう思う。生産性を上げていくことは当然重要で、働き方改革と、個の時間を増やしていくのは大切だと思っているが、根本的な価値観をやはり変える必要があるのかなと思っており、例えば今の女性の問題も、日本の社会の中に長年にわたって根づいてきた女性に対する価値観はあると思い、それが全く改善されていないという部分はあると思い、それが働き方や就業形態にやはり如実に出ているのかなと思う。それを思いの方向に直すことは非常に難しく、時間がかかることで、今生まれている子どもが生産年齢人口になって家庭を持つような時代に入るにはまだ２０年とか３０年ぐらいかかり、この状態はずっと続くので、賢く縮んでいく価値観や多様性を教育の中でしっかりと根づかせることも必要だと思う。できたら今の産業振興計画の中にも、直接的にそういう言葉は入らないかもしれないが、そういった意識を取り入れたような内容にもやはりするべきかなと思っている。",
+                  "kind": "main"
+                },
+                {
+                  "answerer_role": "商工労働部長",
+                  "answer_summary": "次期計画の策定に当たっては、当然若い人との意見交換会はしっかりやっていきたいと思っており、将来に向けた施策もしっかり意識して進めていきたいと考えている。特に人材不足への対応や、生産性の向上、業務の効率化、働き方改革、企業経営におけるレジリエンスの向上、ＤＸやイノベーション、起業・創業の促進、商品・サービスの高付加価値化といったものを、一気に全てが解決するということではないと思うが、将来にわたって、企業と一緒に持続的に取り組んでいけるような計画にしたいと考えている。",
+                  "kind": "re"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "観光政策について",
+          "question_summary": "国内観光客の減少について、外国人観光客数は増えているが、国内観光客は減少している。この現状に対する市の分析と国内観光客増加のための対策は／オーバーツーリズムについて、市のオーバーツーリズムの現状と、今後インバウンドの増加に伴うオーバーツーリズムをどのように予測し、どのような対策を考えているのか／「松本・高山高付加価値化マスタープラン」について、「松本・高山高付加価値化マスタープラン」に取りまとめられた高付加価値旅行者の誘客に必要な課題や取組である５つの観点、「ウリ・ヤド・ヒト・コネ・アシ」の進捗状況を、それぞれ具体的にお聞かせください／高付加価値旅行者を引きつけるには、徹底的に投資して魅力的な設備を作る必要がある。そのためには多額の投資をしなければならないが、市はどの程度の投資やどのようなかたちの投資を考えているのか。また、市はこの富裕層をターゲットにした国策をどのように受け取り、実現するためにどのような構想を持っているのか",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "国内観光客の減少について、外国人観光客数は増えているが、国内観光客は減少している。この現状に対する市の分析と国内観光客増加のための対策は／オーバーツーリズムについて、市のオーバーツーリズムの現状と、今後インバウンドの増加に伴うオーバーツーリズムをどのように予測し、どのような対策を考えているのか／「松本・高山高付加価値化マスタープラン」について、「松本・高山高付加価値化マスタープラン」に取りまとめられた高付加価値旅行者の誘客に必要な課題や取組である５つの観点、「ウリ・ヤド・ヒト・コネ・アシ」の進捗状況を、それぞれ具体的にお聞かせください／高付加価値旅行者を引きつけるには、徹底的に投資して魅力的な設備を作る必要がある。そのためには多額の投資をしなければならないが、市はどの程度の投資やどのようなかたちの投資を考えているのか。また、市はこの富裕層をターゲットにした国策をどのように受け取り、実現するためにどのような構想を持っているのか",
+          "exchanges": [
+            {
+              "question": "国内観光客の減少について、外国人観光客数は増えているが、国内観光客は減少している。この現状に対する市の分析と国内観光客増加のための対策は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "飛騨高山プロモーション戦略部長",
+                  "answer_summary": "ゴールデンウイークの比較については、平成３１年は元号が変わって１０連休だったのに対し、今年度のゴールデンウイークは真ん中に平日が３日あったということもあり、なかなか単純に比較できないということはあろうかなと捉えている。本市の観光動向は、コロナ禍後、目に見えて回復する外国人観光客に対し、国内観光客の動向は観光入り込み客数からも明確には捉えられていないのが現状だが、民間旅行会社による旅行動向の見通しでは、高止まりする旅行費用や旅行意欲の落ち着きなどが影響し、全国的に国内旅行の動向は伸び悩むものと見込まれていることからも、今後、本市も同様の動きを見せるのではないかと捉えている。市では、コロナ禍からの脱却を見据え、都市圏でのキャンペーンや、東海地区に住む人に向けたテレビ番組によるプロモーションなどを行い、令和３年度より継続して体験プログラム利用促進事業に取り組むとともに、各地域が有する豊かな自然資源などを生かしたイベントも観光関連団体との連携により促進を図り、さらに、将来的な国内観光客となり得る若年層への認知促進を図るため、教育旅行促進事業などによる若年層の取り込みも継続して進めている。災害や紛争、疫病などにより来訪が左右されやすい外国人観光客に対し、国内観光客は一定数の入り込みが期待できることから、その取り込みは重要であると考えており、今後もしっかりと取り組んでいきたいと考えている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "オーバーツーリズムについて、市のオーバーツーリズムの現状と、今後インバウンドの増加に伴うオーバーツーリズムをどのように予測し、どのような対策を考えているのか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "副市長",
+                  "answer_summary": "高山も、順調にインバウンドが戻っていることから、今後、オーバーツーリズムと言われるような状況になる可能性は十二分にあると認識しているが、バスに市民が乗れないといった、著しい市民の生活に負の影響を与えるような状況には、今の現状はなっていないかなと思っている。ただ、インバウンドの客が増えるに当たって、旅行者の交通マナー、信号をしっかり守らずに渡るとか、ごみのポイ捨ての問題など、外国人に限った話ではないが、市民から様々な声が市にも寄せられており、海外の交通ルールと日本のルールが違っているといったことも、今後しっかり実態を確認するとともに、対応していく必要があると思っている。その中で、市長自らが英語で、高山を訪れる外国の人に向けたマナー啓発の動画をユーチューブで発信しており、これは駄目、あれは駄目というのではなく、高山のまちがどうきれいに保たれているのか、市民が清掃活動とかでこのまちをどうキープクリーンしているのかを丁寧に伝える内容になっている。外国人の急激な回復により、今後やはりオーバーツーリズムの問題は起こり得ると思っているので、様々なちょっと観点から、どういった問題が起こり得るのか、それに対してどういう対応ができるのか、しっかり取り組んでいく必要があると認識している。",
+                  "kind": "main"
+                },
+                {
+                  "answerer_role": "副市長",
+                  "answer_summary": "人手不足の問題については、今までもいろいろな議員から指摘を受けており、観光が順調に回復するに当たって、あるいはコロナ後の経済が回り始めるに当たって、人手不足が顕著になってきている。高山で働きたいという人を増やしていくための施策、事業にいろいろと取り組んでいるが、日本全体で人手不足という大きな問題を抱えており、後ほど別の議員からも質問があるが、外国人の労働者を今後増やしていくようなことも国が取り組み始めており、市としてもそういったことが必要になってくると思っている。観光客がたくさん来ることによって、当然市には経済的なメリットは大きいが、それが人手不足によって十分に受け入れられないということになると、ビジネスチャンスを取り逃すことにもつながっていくと思っている。これをやれば人手不足が解消するという施策はなかなかないが、様々な面で取り組んでいこうとしており、人手不足については真剣に考えていきたいと思っている。",
+                  "kind": "re"
+                }
+              ]
+            },
+            {
+              "question": "「松本・高山高付加価値化マスタープラン」について、「松本・高山高付加価値化マスタープラン」に取りまとめられた高付加価値旅行者の誘客に必要な課題や取組である５つの観点、「ウリ・ヤド・ヒト・コネ・アシ」の進捗状況を、それぞれ具体的にお聞かせください",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "飛騨高山プロモーション戦略部長",
+                  "answer_summary": "地方における高付加価値なインバウンド観光地づくりのモデル観光地に採択された件は、議員の紹介のとおりで、令和５年度に、世界から選ばれる高付加価値な観光地づくりに向けたマスタープランを策定した。今年度は、そのマスタープランに基づいて交付される国の予算を活用して、松本・高山高付加価値な観光地づくり推進協議会をつくっており、その協議会で作成した実施計画に基づく具体的な事業を進めていくこととしている。ウリについては観光資源の洗い出しや磨き上げを、ヤドについては高付加価値層の満足度の向上に資する宿泊施設やローカルフードの検討を、ヒトについてはガイドやホテルスタッフなどの育成を、コネについては高付加価値層を顧客に持つ海外バイヤーとの商談やエリア内で活動するランドオペレーターの育成を、最後にアシについては高付加価値旅行者のニーズを満たす移動手段の在り方について検討を行うこととしている。",
+                  "kind": "main"
+                },
+                {
+                  "answerer_role": "飛騨高山プロモーション戦略部長",
+                  "answer_summary": "マスタープラン自体は、本年５月に策定、完成になった。高山市だけでなく、相手方の松本市もあり、両市の間のいろいろな各種団体、関係団体がある中でマスタープランが策定され、今年度１億８,０００万円の予算がついた。当然、市だけでなく松本市側の意向もあり、民間の事業者がやるソフト事業がほとんどなので、今、事業者や民間の団体と議論しながら、この１億８,０００万円というのは今年度についてだが、それをどのような形で執行していくのかを鋭意協議している。",
+                  "kind": "main"
+                },
+                {
+                  "answerer_role": "飛騨高山プロモーション戦略部長",
+                  "answer_summary": "観光庁の補助の基になった松本高山Ｂｉｇ　Ｂｒｉｄｇｅ構想は、ここ数年続く計画となっており、この観光庁の事業についても具体的な終期は明示されていない。松本、高山を中心として間にある国立公園に、特にインバウンドを含めてたくさんの人に来てもらうことが主眼となっているので、将来的に向けて、その時々の状況によって、インバウンドの人に来てもらうような形になっていくのではないかと捉えている。",
+                  "kind": "re"
+                }
+              ]
+            },
+            {
+              "question": "高付加価値旅行者を引きつけるには、徹底的に投資して魅力的な設備を作る必要がある。そのためには多額の投資をしなければならないが、市はどの程度の投資やどのようなかたちの投資を考えているのか。また、市はこの富裕層をターゲットにした国策をどのように受け取り、実現するためにどのような構想を持っているのか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "飛騨高山プロモーション戦略部長",
+                  "answer_summary": "高付加価値旅行者は、単に訪日旅行における消費額が大きいだけでなく、一般的に知的好奇心や探求心が強く、旅行による様々な体験を通じて、地域の伝統文化、自然などに触れることで、自らの知識を高め、刺激を得られることを重視する傾向にあると捉えている。また、その施設がつくられてきた背景や守られてきた歴史などのプロセスに高い興味を示すと言われており、その地域独自の本来の歴史や伝統文化、自然景観などをいかに伝えていくのかが、高付加価値旅行者を引きつける重要な要素であると捉えている。そのため、高付加価値旅行者の来訪を高めるための必要なウリ・ヤド・ヒト・アシ・コネの強化に資する投資を、これは主に民間になろうかと思うが、そういった投資を促していきたいと考えている。また、松本・高山高付加価値化マスタープランに基づくこの国の施策をチャンスとして市として受け止め、かつ目指すべき構想として捉えて、松本、高山が有する豊かな自然や歴史、伝統文化、そして、人々の暮らしを生かした世界水準の観光地として自立できるよう、地域の関係者や市民と連携を図りながら取り組んでいきたいと考えている。",
+                  "kind": "main"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "学校部活動の安全管理と責任について",
+          "question_summary": "栃木県那須町で、２０１７年、高校山岳部員ら８人が死亡した雪崩事故で、宇都宮地裁は教諭ら３人に禁錮２年の実刑判決を言い渡した。裁判長は「雪崩という自然現象の確実な予測が難しいことを踏まえて検討しても、相当に重い不注意による人災だった」と述べた。教育法制の専門家は「今回の判決をきっかけに学校現場は最悪のケースまで想定しながら、さらに安全管理を徹底していく必要がある」と指摘している。この判決を教育長はどう受け止めたのか",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "栃木県那須町で、２０１７年、高校山岳部員ら８人が死亡した雪崩事故で、宇都宮地裁は教諭ら３人に禁錮２年の実刑判決を言い渡した。裁判長は「雪崩という自然現象の確実な予測が難しいことを踏まえて検討しても、相当に重い不注意による人災だった」と述べた。教育法制の専門家は「今回の判決をきっかけに学校現場は最悪のケースまで想定しながら、さらに安全管理を徹底していく必要がある」と指摘している。この判決を教育長はどう受け止めたのか",
+          "exchanges": [
+            {
+              "question": "栃木県那須町で、２０１７年、高校山岳部員ら８人が死亡した雪崩事故で、宇都宮地裁は教諭ら３人に禁錮２年の実刑判決を言い渡した。裁判長は「雪崩という自然現象の確実な予測が難しいことを踏まえて検討しても、相当に重い不注意による人災だった」と述べた。教育法制の専門家は「今回の判決をきっかけに学校現場は最悪のケースまで想定しながら、さらに安全管理を徹底していく必要がある」と指摘している。この判決を教育長はどう受け止めたのか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "教育長",
+                  "answer_summary": "この事案は大変痛ましい事故であり、学校の部活動や教育活動全般において、学校の安心・安全の重要性を改めて再認識した事案だった。特に今、中学校部活動においては、休日の部活動地域移行を進めており、移行した地域クラブが安心・安全であることは最優先条件である。夏の中学校体育大会に出場が認められる地域クラブは、県の中学校部活動ガイドラインを遵守し、安心・安全面の危機管理が適切に講じられている地域クラブとなっており、また、県中学校部活動ガイドラインには、活動時間や休養日、生徒の心身の健康管理と事故防止、指導体制など、遵守すべき危機管理内容が明確に示されている。今後も本事案を踏まえ、県の中学校部活動ガイドラインの徹底や指導者の研修などを行い、生徒の安心・安全を第一に考えた地域クラブにしていく。",
+                  "kind": "main"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "answer_raw_text": null,
+      "search_text": "松山篤夫\n歴史的な木造建造物を守り伝えるための技術継承について\n木造建築や木工など伝統技術の現場における課題解決に向けて、県内外の職人と行政などの関係者をつなぐ中間支援組織として、今年２月に一般社団法人「技の環」が設立された。伝統技術の現場では、後継者の人材育成、原材料不足、道具の確保などで課題に直面している。市としては、この組織との連携を含め、伝統技術の現場を支援する仕組みづくりについて、どのような取組が可能か、また、これまでの成果と今後の展望を伺いたい\n高山陣屋では榑葺き屋根の技術を継承する「高山陣屋榑へぎ技術研究会」が発足したが、諸般の事情により取組が停滞した状態にあると聞いている。一方、飛騨民俗村（飛騨の里）では茅葺きを専門とする職人さんが保存修理に当たっており、現在のところは職人個人の技術力や努力によって対応できているが、これまで受け継がれてきた榑板づくり「榑へぎ」や屋根葺き替えについて、市として人材育成や技術継承について更に支援が必要と考えるが、市の考えは\n現在、飛騨地域で文化財に指定されている寺社建築のうち、「こけら葺き」という「榑葺き」より精緻な板葺き屋根の保存修理の現場においては、実際の施工にあたっては岐阜市・中津川市・岡山市など、市外の業者が入ることが多いと聞いている。高山市は平成２８年度に文化庁から日本遺産として「飛騨匠の技・こころ」のストーリーが認定を受けているが、飛騨匠の本流である木造建築とりわけ寺社建築の修理現場では、飛騨の技術者が必ずしも十分に活躍できていないのではないか。「飛騨匠の技・こころ」を未来に伝えていくためにも、木造建造物を手がける真の「飛騨匠」を育成するような取組に期待したいが、市の考えは\n市では、地域の伝統的な技法を用いた建造物の新築等にかかる費用に補助をすることで、伝統的な技法の継承に取り組んでおり、令和２年の制度創設以来７８件、２,９９８万８,０００円の補助を交付し、この補助が呼び水となることで、建築や建具、左官工事などの民間の工事が発注されていると認識している。後継者の育成支援に関しては、伝統的な木造建築に関わる技術を保有、活用している事業者が研修生を受け入れた場合に、研修者１人に対して、事業所に月額２万円、研修者に月額５万円の助成をしており、建築大工については、平成２７年度から令和５年度末までの期間に、１３事業所、１４名の方に交付している。また、高山祭屋台の保存技術の継承を図るため、当該保存技術の伝承者養成事業所と研修者に助成を行っており、令和２年度から、木工関係で１件の事業所及び研修者に補助しているほか、補助金以外でも、昨年度は城山公園の公衆便所や朝日の消防団車庫の建築に伝統技術を用いた工法を取り入れるといった取組も行ってきた。今後もこれらの補助制度の有効活用や、伝統技法を積極的に公共建築工事に取り入れるなどの取組を進めるとともに、中間支援組織である一般社団法人技の環などの関係機関との連携を図りながら、技術者の育成、技術の継承に努めていく。\n榑ぶきの屋根は、かつては高山市の中心部やその近郊では一般的なものだったが、トタン等の不燃材の屋根が普及することで徐々に減少し、現在では一般の住宅ではほとんど見ることができず、榑ぶき屋根が実際に見られるのは、飛騨民俗村や高山陣屋など文化財の建物に限られる状況になっている。しかしながら、これらの技術は高山の建築の歴史をたどる上では必要不可欠なものであり、今後も残すよう取り組んでいく必要があると考えている。技の環や岐阜県、飛騨民俗村の指定管理者などと協議を進めながら、榑へぎの技術に関連した調査、普及啓発への協力、文化財の修理現場での技術継承の支援など、榑ぶき屋根の技術を残していけるよう取り組んでいきたいと考えている。\n人員体制については、いま明確に答えられる資料を持ち合わせていないが、適切に管理ができる人員体制を整えて対応している。\n人材確保については、施工されている箇所が文化財に限られる等、施工のところが少ないというようなところもあるが、市でも、文化財の修理に当たっては、継続して榑ぶきの屋根等の修繕を継続しながら、「どれだけでも工事を実施する」ということで、「技術の継承の提供の場」を確保するというところが一番大事なところかと思っているので、そういったところを進めたいと考えている。\n飛騨匠という点で言えば、建造物とは関連が薄いが、市では屋台修理技術者の認定を行っており、認定を受けた技術者が高山・祭屋台保存技術協同組合を結成し、屋台の修理に当たっている。この組合は、高山の屋台だけの修理にとどまらず、全国各地の屋台の修理などに腕を振るっており、飛騨匠の技術の伝承という一端を担ってもらっているのではないかと考えている。こけらぶきの屋根の修理は、平成２４年に荒城神社の本殿、平成２７年に飯山寺弁天社などで行ってきており、それほど大きな工事ではなかったが、村半の中庭に面したひさしの修理もこけらぶきの技法で補修した。先ほど副市長の答弁にもあった、「公共技術」の中に古くからの在来工法を入れることや、文化財の修理に際しても飛騨の伝統技術を生かすような工事方法を取り入れるなどして、市内の技術者が活躍できる場をつくっていくように取り組んでいきたいと考えている。\n経済成長と持続的な社会保障制度について\n経済は、人口増加とイノベーションによる賃上げの２つの要因がエンジンとなって成長する。歴史的には、この２つの要因が経済成長に寄与する割合はおよそ半分ずつであった。ＧＤＰは「人口×労働参加率×労働生産性」という数式で表せる。人口×労働参加率という量で成長するか、イノベーションという質で成長するか、そのいずれしかない。懸念しなくてはいけない最大の問題は社会保障である。社会負担の大幅な増に対応するためには、全力で生産性と賃金を上げて、税収を増やす必要がある。市の考えと対応策は\n経済成長のためには、労働力人口の維持、増加とイノベーションによる新たな価値創造、生産性の向上を図ることが大変重要であると考えている。国内の生産年齢人口が減少していく中で、労働力人口を増加させることは大変難しいと考えているが、移住の促進や、女性や高齢者、短期人材、外国人を始め多様な人材が働きやすい環境をまず整備することが重要であると考えており、働き方改革のセミナーの開催や、今年度から新たにスタートさせる外国人材の雇用促進事業補助金などの支援に取り組んでいる。一方で、生産性の向上やイノベーションの促進のためにはデジタル人材の育成、ＤＸの推進、起業家の確保、育成が重要であると考えており、ＩＴリスキリングセミナーの開催や、デジタル技術活用促進支援事業補助金、特定創業支援事業補助金などによる支援に取り組んでおり、こうした取組を通じて市内事業者の商品やサービスの付加価値を高め、利益を伸ばしていくことで、賃金水準の向上につながるものと考えている。経済成長を持続的なものとし、将来にわたり安定した税収を確保していくためには、これらの施策をバランスよく進めていくことが重要であると考えており、国、県の動向も注視しながら、よろず支援拠点、金融機関、商工会議所、商工会などの関係機関とも連携を深め、市ができることを一つ一つ積み重ねていきたいと考えている。\n女性の活躍は大変重要なことであると考えており、女性が活躍するためには、いろいろな切り口でやっていかなければいけないと思っている。子育てしながらの人であれば、例えば隙間時間を使った仕事の切り出しを企業にも考えてもらうことや、仕事の質という面では、高山にはまだ不足しているデザインとかそういうクリエーティブな仕事を企業の中で内製化していくことを、地道な作業だが少しずつ高めていき、女性ならではのセンスを生かした仕事ができる環境も整えていくことが大事だと考えている。これをやれば女性が活躍できるという一面だけではなく、いろいろな取組を進めながら、市内事業者と連携を深めて取組を進めてもらいたいと考えている。\n高山市産業振興計画の見直しについて\nＥＵには「小企業憲章」があり、その中に「小企業はヨーロッパ経済の背骨である」という有名な言葉がある。「立場の弱い小企業を第一に考えた政策」にしなさいということである。市も「地産地消」という仕組み、また組織づくりが急がれている。個人事業主も含め市内の地元企業・業者は地域内再投資力もしくは地域内経済循環の担い手である。市には産業振興基本条例が制定されており、今年度、産業振興計画の見直しが予定されているが、見直しの重要課題は\n議員は産業振興基本条例の見直しを今年度予定されていると言ったが、産業振興計画である。高山市産業振興基本条例は、本市の産業の振興に関する基本理念や産業振興計画の策定、関係者の役割分担を定めることにより、市内経済の活性化や市民生活の向上に寄与することを目的に平成２１年に制定し、その後、令和２年から令和６年度までを計画期間とする現行の産業振興計画の策定に当たって、条例との連動性を図り、市民や事業者の理解や協力を得て、条例をより実効性あるものとしていくため、令和２年３月に改正し、資金循環の仕組みの明確化、産業振興団体や金融機関、大学等との連携の強化、中小企業の振興、域外資本企業との共生という観点を新たに位置づけた。特に条例第５条、市の役割では、中小企業者等の実態を把握し、中小企業者等の振興に関する施策を効果的かつ効率的に実施するものと明確に位置づけており、こうしたことを踏まえ、昨年度から各支所地域も含めた市内事業者ときめ細かく意見交換を重ね、様々な意見をもらっている。今年度、次期産業振興計画の策定を行うが、意見交換等でもらった事業者の意見もしっかり参考としながら、農業など各産業分野の連携による取組などにも留意しながら、計画策定の作業を進めていきたいと考えている。\n２番目の質問にも当たるかと思うが、以前も議会でもいろいろと議論がある中で、人口減少、少子高齢化がますます進む中で、これまで成長を機軸としてきた施策を賢く縮める方向にする必要があるのではないかという議論はあり、自分もそう思う。生産性を上げていくことは当然重要で、働き方改革と、個の時間を増やしていくのは大切だと思っているが、根本的な価値観をやはり変える必要があるのかなと思っており、例えば今の女性の問題も、日本の社会の中に長年にわたって根づいてきた女性に対する価値観はあると思い、それが全く改善されていないという部分はあると思い、それが働き方や就業形態にやはり如実に出ているのかなと思う。それを思いの方向に直すことは非常に難しく、時間がかかることで、今生まれている子どもが生産年齢人口になって家庭を持つような時代に入るにはまだ２０年とか３０年ぐらいかかり、この状態はずっと続くので、賢く縮んでいく価値観や多様性を教育の中でしっかりと根づかせることも必要だと思う。できたら今の産業振興計画の中にも、直接的にそういう言葉は入らないかもしれないが、そういった意識を取り入れたような内容にもやはりするべきかなと思っている。\n次期計画の策定に当たっては、当然若い人との意見交換会はしっかりやっていきたいと思っており、将来に向けた施策もしっかり意識して進めていきたいと考えている。特に人材不足への対応や、生産性の向上、業務の効率化、働き方改革、企業経営におけるレジリエンスの向上、ＤＸやイノベーション、起業・創業の促進、商品・サービスの高付加価値化といったものを、一気に全てが解決するということではないと思うが、将来にわたって、企業と一緒に持続的に取り組んでいけるような計画にしたいと考えている。\n観光政策について\n国内観光客の減少について、外国人観光客数は増えているが、国内観光客は減少している。この現状に対する市の分析と国内観光客増加のための対策は\nオーバーツーリズムについて、市のオーバーツーリズムの現状と、今後インバウンドの増加に伴うオーバーツーリズムをどのように予測し、どのような対策を考えているのか\n「松本・高山高付加価値化マスタープラン」について、「松本・高山高付加価値化マスタープラン」に取りまとめられた高付加価値旅行者の誘客に必要な課題や取組である５つの観点、「ウリ・ヤド・ヒト・コネ・アシ」の進捗状況を、それぞれ具体的にお聞かせください\n高付加価値旅行者を引きつけるには、徹底的に投資して魅力的な設備を作る必要がある。そのためには多額の投資をしなければならないが、市はどの程度の投資やどのようなかたちの投資を考えているのか。また、市はこの富裕層をターゲットにした国策をどのように受け取り、実現するためにどのような構想を持っているのか\nゴールデンウイークの比較については、平成３１年は元号が変わって１０連休だったのに対し、今年度のゴールデンウイークは真ん中に平日が３日あったということもあり、なかなか単純に比較できないということはあろうかなと捉えている。本市の観光動向は、コロナ禍後、目に見えて回復する外国人観光客に対し、国内観光客の動向は観光入り込み客数からも明確には捉えられていないのが現状だが、民間旅行会社による旅行動向の見通しでは、高止まりする旅行費用や旅行意欲の落ち着きなどが影響し、全国的に国内旅行の動向は伸び悩むものと見込まれていることからも、今後、本市も同様の動きを見せるのではないかと捉えている。市では、コロナ禍からの脱却を見据え、都市圏でのキャンペーンや、東海地区に住む人に向けたテレビ番組によるプロモーションなどを行い、令和３年度より継続して体験プログラム利用促進事業に取り組むとともに、各地域が有する豊かな自然資源などを生かしたイベントも観光関連団体との連携により促進を図り、さらに、将来的な国内観光客となり得る若年層への認知促進を図るため、教育旅行促進事業などによる若年層の取り込みも継続して進めている。災害や紛争、疫病などにより来訪が左右されやすい外国人観光客に対し、国内観光客は一定数の入り込みが期待できることから、その取り込みは重要であると考えており、今後もしっかりと取り組んでいきたいと考えている。\n高山も、順調にインバウンドが戻っていることから、今後、オーバーツーリズムと言われるような状況になる可能性は十二分にあると認識しているが、バスに市民が乗れないといった、著しい市民の生活に負の影響を与えるような状況には、今の現状はなっていないかなと思っている。ただ、インバウンドの客が増えるに当たって、旅行者の交通マナー、信号をしっかり守らずに渡るとか、ごみのポイ捨ての問題など、外国人に限った話ではないが、市民から様々な声が市にも寄せられており、海外の交通ルールと日本のルールが違っているといったことも、今後しっかり実態を確認するとともに、対応していく必要があると思っている。その中で、市長自らが英語で、高山を訪れる外国の人に向けたマナー啓発の動画をユーチューブで発信しており、これは駄目、あれは駄目というのではなく、高山のまちがどうきれいに保たれているのか、市民が清掃活動とかでこのまちをどうキープクリーンしているのかを丁寧に伝える内容になっている。外国人の急激な回復により、今後やはりオーバーツーリズムの問題は起こり得ると思っているので、様々なちょっと観点から、どういった問題が起こり得るのか、それに対してどういう対応ができるのか、しっかり取り組んでいく必要があると認識している。\n人手不足の問題については、今までもいろいろな議員から指摘を受けており、観光が順調に回復するに当たって、あるいはコロナ後の経済が回り始めるに当たって、人手不足が顕著になってきている。高山で働きたいという人を増やしていくための施策、事業にいろいろと取り組んでいるが、日本全体で人手不足という大きな問題を抱えており、後ほど別の議員からも質問があるが、外国人の労働者を今後増やしていくようなことも国が取り組み始めており、市としてもそういったことが必要になってくると思っている。観光客がたくさん来ることによって、当然市には経済的なメリットは大きいが、それが人手不足によって十分に受け入れられないということになると、ビジネスチャンスを取り逃すことにもつながっていくと思っている。これをやれば人手不足が解消するという施策はなかなかないが、様々な面で取り組んでいこうとしており、人手不足については真剣に考えていきたいと思っている。\n地方における高付加価値なインバウンド観光地づくりのモデル観光地に採択された件は、議員の紹介のとおりで、令和５年度に、世界から選ばれる高付加価値な観光地づくりに向けたマスタープランを策定した。今年度は、そのマスタープランに基づいて交付される国の予算を活用して、松本・高山高付加価値な観光地づくり推進協議会をつくっており、その協議会で作成した実施計画に基づく具体的な事業を進めていくこととしている。ウリについては観光資源の洗い出しや磨き上げを、ヤドについては高付加価値層の満足度の向上に資する宿泊施設やローカルフードの検討を、ヒトについてはガイドやホテルスタッフなどの育成を、コネについては高付加価値層を顧客に持つ海外バイヤーとの商談やエリア内で活動するランドオペレーターの育成を、最後にアシについては高付加価値旅行者のニーズを満たす移動手段の在り方について検討を行うこととしている。\nマスタープラン自体は、本年５月に策定、完成になった。高山市だけでなく、相手方の松本市もあり、両市の間のいろいろな各種団体、関係団体がある中でマスタープランが策定され、今年度１億８,０００万円の予算がついた。当然、市だけでなく松本市側の意向もあり、民間の事業者がやるソフト事業がほとんどなので、今、事業者や民間の団体と議論しながら、この１億８,０００万円というのは今年度についてだが、それをどのような形で執行していくのかを鋭意協議している。\n観光庁の補助の基になった松本高山Ｂｉｇ　Ｂｒｉｄｇｅ構想は、ここ数年続く計画となっており、この観光庁の事業についても具体的な終期は明示されていない。松本、高山を中心として間にある国立公園に、特にインバウンドを含めてたくさんの人に来てもらうことが主眼となっているので、将来的に向けて、その時々の状況によって、インバウンドの人に来てもらうような形になっていくのではないかと捉えている。\n高付加価値旅行者は、単に訪日旅行における消費額が大きいだけでなく、一般的に知的好奇心や探求心が強く、旅行による様々な体験を通じて、地域の伝統文化、自然などに触れることで、自らの知識を高め、刺激を得られることを重視する傾向にあると捉えている。また、その施設がつくられてきた背景や守られてきた歴史などのプロセスに高い興味を示すと言われており、その地域独自の本来の歴史や伝統文化、自然景観などをいかに伝えていくのかが、高付加価値旅行者を引きつける重要な要素であると捉えている。そのため、高付加価値旅行者の来訪を高めるための必要なウリ・ヤド・ヒト・アシ・コネの強化に資する投資を、これは主に民間になろうかと思うが、そういった投資を促していきたいと考えている。また、松本・高山高付加価値化マスタープランに基づくこの国の施策をチャンスとして市として受け止め、かつ目指すべき構想として捉えて、松本、高山が有する豊かな自然や歴史、伝統文化、そして、人々の暮らしを生かした世界水準の観光地として自立できるよう、地域の関係者や市民と連携を図りながら取り組んでいきたいと考えている。\n学校部活動の安全管理と責任について\n栃木県那須町で、２０１７年、高校山岳部員ら８人が死亡した雪崩事故で、宇都宮地裁は教諭ら３人に禁錮２年の実刑判決を言い渡した。裁判長は「雪崩という自然現象の確実な予測が難しいことを踏まえて検討しても、相当に重い不注意による人災だった」と述べた。教育法制の専門家は「今回の判決をきっかけに学校現場は最悪のケースまで想定しながら、さらに安全管理を徹底していく必要がある」と指摘している。この判決を教育長はどう受け止めたのか\nこの事案は大変痛ましい事故であり、学校の部活動や教育活動全般において、学校の安心・安全の重要性を改めて再認識した事案だった。特に今、中学校部活動においては、休日の部活動地域移行を進めており、移行した地域クラブが安心・安全であることは最優先条件である。夏の中学校体育大会に出場が認められる地域クラブは、県の中学校部活動ガイドラインを遵守し、安心・安全面の危機管理が適切に講じられている地域クラブとなっており、また、県中学校部活動ガイドラインには、活動時間や休養日、生徒の心身の健康管理と事故防止、指導体制など、遵守すべき危機管理内容が明確に示されている。今後も本事案を踏まえ、県の中学校部活動ガイドラインの徹底や指導者の研修などを行い、生徒の安心・安全を第一に考えた地域クラブにしていく。",
+      "source_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406ippan.pdf#page=23",
+      "publish_status": "published"
+    },
+    {
+      "id": "a3d854e3-a451-5132-9a5b-b2e23f7fdcbb",
+      "session_slug": "reiwa6-06-teireikai",
+      "question_type": "general",
+      "questioner_name": "車戸明良",
+      "questioner_party": "未来",
+      "questioner_number": 22,
+      "session_day": 3,
+      "question_date": "2024-06-10",
+      "question_order": 4,
+      "summary": "2024年6月10日・4番目。教育長の学校教育に関する考え方について／外国人労働者の受け入れ状況と対策について／中部縦貫自動車道について",
+      "topics": [
+        {
+          "title": "教育長の学校教育に関する考え方について",
+          "question_summary": "教育長の学校教育への信条、大切にしてみえるものは何か／令和６年度の「高山市小・中学校教育の方針と重点」は令和４、５年度を検証され新しいものになっていて、第３期高山市教育振興基本計画の最終年度として示されているが、新教育長としてこの方針と重点はどう発信し、取り組んでいくのか／「個と向き合う」を今年度大きくクローズアップしているねらいと思いは／「高山市小・中学校教育の方針と重点」の推進のためアタッチメント理論の検証は。アタッチメント理論は、発達心理学や保育学で注目されている「アタッチメント（愛着）」という概念を子育て理論として体系化したもので、小学校や中学校の授業では、教師と子どもの関係について心理的な安心感を与えることや、教育ガイダンスを与えることなどが取り上げられる可能性もあるとされているが、考えは／令和６年度「高山市小・中学校教育の方針と重点」を推進するためには、教師の働く環境の向上が課題と捉えられるが、生き生きと働ける学校づくりの取組は",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "教育長の学校教育への信条、大切にしてみえるものは何か／令和６年度の「高山市小・中学校教育の方針と重点」は令和４、５年度を検証され新しいものになっていて、第３期高山市教育振興基本計画の最終年度として示されているが、新教育長としてこの方針と重点はどう発信し、取り組んでいくのか／「個と向き合う」を今年度大きくクローズアップしているねらいと思いは／「高山市小・中学校教育の方針と重点」の推進のためアタッチメント理論の検証は。アタッチメント理論は、発達心理学や保育学で注目されている「アタッチメント（愛着）」という概念を子育て理論として体系化したもので、小学校や中学校の授業では、教師と子どもの関係について心理的な安心感を与えることや、教育ガイダンスを与えることなどが取り上げられる可能性もあるとされているが、考えは／令和６年度「高山市小・中学校教育の方針と重点」を推進するためには、教師の働く環境の向上が課題と捉えられるが、生き生きと働ける学校づくりの取組は",
+          "exchanges": [
+            {
+              "question": "教育長の学校教育への信条、大切にしてみえるものは何か",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "教育長",
+                  "answer_summary": "教育長自身の信条、理念には、子どもたちの心に光をともし、大人になっても学び続ける心を持つことが教育理念としてあり、教育長の思う高山市の教育は、どの子もが自ら学ぶ楽しさ、喜び、よさを感じ、周りの人とつながりながら学び続ける教育で、学校教育が点の教育で完結することなく、生涯学ぶ気持ちを持ち続けられるものでありたいと考えている。１点目の学ぶ楽しさ、喜び、よさを感じとは、授業において、児童生徒一人一人の興味、関心、できること、分かることを的確に捉え、児童生徒が自分に合った学びを選択し、主体的、対話的で深い学びができる授業を全ての学校で展開することで、配慮を要する児童生徒については、一人一人に寄り添った支援や、保小中、就労まで見据えた特別支援教育を進め、個に向き合う指導、支援に取り組んでいく。２点目の周りの人とつながるとは、コロナで心配されたコミュニケーション能力を高めるよう、ＩＣＴを活用して、地域の人や全国、世界の人々とつながり、どの児童生徒もコミュニケーション能力を身につけられる教育環境を整えていくことである。３点目の学び続ける教育とは、よりよい学校教育がよりよい未来社会をつくるということで、高山市は豊かな自然や歴史文化があふれるまちであり、未来社会をたくましく生き抜く力を育む教育が展開できる市であるため、より地域と連携を図り、生まれ育った高山を誇りに思う郷土教育、説明や発信する力をつけるプレゼン教育、ＩＣＴ教育など、将来、生涯にわたって生きて働く力を身につけられる教育を進めていきたいと考えている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "令和６年度の「高山市小・中学校教育の方針と重点」は令和４、５年度を検証され新しいものになっていて、第３期高山市教育振興基本計画の最終年度として示されているが、新教育長としてこの方針と重点はどう発信し、取り組んでいくのか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "教育長",
+                  "answer_summary": "高山市の小中学校教育の方針と重点は、教師の指導の方向性と指針を示したもので、高山市内の教職員に向けて発信していくものだが、今日のように保護者や地域の方に説明する場合は、児童生徒の具体の姿を加えながらイメージしやすいようにしている。令和６年度の高山市小中学校教育の方針と重点においては、教育の方針は、郷土高山に根差し、未来を切り開くための資質、能力を育む、教育の重点は、挑戦し続けるたくましさの育成となっている。この策定に向けては、令和５年度において、全国学力・学習状況調査の分析、校長、教頭、教務主任による自校分析、また、児童生徒へのアンケート等も活用して検証を行い、その結果を基に令和６年度の方針が決められている。教育委員会としては、各学校が令和６年度の高山市小中学校の方針と重点を踏まえ、児童生徒、保護者、地域の願いを大切にした特色ある学校経営が推進されるよう支援していく。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "「個と向き合う」を今年度大きくクローズアップしているねらいと思いは",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "教育長",
+                  "answer_summary": "令和６年度の高山市小中学校教育の方針と重点で、大事にしたいキーワードは、個と向き合うにした。昨年度の、教職員が子どもを見届けるということだけでは、教育の重点である挑戦し続けるたくましさの育成が実現できないと考えたからで、個と向き合うことで、子どもたちが何につまずき、何を求めているのかを把握するなど、一緒になって考え、歩んでいくことができる。挑戦し続けるたくましさの育成は、深い学びの実感、なりたい自分の実現、居場所をつくることが大切となり、一人一人の子どもたちが深い学びの実感、なりたい自分の実現、居場所をつくるために、教職員が子どもたちと向き合っていくことを大切に取り組んでいく。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "「高山市小・中学校教育の方針と重点」の推進のためアタッチメント理論の検証は。アタッチメント理論は、発達心理学や保育学で注目されている「アタッチメント（愛着）」という概念を子育て理論として体系化したもので、小学校や中学校の授業では、教師と子どもの関係について心理的な安心感を与えることや、教育ガイダンスを与えることなどが取り上げられる可能性もあるとされているが、考えは",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "教育長",
+                  "answer_summary": "議員から提案のあったアタッチメントは、子どもの挑戦心を育んでいく有効性が検証されており、令和６年度高山市小中学校教育の方針と重点に示している、安心できる居場所の土台にあるものである。安心できる居場所とは、ここなら大丈夫、ここなら安心できるという場所や、この人がいるから大丈夫、この人がいるから頑張れるといった心の居場所のことで、一人一人の子どもたちに安心できる居場所をつくっていくことが大切だと考えている。令和６年度高山市小中学校教育の方針と重点は挑戦し続けるたくましさの育成で、教師や子どもたちの関係から得られるアタッチメントの心があって実現していくものであると考えており、教育委員会としても、市の方針と重点を推進する上で、アタッチメントの考え方も土台にしながら、個に向き合って取り組んでいく。",
+                  "kind": "main"
+                },
+                {
+                  "answerer_role": "教育長",
+                  "answer_summary": "議員から提案を受けたので、これからまたいろいろ検証していきたいなと思っているが、今考えているのは、もともとアタッチメント理論は幼少期とか保育園の時期に大変重要であるということははっきりしており、学校においても、保育園、幼稚園と低学年の接続期について、低学年におけるギャップというか、学校に足が向かない子が今増加傾向にあるということである。したがって、低学年においてのアタッチメントを重視して、これからいろいろと取り組んでいきたいなというのが今の考えである。",
+                  "kind": "re"
+                }
+              ]
+            },
+            {
+              "question": "令和６年度「高山市小・中学校教育の方針と重点」を推進するためには、教師の働く環境の向上が課題と捉えられるが、生き生きと働ける学校づくりの取組は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "教育長",
+                  "answer_summary": "教師が疲れた表情で子どもたちの前に立っていては、よりよい教育はできず、教師が生き生きと働く学校づくりは喫緊の課題だと考えている。その中でも、休日の部活動地域移行は、生徒の部活動の充実と教師の働き方改革という２面性を併せ持つ課題だが、令和８年度には、休日において全ての部活動が地域移行になるよう進めており、特に高山市においては、高山市型地域移行として、部活動の種目ごとに、競技連盟や協会、文化芸術団体を中心にしながら、組織体制づくりと指導者の確保を大切に取り組んでいて、現在の進捗状況は、６種目の部活動、高山市の３分の１が休日の部活動地域移行を完了している。教育委員会としては、今後も、競技連盟や協会、文化芸術団体等と話合いを行い、種目の特性を踏まえながら準備を進め、地域移行完了の際には、生徒が希望する部活動に入部できる環境が整い、教師の働き方改革も進み、生徒も教師も生き生きとした学校生活になることを目指して取り組んでいく。",
+                  "kind": "main"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "外国人労働者の受け入れ状況と対策について",
+          "question_summary": "人材不足が深刻化する中、市内経済を持続するためには、若者の地元就職、移住施策の促進はもちろんのこと、外国人の雇用を促進することも重要となるが、外国人材の活用に取り組む考えと、市全体の外国人労働者の受け入れ状況の把握は／市内の商工関係の産業、事業所においても人材不足が課題となっており、外国人雇用を積極的に進めていかなければならない状況だが、その現状は。外国人確保に向けて、市内事業者への情報提供などにより意識を高め、外国人材が働きやすい環境整備を促進していくべきではないか。また、紹介手数料など初期費用の支援の状況は／農業関係の外国人の受け入れ状況は。トマト選果場は人手不足で、特定技能実習生を短期間採用するなどして雇用を確保しなければならないなど状況が変わりつつある。農家の外国人受け入れの課題と問題点をどう把握し、取り組むのか。要望のある、渡航費や家賃の一部補助など支援の考えは／介護分野は人材不足が深刻といわれているが、外国人労働者の活用状況は。事業所と医療大学と連携し雇用確保が進められていると聞くがその動向などを捉え外国人雇用支援にどう取り組んでいくのか。県の介護事業所における外国人介護人材に関する補助金の活用などの運用と支援は／市として今後、外国人の雇用促進にどう取り組むのか。また、国は２０２７年より外国人労働者の「技能実習」に代わる在留資格「育成就労」制度の創設を盛り込むなど法改正に取り組み、人材不足の分野での外国人労働者を呼び込むもので、特定技能水準の人材を育て、長期就労を促進する方向性だ。情勢を分析しそれぞれの分野でどう促進していくのか。また、外国人労働者の働きやすい環境整備を進め「選ばれる高山市」になるためにも企業のダイバーシティを進める考えは",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "人材不足が深刻化する中、市内経済を持続するためには、若者の地元就職、移住施策の促進はもちろんのこと、外国人の雇用を促進することも重要となるが、外国人材の活用に取り組む考えと、市全体の外国人労働者の受け入れ状況の把握は／市内の商工関係の産業、事業所においても人材不足が課題となっており、外国人雇用を積極的に進めていかなければならない状況だが、その現状は。外国人確保に向けて、市内事業者への情報提供などにより意識を高め、外国人材が働きやすい環境整備を促進していくべきではないか。また、紹介手数料など初期費用の支援の状況は／農業関係の外国人の受け入れ状況は。トマト選果場は人手不足で、特定技能実習生を短期間採用するなどして雇用を確保しなければならないなど状況が変わりつつある。農家の外国人受け入れの課題と問題点をどう把握し、取り組むのか。要望のある、渡航費や家賃の一部補助など支援の考えは／介護分野は人材不足が深刻といわれているが、外国人労働者の活用状況は。事業所と医療大学と連携し雇用確保が進められていると聞くがその動向などを捉え外国人雇用支援にどう取り組んでいくのか。県の介護事業所における外国人介護人材に関する補助金の活用などの運用と支援は／市として今後、外国人の雇用促進にどう取り組むのか。また、国は２０２７年より外国人労働者の「技能実習」に代わる在留資格「育成就労」制度の創設を盛り込むなど法改正に取り組み、人材不足の分野での外国人労働者を呼び込むもので、特定技能水準の人材を育て、長期就労を促進する方向性だ。情勢を分析しそれぞれの分野でどう促進していくのか。また、外国人労働者の働きやすい環境整備を進め「選ばれる高山市」になるためにも企業のダイバーシティを進める考えは",
+          "exchanges": [
+            {
+              "question": "人材不足が深刻化する中、市内経済を持続するためには、若者の地元就職、移住施策の促進はもちろんのこと、外国人の雇用を促進することも重要となるが、外国人材の活用に取り組む考えと、市全体の外国人労働者の受け入れ状況の把握は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "商工労働部長",
+                  "answer_summary": "岐阜労働局が公表している外国人雇用状況の各年１０月末現在の届出状況を見ると、高山公共職業安定所管内ではあるが、外国人労働者数は、平成３１年が６６２人、令和２年が７６７人、令和３年が７８６人、令和４年が８８８人、令和５年が１,０７５人と毎年増加傾向にあり、４年間で約４００人増加している。産業別では、令和５年１０月末現在の外国人労働者数１,０７５人のうち、宿泊業、飲食サービス業が４１１人で全体の３８.２％を占めて最も多く、次いで、製造業が１４７人で全体の１３.７％、建設業が１２１人で全体の１１.３％の順となっている。観光客入り込み者数がコロナ前の水準に近くなるなど、社会経済活動が回復傾向にある中で、宿泊事業者が外国人労働者向けの社宅を整備するなど、外国人の労働者の確保に向けた取組は増加しているものと捉えており、この動きは、観光関連産業だけではなく、多くの産業分野においても同じ方向ではないかと捉えている。市としては、市内の生産年齢人口が減少していく中で、労働力を確保していくためには、移住の促進、生産性の向上など、様々な取組に加えて、外国人材の雇用促進は重要であると捉えており、様々な施策を多面的に進めていく必要があると考えている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "市内の商工関係の産業、事業所においても人材不足が課題となっており、外国人雇用を積極的に進めていかなければならない状況だが、その現状は。外国人確保に向けて、市内事業者への情報提供などにより意識を高め、外国人材が働きやすい環境整備を促進していくべきではないか。また、紹介手数料など初期費用の支援の状況は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "副市長",
+                  "answer_summary": "外国人材の確保の取組として、昨年１２月に北海道の東川町と連携協定を結んだが、その背景には、東川町が当時、日本で唯一、町営の日本語学校を経営していて、なおかつ町内の民間の専門学校でも外国人の日本語教育を実施して多くの人材を輩出していることがある。昨年度、卒業する外国人を市内で採用する希望の会社はあるかと紹介したところ十数社が手を挙げ、その中から個々の面談に至って、今年４月に７名の、たまたまタイの方が市内の４社に就職が決まって現在も働いており、９月の卒業生と３月の卒業生があるので、今年度も秋の卒業生の採用に向けた企業向けの説明会等を実施していて、今後もこうした取組を続けていきたいと思っている。今年度、今後外国人の就労者が増えてくることや、高山市として多文化共生への取組をしっかりしていく必要があるという背景から、秘書交流課内に外国人相談窓口を設置し、また、外国人の雇用を検討している企業に向けては、外国人雇用に際しての理解、知識、ノウハウを学んでもらうセミナーの開催を検討、予定している。就労に関しての初期費用の支援は、今年度から開始したもので、雇用開始時に登録支援機関、監理団体、国内の人材紹介会社に支払う初期費用や、外国人材の受入れに当たっての住宅借り上げ、ハウスクリーニング、社宅の購入、改修等の経費について、補助対象経費の３分の１以内、１事業所当たり２０万円で取りあえず制度をスタートさせ、５月３１日現在、宿泊・飲食業で３社、サービス業で２社、医療・福祉関係で２社、建設業、生活関連サービス業で各１社の計９社から申請があって雇用計画を認定しており、今後も様々な事業者の意見を聞きながら制度の運用をしていきたいと考えている。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "農業関係の外国人の受け入れ状況は。トマト選果場は人手不足で、特定技能実習生を短期間採用するなどして雇用を確保しなければならないなど状況が変わりつつある。農家の外国人受け入れの課題と問題点をどう把握し、取り組むのか。要望のある、渡航費や家賃の一部補助など支援の考えは",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "農政部長",
+                  "answer_summary": "現在、農業関係の外国人労働者の受入状況は１７戸、５４名となっており、これらは岐阜県下ＪＡグループの制度を利用したもので、基本的に希望する農家には確保されていると聞いており、それ以外の受入れはあるようだが、人数などは把握できていないのが現状である。農家の外国人受入れの課題や問題点については、これまで外国人材を受入れしたことがないことによるコミュニケーションなどの不安や、市内で労働力を確保することに比べ、渡航費や住居の確保、その家賃といった経費がかさむこと、経費に見合う労働力が確保できるかなど様々な声を聞いており、それ以前の課題として、パートを募集しても来てくれないなど、多くの労働力不足の声も聞いていて、農業分野においても労働力不足は顕著で、農業経営を維持していく上では、外国人材の受入れは重要であると捉えている。こうした状況を踏まえて、外国人材の受入れを希望する農家には、外国人受入れの方法や、既に受入れしている農家の情報を伝えるとともに、先ほど説明があった補助金制度による受入支援の活用、シャワーやトイレの設置など、外国人労働者の労働環境整備に対する支援を実施している。今後も、人材不足に苦しむ農家に、様々な場面で外国人雇用の方法を周知するとともに、外国人受入れへの相談に丁寧に対応し、また、現行の支援制度の活用に対する検証も含め、高山を選んでもらえるような支援の在り方について検討していく。",
+                  "kind": "main"
+                },
+                {
+                  "answerer_role": "農政部長",
+                  "answer_summary": "農政としては、これまでは雇用をどのように確保していくかというところに注力し、例えば関係人口をいかに飛騨以外から連れてくるかとそのときの支援の話や、隙間バイトに登録している人はこの辺でもかなりいるが登録していない企業があるといった研修会を開き、外国人材は、議員も言ったように特定技能の規制の緩和がされて、特定技能があるということで、事業の推進というよりは、雇用の方法の選択肢として、いろいろな場面で研修会を開いたりしてやってきた。今年できたこの外国人材の部分については、今相談を受けている人には紹介しており、特定技能だけでも６件ほどが利用されているということも聞いているので、これから、こうした事業に取り組んでいけそうな人に対しては、丁寧に説明をしながら、この事業の活用を進めていきたいと思う。",
+                  "kind": "re"
+                }
+              ]
+            },
+            {
+              "question": "介護分野は人材不足が深刻といわれているが、外国人労働者の活用状況は。事業所と医療大学と連携し雇用確保が進められていると聞くがその動向などを捉え外国人雇用支援にどう取り組んでいくのか。県の介護事業所における外国人介護人材に関する補助金の活用などの運用と支援は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市民福祉部長",
+                  "answer_summary": "介護の現場では、数年前まで外国人を福祉の現場で雇用することに対して多くの事業所が抵抗感を持っていたが、人材不足が厳しくなるにつれ、最近では、外国人の雇用を望む声が増えてきていると感じている。市内介護事業所に外国人の雇用の状況を確認したところ、昨年４月以降に６事業所で合計１５名の外国人を雇用しており、そのうち２つの事業所では、福祉系の学校と契約または協定を締結し、４名の外国人が卒業後に就労したというもので、外国人を雇用している事業所からは、一生懸命仕事をしてくれるので助かっている、雇用してよかった、外国人を雇用し人員に余裕ができたなどの声も聞いている。議員の指摘のとおり、医療系の学校と連携することでスムーズに外国人雇用につなげることができるため、これらの取組を他事業所へも共有するなどしていく。令和５年度に県の外国人雇用に関する補助金の活用はなかったが、外国人の受入れに関するセミナーや、介護現場で働く外国人の方から意見を聞く会には、市内の３つの事業所が参加しているとのことで、制度の周知不足により利用が少ないことも考えられるため、積極的に事業所に対する情報発信に努めていく。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "市として今後、外国人の雇用促進にどう取り組むのか。また、国は２０２７年より外国人労働者の「技能実習」に代わる在留資格「育成就労」制度の創設を盛り込むなど法改正に取り組み、人材不足の分野での外国人労働者を呼び込むもので、特定技能水準の人材を育て、長期就労を促進する方向性だ。情勢を分析しそれぞれの分野でどう促進していくのか。また、外国人労働者の働きやすい環境整備を進め「選ばれる高山市」になるためにも企業のダイバーシティを進める考えは",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "商工労働部長",
+                  "answer_summary": "国において技能実習に代わる外国人材受入制度、育成就労を創設する出入国管理及び難民認定法などの改正案が今国会で成立する見通しとなっており、現行の技能実習制度は、技能、技術等の開発途上国等への移転など、国際貢献を目的とした制度だったが、今後は、人手不足分野における人材確保及び人材育成を目的とする育成就労制度を創設するものである。生産年齢人口の減少により、観光関連産業、農業、介護のみならず、各産業分野が生産性の向上や国内での人材確保のために最大限努力したとしても、なお人手不足となることや、地方経済、地方産業において外国人材がより貴重な労働力になっていくことが今後ますます見込まれる中で、円安などの進行により国際的な人材獲得競争も厳しくなり、外国人材の確保が困難になるおそれがあると捉えており、市としても、外国人材から選ばれる地域となるよう、国の制度改正の情報を商工会議所や商工会などの関係団体と連携してセミナーを開催するなど周知に努めるとともに、市内企業において雇用された外国人材にとって働きやすい環境整備が促進されるよう努めていく。ダイバーシティ経営は、性別や国籍、障がいなどの有無、多様な感性、能力、価値観、経験などを持った人材を確保し、それぞれが能力を最大限に発揮できるよう、「競争力強化や価値創造を実現としていく」ものであり、生産年齢人口が減少し、デジタル化やグローバル競争の激化により市場環境が大きく変化していく中で、市内企業が多様化する顧客ニーズをしっかり捉えてイノベーションを生み出していくためには、外国人だけでなく、高齢者、女性、障がい者など、多様な人材がその能力を十分に発揮できる働く環境を整えていくことが大変肝要であると考えている。国においても、令和６年２月にダイバーシティ経営推進に向けた取組の意義や、外国人材の活用に向けた取組の重要性、コミュニケーション方法などについて理解を深めることを目的とした研修会が開催されており、市としても、関係団体と連携して、こうした研修機会の活用を図るなど、市内企業のダイバーシティ経営の取組の促進に努めていく。",
+                  "kind": "main"
+                },
+                {
+                  "answerer_role": "副市長",
+                  "answer_summary": "今の育成就労の件は、改正が予定されており、全国の地方の都市でも、やはり１年たったところで給与の高い都市部のほうに外国人人材が行ってしまうんじゃないかということが懸念されている。賃金だけで競争をしていくのではなく、このまちが外国人にとっても住みよいまちであるということの重要性が高まってきているのかなと思っており、ダイバーシティ、多様性、あるいは多文化共生については、先ほど外国人相談窓口を設置したという話もあったが、第九次総合計画の検討の中にも、こうした大きな流れをしっかりと位置づけて、高山市として取り組んでいく必要があると考えている。外国人に対する支援制度は、取りあえず初期費用について今年度立ち上げたところだが、今後その必要性について十分研究を重ねていきたいと思っている。",
+                  "kind": "re"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "中部縦貫自動車道について",
+          "question_summary": "中部縦貫自動車道の高山東道路（平湯～丹生川）の平湯～久手間が、今年４月に新規事業化となり、総事業費１，０００億円が決定し念願の高山東道路が動き出した。今年度は１億円の予算がついているが、事業の展開は。また次年度やそれ以降の事業の取組予定は／中部縦貫自動車道の高山清見道路（飛騨清見～丹生川）は、下切高架橋なども架かり、坊方トンネルも進んでいるが、現在の進捗状況と進捗率は。開通は近いと感じるが見込みは／高山清見道路の上野地内は、地理的条件や自然的条件にも恵まれており地域の活性化のため、平成２８年に４つの地元町内会と土地改良区で構成する協議会が、中間インターの要望を出してきて以来、市は国と協議をされてきている。高山清見道路も順調に進んでいる中、高山市の将来を見据えて、中間インターへの市長の考えと取組は／高山清見道路の開通に伴い、インター周辺の活性化策による市全体の振興が期待される。市は、どう取り組んで行くのか",
+          "answer_summary": "",
+          "answerer_role": "",
+          "answerer_name": "",
+          "block_summary": "中部縦貫自動車道の高山東道路（平湯～丹生川）の平湯～久手間が、今年４月に新規事業化となり、総事業費１，０００億円が決定し念願の高山東道路が動き出した。今年度は１億円の予算がついているが、事業の展開は。また次年度やそれ以降の事業の取組予定は／中部縦貫自動車道の高山清見道路（飛騨清見～丹生川）は、下切高架橋なども架かり、坊方トンネルも進んでいるが、現在の進捗状況と進捗率は。開通は近いと感じるが見込みは／高山清見道路の上野地内は、地理的条件や自然的条件にも恵まれており地域の活性化のため、平成２８年に４つの地元町内会と土地改良区で構成する協議会が、中間インターの要望を出してきて以来、市は国と協議をされてきている。高山清見道路も順調に進んでいる中、高山市の将来を見据えて、中間インターへの市長の考えと取組は／高山清見道路の開通に伴い、インター周辺の活性化策による市全体の振興が期待される。市は、どう取り組んで行くのか",
+          "exchanges": [
+            {
+              "question": "中部縦貫自動車道の高山東道路（平湯～丹生川）の平湯～久手間が、今年４月に新規事業化となり、総事業費１，０００億円が決定し念願の高山東道路が動き出した。今年度は１億円の予算がついているが、事業の展開は。また次年度やそれ以降の事業の取組予定は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "建設部長",
+                  "answer_summary": "中部縦貫自動車道においては、本年４月、平湯から丹生川町坊方地区の建設中の（仮称）丹生川インターチェンジまでの間の名称を高山東道路とした上で、平湯からほおのきスキー場付近である久手までの間、約５.６キロメートルの新規事業化が決定された。事業を実施している国土交通省高山国道事務所によると、今年度は各種調査や測量を行う予定で、調査に先立って地域や関係者に調査内容を説明した上で理解を得て、現地の測量作業や地質、環境、水文などの調査を行う。予定ではあるが、来年度も引き続き地質、環境、水文などの調査に加えて設計業務が行われ、その後は、用地測量、用地買収などを行い、一日も早く工事に着手できるように努めていく。市としても、今後の説明会の調整や土地の境界確認など、事業促進に向けて積極的に協力していく。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "中部縦貫自動車道の高山清見道路（飛騨清見～丹生川）は、下切高架橋なども架かり、坊方トンネルも進んでいるが、現在の進捗状況と進捗率は。開通は近いと感じるが見込みは",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "建設部長",
+                  "answer_summary": "高山清見道路は、平成１９年９月に上切町地内の高山インターチェンジまで開通した後、現在は残る高山インターチェンジから（仮称）丹生川インターチェンジまでの９.５キロメートルの区間の工事を行っている。今年度は、丹生川町坊方地区でのトンネル工事や新張地区での道路改良工事、下切町での橋りょう工事などを行っており、高山清見道路事業全体延長２４.７キロメートルの進捗率は、令和６年３月３１日現在で６０％となっている。事業区間の工事は順次進められているが、開通予定はまだ立っていない状況で、引き続き安全第一で、一日も早い開通を目指し、工事を推進してもらうよう、市も一緒になって取り組んでいく。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "高山清見道路の上野地内は、地理的条件や自然的条件にも恵まれており地域の活性化のため、平成２８年に４つの地元町内会と土地改良区で構成する協議会が、中間インターの要望を出してきて以来、市は国と協議をされてきている。高山清見道路も順調に進んでいる中、高山市の将来を見据えて、中間インターへの市長の考えと取組は",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市長",
+                  "answer_summary": "中部縦貫自動車道の平湯久手間の新規事業化については、市も一生懸命国に対して要望したが、住民の方々や民間の諸団体の方々が一緒になって要望活動をして、その重要性について分かってもらえた成果、結果、新規事業化されたということで改めて感謝し、それを決断した国交省にも感謝したい。今年度は、来年度中の上野の中間インターチェンジの設置の申請に向けて、上野地域にインターチェンジが設置されることで、効果を最大限生かし、それを生かすことのできる地域活性化策を検討していく。また、高山市にとっての中間インターチェンジの必要性をしっかりと国に伝えられるように、中間インターチェンジ設置を重点事項とした要望を、民間の皆さんと一緒にしっかりとやっていくつもりである。",
+                  "kind": "main"
+                }
+              ]
+            },
+            {
+              "question": "高山清見道路の開通に伴い、インター周辺の活性化策による市全体の振興が期待される。市は、どう取り組んで行くのか",
+              "status": "answered",
+              "note": null,
+              "answers": [
+                {
+                  "answerer_role": "市長",
+                  "answer_summary": "これから要望していく上野地域の中間インターチェンジ周辺は、乗鞍を始めとする山々が一望でき、広大な土地が広がり、市内でも「特出すべき」良好な景観を有しているところで、農地でもある。仮称の丹生川インターチェンジができる坊方地区には、お食事どころやドライブインなども点在しており、将来に向けては、新規事業化となった区間、平湯インターチェンジ、仮称であるが、久手のインターチェンジ、また、事業化されていないが、日面地域のインターチェンジの計画もある。インターチェンジは、物流や産業の様々な活動の拠点になることから、それぞれのインターチェンジ周辺の地域資源の周遊観光や地場産品の販売、それぞれの地域の魅力を生かした地域振興に生かすことができ、また、中部縦貫自動車道が松本高山Ｂｉｇ　Ｂｒｉｄｇｅ構想のエリアをつなぐ道路であることも含めて、この高規格道路を生かしたまちづくりについて、今年度策定する第九次総合計画の中でも、その地域の振興を核とすることについては、位置づけを検討していきたいと考えている。",
+                  "kind": "main"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "answer_raw_text": null,
+      "search_text": "車戸明良\n教育長の学校教育に関する考え方について\n教育長の学校教育への信条、大切にしてみえるものは何か\n令和６年度の「高山市小・中学校教育の方針と重点」は令和４、５年度を検証され新しいものになっていて、第３期高山市教育振興基本計画の最終年度として示されているが、新教育長としてこの方針と重点はどう発信し、取り組んでいくのか\n「個と向き合う」を今年度大きくクローズアップしているねらいと思いは\n「高山市小・中学校教育の方針と重点」の推進のためアタッチメント理論の検証は。アタッチメント理論は、発達心理学や保育学で注目されている「アタッチメント（愛着）」という概念を子育て理論として体系化したもので、小学校や中学校の授業では、教師と子どもの関係について心理的な安心感を与えることや、教育ガイダンスを与えることなどが取り上げられる可能性もあるとされているが、考えは\n令和６年度「高山市小・中学校教育の方針と重点」を推進するためには、教師の働く環境の向上が課題と捉えられるが、生き生きと働ける学校づくりの取組は\n教育長自身の信条、理念には、子どもたちの心に光をともし、大人になっても学び続ける心を持つことが教育理念としてあり、教育長の思う高山市の教育は、どの子もが自ら学ぶ楽しさ、喜び、よさを感じ、周りの人とつながりながら学び続ける教育で、学校教育が点の教育で完結することなく、生涯学ぶ気持ちを持ち続けられるものでありたいと考えている。１点目の学ぶ楽しさ、喜び、よさを感じとは、授業において、児童生徒一人一人の興味、関心、できること、分かることを的確に捉え、児童生徒が自分に合った学びを選択し、主体的、対話的で深い学びができる授業を全ての学校で展開することで、配慮を要する児童生徒については、一人一人に寄り添った支援や、保小中、就労まで見据えた特別支援教育を進め、個に向き合う指導、支援に取り組んでいく。２点目の周りの人とつながるとは、コロナで心配されたコミュニケーション能力を高めるよう、ＩＣＴを活用して、地域の人や全国、世界の人々とつながり、どの児童生徒もコミュニケーション能力を身につけられる教育環境を整えていくことである。３点目の学び続ける教育とは、よりよい学校教育がよりよい未来社会をつくるということで、高山市は豊かな自然や歴史文化があふれるまちであり、未来社会をたくましく生き抜く力を育む教育が展開できる市であるため、より地域と連携を図り、生まれ育った高山を誇りに思う郷土教育、説明や発信する力をつけるプレゼン教育、ＩＣＴ教育など、将来、生涯にわたって生きて働く力を身につけられる教育を進めていきたいと考えている。\n高山市の小中学校教育の方針と重点は、教師の指導の方向性と指針を示したもので、高山市内の教職員に向けて発信していくものだが、今日のように保護者や地域の方に説明する場合は、児童生徒の具体の姿を加えながらイメージしやすいようにしている。令和６年度の高山市小中学校教育の方針と重点においては、教育の方針は、郷土高山に根差し、未来を切り開くための資質、能力を育む、教育の重点は、挑戦し続けるたくましさの育成となっている。この策定に向けては、令和５年度において、全国学力・学習状況調査の分析、校長、教頭、教務主任による自校分析、また、児童生徒へのアンケート等も活用して検証を行い、その結果を基に令和６年度の方針が決められている。教育委員会としては、各学校が令和６年度の高山市小中学校の方針と重点を踏まえ、児童生徒、保護者、地域の願いを大切にした特色ある学校経営が推進されるよう支援していく。\n令和６年度の高山市小中学校教育の方針と重点で、大事にしたいキーワードは、個と向き合うにした。昨年度の、教職員が子どもを見届けるということだけでは、教育の重点である挑戦し続けるたくましさの育成が実現できないと考えたからで、個と向き合うことで、子どもたちが何につまずき、何を求めているのかを把握するなど、一緒になって考え、歩んでいくことができる。挑戦し続けるたくましさの育成は、深い学びの実感、なりたい自分の実現、居場所をつくることが大切となり、一人一人の子どもたちが深い学びの実感、なりたい自分の実現、居場所をつくるために、教職員が子どもたちと向き合っていくことを大切に取り組んでいく。\n議員から提案のあったアタッチメントは、子どもの挑戦心を育んでいく有効性が検証されており、令和６年度高山市小中学校教育の方針と重点に示している、安心できる居場所の土台にあるものである。安心できる居場所とは、ここなら大丈夫、ここなら安心できるという場所や、この人がいるから大丈夫、この人がいるから頑張れるといった心の居場所のことで、一人一人の子どもたちに安心できる居場所をつくっていくことが大切だと考えている。令和６年度高山市小中学校教育の方針と重点は挑戦し続けるたくましさの育成で、教師や子どもたちの関係から得られるアタッチメントの心があって実現していくものであると考えており、教育委員会としても、市の方針と重点を推進する上で、アタッチメントの考え方も土台にしながら、個に向き合って取り組んでいく。\n議員から提案を受けたので、これからまたいろいろ検証していきたいなと思っているが、今考えているのは、もともとアタッチメント理論は幼少期とか保育園の時期に大変重要であるということははっきりしており、学校においても、保育園、幼稚園と低学年の接続期について、低学年におけるギャップというか、学校に足が向かない子が今増加傾向にあるということである。したがって、低学年においてのアタッチメントを重視して、これからいろいろと取り組んでいきたいなというのが今の考えである。\n教師が疲れた表情で子どもたちの前に立っていては、よりよい教育はできず、教師が生き生きと働く学校づくりは喫緊の課題だと考えている。その中でも、休日の部活動地域移行は、生徒の部活動の充実と教師の働き方改革という２面性を併せ持つ課題だが、令和８年度には、休日において全ての部活動が地域移行になるよう進めており、特に高山市においては、高山市型地域移行として、部活動の種目ごとに、競技連盟や協会、文化芸術団体を中心にしながら、組織体制づくりと指導者の確保を大切に取り組んでいて、現在の進捗状況は、６種目の部活動、高山市の３分の１が休日の部活動地域移行を完了している。教育委員会としては、今後も、競技連盟や協会、文化芸術団体等と話合いを行い、種目の特性を踏まえながら準備を進め、地域移行完了の際には、生徒が希望する部活動に入部できる環境が整い、教師の働き方改革も進み、生徒も教師も生き生きとした学校生活になることを目指して取り組んでいく。\n外国人労働者の受け入れ状況と対策について\n人材不足が深刻化する中、市内経済を持続するためには、若者の地元就職、移住施策の促進はもちろんのこと、外国人の雇用を促進することも重要となるが、外国人材の活用に取り組む考えと、市全体の外国人労働者の受け入れ状況の把握は\n市内の商工関係の産業、事業所においても人材不足が課題となっており、外国人雇用を積極的に進めていかなければならない状況だが、その現状は。外国人確保に向けて、市内事業者への情報提供などにより意識を高め、外国人材が働きやすい環境整備を促進していくべきではないか。また、紹介手数料など初期費用の支援の状況は\n農業関係の外国人の受け入れ状況は。トマト選果場は人手不足で、特定技能実習生を短期間採用するなどして雇用を確保しなければならないなど状況が変わりつつある。農家の外国人受け入れの課題と問題点をどう把握し、取り組むのか。要望のある、渡航費や家賃の一部補助など支援の考えは\n介護分野は人材不足が深刻といわれているが、外国人労働者の活用状況は。事業所と医療大学と連携し雇用確保が進められていると聞くがその動向などを捉え外国人雇用支援にどう取り組んでいくのか。県の介護事業所における外国人介護人材に関する補助金の活用などの運用と支援は\n市として今後、外国人の雇用促進にどう取り組むのか。また、国は２０２７年より外国人労働者の「技能実習」に代わる在留資格「育成就労」制度の創設を盛り込むなど法改正に取り組み、人材不足の分野での外国人労働者を呼び込むもので、特定技能水準の人材を育て、長期就労を促進する方向性だ。情勢を分析しそれぞれの分野でどう促進していくのか。また、外国人労働者の働きやすい環境整備を進め「選ばれる高山市」になるためにも企業のダイバーシティを進める考えは\n岐阜労働局が公表している外国人雇用状況の各年１０月末現在の届出状況を見ると、高山公共職業安定所管内ではあるが、外国人労働者数は、平成３１年が６６２人、令和２年が７６７人、令和３年が７８６人、令和４年が８８８人、令和５年が１,０７５人と毎年増加傾向にあり、４年間で約４００人増加している。産業別では、令和５年１０月末現在の外国人労働者数１,０７５人のうち、宿泊業、飲食サービス業が４１１人で全体の３８.２％を占めて最も多く、次いで、製造業が１４７人で全体の１３.７％、建設業が１２１人で全体の１１.３％の順となっている。観光客入り込み者数がコロナ前の水準に近くなるなど、社会経済活動が回復傾向にある中で、宿泊事業者が外国人労働者向けの社宅を整備するなど、外国人の労働者の確保に向けた取組は増加しているものと捉えており、この動きは、観光関連産業だけではなく、多くの産業分野においても同じ方向ではないかと捉えている。市としては、市内の生産年齢人口が減少していく中で、労働力を確保していくためには、移住の促進、生産性の向上など、様々な取組に加えて、外国人材の雇用促進は重要であると捉えており、様々な施策を多面的に進めていく必要があると考えている。\n外国人材の確保の取組として、昨年１２月に北海道の東川町と連携協定を結んだが、その背景には、東川町が当時、日本で唯一、町営の日本語学校を経営していて、なおかつ町内の民間の専門学校でも外国人の日本語教育を実施して多くの人材を輩出していることがある。昨年度、卒業する外国人を市内で採用する希望の会社はあるかと紹介したところ十数社が手を挙げ、その中から個々の面談に至って、今年４月に７名の、たまたまタイの方が市内の４社に就職が決まって現在も働いており、９月の卒業生と３月の卒業生があるので、今年度も秋の卒業生の採用に向けた企業向けの説明会等を実施していて、今後もこうした取組を続けていきたいと思っている。今年度、今後外国人の就労者が増えてくることや、高山市として多文化共生への取組をしっかりしていく必要があるという背景から、秘書交流課内に外国人相談窓口を設置し、また、外国人の雇用を検討している企業に向けては、外国人雇用に際しての理解、知識、ノウハウを学んでもらうセミナーの開催を検討、予定している。就労に関しての初期費用の支援は、今年度から開始したもので、雇用開始時に登録支援機関、監理団体、国内の人材紹介会社に支払う初期費用や、外国人材の受入れに当たっての住宅借り上げ、ハウスクリーニング、社宅の購入、改修等の経費について、補助対象経費の３分の１以内、１事業所当たり２０万円で取りあえず制度をスタートさせ、５月３１日現在、宿泊・飲食業で３社、サービス業で２社、医療・福祉関係で２社、建設業、生活関連サービス業で各１社の計９社から申請があって雇用計画を認定しており、今後も様々な事業者の意見を聞きながら制度の運用をしていきたいと考えている。\n現在、農業関係の外国人労働者の受入状況は１７戸、５４名となっており、これらは岐阜県下ＪＡグループの制度を利用したもので、基本的に希望する農家には確保されていると聞いており、それ以外の受入れはあるようだが、人数などは把握できていないのが現状である。農家の外国人受入れの課題や問題点については、これまで外国人材を受入れしたことがないことによるコミュニケーションなどの不安や、市内で労働力を確保することに比べ、渡航費や住居の確保、その家賃といった経費がかさむこと、経費に見合う労働力が確保できるかなど様々な声を聞いており、それ以前の課題として、パートを募集しても来てくれないなど、多くの労働力不足の声も聞いていて、農業分野においても労働力不足は顕著で、農業経営を維持していく上では、外国人材の受入れは重要であると捉えている。こうした状況を踏まえて、外国人材の受入れを希望する農家には、外国人受入れの方法や、既に受入れしている農家の情報を伝えるとともに、先ほど説明があった補助金制度による受入支援の活用、シャワーやトイレの設置など、外国人労働者の労働環境整備に対する支援を実施している。今後も、人材不足に苦しむ農家に、様々な場面で外国人雇用の方法を周知するとともに、外国人受入れへの相談に丁寧に対応し、また、現行の支援制度の活用に対する検証も含め、高山を選んでもらえるような支援の在り方について検討していく。\n農政としては、これまでは雇用をどのように確保していくかというところに注力し、例えば関係人口をいかに飛騨以外から連れてくるかとそのときの支援の話や、隙間バイトに登録している人はこの辺でもかなりいるが登録していない企業があるといった研修会を開き、外国人材は、議員も言ったように特定技能の規制の緩和がされて、特定技能があるということで、事業の推進というよりは、雇用の方法の選択肢として、いろいろな場面で研修会を開いたりしてやってきた。今年できたこの外国人材の部分については、今相談を受けている人には紹介しており、特定技能だけでも６件ほどが利用されているということも聞いているので、これから、こうした事業に取り組んでいけそうな人に対しては、丁寧に説明をしながら、この事業の活用を進めていきたいと思う。\n介護の現場では、数年前まで外国人を福祉の現場で雇用することに対して多くの事業所が抵抗感を持っていたが、人材不足が厳しくなるにつれ、最近では、外国人の雇用を望む声が増えてきていると感じている。市内介護事業所に外国人の雇用の状況を確認したところ、昨年４月以降に６事業所で合計１５名の外国人を雇用しており、そのうち２つの事業所では、福祉系の学校と契約または協定を締結し、４名の外国人が卒業後に就労したというもので、外国人を雇用している事業所からは、一生懸命仕事をしてくれるので助かっている、雇用してよかった、外国人を雇用し人員に余裕ができたなどの声も聞いている。議員の指摘のとおり、医療系の学校と連携することでスムーズに外国人雇用につなげることができるため、これらの取組を他事業所へも共有するなどしていく。令和５年度に県の外国人雇用に関する補助金の活用はなかったが、外国人の受入れに関するセミナーや、介護現場で働く外国人の方から意見を聞く会には、市内の３つの事業所が参加しているとのことで、制度の周知不足により利用が少ないことも考えられるため、積極的に事業所に対する情報発信に努めていく。\n国において技能実習に代わる外国人材受入制度、育成就労を創設する出入国管理及び難民認定法などの改正案が今国会で成立する見通しとなっており、現行の技能実習制度は、技能、技術等の開発途上国等への移転など、国際貢献を目的とした制度だったが、今後は、人手不足分野における人材確保及び人材育成を目的とする育成就労制度を創設するものである。生産年齢人口の減少により、観光関連産業、農業、介護のみならず、各産業分野が生産性の向上や国内での人材確保のために最大限努力したとしても、なお人手不足となることや、地方経済、地方産業において外国人材がより貴重な労働力になっていくことが今後ますます見込まれる中で、円安などの進行により国際的な人材獲得競争も厳しくなり、外国人材の確保が困難になるおそれがあると捉えており、市としても、外国人材から選ばれる地域となるよう、国の制度改正の情報を商工会議所や商工会などの関係団体と連携してセミナーを開催するなど周知に努めるとともに、市内企業において雇用された外国人材にとって働きやすい環境整備が促進されるよう努めていく。ダイバーシティ経営は、性別や国籍、障がいなどの有無、多様な感性、能力、価値観、経験などを持った人材を確保し、それぞれが能力を最大限に発揮できるよう、「競争力強化や価値創造を実現としていく」ものであり、生産年齢人口が減少し、デジタル化やグローバル競争の激化により市場環境が大きく変化していく中で、市内企業が多様化する顧客ニーズをしっかり捉えてイノベーションを生み出していくためには、外国人だけでなく、高齢者、女性、障がい者など、多様な人材がその能力を十分に発揮できる働く環境を整えていくことが大変肝要であると考えている。国においても、令和６年２月にダイバーシティ経営推進に向けた取組の意義や、外国人材の活用に向けた取組の重要性、コミュニケーション方法などについて理解を深めることを目的とした研修会が開催されており、市としても、関係団体と連携して、こうした研修機会の活用を図るなど、市内企業のダイバーシティ経営の取組の促進に努めていく。\n今の育成就労の件は、改正が予定されており、全国の地方の都市でも、やはり１年たったところで給与の高い都市部のほうに外国人人材が行ってしまうんじゃないかということが懸念されている。賃金だけで競争をしていくのではなく、このまちが外国人にとっても住みよいまちであるということの重要性が高まってきているのかなと思っており、ダイバーシティ、多様性、あるいは多文化共生については、先ほど外国人相談窓口を設置したという話もあったが、第九次総合計画の検討の中にも、こうした大きな流れをしっかりと位置づけて、高山市として取り組んでいく必要があると考えている。外国人に対する支援制度は、取りあえず初期費用について今年度立ち上げたところだが、今後その必要性について十分研究を重ねていきたいと思っている。\n中部縦貫自動車道について\n中部縦貫自動車道の高山東道路（平湯～丹生川）の平湯～久手間が、今年４月に新規事業化となり、総事業費１，０００億円が決定し念願の高山東道路が動き出した。今年度は１億円の予算がついているが、事業の展開は。また次年度やそれ以降の事業の取組予定は\n中部縦貫自動車道の高山清見道路（飛騨清見～丹生川）は、下切高架橋なども架かり、坊方トンネルも進んでいるが、現在の進捗状況と進捗率は。開通は近いと感じるが見込みは\n高山清見道路の上野地内は、地理的条件や自然的条件にも恵まれており地域の活性化のため、平成２８年に４つの地元町内会と土地改良区で構成する協議会が、中間インターの要望を出してきて以来、市は国と協議をされてきている。高山清見道路も順調に進んでいる中、高山市の将来を見据えて、中間インターへの市長の考えと取組は\n高山清見道路の開通に伴い、インター周辺の活性化策による市全体の振興が期待される。市は、どう取り組んで行くのか\n中部縦貫自動車道においては、本年４月、平湯から丹生川町坊方地区の建設中の（仮称）丹生川インターチェンジまでの間の名称を高山東道路とした上で、平湯からほおのきスキー場付近である久手までの間、約５.６キロメートルの新規事業化が決定された。事業を実施している国土交通省高山国道事務所によると、今年度は各種調査や測量を行う予定で、調査に先立って地域や関係者に調査内容を説明した上で理解を得て、現地の測量作業や地質、環境、水文などの調査を行う。予定ではあるが、来年度も引き続き地質、環境、水文などの調査に加えて設計業務が行われ、その後は、用地測量、用地買収などを行い、一日も早く工事に着手できるように努めていく。市としても、今後の説明会の調整や土地の境界確認など、事業促進に向けて積極的に協力していく。\n高山清見道路は、平成１９年９月に上切町地内の高山インターチェンジまで開通した後、現在は残る高山インターチェンジから（仮称）丹生川インターチェンジまでの９.５キロメートルの区間の工事を行っている。今年度は、丹生川町坊方地区でのトンネル工事や新張地区での道路改良工事、下切町での橋りょう工事などを行っており、高山清見道路事業全体延長２４.７キロメートルの進捗率は、令和６年３月３１日現在で６０％となっている。事業区間の工事は順次進められているが、開通予定はまだ立っていない状況で、引き続き安全第一で、一日も早い開通を目指し、工事を推進してもらうよう、市も一緒になって取り組んでいく。\n中部縦貫自動車道の平湯久手間の新規事業化については、市も一生懸命国に対して要望したが、住民の方々や民間の諸団体の方々が一緒になって要望活動をして、その重要性について分かってもらえた成果、結果、新規事業化されたということで改めて感謝し、それを決断した国交省にも感謝したい。今年度は、来年度中の上野の中間インターチェンジの設置の申請に向けて、上野地域にインターチェンジが設置されることで、効果を最大限生かし、それを生かすことのできる地域活性化策を検討していく。また、高山市にとっての中間インターチェンジの必要性をしっかりと国に伝えられるように、中間インターチェンジ設置を重点事項とした要望を、民間の皆さんと一緒にしっかりとやっていくつもりである。\nこれから要望していく上野地域の中間インターチェンジ周辺は、乗鞍を始めとする山々が一望でき、広大な土地が広がり、市内でも「特出すべき」良好な景観を有しているところで、農地でもある。仮称の丹生川インターチェンジができる坊方地区には、お食事どころやドライブインなども点在しており、将来に向けては、新規事業化となった区間、平湯インターチェンジ、仮称であるが、久手のインターチェンジ、また、事業化されていないが、日面地域のインターチェンジの計画もある。インターチェンジは、物流や産業の様々な活動の拠点になることから、それぞれのインターチェンジ周辺の地域資源の周遊観光や地場産品の販売、それぞれの地域の魅力を生かした地域振興に生かすことができ、また、中部縦貫自動車道が松本高山Ｂｉｇ　Ｂｒｉｄｇｅ構想のエリアをつなぐ道路であることも含めて、この高規格道路を生かしたまちづくりについて、今年度策定する第九次総合計画の中でも、その地域の振興を核とすることについては、位置づけを検討していきたいと考えている。",
+      "source_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/805/202406ippan.pdf#page=26",
+      "publish_status": "published"
+    },
     {
       "id": "cba8b4a9-2d53-5730-9fa1-e187f2fedae3",
       "session_slug": "reiwa6-09-teireikai",
@@ -34132,6 +37264,3064 @@ export const takayamaSeed: TakayamaSeedData = /* BEGIN_JSON */ {
     }
   ],
   "committeeReviews": [
+    {
+      "session_slug": "reiwa6-06-teireikai",
+      "bill_number": "議第70号",
+      "committee_name": "総務環境委員会",
+      "joint_key": null,
+      "ronten_date": "2024-06-04",
+      "shinsa_dates": [
+        "2024-06-13"
+      ],
+      "review": {
+        "joint_bills": [
+          "議第70号"
+        ],
+        "honkaigi_shitsugi": "本会議における質疑はございませんでした。",
+        "ronten_sources": [
+          "本案につきましては、ただいま御意見がありましたように、周知についてというような部分、また、法改正に伴う背景といった部分、また、各全体像といった部分の御確認であったり、また、こういった公益信託による寄附金の控除の見直しといった部分の実態であったり、また、そういったところの、どういったシステムであったのかというようなことを、また論点として審議、審査していただきたいなということを思っております。といった方法で審査を進めてまいりたいと思いますが、よろしいでしょうか。"
+        ],
+        "discussion": {
+          "held": false,
+          "quotes": [
+            "申出がないようですので、委員間討議を省略いたします。"
+          ],
+          "statements": [],
+          "closing": null
+        },
+        "results": [
+          "御異議なしと認めます。よって、本案は原案のとおり可決すべきものと決しました。"
+        ],
+        "after": [],
+        "points": [
+          {
+            "no": 1,
+            "text": "周知について",
+            "missing": null,
+            "count": 2,
+            "questioners": [
+              "戸田柳平",
+              "伊東寿充"
+            ],
+            "related": []
+          },
+          {
+            "no": 2,
+            "text": "法改正に伴う背景",
+            "missing": null,
+            "count": 0,
+            "questioners": [],
+            "related": []
+          },
+          {
+            "no": 3,
+            "text": "各全体像",
+            "missing": null,
+            "count": 0,
+            "questioners": [],
+            "related": []
+          },
+          {
+            "no": 4,
+            "text": "公益信託による寄附金の控除の見直しといった部分の実態",
+            "missing": null,
+            "count": 1,
+            "questioners": [
+              "戸田柳平"
+            ],
+            "related": []
+          },
+          {
+            "no": 5,
+            "text": "そういったところの、どういったシステムであったのか",
+            "missing": null,
+            "count": 1,
+            "questioners": [
+              "伊東寿充"
+            ],
+            "related": []
+          }
+        ],
+        "other": {
+          "count": 2,
+          "questioners": [
+            "伊東寿充"
+          ]
+        },
+        "exchanges": [
+          {
+            "no": 1,
+            "questioner": "戸田柳平",
+            "questioner_title": "委員",
+            "points": [
+              4
+            ],
+            "question": "公益信託について、利益が非課税になったり拠出したお金が控除されたり、信託事務と財産の範囲拡大、受託者の範囲拡大、主務官庁制の廃止とかが主な改正内容で、主に富裕層や大企業などを対象とした税制改正だと思うが、高山市内で、どの程度該当者や影響金額があると想定しているか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "税務課長",
+                "summary": "具体的な件数的な部分などは、ちょっと把握が困難かなと考えている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 2,
+            "questioner": "戸田柳平",
+            "questioner_title": "委員",
+            "points": [
+              1
+            ],
+            "question": "ここも含めて、事業者や市民の方々に、どのように周知する予定か。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "税務課長",
+                "summary": "通常の市税条例の改正などと同様に、また市のホームページなどでの周知をすることになると思う。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 3,
+            "questioner": "伊東寿充",
+            "questioner_title": "委員",
+            "points": [
+              5
+            ],
+            "question": "これまでとの違い、例えば、信託銀行や信託会社のようなところが信託を受けて運用していく流れがあると思うが、今後は範囲拡大なので、例えば公益法人やＮＰＯなどが公益信託を受ける受託者となれるということなのか、説明してほしい。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "税務課職員",
+                "summary": "これまで金銭的なものの寄附が基本的には対象ということになっている。今回の改正によって、土地とかについての寄附に関しても、認定された特定公益信託に限らず、特定の公益信託で、公益信託に関しても対象になってくるというような、垣根を越えた改正と考えている。"
+              }
+            ],
+            "untouched": {
+              "asked": [
+                "例えば、今後は、その範囲拡大ですので、公益法人なりＮＰＯなり、そういったものがこの公益信託を受ける受託者となれるというようなことなのか"
+              ],
+              "answered": [
+                "今回の改正によって、土地とかについての寄附に関しても、認定された特定公益信託に限らず、特定の公益信託で、公益信託に関しても対象になってくるというような、垣根を越えた改正というふうに考えているところでございます"
+              ]
+            }
+          },
+          {
+            "no": 4,
+            "questioner": "伊東寿充",
+            "questioner_title": "委員",
+            "points": [
+              1
+            ],
+            "question": "利用されていない公益信託をいかに社会の課題解決に活用していくのかが狙いにある以上、例えば域内にある公益法人なども公益信託をうまく利用していける道筋ができるのではないかと考えると、周知やどう活用を進めていくかといったメニューをつくっていくことが、この改正にひもづけて行うべきことなんだろうと思っている。この辺りについて考えはあるか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "財務部長",
+                "summary": "先ほど委員から話があったように、税制改正という視点ではなく、この公益信託に関する法改正により、法人のような方のものだけだったものが、そうでないような方でも、活動している方に寄附をすると税制の優遇があるというようなこともある。その辺り、市内のそういった活動をしている方の資金となるような形なども紹介しながら、この税制改正とも併せて、ホームページなどで周知をしていくというようなことをやっていきたいと思っている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 5,
+            "questioner": "伊東寿充",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "給与支払報告書等の提出義務の見直しは、単純に、これまでは１００万円以上の場合は光ディスク等での提出が義務づけられ、それ以外の方は基本的に書面で提出していて、光ディスクで提出する場合には市長の許可が別で要るものであったが、それをなくすので、どっちでもいいという話なのか。もう一回説明してほしい。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "税務課長",
+                "summary": "光磁気ディスク等による提出を行うものについて、事前に届出を出す必要があったものが、提出する必要がなくなったという形での改正である。どちらでもいいというか、と述べた。"
+              },
+              {
+                "role": "財務部長",
+                "summary": "この改正の前までは、承認を得て光ディスクでということだったが、この改正を経ると、基本的にはどちらでもいいが、こちらとしては、やはり光ディスク等々で提出してほしいというような思いは持っている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 6,
+            "questioner": "伊東寿充",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "光ディスク等なので、この規格は決まっているのか。例えば、ＭＯ、ＣＤ、ＤＶＤなどいっぱいあり、自治体によっては規格を定めているところもあるが、当市においてはどうなっているか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "税務課職員",
+                "summary": "ディスク等の規定、規格に関しては、特に定めていない。"
+              }
+            ],
+            "untouched": null
+          }
+        ]
+      },
+      "search_text": "本案につきましては、ただいま御意見がありましたように、周知についてというような部分、また、法改正に伴う背景といった部分、また、各全体像といった部分の御確認であったり、また、こういった公益信託による寄附金の控除の見直しといった部分の実態であったり、また、そういったところの、どういったシステムであったのかというようなことを、また論点として審議、審査していただきたいなということを思っております。といった方法で審査を進めてまいりたいと思いますが、よろしいでしょうか。\n周知について\n法改正に伴う背景\n各全体像\n公益信託による寄附金の控除の見直しといった部分の実態\nそういったところの、どういったシステムであったのか\n戸田柳平\n公益信託について、利益が非課税になったり拠出したお金が控除されたり、信託事務と財産の範囲拡大、受託者の範囲拡大、主務官庁制の廃止とかが主な改正内容で、主に富裕層や大企業などを対象とした税制改正だと思うが、高山市内で、どの程度該当者や影響金額があると想定しているか。\n税務課長\n具体的な件数的な部分などは、ちょっと把握が困難かなと考えている。\n戸田柳平\nここも含めて、事業者や市民の方々に、どのように周知する予定か。\n税務課長\n通常の市税条例の改正などと同様に、また市のホームページなどでの周知をすることになると思う。\n伊東寿充\nこれまでとの違い、例えば、信託銀行や信託会社のようなところが信託を受けて運用していく流れがあると思うが、今後は範囲拡大なので、例えば公益法人やＮＰＯなどが公益信託を受ける受託者となれるということなのか、説明してほしい。\n税務課職員\nこれまで金銭的なものの寄附が基本的には対象ということになっている。今回の改正によって、土地とかについての寄附に関しても、認定された特定公益信託に限らず、特定の公益信託で、公益信託に関しても対象になってくるというような、垣根を越えた改正と考えている。\n伊東寿充\n利用されていない公益信託をいかに社会の課題解決に活用していくのかが狙いにある以上、例えば域内にある公益法人なども公益信託をうまく利用していける道筋ができるのではないかと考えると、周知やどう活用を進めていくかといったメニューをつくっていくことが、この改正にひもづけて行うべきことなんだろうと思っている。この辺りについて考えはあるか。\n財務部長\n先ほど委員から話があったように、税制改正という視点ではなく、この公益信託に関する法改正により、法人のような方のものだけだったものが、そうでないような方でも、活動している方に寄附をすると税制の優遇があるというようなこともある。その辺り、市内のそういった活動をしている方の資金となるような形なども紹介しながら、この税制改正とも併せて、ホームページなどで周知をしていくというようなことをやっていきたいと思っている。\n伊東寿充\n給与支払報告書等の提出義務の見直しは、単純に、これまでは１００万円以上の場合は光ディスク等での提出が義務づけられ、それ以外の方は基本的に書面で提出していて、光ディスクで提出する場合には市長の許可が別で要るものであったが、それをなくすので、どっちでもいいという話なのか。もう一回説明してほしい。\n税務課長\n光磁気ディスク等による提出を行うものについて、事前に届出を出す必要があったものが、提出する必要がなくなったという形での改正である。どちらでもいいというか、と述べた。\n財務部長\nこの改正の前までは、承認を得て光ディスクでということだったが、この改正を経ると、基本的にはどちらでもいいが、こちらとしては、やはり光ディスク等々で提出してほしいというような思いは持っている。\n伊東寿充\n光ディスク等なので、この規格は決まっているのか。例えば、ＭＯ、ＣＤ、ＤＶＤなどいっぱいあり、自治体によっては規格を定めているところもあるが、当市においてはどうなっているか。\n税務課職員\nディスク等の規定、規格に関しては、特に定めていない。",
+      "exchange_count": 6,
+      "point_count": 5,
+      "no_question_point_count": 2,
+      "untouched_count": 1,
+      "discussion_statement_count": 0,
+      "part_count": 0,
+      "committee_order": 1
+    },
+    {
+      "session_slug": "reiwa6-06-teireikai",
+      "bill_number": "議第75号",
+      "committee_name": "総務環境委員会",
+      "joint_key": null,
+      "ronten_date": "2024-06-04",
+      "shinsa_dates": [
+        "2024-06-13"
+      ],
+      "review": {
+        "joint_bills": [
+          "議第75号"
+        ],
+        "honkaigi_shitsugi": "本会議における質疑はございませんでした。",
+        "ronten_sources": [
+          "ただいま御意見がありましたとおり、機能向上での部分であったり、１８億円といった予算への妥当性、また、今後の運用の在り方というようなこと、また、１０年後、更新を迎えるに当たってのそういった部分での想定、そしてまた、計画的な財政運営をどうするのかというような部分、そしてまた、今後進めていく上でのスケジュールといったところが皆様方からいただいた論点ではなかったかなと思っておりますが、といったような方法で審査を進めてもよろしいでしょうか。"
+        ],
+        "discussion": {
+          "held": false,
+          "quotes": [
+            "申出がないようですので、委員間討議を省略いたします。"
+          ],
+          "statements": [],
+          "closing": null
+        },
+        "results": [
+          "御異議なしと認めます。よって、本案は、原案のとおり可決すべきものと決しました。"
+        ],
+        "after": [],
+        "points": [
+          {
+            "no": 1,
+            "text": "機能向上",
+            "missing": null,
+            "count": 1,
+            "questioners": [
+              "戸田柳平"
+            ],
+            "related": []
+          },
+          {
+            "no": 2,
+            "text": "１８億円といった予算への妥当性",
+            "missing": null,
+            "count": 1,
+            "questioners": [
+              "伊東寿充"
+            ],
+            "related": []
+          },
+          {
+            "no": 3,
+            "text": "今後の運用の在り方",
+            "missing": null,
+            "count": 1,
+            "questioners": [
+              "岩垣和彦"
+            ],
+            "related": []
+          },
+          {
+            "no": 4,
+            "text": "１０年後、更新を迎えるに当たってのそういった部分での想定",
+            "missing": null,
+            "count": 3,
+            "questioners": [
+              "戸田柳平",
+              "伊東寿充",
+              "車戸明良"
+            ],
+            "related": []
+          },
+          {
+            "no": 5,
+            "text": "計画的な財政運営をどうするのか",
+            "missing": null,
+            "count": 1,
+            "questioners": [
+              "車戸明良"
+            ],
+            "related": []
+          },
+          {
+            "no": 6,
+            "text": "今後進めていく上でのスケジュール",
+            "missing": null,
+            "count": 0,
+            "questioners": [],
+            "related": [
+              {
+                "speaker": "消防長",
+                "speaker_is_member": false,
+                "quote": "工期は、議決の日から令和８年６月１５日までとしており、運用開始は同年４月１日としています"
+              }
+            ]
+          }
+        ],
+        "other": {
+          "count": 14,
+          "questioners": [
+            "戸田柳平",
+            "平戸芳文",
+            "伊東寿充",
+            "岩垣和彦"
+          ]
+        },
+        "exchanges": [
+          {
+            "no": 1,
+            "questioner": "戸田柳平",
+            "questioner_title": "委員",
+            "points": [
+              4
+            ],
+            "question": "これまでみたいな１０年で一新していくのではなく、少しずつ更新しながらというようなことがあったと思うが、そちらの更新していく部分によっても変わるのだとは思うけれども、大体、年間、その更新に係る費用はどのように見込んでいるか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "指令課長",
+                "summary": "年間というよりは、６年とか５年とかという、機器のある程度耐用年数に応じた年数で部分的な更新を繰り返していくもの。具体的な提案によると、具体的な金額は、少し業者によってかなり差があるので、おおむね１０年で３億円ぐらいと見込んでいる。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 2,
+            "questioner": "戸田柳平",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "そのほか年額でかかるような、例えば保守料などはないということか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "指令課長",
+                "summary": "そのほかに保守料金として、現在も支払っているが、５,０００万円から４,０００万円ぐらいの価格が毎年かかってくる。そのほかに、通信運搬費、いわゆる電話料といったものがかかってくる予定である。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 3,
+            "questioner": "戸田柳平",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "消防システムについて検索してみたところ、今回契約に至った富士通ゼネラルのほかにも、例えば日立製作所や、消防ＤＸでいろいろ取り組んでいるＮＥＣなどがあるが、富士通ゼネラルにした理由は何か。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "指令課長",
+                "summary": "幾つかあるが、簡潔に言うと、過去のシステム導入によって高山市の実績がしっかりされているというようなところで、高山市に合った形の提案をしてもらった部分や、システムのＡＩの活用、例えば通報内容のテキスト化や外国語対応の部分が優れていた点である。あとは、現システムの一番大事なところだが、現状と課題に対しての対応策がしっかり提案されていた部分が少し大きかった。最終的にはプロポーザルの審査の中で、そういった部分の提案が一番よかったと、価格も含めてというところになる。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 4,
+            "questioner": "戸田柳平",
+            "questioner_title": "委員",
+            "points": [
+              1
+            ],
+            "question": "消防庁でマイナンバーカードを活用した救急業務の迅速化、円滑化に向けた検討がされていて、昨年だと彦根市などが既に実証実験しているが、新しい消防システムは、これらの取組も視野に入っているものか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "指令課長",
+                "summary": "救急隊がマイナンバーカードを活用して傷病者情報をうまく取り入れながら救急活動に生かす活動は、総務省消防庁が中心となってやっている。今回のシステムには直接関係は無く、今、実証実験を全国でやっているので、その結果等を見ながら検討したいと思っている。システムに組み入れることは基本的にないと思っている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 5,
+            "questioner": "平戸芳文",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "話の中に出てきたプロポーザルに、最終的には何者が参加したのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "指令課長",
+                "summary": "応募したのは３者、と答え、業者はよいかと言いながら、業者は富士通ゼネラルとＮＥＣ、と挙げかけた。"
+              },
+              {
+                "role": "指令課長",
+                "summary": "公表しているので、と述べ、日本電気と沖電気という３者になると答えた。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 6,
+            "questioner": "平戸芳文",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "１年前か、昨年の６月に委員会で、今回のシステムは約１６億円かかるという話で、それはシステムの機器等の金額だけで、労務費や工事費は入っていないと言われたと思うが、今回の金額１４億８,５００万円は、そのときの１６億円がこのようになったのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "消防署長",
+                "summary": "確かに、令和５年６月の委員会のときに報告した１６億円を見込んでいたが、実際にプロポーザルをする中で、提案を受けた価格がこの価格だということである。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 7,
+            "questioner": "平戸芳文",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "もともと予定していた会議室や指令室の工事を一緒に発注する予定だったがということだったが、今年度の予算の中を見ると、８年度までの継続費で、今年が１３億７,０００万円、７年度が４億４,０００万円、８年度が４,９００万円、トータルで１８億５,９００万円となっている。今の関係で、この予定が変わってくるとか、そういうことはあるのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "消防署長",
+                "summary": "本年度の予算書において、１８億５,９００万円だったか、これが総事業費として計上されていて、３か年の継続の事業として、今年度が１３億７,０００万円、以下は委員が紹介したとおりである。これは全て建築も含んだ総事業費を見込んでいるので、今後は、システムのほうの金額が確定してきたし、これから増改築のほうも確定していく中では、変更も生じることもあると捉えてはいる。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 8,
+            "questioner": "平戸芳文",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "１６億円が１４億８,５００万円になったということで、先ほど言われたように機器だけだということか。６年度に関しては、労務費や工事費などは一切ないということか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "消防署長",
+                "summary": "６年度は、先ほどの、増改築を別にするということで、現在、設計委託の業務を進めている。それに加えて、６年から８年までの設計施工管理の業務があるので、そこが３か年続く委託業務ということである。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 9,
+            "questioner": "平戸芳文",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "その３か年続く委託業務の契約は、まだやっていないということか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "指令課長",
+                "summary": "今回の１４億８,５００万円は、指令システムの予算である。その中には、システムの設計料、工事費、人件費を含む全てが入っている。そのほかに、庁舎改修のための設計管理委託業務と工事費の、この３つの事業というか工事を進めていく形、３つの予算立てという形になっている。"
+              }
+            ],
+            "untouched": {
+              "asked": [
+                "その３か年続く委託業務の契約というのは、まだやっていないということなんですかね"
+              ],
+              "answered": [
+                "今回、１４億８,５００万円は、指令システムの予算でございます。その中には、全てシステムの設計料、工事費、人件費含む全てが入っております"
+              ]
+            }
+          },
+          {
+            "no": 10,
+            "questioner": "平戸芳文",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "先ほどは、１年前の話で、１６億円には労務費や工事費は入っていない、その金額がこれだけ減ったのかという話をしたと思うが、自分が聞いたのは間違っていたということになるのか。今の話だと、そういうものも全部入ったのが今回の１４億８,５００万円ということでよいか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "消防署長",
+                "summary": "先ほどの１６億円の説明の中で、もし間違って答えたとすれば訂正させてもらうが、その１６億円の中にも、システムの設計や施工、労務費なども全て含まれて、１６億円を見込んでいた。今回、プロポーザルによって、その部分が今回の契約額になったということである。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 11,
+            "questioner": "伊東寿充",
+            "questioner_title": "委員",
+            "points": [
+              2
+            ],
+            "question": "２７年度のときに導入費用が１１億円程度であったと前回の協議の中で聞いているが、その間、１０年間の保守料の総計は幾らぐらいで、１０年間稼働するに当たって幾らかかったのか、単純にコスト比較をしたい。１８億円に、さらに１０年でいえば３億円程度の更新費が恐らくかかり、保守料が５,０００万円として１０年だと５億円かかり、総額で２６億円以上、システムを供用するためにお金がかかると単純計算すると、実際、本当にコスト削減できたのかを聞きたく、例えば、過去１０年の保守料等ランニングコストの総計はどうだったのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "消防署長",
+                "summary": "現システムは、年間保守料として５,７００万円ほどを支出していて、瑕疵担保期間中を除いて、掛ける９年ということになろうかと思う。今回は、そこら辺も含めて、ランニングコストを抑えられる提案をしてもらっているが、具体的に幾らというのは、今からオペレーションの部分を詰めていく段階なので、金額を具体的に言うことは差し控える。少なくとも、機器について、１０年たって全更新するのではなく、パソコンのようにアップデートをしていくような感覚で、部分的に替えていくことによって汎用性が高くなって、そういった部分にかかるコストが今よりも随分下げられるという提案を受けている。そこら辺も含めて、今後、どの程度削減がされるのかを詰めていく状況である。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 12,
+            "questioner": "伊東寿充",
+            "questioner_title": "委員",
+            "points": [
+              4
+            ],
+            "question": "１０年後にアップデートされる費用を大体３億円と見込んでということだが、システム自体はどのぐらい使えるというか、寿命の想定でいるのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "指令課長",
+                "summary": "今回のプロポーザルの提案の中で、２０年後、３０年後までしっかり使えるというものを提案してくださいというような内容にしているので、２０年、３０年は恐らく部分更新の中で使っていけると思っている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 13,
+            "questioner": "伊東寿充",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "過去のシステムでは、システム構成上の責任分界点があり、それによって突発的な対応をしにくいという事象があることも、今回のシステム更新の更新理由になったと思うが、それについて、どのように改善されるのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "指令課長",
+                "summary": "今後の保守のほうは、請負業者によるワンストップの窓口で、２４時間３６５日対応してもらう形で、漏れのない対応をしてもらえると進めている。"
+              },
+              {
+                "role": "指令課長",
+                "summary": "現状は、いろいろなメーカーがあったが、今回の場合は、全て同一のメーカーという形になるので、そこは大丈夫だと思う。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 14,
+            "questioner": "伊東寿充",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "前回はＪＶという形で地元企業もしっかり参入できていたと聞いているが、今回、工事請負費は別として、そういった余地はなかったのか。全て域外の大きな会社で賄うしかなかったのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "指令課長",
+                "summary": "地元業者の活用についても提案をしてもらった。その中で、地元業者、高山市内の業者や準市内の業者といった業者の請負金額等についてもしっかり出させてもらっているので、地元に貢献というところの部分は評価させてもらっている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 15,
+            "questioner": "伊東寿充",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "本議案の契約の中にそれがあるということか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "指令課長",
+                "summary": "契約の中に、下請の部分について、その金額があるというところである。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 16,
+            "questioner": "岩垣和彦",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "事業の目的として、消防指令システムと消防救急デジタル無線システムという２つ、契約になっているが、デジタル無線システムはどの程度この契約の中に入っているのか。基地局も含めて入っているということか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "指令課長",
+                "summary": "基地局も含めて、全て入っている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 17,
+            "questioner": "岩垣和彦",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "ということは、基地局の鉄塔といったものも含めて、全部更新するということか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "指令課長",
+                "summary": "基地局自体は、今のものを使わせてもらって、その中身を替えるという形になる。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 18,
+            "questioner": "岩垣和彦",
+            "questioner_title": "委員",
+            "points": [
+              3
+            ],
+            "question": "県のシステムを統一して使うことも検討されたということだったが、基地局は高いところにどうしても要るので、今後の例えばの考え方として、広域でこういうものを共用することは現実的に可能なのか。それぞれの経費の案分なども含めて、広域になればなるほど、高いところにアンテナを立てれば全体を網羅できるので、そういうことは可能なのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "消防長",
+                "summary": "先ほど述べた消防指令システムの県下一区での共同運用について検討していたときがある。これは、あくまでも消防指令システムの部分を共同運用しようということで、消防救急デジタル無線の分はちょっと別で考えて置いておく形で検討を進めたが、共同運用はちょっとやらないと決まり、その中で消防救急デジタル無線の話は出なかった。委員が言ったように、高いところに基地局を置いてということで、例えば岐阜市であると１か所で済むとかということだが、こちらは９つの基地局を有してやらなければいけず、これを一緒に一区でやろうとすると、費用の案分などいろいろなことでなかなか難しい部分が出てくると思っている。それと、高いところに上げたとしても、県下を全部一括でというのは、現実、物理的に少し難しい問題なのかなと捉えている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 19,
+            "questioner": "岩垣和彦",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "どこの自治体も抱えている課題は同じで、後々どうやってこの費用を圧縮するかを考えたときに、できるだけシステム自体を共有できるような体制に全体として持っていかないと、メーカーが違うということだけでできない理由になってしまうので、そういうことを全体で整えていく必要があるのではないかと述べた。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "消防署長",
+                "summary": "委員が紹介したとおり、メーカーが違うので、国のほうで、今、無線のメーカーが違うことによって互換性があるような、いわゆるブラックボックスという部分の撤廃や技術革新を進めていて、全国共通の課題で、国のほうで共通仕様書を今策定しつつ、課題解消に向けて取り組んでいることを承知している。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 20,
+            "questioner": "車戸明良",
+            "questioner_title": "委員",
+            "points": [
+              4
+            ],
+            "question": "前は２７年に１１億円投入し、今、「１６か８億円」投入するが、今のシステムを聞いていると、五、六年で、３億円で更新したりして２０年、３０年使えるということだ。そうすると、今後、消防のシステムは、巨額に一遍に１５億円とか２５億円という金額を想定しなくてもいい運営に変えたということになるか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "指令課長",
+                "summary": "「そのとおりでございます。」"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 21,
+            "questioner": "車戸明良",
+            "questioner_title": "委員",
+            "points": [
+              5
+            ],
+            "question": "減価償却を見ると、１０年でやると２億円、３億円が毎年最低限いり、それにランニングコストがいるが、財政運営上、今の財政システムで通常の予算で繰り出していけばいいのか、それとも基金などをつくっておいて補っていく、安定的なものを考えていかなければいけないのではないか。財政運営上は、今のように３億円か２億円でいくので全然大丈夫というような見地でこういうシステムに変えたのか、それでベターと思っているのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "消防長",
+                "summary": "消防本部としては、財政上のことも枠配分方式に変わっていく中では、ある程度、将来にわたって幾らぐらいかかるかを大体見越しながら予算等を上げていく考えでいる。全体の中で大きな費用がかからないようにしていきたいというのが、こちらの基本的な考えである。ひょっとして大きなトラブルが起きると予想外の費用がかかることはあるかもしれないとは思っているが、計画する中では、今述べたようなことを考えている。"
+              }
+            ],
+            "untouched": null
+          }
+        ]
+      },
+      "search_text": "ただいま御意見がありましたとおり、機能向上での部分であったり、１８億円といった予算への妥当性、また、今後の運用の在り方というようなこと、また、１０年後、更新を迎えるに当たってのそういった部分での想定、そしてまた、計画的な財政運営をどうするのかというような部分、そしてまた、今後進めていく上でのスケジュールといったところが皆様方からいただいた論点ではなかったかなと思っておりますが、といったような方法で審査を進めてもよろしいでしょうか。\n機能向上\n１８億円といった予算への妥当性\n今後の運用の在り方\n１０年後、更新を迎えるに当たってのそういった部分での想定\n計画的な財政運営をどうするのか\n今後進めていく上でのスケジュール\n工期は、議決の日から令和８年６月１５日までとしており、運用開始は同年４月１日としています\n戸田柳平\nこれまでみたいな１０年で一新していくのではなく、少しずつ更新しながらというようなことがあったと思うが、そちらの更新していく部分によっても変わるのだとは思うけれども、大体、年間、その更新に係る費用はどのように見込んでいるか。\n指令課長\n年間というよりは、６年とか５年とかという、機器のある程度耐用年数に応じた年数で部分的な更新を繰り返していくもの。具体的な提案によると、具体的な金額は、少し業者によってかなり差があるので、おおむね１０年で３億円ぐらいと見込んでいる。\n戸田柳平\nそのほか年額でかかるような、例えば保守料などはないということか。\n指令課長\nそのほかに保守料金として、現在も支払っているが、５,０００万円から４,０００万円ぐらいの価格が毎年かかってくる。そのほかに、通信運搬費、いわゆる電話料といったものがかかってくる予定である。\n戸田柳平\n消防システムについて検索してみたところ、今回契約に至った富士通ゼネラルのほかにも、例えば日立製作所や、消防ＤＸでいろいろ取り組んでいるＮＥＣなどがあるが、富士通ゼネラルにした理由は何か。\n指令課長\n幾つかあるが、簡潔に言うと、過去のシステム導入によって高山市の実績がしっかりされているというようなところで、高山市に合った形の提案をしてもらった部分や、システムのＡＩの活用、例えば通報内容のテキスト化や外国語対応の部分が優れていた点である。あとは、現システムの一番大事なところだが、現状と課題に対しての対応策がしっかり提案されていた部分が少し大きかった。最終的にはプロポーザルの審査の中で、そういった部分の提案が一番よかったと、価格も含めてというところになる。\n戸田柳平\n消防庁でマイナンバーカードを活用した救急業務の迅速化、円滑化に向けた検討がされていて、昨年だと彦根市などが既に実証実験しているが、新しい消防システムは、これらの取組も視野に入っているものか。\n指令課長\n救急隊がマイナンバーカードを活用して傷病者情報をうまく取り入れながら救急活動に生かす活動は、総務省消防庁が中心となってやっている。今回のシステムには直接関係は無く、今、実証実験を全国でやっているので、その結果等を見ながら検討したいと思っている。システムに組み入れることは基本的にないと思っている。\n平戸芳文\n話の中に出てきたプロポーザルに、最終的には何者が参加したのか。\n指令課長\n応募したのは３者、と答え、業者はよいかと言いながら、業者は富士通ゼネラルとＮＥＣ、と挙げかけた。\n指令課長\n公表しているので、と述べ、日本電気と沖電気という３者になると答えた。\n平戸芳文\n１年前か、昨年の６月に委員会で、今回のシステムは約１６億円かかるという話で、それはシステムの機器等の金額だけで、労務費や工事費は入っていないと言われたと思うが、今回の金額１４億８,５００万円は、そのときの１６億円がこのようになったのか。\n消防署長\n確かに、令和５年６月の委員会のときに報告した１６億円を見込んでいたが、実際にプロポーザルをする中で、提案を受けた価格がこの価格だということである。\n平戸芳文\nもともと予定していた会議室や指令室の工事を一緒に発注する予定だったがということだったが、今年度の予算の中を見ると、８年度までの継続費で、今年が１３億７,０００万円、７年度が４億４,０００万円、８年度が４,９００万円、トータルで１８億５,９００万円となっている。今の関係で、この予定が変わってくるとか、そういうことはあるのか。\n消防署長\n本年度の予算書において、１８億５,９００万円だったか、これが総事業費として計上されていて、３か年の継続の事業として、今年度が１３億７,０００万円、以下は委員が紹介したとおりである。これは全て建築も含んだ総事業費を見込んでいるので、今後は、システムのほうの金額が確定してきたし、これから増改築のほうも確定していく中では、変更も生じることもあると捉えてはいる。\n平戸芳文\n１６億円が１４億８,５００万円になったということで、先ほど言われたように機器だけだということか。６年度に関しては、労務費や工事費などは一切ないということか。\n消防署長\n６年度は、先ほどの、増改築を別にするということで、現在、設計委託の業務を進めている。それに加えて、６年から８年までの設計施工管理の業務があるので、そこが３か年続く委託業務ということである。\n平戸芳文\nその３か年続く委託業務の契約は、まだやっていないということか。\n指令課長\n今回の１４億８,５００万円は、指令システムの予算である。その中には、システムの設計料、工事費、人件費を含む全てが入っている。そのほかに、庁舎改修のための設計管理委託業務と工事費の、この３つの事業というか工事を進めていく形、３つの予算立てという形になっている。\n平戸芳文\n先ほどは、１年前の話で、１６億円には労務費や工事費は入っていない、その金額がこれだけ減ったのかという話をしたと思うが、自分が聞いたのは間違っていたということになるのか。今の話だと、そういうものも全部入ったのが今回の１４億８,５００万円ということでよいか。\n消防署長\n先ほどの１６億円の説明の中で、もし間違って答えたとすれば訂正させてもらうが、その１６億円の中にも、システムの設計や施工、労務費なども全て含まれて、１６億円を見込んでいた。今回、プロポーザルによって、その部分が今回の契約額になったということである。\n伊東寿充\n２７年度のときに導入費用が１１億円程度であったと前回の協議の中で聞いているが、その間、１０年間の保守料の総計は幾らぐらいで、１０年間稼働するに当たって幾らかかったのか、単純にコスト比較をしたい。１８億円に、さらに１０年でいえば３億円程度の更新費が恐らくかかり、保守料が５,０００万円として１０年だと５億円かかり、総額で２６億円以上、システムを供用するためにお金がかかると単純計算すると、実際、本当にコスト削減できたのかを聞きたく、例えば、過去１０年の保守料等ランニングコストの総計はどうだったのか。\n消防署長\n現システムは、年間保守料として５,７００万円ほどを支出していて、瑕疵担保期間中を除いて、掛ける９年ということになろうかと思う。今回は、そこら辺も含めて、ランニングコストを抑えられる提案をしてもらっているが、具体的に幾らというのは、今からオペレーションの部分を詰めていく段階なので、金額を具体的に言うことは差し控える。少なくとも、機器について、１０年たって全更新するのではなく、パソコンのようにアップデートをしていくような感覚で、部分的に替えていくことによって汎用性が高くなって、そういった部分にかかるコストが今よりも随分下げられるという提案を受けている。そこら辺も含めて、今後、どの程度削減がされるのかを詰めていく状況である。\n伊東寿充\n１０年後にアップデートされる費用を大体３億円と見込んでということだが、システム自体はどのぐらい使えるというか、寿命の想定でいるのか。\n指令課長\n今回のプロポーザルの提案の中で、２０年後、３０年後までしっかり使えるというものを提案してくださいというような内容にしているので、２０年、３０年は恐らく部分更新の中で使っていけると思っている。\n伊東寿充\n過去のシステムでは、システム構成上の責任分界点があり、それによって突発的な対応をしにくいという事象があることも、今回のシステム更新の更新理由になったと思うが、それについて、どのように改善されるのか。\n指令課長\n今後の保守のほうは、請負業者によるワンストップの窓口で、２４時間３６５日対応してもらう形で、漏れのない対応をしてもらえると進めている。\n指令課長\n現状は、いろいろなメーカーがあったが、今回の場合は、全て同一のメーカーという形になるので、そこは大丈夫だと思う。\n伊東寿充\n前回はＪＶという形で地元企業もしっかり参入できていたと聞いているが、今回、工事請負費は別として、そういった余地はなかったのか。全て域外の大きな会社で賄うしかなかったのか。\n指令課長\n地元業者の活用についても提案をしてもらった。その中で、地元業者、高山市内の業者や準市内の業者といった業者の請負金額等についてもしっかり出させてもらっているので、地元に貢献というところの部分は評価させてもらっている。\n伊東寿充\n本議案の契約の中にそれがあるということか。\n指令課長\n契約の中に、下請の部分について、その金額があるというところである。\n岩垣和彦\n事業の目的として、消防指令システムと消防救急デジタル無線システムという２つ、契約になっているが、デジタル無線システムはどの程度この契約の中に入っているのか。基地局も含めて入っているということか。\n指令課長\n基地局も含めて、全て入っている。\n岩垣和彦\nということは、基地局の鉄塔といったものも含めて、全部更新するということか。\n指令課長\n基地局自体は、今のものを使わせてもらって、その中身を替えるという形になる。\n岩垣和彦\n県のシステムを統一して使うことも検討されたということだったが、基地局は高いところにどうしても要るので、今後の例えばの考え方として、広域でこういうものを共用することは現実的に可能なのか。それぞれの経費の案分なども含めて、広域になればなるほど、高いところにアンテナを立てれば全体を網羅できるので、そういうことは可能なのか。\n消防長\n先ほど述べた消防指令システムの県下一区での共同運用について検討していたときがある。これは、あくまでも消防指令システムの部分を共同運用しようということで、消防救急デジタル無線の分はちょっと別で考えて置いておく形で検討を進めたが、共同運用はちょっとやらないと決まり、その中で消防救急デジタル無線の話は出なかった。委員が言ったように、高いところに基地局を置いてということで、例えば岐阜市であると１か所で済むとかということだが、こちらは９つの基地局を有してやらなければいけず、これを一緒に一区でやろうとすると、費用の案分などいろいろなことでなかなか難しい部分が出てくると思っている。それと、高いところに上げたとしても、県下を全部一括でというのは、現実、物理的に少し難しい問題なのかなと捉えている。\n岩垣和彦\nどこの自治体も抱えている課題は同じで、後々どうやってこの費用を圧縮するかを考えたときに、できるだけシステム自体を共有できるような体制に全体として持っていかないと、メーカーが違うということだけでできない理由になってしまうので、そういうことを全体で整えていく必要があるのではないかと述べた。\n消防署長\n委員が紹介したとおり、メーカーが違うので、国のほうで、今、無線のメーカーが違うことによって互換性があるような、いわゆるブラックボックスという部分の撤廃や技術革新を進めていて、全国共通の課題で、国のほうで共通仕様書を今策定しつつ、課題解消に向けて取り組んでいることを承知している。\n車戸明良\n前は２７年に１１億円投入し、今、「１６か８億円」投入するが、今のシステムを聞いていると、五、六年で、３億円で更新したりして２０年、３０年使えるということだ。そうすると、今後、消防のシステムは、巨額に一遍に１５億円とか２５億円という金額を想定しなくてもいい運営に変えたということになるか。\n指令課長\n「そのとおりでございます。」\n車戸明良\n減価償却を見ると、１０年でやると２億円、３億円が毎年最低限いり、それにランニングコストがいるが、財政運営上、今の財政システムで通常の予算で繰り出していけばいいのか、それとも基金などをつくっておいて補っていく、安定的なものを考えていかなければいけないのではないか。財政運営上は、今のように３億円か２億円でいくので全然大丈夫というような見地でこういうシステムに変えたのか、それでベターと思っているのか。\n消防長\n消防本部としては、財政上のことも枠配分方式に変わっていく中では、ある程度、将来にわたって幾らぐらいかかるかを大体見越しながら予算等を上げていく考えでいる。全体の中で大きな費用がかからないようにしていきたいというのが、こちらの基本的な考えである。ひょっとして大きなトラブルが起きると予想外の費用がかかることはあるかもしれないとは思っているが、計画する中では、今述べたようなことを考えている。",
+      "exchange_count": 21,
+      "point_count": 6,
+      "no_question_point_count": 1,
+      "untouched_count": 1,
+      "discussion_statement_count": 0,
+      "part_count": 0,
+      "committee_order": 1
+    },
+    {
+      "session_slug": "reiwa6-06-teireikai",
+      "bill_number": "議第77号",
+      "committee_name": "総務環境委員会",
+      "joint_key": null,
+      "ronten_date": "2024-06-04",
+      "shinsa_dates": [
+        "2024-06-13"
+      ],
+      "review": {
+        "joint_bills": [
+          "議第77号"
+        ],
+        "honkaigi_shitsugi": "本会議における質疑はございませんでした。",
+        "ronten_sources": [
+          "本件につきましては、ただいま御意見ありました解散時期の妥当性であったり、また、スケジュールといった部分、それと、代位弁済等に関わる見通しの部分であったり、また、市民への分かりやすい周知といった部分、また、将来展望といったものがあればというようなこと、そして、これまでの土地取得に対します理由、その根拠といったところをまた１つ論点というようなことにさせていただきたいと思いますが、といったような方法で審査を進めてまいりたいと思いますが、よろしいでしょうか。"
+        ],
+        "discussion": {
+          "held": false,
+          "quotes": [
+            "申出がないようですので、委員間討議を省略いたします。"
+          ],
+          "statements": [],
+          "closing": null
+        },
+        "results": [
+          "御異議なしと認めます。よって、本案は原案のとおり可決すべきものと決しました。"
+        ],
+        "after": [],
+        "points": [
+          {
+            "no": 1,
+            "text": "解散時期の妥当性",
+            "missing": null,
+            "count": 2,
+            "questioners": [
+              "岩垣和彦",
+              "車戸明良"
+            ],
+            "related": []
+          },
+          {
+            "no": 2,
+            "text": "スケジュール",
+            "missing": null,
+            "count": 0,
+            "questioners": [],
+            "related": [
+              {
+                "speaker": "財務部長",
+                "speaker_is_member": false,
+                "quote": "公社の解散の手続としまして、いわゆる代位弁済をし、公社の保有する土地を取得し、その差額、債権放棄、議決という流れはここまででございますけれども"
+              }
+            ]
+          },
+          {
+            "no": 3,
+            "text": "代位弁済等に関わる見通し",
+            "missing": null,
+            "count": 1,
+            "questioners": [
+              "伊東寿充"
+            ],
+            "related": []
+          },
+          {
+            "no": 4,
+            "text": "市民への分かりやすい周知",
+            "missing": null,
+            "count": 2,
+            "questioners": [
+              "伊東寿充",
+              "岩垣和彦"
+            ],
+            "related": []
+          },
+          {
+            "no": 5,
+            "text": "将来展望",
+            "missing": null,
+            "count": 2,
+            "questioners": [
+              "伊東寿充",
+              "車戸明良"
+            ],
+            "related": []
+          },
+          {
+            "no": 6,
+            "text": "これまでの土地取得に対します理由、その根拠",
+            "missing": null,
+            "count": 1,
+            "questioners": [
+              "西田稔"
+            ],
+            "related": []
+          }
+        ],
+        "other": {
+          "count": 5,
+          "questioners": [
+            "伊東寿充",
+            "岩垣和彦",
+            "車戸明良"
+          ]
+        },
+        "exchanges": [
+          {
+            "no": 1,
+            "questioner": "伊東寿充",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "解散時に公社理事会でどんな議論があったのか、理事会では決議されているということか。どういった課題や意見があってここに至ったのかという経緯を知りたい。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "契約管財課長",
+                "summary": "３月の理事会で解散について理事会として決定してもらったが、そのときには理事がどういう扱いになるのかなどの議論があり、課題などの点では特になかった。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 2,
+            "questioner": "伊東寿充",
+            "questioner_title": "委員",
+            "points": [
+              3
+            ],
+            "question": "議案では、公社の借入金５億７,４９９万４,０００円について、最初に代理で返済して、その後、代物で市が今保有する土地を受けて、差額を債務放棄するというような流れと聞いていて、現在保有する土地は簿価上も大体６億円ぐらいになっているという話で、高山が債権放棄する額が１億４,０００万円程度と聞いている。その辺りの数字に変更はあるのか、現状を教えてほしい。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "契約管財課長",
+                "summary": "２月の委員会で話したときと数字の概数については変わりがなく、約１億４,０００万円を債権放棄する。今現在ある土地の価格が約４億３,０００万円であるというようなふうで土地の価格を鑑定して、そのように調べている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 3,
+            "questioner": "伊東寿充",
+            "questioner_title": "委員",
+            "points": [
+              5
+            ],
+            "question": "現在の時価というか、売るならばという価格で４億３,０００万円ということでよいか。駅西の土地は今後の整備で使っていける十分な土地と認識するが、冬頭町に属する幾つかの土地は、売却ありきで考えていくが、地域の方々の要望等によっては活用する手もあるというようなところで答弁を受けたような覚えがあり、現状、それはどのような進捗で、どのような想定で向かっているのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "契約管財課長",
+                "summary": "冬頭町などの土地は、やはり個人の住宅用として適した土地なので、その方向で売却なり活用なりするのが第一というのは変わっておらず、そのほかの、特にこれに使うなどの話が進んでいる現状ではない。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 4,
+            "questioner": "伊東寿充",
+            "questioner_title": "委員",
+            "points": [
+              4
+            ],
+            "question": "市民に対する周知について、前回、議案を上程するタイミングでやっていくといったような話を受けていたが、どのようなスキームでやる予定か。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "契約管財課長",
+                "summary": "６月の議案上程に合わせて、広報たかやまとホームページに土地開発公社の解散についての説明を掲示しているし、また、今後も手続があるので、それに合わせてホームページなどで周知していきたいと思っている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 5,
+            "questioner": "西田稔",
+            "questioner_title": "委員",
+            "points": [
+              6
+            ],
+            "question": "高山国府バイパスや中部縦貫自動車道のために、言い方は合っているかどうか分からないが、代替地の玉を仕入れておくためにそういう必要があったと理解はするが、改めて、代替地の取得根拠について教えてほしい。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "契約管財課長",
+                "summary": "取得の根拠というか、取得の目的を話すが、道路用地を地主から買うときに、地主のほうでお金ではなく別の土地がというような話もいろいろあり、そのために代替地を先に持っていて、交換の交渉をしていたというのが当時の状況だった。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 6,
+            "questioner": "岩垣和彦",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "そもそもの解散について、仮に、このまま解散せずに継続するということになれば、どうリスクが生まれるか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "契約管財課長",
+                "summary": "リスクとしては、土地開発公社で土地を持っているので借金もあり、借金に係る利息が毎年２００万円とかそのような金額がかかるのがリスクになる。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 7,
+            "questioner": "岩垣和彦",
+            "questioner_title": "委員",
+            "points": [
+              1
+            ],
+            "question": "役所の中で、そもそも公社を解散したほうがいいという結論というか方向性が見いだされたのは、正直いつ頃の話か。内部の話なので表には多分出てこないと思うが、聞きたい。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "契約管財課長",
+                "summary": "昨年、令和５年度に、土地開発公社をなくしてもいいかどうかについて、国道事業に協力しているので、公社がなくなってもそれができるのかが課題だった。公社がなくなっても土地開発基金を用いるなどして高山市が直接協力できることが昨年度分かったので、昨年度の夏頃に検討して方向性を定めて、秋頃に解散するという内部決定をした。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 8,
+            "questioner": "岩垣和彦",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "市民の立場からいうと、債権放棄が出てきてしまうところをどう圧縮してやるのか、市民にどう伝えていくのかが一番課題で、解散に至る以前から公社として続けていけないということは多分空気で分かるので、公社と市の間で、公社に対する指導や、市が公社の立ち位置や市民の立場をどう守ってやるかといったところをどう考えたのか、やり取りも含めて話してほしい。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "契約管財課長",
+                "summary": "土地開発公社に限らず、高山市が出資している団体についてどうするかは検討事項になっていて、高山市土地開発公社については、この役割が高山市で代わりにできることがあって、では整理しましょうという流れになっていたのが１つである。あと、高山市土地開発公社は、土地をずっと持っていて費用もかかるが、その費用が膨らまないように事務費を極力抑えるなどの努力はずっとしていたのが、公社の債務がなるべく膨らまないようにしていた今までの努力である。これからは、先ほど出た冬頭町や駅西の土地などを有効活用するのが、市民に対する一番の役に立つことだと思うので、そのように進めていきたいと思っている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 9,
+            "questioner": "岩垣和彦",
+            "questioner_title": "委員",
+            "points": [
+              4
+            ],
+            "question": "高山市と公社の間では、この債務負担を市民にお願いした上で手続が完了するので、債権放棄の部分をどう圧縮できるかを市民に本当に理解してもらえることを確実に行い、議決しただけでなく、その後、活用でうまくいった、市民の利益があったということを確実に証明してやる必要があると思うが、その辺の考え方を改めて述べてほしい。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "財務部長",
+                "summary": "公社の解散の手続として、代位弁済をし、公社の保有する土地を取得し、その差額を債権放棄、議決という流れはここまでだが、その後、高山市の普通財産となる土地について、今まで、ある意味有効活用されていなかった部分を含めて、周辺の方々の思いなども聞きながら、どのように有効活用していくのかも含めて、これからしっかり検討する。今の債権放棄額は出るが、そういったことはあまり気にならなかったなというようなことの取組をしっかりやっていくつもりである。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 10,
+            "questioner": "車戸明良",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "公社を立ち上げて駅西周辺、駅裏をずっと買い、その残りが昭和町の山都タクシーから東側の駅裏の、４２０坪残っていると理解しているが、あとの土地はうまく運用できていったのか。また、冬頭町の土地などをいっぱい買って代替地をやったが、途中から世の中が変わって、お金で交渉したいということでこれだけ余ったと理解しており、その確認と、建設課としては一体どれくらいの率でやって、残った５筆というのはどれくらい売れなかったのか、何％ぐらいうまく運用したのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "建設部長",
+                "summary": "中部縦貫自動車道、また、石浦バイパスといった国道関係の、公社を活用した土地の確保については、細かい数字になるが、取得面積が１２万２,６０８平方メートルで、売却面積が１１万７,５１５平方メートルになり、パーセンテージにすると、４％ほど売れ残っているのが冬頭町の残りの物件である。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 11,
+            "questioner": "車戸明良",
+            "questioner_title": "委員",
+            "points": [
+              1
+            ],
+            "question": "公社は役割を果たして昨年度決定されたが、もっと早くできたのではないかと思うのは、代替地を欲しがる、土地で換えてほしいというのは平成２５年や３０年にはほとんどなかったと思うが、この辺はどうか。最近まで土地を欲しいという事例はあったのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "建設部長",
+                "summary": "実際に、用地交渉で、国道事業、公共事業への代替地の紹介は毎度させてもらったが、やはりこの土地をという方はいなかった。ただ、事業に関係のない方で、この冬頭町の土地に問合せはあるので、ここで解散して普通財産にすることで、一般の皆さんに紹介できるということで、この土地は取得してもらえると考えている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 12,
+            "questioner": "車戸明良",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "５億７,０００万円を地元というか地方銀行に借りたと思うが、利率は幾らで借りているのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "契約管財課長",
+                "summary": "現在は、地元の金融機関から年利０.２８％で借りている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 13,
+            "questioner": "車戸明良",
+            "questioner_title": "委員",
+            "points": [
+              5
+            ],
+            "question": "恐らくこの庁舎の辺も公社がちょこちょこ取得して面積を獲得したのではないかと思い、公社の役目は非常に大きかったが、そういうことを今後いろいろ展開するのは、市としても公社がそんなことをしなくても大丈夫という見解なのか。まだいろいろな著大事業があるので、そういう先行取得をやって公社の必要性はないと確認されているか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "財務部長",
+                "summary": "土地開発公社は、公有地の拡大というところで、ちょっと手元の資料を見ると、流通団地のところの土地や、中山町の旧花岡駐車場の辺り、野球場の辺りを先行取得したということもある。当時は、公有地、施設を拡大していこうという中での先行取得の部分が多かったと思うが、これからは、公有地を拡大というよりは、ある施設、用地の中での多機能化や複合化をして、今ある中で有効的にやっていくと考えている。道路事業は、土地開発基金を持っているので、国の要請等に合わせて、計画的に基金を活用しながらやっていくというようなことのめどが立った。著大事業も控えているが、新たな用地を確保しなければならないということであれば、またそのとき検討はするが、基本的には、土地開発公社を使っての公有地の拡大というところは役目を終えたのかなと考えている。"
+              }
+            ],
+            "untouched": null
+          }
+        ]
+      },
+      "search_text": "本件につきましては、ただいま御意見ありました解散時期の妥当性であったり、また、スケジュールといった部分、それと、代位弁済等に関わる見通しの部分であったり、また、市民への分かりやすい周知といった部分、また、将来展望といったものがあればというようなこと、そして、これまでの土地取得に対します理由、その根拠といったところをまた１つ論点というようなことにさせていただきたいと思いますが、といったような方法で審査を進めてまいりたいと思いますが、よろしいでしょうか。\n解散時期の妥当性\nスケジュール\n公社の解散の手続としまして、いわゆる代位弁済をし、公社の保有する土地を取得し、その差額、債権放棄、議決という流れはここまででございますけれども\n代位弁済等に関わる見通し\n市民への分かりやすい周知\n将来展望\nこれまでの土地取得に対します理由、その根拠\n伊東寿充\n解散時に公社理事会でどんな議論があったのか、理事会では決議されているということか。どういった課題や意見があってここに至ったのかという経緯を知りたい。\n契約管財課長\n３月の理事会で解散について理事会として決定してもらったが、そのときには理事がどういう扱いになるのかなどの議論があり、課題などの点では特になかった。\n伊東寿充\n議案では、公社の借入金５億７,４９９万４,０００円について、最初に代理で返済して、その後、代物で市が今保有する土地を受けて、差額を債務放棄するというような流れと聞いていて、現在保有する土地は簿価上も大体６億円ぐらいになっているという話で、高山が債権放棄する額が１億４,０００万円程度と聞いている。その辺りの数字に変更はあるのか、現状を教えてほしい。\n契約管財課長\n２月の委員会で話したときと数字の概数については変わりがなく、約１億４,０００万円を債権放棄する。今現在ある土地の価格が約４億３,０００万円であるというようなふうで土地の価格を鑑定して、そのように調べている。\n伊東寿充\n現在の時価というか、売るならばという価格で４億３,０００万円ということでよいか。駅西の土地は今後の整備で使っていける十分な土地と認識するが、冬頭町に属する幾つかの土地は、売却ありきで考えていくが、地域の方々の要望等によっては活用する手もあるというようなところで答弁を受けたような覚えがあり、現状、それはどのような進捗で、どのような想定で向かっているのか。\n契約管財課長\n冬頭町などの土地は、やはり個人の住宅用として適した土地なので、その方向で売却なり活用なりするのが第一というのは変わっておらず、そのほかの、特にこれに使うなどの話が進んでいる現状ではない。\n伊東寿充\n市民に対する周知について、前回、議案を上程するタイミングでやっていくといったような話を受けていたが、どのようなスキームでやる予定か。\n契約管財課長\n６月の議案上程に合わせて、広報たかやまとホームページに土地開発公社の解散についての説明を掲示しているし、また、今後も手続があるので、それに合わせてホームページなどで周知していきたいと思っている。\n西田稔\n高山国府バイパスや中部縦貫自動車道のために、言い方は合っているかどうか分からないが、代替地の玉を仕入れておくためにそういう必要があったと理解はするが、改めて、代替地の取得根拠について教えてほしい。\n契約管財課長\n取得の根拠というか、取得の目的を話すが、道路用地を地主から買うときに、地主のほうでお金ではなく別の土地がというような話もいろいろあり、そのために代替地を先に持っていて、交換の交渉をしていたというのが当時の状況だった。\n岩垣和彦\nそもそもの解散について、仮に、このまま解散せずに継続するということになれば、どうリスクが生まれるか。\n契約管財課長\nリスクとしては、土地開発公社で土地を持っているので借金もあり、借金に係る利息が毎年２００万円とかそのような金額がかかるのがリスクになる。\n岩垣和彦\n役所の中で、そもそも公社を解散したほうがいいという結論というか方向性が見いだされたのは、正直いつ頃の話か。内部の話なので表には多分出てこないと思うが、聞きたい。\n契約管財課長\n昨年、令和５年度に、土地開発公社をなくしてもいいかどうかについて、国道事業に協力しているので、公社がなくなってもそれができるのかが課題だった。公社がなくなっても土地開発基金を用いるなどして高山市が直接協力できることが昨年度分かったので、昨年度の夏頃に検討して方向性を定めて、秋頃に解散するという内部決定をした。\n岩垣和彦\n市民の立場からいうと、債権放棄が出てきてしまうところをどう圧縮してやるのか、市民にどう伝えていくのかが一番課題で、解散に至る以前から公社として続けていけないということは多分空気で分かるので、公社と市の間で、公社に対する指導や、市が公社の立ち位置や市民の立場をどう守ってやるかといったところをどう考えたのか、やり取りも含めて話してほしい。\n契約管財課長\n土地開発公社に限らず、高山市が出資している団体についてどうするかは検討事項になっていて、高山市土地開発公社については、この役割が高山市で代わりにできることがあって、では整理しましょうという流れになっていたのが１つである。あと、高山市土地開発公社は、土地をずっと持っていて費用もかかるが、その費用が膨らまないように事務費を極力抑えるなどの努力はずっとしていたのが、公社の債務がなるべく膨らまないようにしていた今までの努力である。これからは、先ほど出た冬頭町や駅西の土地などを有効活用するのが、市民に対する一番の役に立つことだと思うので、そのように進めていきたいと思っている。\n岩垣和彦\n高山市と公社の間では、この債務負担を市民にお願いした上で手続が完了するので、債権放棄の部分をどう圧縮できるかを市民に本当に理解してもらえることを確実に行い、議決しただけでなく、その後、活用でうまくいった、市民の利益があったということを確実に証明してやる必要があると思うが、その辺の考え方を改めて述べてほしい。\n財務部長\n公社の解散の手続として、代位弁済をし、公社の保有する土地を取得し、その差額を債権放棄、議決という流れはここまでだが、その後、高山市の普通財産となる土地について、今まで、ある意味有効活用されていなかった部分を含めて、周辺の方々の思いなども聞きながら、どのように有効活用していくのかも含めて、これからしっかり検討する。今の債権放棄額は出るが、そういったことはあまり気にならなかったなというようなことの取組をしっかりやっていくつもりである。\n車戸明良\n公社を立ち上げて駅西周辺、駅裏をずっと買い、その残りが昭和町の山都タクシーから東側の駅裏の、４２０坪残っていると理解しているが、あとの土地はうまく運用できていったのか。また、冬頭町の土地などをいっぱい買って代替地をやったが、途中から世の中が変わって、お金で交渉したいということでこれだけ余ったと理解しており、その確認と、建設課としては一体どれくらいの率でやって、残った５筆というのはどれくらい売れなかったのか、何％ぐらいうまく運用したのか。\n建設部長\n中部縦貫自動車道、また、石浦バイパスといった国道関係の、公社を活用した土地の確保については、細かい数字になるが、取得面積が１２万２,６０８平方メートルで、売却面積が１１万７,５１５平方メートルになり、パーセンテージにすると、４％ほど売れ残っているのが冬頭町の残りの物件である。\n車戸明良\n公社は役割を果たして昨年度決定されたが、もっと早くできたのではないかと思うのは、代替地を欲しがる、土地で換えてほしいというのは平成２５年や３０年にはほとんどなかったと思うが、この辺はどうか。最近まで土地を欲しいという事例はあったのか。\n建設部長\n実際に、用地交渉で、国道事業、公共事業への代替地の紹介は毎度させてもらったが、やはりこの土地をという方はいなかった。ただ、事業に関係のない方で、この冬頭町の土地に問合せはあるので、ここで解散して普通財産にすることで、一般の皆さんに紹介できるということで、この土地は取得してもらえると考えている。\n車戸明良\n５億７,０００万円を地元というか地方銀行に借りたと思うが、利率は幾らで借りているのか。\n契約管財課長\n現在は、地元の金融機関から年利０.２８％で借りている。\n車戸明良\n恐らくこの庁舎の辺も公社がちょこちょこ取得して面積を獲得したのではないかと思い、公社の役目は非常に大きかったが、そういうことを今後いろいろ展開するのは、市としても公社がそんなことをしなくても大丈夫という見解なのか。まだいろいろな著大事業があるので、そういう先行取得をやって公社の必要性はないと確認されているか。\n財務部長\n土地開発公社は、公有地の拡大というところで、ちょっと手元の資料を見ると、流通団地のところの土地や、中山町の旧花岡駐車場の辺り、野球場の辺りを先行取得したということもある。当時は、公有地、施設を拡大していこうという中での先行取得の部分が多かったと思うが、これからは、公有地を拡大というよりは、ある施設、用地の中での多機能化や複合化をして、今ある中で有効的にやっていくと考えている。道路事業は、土地開発基金を持っているので、国の要請等に合わせて、計画的に基金を活用しながらやっていくというようなことのめどが立った。著大事業も控えているが、新たな用地を確保しなければならないということであれば、またそのとき検討はするが、基本的には、土地開発公社を使っての公有地の拡大というところは役目を終えたのかなと考えている。",
+      "exchange_count": 13,
+      "point_count": 6,
+      "no_question_point_count": 1,
+      "untouched_count": 0,
+      "discussion_statement_count": 0,
+      "part_count": 0,
+      "committee_order": 1
+    },
+    {
+      "session_slug": "reiwa6-06-teireikai",
+      "bill_number": "議第69号",
+      "committee_name": "福祉文教委員会",
+      "joint_key": null,
+      "ronten_date": "2024-06-04",
+      "shinsa_dates": [
+        "2024-06-14"
+      ],
+      "review": {
+        "joint_bills": [
+          "議第69号"
+        ],
+        "honkaigi_shitsugi": "本会議における質疑については、特にありませんでした。",
+        "ronten_sources": [
+          "今お聞きしますと、現状ということと、それから、困窮とか貧困にあえいでいる人たちのサポートみたいな形でという形と、それから、あとは、進学から就学になったいろいろな条件等もろもろあると思うので、その辺を聞きたいということで、特にはないでしょうか。"
+        ],
+        "discussion": {
+          "held": false,
+          "quotes": [
+            "申出がないようですので、委員間討議を省略いたします。"
+          ],
+          "statements": [],
+          "closing": null
+        },
+        "results": [
+          "異議なしと認めます。よって、本案は原案のとおり可決すべきものと決しました。"
+        ],
+        "after": [],
+        "points": [
+          {
+            "no": 1,
+            "text": "現状",
+            "missing": null,
+            "count": 2,
+            "questioners": [
+              "益田大輔"
+            ],
+            "related": []
+          },
+          {
+            "no": 2,
+            "text": "困窮とか貧困にあえいでいる人たちのサポート",
+            "missing": null,
+            "count": 2,
+            "questioners": [
+              "益田大輔"
+            ],
+            "related": []
+          },
+          {
+            "no": 3,
+            "text": "進学から就学になったいろいろな条件等",
+            "missing": null,
+            "count": 1,
+            "questioners": [
+              "山腰恵一"
+            ],
+            "related": []
+          }
+        ],
+        "other": {
+          "count": 7,
+          "questioners": [
+            "益田大輔",
+            "坂下美千代",
+            "山腰恵一",
+            "倉田博之"
+          ]
+        },
+        "exchanges": [
+          {
+            "no": 1,
+            "questioner": "益田大輔",
+            "questioner_title": "委員",
+            "points": [
+              1
+            ],
+            "question": "生活に困窮する外国人という言葉があるが、この現状というか、どういうふうに把握しているか、どのくらいいるかは分かっているか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "福祉課長",
+                "summary": "生活に困窮する外国人の数は、生活保護受給世帯数ということになるが、令和６年３月末現在で４世帯８人の方が生活保護を受給している。把握する方法としては、市役所１階に生活困窮窓口を開設しているので、そちらでの相談によって把握するような形を取っている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 2,
+            "questioner": "益田大輔",
+            "questioner_title": "委員",
+            "points": [
+              1
+            ],
+            "question": "外国人に限らず、日本人の子どもの貧困がすごくやはり課題になっていると思うが、７人に１人がということがあるが、高山全体で言うとどのくらいという把握はしているか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "福祉課長",
+                "summary": "子どもの貧困という捉え方での把握はしていない。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 3,
+            "questioner": "益田大輔",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "就職準備という言葉があるが、この就職準備の詳しい概要としてはどういうふうなことを想定しているのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "福祉課長",
+                "summary": "進学・就職準備給付金は、これまで進学準備給付金として、生活保護世帯の子どもが高校を卒業して進学する場合に一時給付金の支給があったが、今回、国の制度改正によって、貧困の連鎖を防止する観点から、進学だけでなく、高校を卒業して就職した場合も新生活の立ち上げ時の支援として、一時給付金を支給することになったものである。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 4,
+            "questioner": "益田大輔",
+            "questioner_title": "委員",
+            "points": [
+              2
+            ],
+            "question": "貧困の連鎖と言葉があったが、基本的には、やはり困窮からいかに脱出していくかということと、これから労働力が少ないところでのマッチングという話になってくると思うが、その辺りのイメージというか、どういうふうに描いているか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "福祉課長",
+                "summary": "福祉課では、就労準備支援というような事業も行っており、生活困窮相談の窓口に来た方に対して、就労ができそうな方については、この就労準備支援というような形で専門員がプランをつくりながら就職できるように支援をしている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 5,
+            "questioner": "益田大輔",
+            "questioner_title": "委員",
+            "points": [
+              2
+            ],
+            "question": "それは、外国人に限らず日本人でもということか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "福祉課長",
+                "summary": "「そのとおりでございます。」と答えた。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 6,
+            "questioner": "坂下美千代",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "マイナンバーカードを持っていない方、その方たちに不利益が生じることはないか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "福祉課長",
+                "summary": "マイナンバーカードを持っている方は、情報連携という形で情報のやり取りをするが、持っていない方は、これまでどおり紙ベースでのやり取りということになるので、持っていないことによって不利益になるようなことはない。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 7,
+            "questioner": "山腰恵一",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "ここに就労自立給付金もしくは進学・就職準備給付金とあるが、就労自立給付金と就職準備給付金の違いはあるのか、ないのか。その内容もちょっと教えてほしい。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "福祉課職員",
+                "summary": "就労自立給付金は、今の進学・就職準備給付金と違って年齢制限等がなく、保護家庭である程度収入を得て、就職で自立が決まった場合に一時給付金として出すものである。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 8,
+            "questioner": "山腰恵一",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "進学準備給付金というのは、金額的にはどのぐらいになるのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "福祉課長",
+                "summary": "自宅から転居した場合は、３０万円となる。自宅の場合は、１０万円を支給することになる。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 9,
+            "questioner": "山腰恵一",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "これまでの実績があれば教えてほしい。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "福祉課長",
+                "summary": "進学準備給付金は、平成３０年度から制度が開始されたが、これまでに４件の支給実績がある。今回、進学・就職準備給付金として制度改正されたが、今年度については対象者はいないような状況となっている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 10,
+            "questioner": "山腰恵一",
+            "questioner_title": "委員",
+            "points": [
+              3
+            ],
+            "question": "進学準備給付金と就職準備給付金を給付する場合の条件というのは、何かまた制約みたいなものがあるのか、ないのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "福祉課長",
+                "summary": "対象者の要件は、生活保護受給世帯で、高校を卒業して、進学または就職した方が対象となる。進学は、大学、短大、専門学校等が対象となる。就職は、職種の規定はないが、おおむね６か月以上の雇用が見込まれて、最低限度の生活を維持するための収入が得られることが要件となっている。また、一時給付金の目的が新生活の立ち上げ支援となるので、生活保護の対象から外れることも要件となっている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 11,
+            "questioner": "倉田博之",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "この法律は、同じ議案名と概要で、昨年の９月から１年間、毎回毎回臨時会も含めて出されているが、その都度制度が改正されたものを載せているのか、ある一定時期に改正されたものを単発で高山市は条例改正をしていきつつあるのか、その辺はどうなっているか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "市民福祉部長",
+                "summary": "昨年度からほとんど毎回、議会で条例改正をしているが、それぞれ改正しなければいけないタイミングがそのときに来て、それぞれの理由により改正をしている。今回のケースは、法改正が４月２４日にあり、最短で改正ということで、５月臨時会には間に合わなかったので、６月ということでやった。昨年、何度かやったものも、条件が整って、改正しないといけない要件に間に合うように最短で改正をしたので、そのたびやったので時期が変わっているが、そういう理由になる。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 12,
+            "questioner": "倉田博之",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "この法律は、これからもまたどんどん、きっといろいろなところを何か多角的に触っているところがあるのかな。もっとこれから、毎回毎回こういう形で制度改正があって、ずっとこんなふうにして出てくるのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "総務部長",
+                "summary": "いわゆるマイナンバー法ということだが、今回は、マイナンバー法自体というよりは、それに関するものの中の一部の法律が変わったことで、文言が変わったので改正ということになった。ただ、マイナンバー法自体が変わると、この条例自体も変わるということもあり、いろいろなことでやはり目まぐるしく動いている法律でもある。そのために今後も、何度か改正をお願いすることは想定されている。"
+              }
+            ],
+            "untouched": null
+          }
+        ]
+      },
+      "search_text": "今お聞きしますと、現状ということと、それから、困窮とか貧困にあえいでいる人たちのサポートみたいな形でという形と、それから、あとは、進学から就学になったいろいろな条件等もろもろあると思うので、その辺を聞きたいということで、特にはないでしょうか。\n現状\n困窮とか貧困にあえいでいる人たちのサポート\n進学から就学になったいろいろな条件等\n益田大輔\n生活に困窮する外国人という言葉があるが、この現状というか、どういうふうに把握しているか、どのくらいいるかは分かっているか。\n福祉課長\n生活に困窮する外国人の数は、生活保護受給世帯数ということになるが、令和６年３月末現在で４世帯８人の方が生活保護を受給している。把握する方法としては、市役所１階に生活困窮窓口を開設しているので、そちらでの相談によって把握するような形を取っている。\n益田大輔\n外国人に限らず、日本人の子どもの貧困がすごくやはり課題になっていると思うが、７人に１人がということがあるが、高山全体で言うとどのくらいという把握はしているか。\n福祉課長\n子どもの貧困という捉え方での把握はしていない。\n益田大輔\n就職準備という言葉があるが、この就職準備の詳しい概要としてはどういうふうなことを想定しているのか。\n福祉課長\n進学・就職準備給付金は、これまで進学準備給付金として、生活保護世帯の子どもが高校を卒業して進学する場合に一時給付金の支給があったが、今回、国の制度改正によって、貧困の連鎖を防止する観点から、進学だけでなく、高校を卒業して就職した場合も新生活の立ち上げ時の支援として、一時給付金を支給することになったものである。\n益田大輔\n貧困の連鎖と言葉があったが、基本的には、やはり困窮からいかに脱出していくかということと、これから労働力が少ないところでのマッチングという話になってくると思うが、その辺りのイメージというか、どういうふうに描いているか。\n福祉課長\n福祉課では、就労準備支援というような事業も行っており、生活困窮相談の窓口に来た方に対して、就労ができそうな方については、この就労準備支援というような形で専門員がプランをつくりながら就職できるように支援をしている。\n益田大輔\nそれは、外国人に限らず日本人でもということか。\n福祉課長\n「そのとおりでございます。」と答えた。\n坂下美千代\nマイナンバーカードを持っていない方、その方たちに不利益が生じることはないか。\n福祉課長\nマイナンバーカードを持っている方は、情報連携という形で情報のやり取りをするが、持っていない方は、これまでどおり紙ベースでのやり取りということになるので、持っていないことによって不利益になるようなことはない。\n山腰恵一\nここに就労自立給付金もしくは進学・就職準備給付金とあるが、就労自立給付金と就職準備給付金の違いはあるのか、ないのか。その内容もちょっと教えてほしい。\n福祉課職員\n就労自立給付金は、今の進学・就職準備給付金と違って年齢制限等がなく、保護家庭である程度収入を得て、就職で自立が決まった場合に一時給付金として出すものである。\n山腰恵一\n進学準備給付金というのは、金額的にはどのぐらいになるのか。\n福祉課長\n自宅から転居した場合は、３０万円となる。自宅の場合は、１０万円を支給することになる。\n山腰恵一\nこれまでの実績があれば教えてほしい。\n福祉課長\n進学準備給付金は、平成３０年度から制度が開始されたが、これまでに４件の支給実績がある。今回、進学・就職準備給付金として制度改正されたが、今年度については対象者はいないような状況となっている。\n山腰恵一\n進学準備給付金と就職準備給付金を給付する場合の条件というのは、何かまた制約みたいなものがあるのか、ないのか。\n福祉課長\n対象者の要件は、生活保護受給世帯で、高校を卒業して、進学または就職した方が対象となる。進学は、大学、短大、専門学校等が対象となる。就職は、職種の規定はないが、おおむね６か月以上の雇用が見込まれて、最低限度の生活を維持するための収入が得られることが要件となっている。また、一時給付金の目的が新生活の立ち上げ支援となるので、生活保護の対象から外れることも要件となっている。\n倉田博之\nこの法律は、同じ議案名と概要で、昨年の９月から１年間、毎回毎回臨時会も含めて出されているが、その都度制度が改正されたものを載せているのか、ある一定時期に改正されたものを単発で高山市は条例改正をしていきつつあるのか、その辺はどうなっているか。\n市民福祉部長\n昨年度からほとんど毎回、議会で条例改正をしているが、それぞれ改正しなければいけないタイミングがそのときに来て、それぞれの理由により改正をしている。今回のケースは、法改正が４月２４日にあり、最短で改正ということで、５月臨時会には間に合わなかったので、６月ということでやった。昨年、何度かやったものも、条件が整って、改正しないといけない要件に間に合うように最短で改正をしたので、そのたびやったので時期が変わっているが、そういう理由になる。\n倉田博之\nこの法律は、これからもまたどんどん、きっといろいろなところを何か多角的に触っているところがあるのかな。もっとこれから、毎回毎回こういう形で制度改正があって、ずっとこんなふうにして出てくるのか。\n総務部長\nいわゆるマイナンバー法ということだが、今回は、マイナンバー法自体というよりは、それに関するものの中の一部の法律が変わったことで、文言が変わったので改正ということになった。ただ、マイナンバー法自体が変わると、この条例自体も変わるということもあり、いろいろなことでやはり目まぐるしく動いている法律でもある。そのために今後も、何度か改正をお願いすることは想定されている。",
+      "exchange_count": 12,
+      "point_count": 3,
+      "no_question_point_count": 0,
+      "untouched_count": 0,
+      "discussion_statement_count": 0,
+      "part_count": 0,
+      "committee_order": 2
+    },
+    {
+      "session_slug": "reiwa6-06-teireikai",
+      "bill_number": "議第71号",
+      "committee_name": "福祉文教委員会",
+      "joint_key": null,
+      "ronten_date": "2024-06-04",
+      "shinsa_dates": [
+        "2024-06-14"
+      ],
+      "review": {
+        "joint_bills": [
+          "議第71号"
+        ],
+        "honkaigi_shitsugi": "本会議における質疑はありませんでした。",
+        "ronten_sources": [
+          "今皆さんの意見を聞かせていただくと、一応現状のところと、それから、ヒューマンエラー、高齢化によるドライバーの問題、目視の問題、いろいろなことがあると思いますけど、その辺の考え、それから高山市として、今後それに対する安全対策をどのように考えていかれるのかというような論点で進めていただければと思いますが、よろしいでしょうか。"
+        ],
+        "discussion": {
+          "held": false,
+          "quotes": [
+            "申出がないようですので、委員間討議を省略します。"
+          ],
+          "statements": [],
+          "closing": null
+        },
+        "results": [
+          "御異議なしと認めます。よって、本案は原案のとおり可決すべきものと決しました。"
+        ],
+        "after": [],
+        "points": [
+          {
+            "no": 1,
+            "text": "現状",
+            "missing": null,
+            "count": 2,
+            "questioners": [
+              "益田大輔"
+            ],
+            "related": []
+          },
+          {
+            "no": 2,
+            "text": "ヒューマンエラー",
+            "missing": null,
+            "count": 1,
+            "questioners": [
+              "山腰恵一"
+            ],
+            "related": []
+          },
+          {
+            "no": 3,
+            "text": "高齢化によるドライバーの問題",
+            "missing": null,
+            "count": 1,
+            "questioners": [
+              "益田大輔"
+            ],
+            "related": []
+          },
+          {
+            "no": 4,
+            "text": "目視の問題",
+            "missing": null,
+            "count": 3,
+            "questioners": [
+              "坂下美千代"
+            ],
+            "related": []
+          },
+          {
+            "no": 5,
+            "text": "高山市として、今後それに対する安全対策をどのように考えていかれるのか",
+            "missing": null,
+            "count": 0,
+            "questioners": [],
+            "related": []
+          }
+        ],
+        "other": {
+          "count": 1,
+          "questioners": [
+            "山腰恵一"
+          ]
+        },
+        "exchanges": [
+          {
+            "no": 1,
+            "questioner": "益田大輔",
+            "questioner_title": "委員",
+            "points": [
+              1
+            ],
+            "question": "現在の高山市での送迎の状況をどういうふうに把握しているか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "こども政策課長",
+                "summary": "通園バスによる送迎の状況ということで答える。この条例の対象である認可外保育施設は、現在市内に８施設あり、そのうち、通園バスを送迎に使用しているものは１施設である。参考として、公立保育園は８園、そのうち通園バスを使用しているのは２園で３台である。私立保育園は１６園、４法人、８台のバスを利用している。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 2,
+            "questioner": "益田大輔",
+            "questioner_title": "委員",
+            "points": [
+              1,
+              3
+            ],
+            "question": "ドライバーの高齢化であるとか、そういった問題も恐らくこれから出てくるのではないかと思っているが、ドライバー確保も含めて、この辺りの現状として、現場の声等々が届いていれば教えてほしい。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "こども政策課長",
+                "summary": "どの業界もやはり人手の確保というものが厳しくなっているような状況があり、保育園のバスの運転手についても同様な状況を感じている。実態を承知しているが、４０歳未満というような方はごくまれである。やはり、５０代、６０代の方がほとんどで、中には、７０代の方、もちろん乗務に十分耐え得るというような判断をしてだが、高齢の方にお願いしているというような園もあると聞いている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 3,
+            "questioner": "坂下美千代",
+            "questioner_title": "委員",
+            "points": [
+              4
+            ],
+            "question": "置き去り防止装置だけに頼るのではなく、目視も含めた業務のマニュアルの作成がとても必要ではないかと思われるが、その辺りの点検や指導などはどのように行われているか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "こども政策課長",
+                "summary": "結論を言うと、バスの運行マニュアルを設けており、運転士、また、添乗する保育士もいるが、そういったマニュアルに基づいて、安全な運行の確保に努めているという現状である。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 4,
+            "questioner": "坂下美千代",
+            "questioner_title": "委員",
+            "points": [
+              4
+            ],
+            "question": "そのマニュアルがしっかりできているということで、点検もされていくと思うが、それが可能な体制になっているのかというところはどうか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "こども政策課長",
+                "summary": "マニュアルに従って、乗務の前には、園長が運転士の健康チェックを行う。また、アルコールの検査、そういったものを行う。基本的には、保育士などがバスに添乗することとしており、安全がより確保され、園児も安心して乗車できるような配慮を行っている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 5,
+            "questioner": "坂下美千代",
+            "questioner_title": "委員",
+            "points": [
+              4
+            ],
+            "question": "バスの中ではマニュアルどおりやられて、そして、園の中に入ってきたときの確認もマニュアルの中に入っているか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "こども政策課長",
+                "summary": "バスの乗降のときの名簿を使ったチェックなどももちろん行っているが、加えて現在、「コドモン」、保育支援システムを導入している。本来、登園しているはずの園児が所定の時間になっても登園の状態にならないようなときは、システムにアラートが出ると同時に、保護者へも自動でメールが飛ぶような形を取っている。二重、三重に安全を確保している。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 6,
+            "questioner": "山腰恵一",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "子どもの見落としの装置の、安全装置について、認可型、認可外、両方共通だが、安全装置の主なものはどういうものが採用されて設置されたのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "こども政策課長",
+                "summary": "昨年度、補正予算、繰越しをしてつけたもので、機能としては、２つ、主なものがある。まず、バスのエンジンを切った瞬間に、最後尾に設置されているブザーが大きな音で鳴り出し、その音を止めに最後尾まで歩いていく際に、車内に取り残された園児がいないかということを必然的にチェックしながらいくということである。２つ目は、バスが使い終わって、施錠されて無人となってから、車内で何らかの動きを感知すると、外向けのブザーが大きく鳴動して、ブザーを止めるまで周囲に異常を知らせる機能がある。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 7,
+            "questioner": "山腰恵一",
+            "questioner_title": "委員",
+            "points": [
+              2
+            ],
+            "question": "ヒューマンエラーというのが一番心配であり、マニュアルも策定されているということだが、通常のバスの運転手と保育士が乗車している場合はいいが、ひょっとしてバスの運転手が代わったり、保育士が代わったとき、そうした問題が起きる可能性はあるが、そういったことについての対策は取られているのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "こども政策課長",
+                "summary": "先ほどの安全装置は、やはりかなり考えて作られているので、かなり効果が高いとは捉えているが、それに頼ってしまって、ルーズな運用をしていては意味がないと考えている。バスの運転士は、大方固定の方が多いが、乗務する保育士は、シフトなどを組んでいるので、入れ替わりは当然あると想定している。運行マニュアルを整備しているという話をしたが、どの園児がバスを利用するのかといった名簿があり、一人一人、この子は乗った、この子は降りたというチェックを行い、降り忘れがないという把握をしている。ブザーを止めに後ろまで歩いていくときも、添乗する保育士もダブルチェックをして見落としなどがないような配慮をしている。"
+              }
+            ],
+            "untouched": null
+          }
+        ]
+      },
+      "search_text": "今皆さんの意見を聞かせていただくと、一応現状のところと、それから、ヒューマンエラー、高齢化によるドライバーの問題、目視の問題、いろいろなことがあると思いますけど、その辺の考え、それから高山市として、今後それに対する安全対策をどのように考えていかれるのかというような論点で進めていただければと思いますが、よろしいでしょうか。\n現状\nヒューマンエラー\n高齢化によるドライバーの問題\n目視の問題\n高山市として、今後それに対する安全対策をどのように考えていかれるのか\n益田大輔\n現在の高山市での送迎の状況をどういうふうに把握しているか。\nこども政策課長\n通園バスによる送迎の状況ということで答える。この条例の対象である認可外保育施設は、現在市内に８施設あり、そのうち、通園バスを送迎に使用しているものは１施設である。参考として、公立保育園は８園、そのうち通園バスを使用しているのは２園で３台である。私立保育園は１６園、４法人、８台のバスを利用している。\n益田大輔\nドライバーの高齢化であるとか、そういった問題も恐らくこれから出てくるのではないかと思っているが、ドライバー確保も含めて、この辺りの現状として、現場の声等々が届いていれば教えてほしい。\nこども政策課長\nどの業界もやはり人手の確保というものが厳しくなっているような状況があり、保育園のバスの運転手についても同様な状況を感じている。実態を承知しているが、４０歳未満というような方はごくまれである。やはり、５０代、６０代の方がほとんどで、中には、７０代の方、もちろん乗務に十分耐え得るというような判断をしてだが、高齢の方にお願いしているというような園もあると聞いている。\n坂下美千代\n置き去り防止装置だけに頼るのではなく、目視も含めた業務のマニュアルの作成がとても必要ではないかと思われるが、その辺りの点検や指導などはどのように行われているか。\nこども政策課長\n結論を言うと、バスの運行マニュアルを設けており、運転士、また、添乗する保育士もいるが、そういったマニュアルに基づいて、安全な運行の確保に努めているという現状である。\n坂下美千代\nそのマニュアルがしっかりできているということで、点検もされていくと思うが、それが可能な体制になっているのかというところはどうか。\nこども政策課長\nマニュアルに従って、乗務の前には、園長が運転士の健康チェックを行う。また、アルコールの検査、そういったものを行う。基本的には、保育士などがバスに添乗することとしており、安全がより確保され、園児も安心して乗車できるような配慮を行っている。\n坂下美千代\nバスの中ではマニュアルどおりやられて、そして、園の中に入ってきたときの確認もマニュアルの中に入っているか。\nこども政策課長\nバスの乗降のときの名簿を使ったチェックなどももちろん行っているが、加えて現在、「コドモン」、保育支援システムを導入している。本来、登園しているはずの園児が所定の時間になっても登園の状態にならないようなときは、システムにアラートが出ると同時に、保護者へも自動でメールが飛ぶような形を取っている。二重、三重に安全を確保している。\n山腰恵一\n子どもの見落としの装置の、安全装置について、認可型、認可外、両方共通だが、安全装置の主なものはどういうものが採用されて設置されたのか。\nこども政策課長\n昨年度、補正予算、繰越しをしてつけたもので、機能としては、２つ、主なものがある。まず、バスのエンジンを切った瞬間に、最後尾に設置されているブザーが大きな音で鳴り出し、その音を止めに最後尾まで歩いていく際に、車内に取り残された園児がいないかということを必然的にチェックしながらいくということである。２つ目は、バスが使い終わって、施錠されて無人となってから、車内で何らかの動きを感知すると、外向けのブザーが大きく鳴動して、ブザーを止めるまで周囲に異常を知らせる機能がある。\n山腰恵一\nヒューマンエラーというのが一番心配であり、マニュアルも策定されているということだが、通常のバスの運転手と保育士が乗車している場合はいいが、ひょっとしてバスの運転手が代わったり、保育士が代わったとき、そうした問題が起きる可能性はあるが、そういったことについての対策は取られているのか。\nこども政策課長\n先ほどの安全装置は、やはりかなり考えて作られているので、かなり効果が高いとは捉えているが、それに頼ってしまって、ルーズな運用をしていては意味がないと考えている。バスの運転士は、大方固定の方が多いが、乗務する保育士は、シフトなどを組んでいるので、入れ替わりは当然あると想定している。運行マニュアルを整備しているという話をしたが、どの園児がバスを利用するのかといった名簿があり、一人一人、この子は乗った、この子は降りたというチェックを行い、降り忘れがないという把握をしている。ブザーを止めに後ろまで歩いていくときも、添乗する保育士もダブルチェックをして見落としなどがないような配慮をしている。",
+      "exchange_count": 7,
+      "point_count": 5,
+      "no_question_point_count": 1,
+      "untouched_count": 0,
+      "discussion_statement_count": 0,
+      "part_count": 0,
+      "committee_order": 2
+    },
+    {
+      "session_slug": "reiwa6-06-teireikai",
+      "bill_number": "議第72号",
+      "committee_name": "福祉文教委員会",
+      "joint_key": null,
+      "ronten_date": "2024-06-04",
+      "shinsa_dates": [
+        "2024-06-14"
+      ],
+      "review": {
+        "joint_bills": [
+          "議第72号"
+        ],
+        "honkaigi_shitsugi": "本会議における質疑はありませんでした。",
+        "ronten_sources": [
+          "今、皆さんの話を聞かせてもらうと、影響はないということなんだけど、実際、現場の人数の割り振りとか、それから、この人数を算定した根拠とか、それに本当に影響がないかどうかというところを論点にして聞きたいということ、当然３歳未満も含めて、本当にそれで対応できるのかどうかということで聞いていただければというふうに思います。よろしいでしょうか。"
+        ],
+        "discussion": {
+          "held": false,
+          "quotes": [
+            "申出がないようですので、委員間討議を省略いたします。"
+          ],
+          "statements": [],
+          "closing": null
+        },
+        "results": [
+          "異議なしと認めます。よって、本案は原案のとおり可決すべきものと決しました。"
+        ],
+        "after": [],
+        "points": [
+          {
+            "no": 1,
+            "text": "現場の人数の割り振り",
+            "missing": null,
+            "count": 0,
+            "questioners": [],
+            "related": [
+              {
+                "speaker": "こども政策課長",
+                "speaker_is_member": false,
+                "quote": "この配置基準に基づくクラス担任などとなる正職の保育士のほか、会計年度任用職員で保育士資格のある方に臨時担任みたいなものをお願いしていたりとか、保育士資格はないけれども、保育補助者としてクラスに入っていただく方"
+              }
+            ]
+          },
+          {
+            "no": 2,
+            "text": "この人数を算定した根拠",
+            "missing": null,
+            "count": 1,
+            "questioners": [
+              "益田大輔"
+            ],
+            "related": []
+          },
+          {
+            "no": 3,
+            "text": "本当に影響がないかどうか",
+            "missing": null,
+            "count": 3,
+            "questioners": [
+              "山腰恵一",
+              "倉田博之"
+            ],
+            "related": []
+          },
+          {
+            "no": 4,
+            "text": "３歳未満も含めて、本当にそれで対応できるのかどうか",
+            "missing": "３歳未満について尋ねた問いは見当たらない",
+            "count": 2,
+            "questioners": [
+              "坂下美千代"
+            ],
+            "related": []
+          }
+        ],
+        "other": {
+          "count": 4,
+          "questioners": [
+            "益田大輔",
+            "山腰恵一",
+            "小井戸真人"
+          ]
+        },
+        "exchanges": [
+          {
+            "no": 1,
+            "questioner": "益田大輔",
+            "questioner_title": "委員",
+            "points": [
+              2
+            ],
+            "question": "配置基準とあるが、これは不適切保育等々の事故、事件を受けてと思うが、この配置基準の根拠というものがあれば教えてほしい。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "こども政策課長",
+                "summary": "こちらがこの条例を定める基となっているものがある。国が定めていて、昭和２３年、児童福祉施設の設備及び運営に関する基準という省令がその根拠となっている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 2,
+            "questioner": "益田大輔",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "昭和２３年だと社会情勢や子どもの発達の状況等も大分変わってはいると、例えば、３０人に１人が２５人に１人になったからどう変わるのか。現場の感覚と乖離があるんじゃないかというところもあり、直接このものが影響しないという話は受けているが、例えば、現場の声とのすり合わせというか、こういう声が聞こえているというところの把握があれば教えてほしい。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "こども政策課長",
+                "summary": "今回の見直しは全国的な見直しなので、まずは全国の状況ということで話をする。保育現場から、保育士の負担が重いという声が長く出ていたこと、最近言われる保育士の不足や待機児童の問題、不適切保育といった事件が残念ながら全国で続くことなどを受けて、今回の見直しに至ったという背景がある。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 3,
+            "questioner": "益田大輔",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "保育士がいかにパフォーマンス高く、やりがいを持って働けるかというときに、研修や、労働条件も含めた充実と合わせてのサポートになってくるかと思うが、そういった声は聞こえているのかどうか教えてほしい。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "こども政策課長",
+                "summary": "先ほどはちょっと全国の関係で答えたが、市内の保育士たちとのコミュニケーションという部分で答える。公立保育園は、年に３回は、保育士と、総括園長である答弁者が１対１で面談する機会を設けている。各園でも定例的なミーティングは随時行っていて、例えば、ある園では月１は園長と１対１で面談することも設けていて、丁寧なケアをして現場の声を丁寧に拾い上げて、適切な対応をしていると思っている。参考だが、職員組合に保育園部会もつくっていて、様々な要望などをもらって、それに回答する場面も年に必ず１回は設けている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 4,
+            "questioner": "坂下美千代",
+            "questioner_title": "委員",
+            "points": [
+              4
+            ],
+            "question": "７５年ぶりの職員の配置基準の改善と聞いているが、実際に、基準どおりに配置することは可能なのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "こども政策課長",
+                "summary": "認可保育園は、この基準を満たさないと認可を受けられないというか、経営ができないということになっているので、基本的には可能である。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 5,
+            "questioner": "坂下美千代",
+            "questioner_title": "委員",
+            "points": [
+              4
+            ],
+            "question": "改善されたとはいえ、１５人に１人とか、２５人に１人と想像するとどうかなと思い、集団の中で何か事が起きると保育士はそこにかかって、ほかの子に背を向けて介助したり支援したりすることになるかと思うが、その辺り不安だという声を聞いた。例えば、トラブルでなくても給食の準備に入るときに自分がそこから抜けてしまうのがとても不安だということや、園長先生にお願いと言えばすぐそこに入って見守りをしてもらい給食の準備に行くといったことを、現場の職員は当たり前のようにやっているかもしれないが、その辺り把握などはしているか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "こども政策課長",
+                "summary": "市内の保育の現場の声を聞いてくれてありがたいと思っている。こちらもそういった実態はつぶさに見ているところで、この配置基準に基づくクラス担任などとなる正職の保育士のほか、会計年度任用職員で保育士資格のある方に臨時担任みたいなものをお願いしていたり、保育士資格はないが保育補助者としてクラスに入る方、さっき言われたが、障がい加配が必要な子どもなどもいるので、この配置基準は、あくまで最低限守るべきベースとして当然に遵守した上で様々な配慮を行い、できるだけだが、安全に適切に保育ができるような体制を各園が努力をして取っているところである。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 6,
+            "questioner": "山腰恵一",
+            "questioner_title": "委員",
+            "points": [
+              3
+            ],
+            "question": "今回のは家庭的保育事業だが、公立、私立の保育園も含めて全体的にこの基準になっていき、子どもたちにとっては少ない人数で保育士を配置してもらうとありがたい部分である一方、配置基準によって保育士の不足が懸念されるが、その部分については心配はないのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "こども政策課長",
+                "summary": "今回の見直しによるメリットは、委員が言ったような幾つかがあろうかと思い、逆に、基準が改善されることによる弊害みたいな話だったかと思う。委員が言ったとおり、理論的には、保育士が今まで以上により多く配置が必要になるということで、保育士の確保自体に課題が出るという方向ではある。ただし、実際としては、今この基準が見直されたとしても、見直し後の基準を十分にカバーできる保育士を現場でも運用しているので、この見直しによって急に保育士不足が加速するといったようなことまでは考えていない。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 7,
+            "questioner": "山腰恵一",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "見直しによって不足することはないということだったが、今後、やはり保育士の人材不足が心配になるわけだが、保育士の人材確保に向けて、市はどのように今取り組んでいるのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "こども政策課長",
+                "summary": "安全で安心な保育を行うためには人の確保、またその人材の育成は非常に重視している。保育士の処遇改善を進めている。また、先ほども出たが、コドモン、保育の働き方の改革といったもの、これまで続けてきた事業だが、中高生向けのバスツアーや、保育の現場の見学会を開催するなどして、将来の担い手の確保にも努めているところである。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 8,
+            "questioner": "倉田博之",
+            "questioner_title": "委員",
+            "points": [
+              3
+            ],
+            "question": "これまでの質疑を踏まえての確認だが、この人数の変更によって、入所を望む子どもが、全体数では恐らく大丈夫なのだろうと思うが、ここに入りたいというときに入りにくくなったり、別の保育所を「進められる」というようなケースが増えていくといったことにはつながらないと思ってよいか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "こども政策課長",
+                "summary": "子どもの数は残念ながら減少傾向にあるが、最近の観光需要の回復などもあり、未満児の頃から子どもを預けて働きたいというニーズは大きくなっているような印象を受けている。今回の見直しとは重ならないが、特に、ゼロ歳児だと３人に１人という手厚い職員配置が必要となることもあり、この園に入園を希望するという相談を受けても、希望する園ですぐに受入れが難しい、ほかの園はどうかとか、少し待ってもらうといったケースも生じているところである。"
+              }
+            ],
+            "untouched": {
+              "asked": [
+                "別の保育所を進められるというようなケースが増えていくというようなことにはつながらないというふうに思わせていただいてよろしいですかね"
+              ],
+              "answered": [
+                "今回の見直しとは重ならないんですけれども、特に、ゼロ歳児であると、３人に１人という、そういった手厚い職員配置が必要となるというようなこともありまして、この園に入園を希望するというような相談を受けても、希望する園ですぐに受入れが難しい、ほかの園はどうでしょうかとか、少し待っていただくといったケースも生じているところでございます"
+              ]
+            }
+          },
+          {
+            "no": 9,
+            "questioner": "倉田博之",
+            "questioner_title": "委員",
+            "points": [
+              3
+            ],
+            "question": "この条例改正においては、急に、言ったような、なかなか入所しにくくなるような現況ではないということでよいか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "こども政策課長",
+                "summary": "「おっしゃるとおりでございます。」と答えた。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 10,
+            "questioner": "小井戸真人",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "今回の条例は家庭的保育事業等の設備が対象で、それぞれ条文にも規定されているが、実際、認可保育園の配置基準の見直しはどのような対応がされるのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "こども政策課長",
+                "summary": "公立、私立の保育園の基準は、市で定めるものではなく、岐阜県で定められる同様の条例に基づいて遵守が求められるものである。まだ改正はされていないようだったが、今後、県の条例も合わせて改正されるものと思っていて、それへの適用が求められてくると捉えている。"
+              }
+            ],
+            "untouched": null
+          }
+        ]
+      },
+      "search_text": "今、皆さんの話を聞かせてもらうと、影響はないということなんだけど、実際、現場の人数の割り振りとか、それから、この人数を算定した根拠とか、それに本当に影響がないかどうかというところを論点にして聞きたいということ、当然３歳未満も含めて、本当にそれで対応できるのかどうかということで聞いていただければというふうに思います。よろしいでしょうか。\n現場の人数の割り振り\nこの配置基準に基づくクラス担任などとなる正職の保育士のほか、会計年度任用職員で保育士資格のある方に臨時担任みたいなものをお願いしていたりとか、保育士資格はないけれども、保育補助者としてクラスに入っていただく方\nこの人数を算定した根拠\n本当に影響がないかどうか\n３歳未満も含めて、本当にそれで対応できるのかどうか\n３歳未満について尋ねた問いは見当たらない\n益田大輔\n配置基準とあるが、これは不適切保育等々の事故、事件を受けてと思うが、この配置基準の根拠というものがあれば教えてほしい。\nこども政策課長\nこちらがこの条例を定める基となっているものがある。国が定めていて、昭和２３年、児童福祉施設の設備及び運営に関する基準という省令がその根拠となっている。\n益田大輔\n昭和２３年だと社会情勢や子どもの発達の状況等も大分変わってはいると、例えば、３０人に１人が２５人に１人になったからどう変わるのか。現場の感覚と乖離があるんじゃないかというところもあり、直接このものが影響しないという話は受けているが、例えば、現場の声とのすり合わせというか、こういう声が聞こえているというところの把握があれば教えてほしい。\nこども政策課長\n今回の見直しは全国的な見直しなので、まずは全国の状況ということで話をする。保育現場から、保育士の負担が重いという声が長く出ていたこと、最近言われる保育士の不足や待機児童の問題、不適切保育といった事件が残念ながら全国で続くことなどを受けて、今回の見直しに至ったという背景がある。\n益田大輔\n保育士がいかにパフォーマンス高く、やりがいを持って働けるかというときに、研修や、労働条件も含めた充実と合わせてのサポートになってくるかと思うが、そういった声は聞こえているのかどうか教えてほしい。\nこども政策課長\n先ほどはちょっと全国の関係で答えたが、市内の保育士たちとのコミュニケーションという部分で答える。公立保育園は、年に３回は、保育士と、総括園長である答弁者が１対１で面談する機会を設けている。各園でも定例的なミーティングは随時行っていて、例えば、ある園では月１は園長と１対１で面談することも設けていて、丁寧なケアをして現場の声を丁寧に拾い上げて、適切な対応をしていると思っている。参考だが、職員組合に保育園部会もつくっていて、様々な要望などをもらって、それに回答する場面も年に必ず１回は設けている。\n坂下美千代\n７５年ぶりの職員の配置基準の改善と聞いているが、実際に、基準どおりに配置することは可能なのか。\nこども政策課長\n認可保育園は、この基準を満たさないと認可を受けられないというか、経営ができないということになっているので、基本的には可能である。\n坂下美千代\n改善されたとはいえ、１５人に１人とか、２５人に１人と想像するとどうかなと思い、集団の中で何か事が起きると保育士はそこにかかって、ほかの子に背を向けて介助したり支援したりすることになるかと思うが、その辺り不安だという声を聞いた。例えば、トラブルでなくても給食の準備に入るときに自分がそこから抜けてしまうのがとても不安だということや、園長先生にお願いと言えばすぐそこに入って見守りをしてもらい給食の準備に行くといったことを、現場の職員は当たり前のようにやっているかもしれないが、その辺り把握などはしているか。\nこども政策課長\n市内の保育の現場の声を聞いてくれてありがたいと思っている。こちらもそういった実態はつぶさに見ているところで、この配置基準に基づくクラス担任などとなる正職の保育士のほか、会計年度任用職員で保育士資格のある方に臨時担任みたいなものをお願いしていたり、保育士資格はないが保育補助者としてクラスに入る方、さっき言われたが、障がい加配が必要な子どもなどもいるので、この配置基準は、あくまで最低限守るべきベースとして当然に遵守した上で様々な配慮を行い、できるだけだが、安全に適切に保育ができるような体制を各園が努力をして取っているところである。\n山腰恵一\n今回のは家庭的保育事業だが、公立、私立の保育園も含めて全体的にこの基準になっていき、子どもたちにとっては少ない人数で保育士を配置してもらうとありがたい部分である一方、配置基準によって保育士の不足が懸念されるが、その部分については心配はないのか。\nこども政策課長\n今回の見直しによるメリットは、委員が言ったような幾つかがあろうかと思い、逆に、基準が改善されることによる弊害みたいな話だったかと思う。委員が言ったとおり、理論的には、保育士が今まで以上により多く配置が必要になるということで、保育士の確保自体に課題が出るという方向ではある。ただし、実際としては、今この基準が見直されたとしても、見直し後の基準を十分にカバーできる保育士を現場でも運用しているので、この見直しによって急に保育士不足が加速するといったようなことまでは考えていない。\n山腰恵一\n見直しによって不足することはないということだったが、今後、やはり保育士の人材不足が心配になるわけだが、保育士の人材確保に向けて、市はどのように今取り組んでいるのか。\nこども政策課長\n安全で安心な保育を行うためには人の確保、またその人材の育成は非常に重視している。保育士の処遇改善を進めている。また、先ほども出たが、コドモン、保育の働き方の改革といったもの、これまで続けてきた事業だが、中高生向けのバスツアーや、保育の現場の見学会を開催するなどして、将来の担い手の確保にも努めているところである。\n倉田博之\nこれまでの質疑を踏まえての確認だが、この人数の変更によって、入所を望む子どもが、全体数では恐らく大丈夫なのだろうと思うが、ここに入りたいというときに入りにくくなったり、別の保育所を「進められる」というようなケースが増えていくといったことにはつながらないと思ってよいか。\nこども政策課長\n子どもの数は残念ながら減少傾向にあるが、最近の観光需要の回復などもあり、未満児の頃から子どもを預けて働きたいというニーズは大きくなっているような印象を受けている。今回の見直しとは重ならないが、特に、ゼロ歳児だと３人に１人という手厚い職員配置が必要となることもあり、この園に入園を希望するという相談を受けても、希望する園ですぐに受入れが難しい、ほかの園はどうかとか、少し待ってもらうといったケースも生じているところである。\n倉田博之\nこの条例改正においては、急に、言ったような、なかなか入所しにくくなるような現況ではないということでよいか。\nこども政策課長\n「おっしゃるとおりでございます。」と答えた。\n小井戸真人\n今回の条例は家庭的保育事業等の設備が対象で、それぞれ条文にも規定されているが、実際、認可保育園の配置基準の見直しはどのような対応がされるのか。\nこども政策課長\n公立、私立の保育園の基準は、市で定めるものではなく、岐阜県で定められる同様の条例に基づいて遵守が求められるものである。まだ改正はされていないようだったが、今後、県の条例も合わせて改正されるものと思っていて、それへの適用が求められてくると捉えている。",
+      "exchange_count": 10,
+      "point_count": 4,
+      "no_question_point_count": 1,
+      "untouched_count": 1,
+      "discussion_statement_count": 0,
+      "part_count": 0,
+      "committee_order": 2
+    },
+    {
+      "session_slug": "reiwa6-06-teireikai",
+      "bill_number": "議第73号",
+      "committee_name": "福祉文教委員会",
+      "joint_key": null,
+      "ronten_date": "2024-06-04",
+      "shinsa_dates": [
+        "2024-06-14"
+      ],
+      "review": {
+        "joint_bills": [
+          "議第73号"
+        ],
+        "honkaigi_shitsugi": "本会議における質疑はありませんでした。",
+        "ronten_sources": [
+          "今、取りあえず、非常勤を常勤扱いにするということを、そもそも人員不足、それから人材不足から出てきている問題ということもあるものですが、それの対応というか、本当に確保できるのかという問題、それから、人材育成に向けてどのように取り組んでいくのかという問題もあるというふうに捉えさせてもらいました。いろいろな形で今人材不足から影響することを聞いていただければいいのかなというふうに考えますので、よろしくお願いいたします。よろしいでしょうか。"
+        ],
+        "discussion": {
+          "held": false,
+          "quotes": [
+            "申出がないようですので、委員間討議を省略いたします。"
+          ],
+          "statements": [],
+          "closing": null
+        },
+        "results": [
+          "御異議なしと認めます。よって、本案は原案のとおり可決すべきものと決しました。"
+        ],
+        "after": [],
+        "points": [
+          {
+            "no": 1,
+            "text": "非常勤を常勤扱いにするということを、そもそも人員不足、それから人材不足から出てきている問題ということもあるものですが、それの対応というか、本当に確保できるのか",
+            "missing": null,
+            "count": 1,
+            "questioners": [
+              "山腰恵一"
+            ],
+            "related": []
+          },
+          {
+            "no": 2,
+            "text": "人材育成に向けてどのように取り組んでいくのか",
+            "missing": null,
+            "count": 0,
+            "questioners": [],
+            "related": [
+              {
+                "speaker": "市民福祉部長",
+                "speaker_is_member": false,
+                "quote": "なかなか経験が必要であったりということで確保が難しいんですが、計画的に育成していただいておりまして"
+              }
+            ]
+          },
+          {
+            "no": 3,
+            "text": "いろいろな形で今人材不足から影響すること",
+            "missing": null,
+            "count": 0,
+            "questioners": [],
+            "related": []
+          }
+        ],
+        "other": {
+          "count": 2,
+          "questioners": [
+            "益田大輔",
+            "山腰恵一"
+          ]
+        },
+        "exchanges": [
+          {
+            "no": 1,
+            "questioner": "益田大輔",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "柔軟な人材配置ということを目的にということだが、非常勤を常勤換算するということで、恐らく、現場としてどう助かるとかそういう声があるのかどうか、働いている方も含めて、その現場の声はどういうふうに伝わっているのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "高年介護課長心得",
+                "summary": "高山市の場合は、地域包括支援センターは「高山市福祉協議会」に委託している。現在、全て常勤職員を雇ってもらっている。現在のところ、常勤職員が足らなくて非常勤をというような話はこちらでは確認していない。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 2,
+            "questioner": "山腰恵一",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "この条例が施行されることによって、施設側のメリットと、施設で働く方のメリット、施設利用者のメリットについてどのような認識でいるか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "高年介護課長心得",
+                "summary": "今回の改正によって、柔軟な働き方ができるというところがあるので、メリットとしては、多様な働き方に対応できるというところである。デメリットとしては、地域包括支援センターはいろいろな相談業務を受けたりするところなので、例えば、非常勤の方をちょうど午前、午後に振り分けられればいいが、午前だけに固まってしまったりとか、そういったことで、その人員調整でうまくいかない場合が生じる可能性もあるというところが少しデメリットと感じている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 3,
+            "questioner": "山腰恵一",
+            "questioner_title": "委員",
+            "points": [
+              1
+            ],
+            "question": "人員配置の基準の柔軟化ということで、人材確保が困難なためということだが、本当に人手不足の解消にそれが少なからずつながっていくのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "高年介護課長心得",
+                "summary": "地域包括支援センターには、専門職３名、３職種を配置することになっており、社会福祉士、保健師、主任ケアマネジャーということで、３職種を置くことになっているが、現在のところ３職種とも不足しているというところでは聞いて、確認はしていない。ただ、今後ケアマネジャーについては、確保がちょっと困難なところもあるので、その辺りについては、今後検討していきたい。"
+              },
+              {
+                "role": "市民福祉部長",
+                "summary": "地域包括支援センターの人員確保について補足すると、もともと地域包括支援センターは、市が職員で、直営で実施をしていたが、市の職員は人事異動があることや、専門職の確保が難しいということもあって、社会福祉協議会に委託をした。社会福祉協議会では、計画的に専門職の確保に努めてもらっているほか、特に、主任ケアマネジャー、主任介護支援専門員を配置しなければいけないが、なかなか経験が必要であったりということで確保が難しいが、計画的に育成してもらっており、今のところ、しっかりと専門職を確保してもらっている状況にある。国からは、常勤職員を配置することがすごく難しい、困難な場合にあっては、適切な業務遂行を確保できるかについて運営協議会が判断した上で、経過的にこの常勤換算方法により業務ができるだけの必要人数を確保することが認められる経過的な措置として条文を改正するようになった。あくまで人員確保ができない場合、しかも、運営協議会が適切な業務遂行を確保できると認めた場合の経過的な措置なので、今のところそういう状態にはないということだけ申し上げたい。"
+              }
+            ],
+            "untouched": null
+          }
+        ]
+      },
+      "search_text": "今、取りあえず、非常勤を常勤扱いにするということを、そもそも人員不足、それから人材不足から出てきている問題ということもあるものですが、それの対応というか、本当に確保できるのかという問題、それから、人材育成に向けてどのように取り組んでいくのかという問題もあるというふうに捉えさせてもらいました。いろいろな形で今人材不足から影響することを聞いていただければいいのかなというふうに考えますので、よろしくお願いいたします。よろしいでしょうか。\n非常勤を常勤扱いにするということを、そもそも人員不足、それから人材不足から出てきている問題ということもあるものですが、それの対応というか、本当に確保できるのか\n人材育成に向けてどのように取り組んでいくのか\nなかなか経験が必要であったりということで確保が難しいんですが、計画的に育成していただいておりまして\nいろいろな形で今人材不足から影響すること\n益田大輔\n柔軟な人材配置ということを目的にということだが、非常勤を常勤換算するということで、恐らく、現場としてどう助かるとかそういう声があるのかどうか、働いている方も含めて、その現場の声はどういうふうに伝わっているのか。\n高年介護課長心得\n高山市の場合は、地域包括支援センターは「高山市福祉協議会」に委託している。現在、全て常勤職員を雇ってもらっている。現在のところ、常勤職員が足らなくて非常勤をというような話はこちらでは確認していない。\n山腰恵一\nこの条例が施行されることによって、施設側のメリットと、施設で働く方のメリット、施設利用者のメリットについてどのような認識でいるか。\n高年介護課長心得\n今回の改正によって、柔軟な働き方ができるというところがあるので、メリットとしては、多様な働き方に対応できるというところである。デメリットとしては、地域包括支援センターはいろいろな相談業務を受けたりするところなので、例えば、非常勤の方をちょうど午前、午後に振り分けられればいいが、午前だけに固まってしまったりとか、そういったことで、その人員調整でうまくいかない場合が生じる可能性もあるというところが少しデメリットと感じている。\n山腰恵一\n人員配置の基準の柔軟化ということで、人材確保が困難なためということだが、本当に人手不足の解消にそれが少なからずつながっていくのか。\n高年介護課長心得\n地域包括支援センターには、専門職３名、３職種を配置することになっており、社会福祉士、保健師、主任ケアマネジャーということで、３職種を置くことになっているが、現在のところ３職種とも不足しているというところでは聞いて、確認はしていない。ただ、今後ケアマネジャーについては、確保がちょっと困難なところもあるので、その辺りについては、今後検討していきたい。\n市民福祉部長\n地域包括支援センターの人員確保について補足すると、もともと地域包括支援センターは、市が職員で、直営で実施をしていたが、市の職員は人事異動があることや、専門職の確保が難しいということもあって、社会福祉協議会に委託をした。社会福祉協議会では、計画的に専門職の確保に努めてもらっているほか、特に、主任ケアマネジャー、主任介護支援専門員を配置しなければいけないが、なかなか経験が必要であったりということで確保が難しいが、計画的に育成してもらっており、今のところ、しっかりと専門職を確保してもらっている状況にある。国からは、常勤職員を配置することがすごく難しい、困難な場合にあっては、適切な業務遂行を確保できるかについて運営協議会が判断した上で、経過的にこの常勤換算方法により業務ができるだけの必要人数を確保することが認められる経過的な措置として条文を改正するようになった。あくまで人員確保ができない場合、しかも、運営協議会が適切な業務遂行を確保できると認めた場合の経過的な措置なので、今のところそういう状態にはないということだけ申し上げたい。",
+      "exchange_count": 3,
+      "point_count": 3,
+      "no_question_point_count": 2,
+      "untouched_count": 0,
+      "discussion_statement_count": 0,
+      "part_count": 0,
+      "committee_order": 2
+    },
+    {
+      "session_slug": "reiwa6-06-teireikai",
+      "bill_number": "議第74号",
+      "committee_name": "福祉文教委員会",
+      "joint_key": null,
+      "ronten_date": "2024-06-04",
+      "shinsa_dates": [
+        "2024-06-14"
+      ],
+      "review": {
+        "joint_bills": [
+          "議第74号"
+        ],
+        "honkaigi_shitsugi": "本会議における質疑はありませんでした。",
+        "ronten_sources": [
+          "今お聞きすると、もう最初から分かっていなかったのかというのと、実際、視察に行ったときに、あのときにはもう分かっていなかったのかということも踏まえてお聞きしたいという話があったと思いますし、それから、舗装のほうも含めて重要な案件があったのかというその内訳、７２０万円の内訳もお聞きしたいということと、あと倉田さんが言われた、もともとの設計の……。",
+          "修復の内容という形で。"
+        ],
+        "discussion": {
+          "held": false,
+          "quotes": [
+            "申出がないようですので、委員間討議を省略いたします。"
+          ],
+          "statements": [],
+          "closing": null
+        },
+        "results": [
+          "異議なしと認めます。よって、本案は原案のとおり可決すべきものと決しました。"
+        ],
+        "after": [],
+        "points": [
+          {
+            "no": 1,
+            "text": "最初から分かっていなかったのか",
+            "missing": null,
+            "count": 2,
+            "questioners": [
+              "益田大輔"
+            ],
+            "related": []
+          },
+          {
+            "no": 2,
+            "text": "視察に行ったときに、あのときにはもう分かっていなかったのか",
+            "missing": null,
+            "count": 0,
+            "questioners": [],
+            "related": []
+          },
+          {
+            "no": 3,
+            "text": "舗装のほうも含めて重要な案件があったのかというその内訳",
+            "missing": null,
+            "count": 0,
+            "questioners": [],
+            "related": [
+              {
+                "speaker": "教育総務課長",
+                "speaker_is_member": false,
+                "quote": "改めて現場等を確認した結果、生徒、保護者、また、市民の方が出入りする玄関部分にあるということで、今回は、利用上、安全上、そういった観点から舗装を行ったほうがいいといった中で追加をさせていただいたものでございます"
+              }
+            ]
+          },
+          {
+            "no": 4,
+            "text": "７２０万円の内訳",
+            "missing": null,
+            "count": 0,
+            "questioners": [],
+            "related": [
+              {
+                "speaker": "教育委員会事務局長",
+                "speaker_is_member": false,
+                "quote": "その補修に約３７０万円の追加が必要となったものでございます"
+              },
+              {
+                "speaker": "教育委員会事務局長",
+                "speaker_is_member": false,
+                "quote": "舗装工事を実施したことにより、約３７０万円の追加が必要となったものございます"
+              }
+            ]
+          },
+          {
+            "no": 5,
+            "text": "修復の内容",
+            "missing": null,
+            "count": 3,
+            "questioners": [
+              "沼津光夫",
+              "倉田博之"
+            ],
+            "related": []
+          }
+        ],
+        "other": {
+          "count": 3,
+          "questioners": [
+            "益田大輔",
+            "山腰恵一"
+          ]
+        },
+        "exchanges": [
+          {
+            "no": 1,
+            "questioner": "益田大輔",
+            "questioner_title": "委員",
+            "points": [
+              1
+            ],
+            "question": "当初は分からなかったということだが、いつ頃分かって、どういう経緯の中で見積もられたのかをもう少し教えてほしい。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "教育総務課長",
+                "summary": "躯体の劣化は、設計時には外部足場がない状態で、地上や窓から目視、打音調査という調査をしていき、その中で、高所などは十分見切れない部分もあったりということである。設計時の調査は外壁の仕上材や内装仕上材が残ったままの調査になるが、工事着手後は、外壁の塗膜を除去したり内装を撤去したりして不良部分がないかを確認していて、その中で補修箇所が増加してきた。分かってきたものは、内外装について段階的に工事をしているが、一番早いところでは令和５年６月７日の段階でそういったものがあることが判明していて、随時対応している。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 2,
+            "questioner": "益田大輔",
+            "questioner_title": "委員",
+            "points": [
+              1
+            ],
+            "question": "例えば、想定外のというものの、目視で分からないのは当然ということになると、ある意味こういったことが起こるのは想定内という認識なのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "教育総務課長",
+                "summary": "できる限り正確な設計ができるように、変更ができる限り生じないように努めているが、先ほど言ったように、表面には見えない部分があるので、そういった部分が見つかった場合は適切に処理をしていきたいという考えである。"
+              }
+            ],
+            "untouched": {
+              "asked": [
+                "ある意味こういったことが起こるのは想定内というふうな認識なのでしょうか、どうでしょうか、その辺りは"
+              ],
+              "answered": [
+                "表面には見えない部分というのがございますので、そういった部分が見つかった場合については、適切に処理をしていきたいという考えでございます"
+              ]
+            }
+          },
+          {
+            "no": 3,
+            "questioner": "益田大輔",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "舗装工事と躯体はまた別だと思うが、舗装は当初は改修不要という判断だったところが、やはりという、この連動性というか、この辺りに関してはどう認識しているか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "教育総務課長",
+                "summary": "舗装工事は外構工事の部分になり、外構工事の着手に伴い、工事関係者が再度現場調査をして工事に入っていく。その段階で、未改修になっている部分で亀裂が多く見られたり、過去に補修のちょっと打ち替えをしている部分があったりして、全体的にちょっと不陸があるといった報告があった。改めて現場等を確認した結果、生徒、保護者、市民の方が出入りする玄関部分にあるということで、今回は、利用上、安全上の観点から舗装を行ったほうがいいといった中で追加した。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 4,
+            "questioner": "益田大輔",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "劣化が想像以上に激しかった原因というか、なぜそういった状況だったのかという考察というか、その分析はしているか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "教育総務課長",
+                "summary": "躯体部分は、コンクリートの劣化ということになる。建築から相当の年数を経ているので、その中で経年劣化というところで、大気中の水分や酸素、二酸化炭素といったものの影響により経年の劣化があったものだと思っている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 5,
+            "questioner": "沼津光夫",
+            "questioner_title": "委員",
+            "points": [
+              5
+            ],
+            "question": "躯体の劣化で、資料の１番の写真を見ると、補修跡がどちらかというとモルタルを塗っただけみたいな形にちょっと見えるが、実際はどのような形で補修したのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "教育総務課職員",
+                "summary": "資料の写真の補修箇所は、写真上はモルタルだけに見えるかもしれないが、実際は、ポリマーセメントモルタルという樹脂が混ざった付着力が強いモルタルを塗布している。この素材は公共建築工事標準仕様書にも記載の補修方法でしているので、補修方法としては適切と考えている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 6,
+            "questioner": "山腰恵一",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "この屋内運動場の供用開始に伴う開始日と、それに影響はないのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "教育総務課長",
+                "summary": "この工事は工期が６月２８日までとなっている。その後、完了検査をし、利用してもらうということだが、これまで変更があった箇所は施工業者と速やかに協議をしながら対応しているので、供用開始については影響がなかったというところである。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 7,
+            "questioner": "倉田博之",
+            "questioner_title": "委員",
+            "points": [
+              5
+            ],
+            "question": "被覆部を取り除いたらこういった部分が、ふかし部分ではあるものの、コンクリートの躯体自体では表面だと思い、そこに思いもかけない劣化があったということは、先ほどの答弁でもコンクリート自体が経年劣化しているという話である中では、表面のみでなく、その中自体も劣化の可能性が非常に高いという気がする。そこは大丈夫だという根拠はどういったものか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "教育総務課長",
+                "summary": "長寿命化改修を随時実施しているが、その際に、改修を行う前に建物の耐力度調査を行っている。その中で、コンクリートの劣化状況について、コア抜きなどをしながら実際に内部がどうなっているのかを確認していて、今回の建物もその耐力度が十分にあることを確認した上で長寿命化工事に入っている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 8,
+            "questioner": "倉田博之",
+            "questioner_title": "委員",
+            "points": [
+              5
+            ],
+            "question": "事前に、内部の劣化状況も実際に何か抽出をして調べたという話だったか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "教育総務課長",
+                "summary": "委員が言ったように、コア抜き、コンクリートの内部のものを抜き出して、その状態がどうなのかを確認している。"
+              }
+            ],
+            "untouched": null
+          }
+        ]
+      },
+      "search_text": "今お聞きすると、もう最初から分かっていなかったのかというのと、実際、視察に行ったときに、あのときにはもう分かっていなかったのかということも踏まえてお聞きしたいという話があったと思いますし、それから、舗装のほうも含めて重要な案件があったのかというその内訳、７２０万円の内訳もお聞きしたいということと、あと倉田さんが言われた、もともとの設計の……。\n修復の内容という形で。\n最初から分かっていなかったのか\n視察に行ったときに、あのときにはもう分かっていなかったのか\n舗装のほうも含めて重要な案件があったのかというその内訳\n改めて現場等を確認した結果、生徒、保護者、また、市民の方が出入りする玄関部分にあるということで、今回は、利用上、安全上、そういった観点から舗装を行ったほうがいいといった中で追加をさせていただいたものでございます\n７２０万円の内訳\nその補修に約３７０万円の追加が必要となったものでございます\n舗装工事を実施したことにより、約３７０万円の追加が必要となったものございます\n修復の内容\n益田大輔\n当初は分からなかったということだが、いつ頃分かって、どういう経緯の中で見積もられたのかをもう少し教えてほしい。\n教育総務課長\n躯体の劣化は、設計時には外部足場がない状態で、地上や窓から目視、打音調査という調査をしていき、その中で、高所などは十分見切れない部分もあったりということである。設計時の調査は外壁の仕上材や内装仕上材が残ったままの調査になるが、工事着手後は、外壁の塗膜を除去したり内装を撤去したりして不良部分がないかを確認していて、その中で補修箇所が増加してきた。分かってきたものは、内外装について段階的に工事をしているが、一番早いところでは令和５年６月７日の段階でそういったものがあることが判明していて、随時対応している。\n益田大輔\n例えば、想定外のというものの、目視で分からないのは当然ということになると、ある意味こういったことが起こるのは想定内という認識なのか。\n教育総務課長\nできる限り正確な設計ができるように、変更ができる限り生じないように努めているが、先ほど言ったように、表面には見えない部分があるので、そういった部分が見つかった場合は適切に処理をしていきたいという考えである。\n益田大輔\n舗装工事と躯体はまた別だと思うが、舗装は当初は改修不要という判断だったところが、やはりという、この連動性というか、この辺りに関してはどう認識しているか。\n教育総務課長\n舗装工事は外構工事の部分になり、外構工事の着手に伴い、工事関係者が再度現場調査をして工事に入っていく。その段階で、未改修になっている部分で亀裂が多く見られたり、過去に補修のちょっと打ち替えをしている部分があったりして、全体的にちょっと不陸があるといった報告があった。改めて現場等を確認した結果、生徒、保護者、市民の方が出入りする玄関部分にあるということで、今回は、利用上、安全上の観点から舗装を行ったほうがいいといった中で追加した。\n益田大輔\n劣化が想像以上に激しかった原因というか、なぜそういった状況だったのかという考察というか、その分析はしているか。\n教育総務課長\n躯体部分は、コンクリートの劣化ということになる。建築から相当の年数を経ているので、その中で経年劣化というところで、大気中の水分や酸素、二酸化炭素といったものの影響により経年の劣化があったものだと思っている。\n沼津光夫\n躯体の劣化で、資料の１番の写真を見ると、補修跡がどちらかというとモルタルを塗っただけみたいな形にちょっと見えるが、実際はどのような形で補修したのか。\n教育総務課職員\n資料の写真の補修箇所は、写真上はモルタルだけに見えるかもしれないが、実際は、ポリマーセメントモルタルという樹脂が混ざった付着力が強いモルタルを塗布している。この素材は公共建築工事標準仕様書にも記載の補修方法でしているので、補修方法としては適切と考えている。\n山腰恵一\nこの屋内運動場の供用開始に伴う開始日と、それに影響はないのか。\n教育総務課長\nこの工事は工期が６月２８日までとなっている。その後、完了検査をし、利用してもらうということだが、これまで変更があった箇所は施工業者と速やかに協議をしながら対応しているので、供用開始については影響がなかったというところである。\n倉田博之\n被覆部を取り除いたらこういった部分が、ふかし部分ではあるものの、コンクリートの躯体自体では表面だと思い、そこに思いもかけない劣化があったということは、先ほどの答弁でもコンクリート自体が経年劣化しているという話である中では、表面のみでなく、その中自体も劣化の可能性が非常に高いという気がする。そこは大丈夫だという根拠はどういったものか。\n教育総務課長\n長寿命化改修を随時実施しているが、その際に、改修を行う前に建物の耐力度調査を行っている。その中で、コンクリートの劣化状況について、コア抜きなどをしながら実際に内部がどうなっているのかを確認していて、今回の建物もその耐力度が十分にあることを確認した上で長寿命化工事に入っている。\n倉田博之\n事前に、内部の劣化状況も実際に何か抽出をして調べたという話だったか。\n教育総務課長\n委員が言ったように、コア抜き、コンクリートの内部のものを抜き出して、その状態がどうなのかを確認している。",
+      "exchange_count": 8,
+      "point_count": 5,
+      "no_question_point_count": 3,
+      "untouched_count": 1,
+      "discussion_statement_count": 0,
+      "part_count": 0,
+      "committee_order": 2
+    },
+    {
+      "session_slug": "reiwa6-06-teireikai",
+      "bill_number": "議第76号",
+      "committee_name": "福祉文教委員会",
+      "joint_key": null,
+      "ronten_date": "2024-06-04",
+      "shinsa_dates": [
+        "2024-06-14"
+      ],
+      "review": {
+        "joint_bills": [
+          "議第76号"
+        ],
+        "honkaigi_shitsugi": "本会議における質疑はありませんでした。",
+        "ronten_sources": [
+          "今お聞きすると、マイナンバーカードの利用状況、発行状況、それから、改正に伴う影響がどのようになるのか聞きたいと言われたというふうに思います。",
+          "あとは、周知がどのように進められるのか、課題に対する周知方法もあると思うんですけれども、その辺についても確認したいという御意見だったと思いますが、そのほうで進めていただくということでよろしいでしょうか。"
+        ],
+        "discussion": {
+          "held": true,
+          "quotes": [
+            "申出がありましたので、これより委員間討議を行います。"
+          ],
+          "statements": [
+            {
+              "no": 1,
+              "speaker": "坂下美千代",
+              "summary": "マイナンバーカードにひもづいた保険証についてメリットがあることは否定するものではないが、利用率が低い状態で、全国ではトラブルが起きている。マイナ保険証のトラブルは命に関わる問題であり、マイナ保険証を取得しにくい高齢者や障がい者は医療を受ける権利が奪われることになりかねないと考え、市の介護や障がい者の事業所でも不安を抱えている状態があるかと思う。そのため、市民が納得して安心した状態にすべき、それから、次のことに向かっていくべき必要があると思うので、その辺り、皆から意見を伺いたい。"
+            },
+            {
+              "no": 2,
+              "speaker": "倉田博之",
+              "summary": "個人的な考え方だが、申出をした委員も、マイナンバーカードのメリットが大きいことは理解すると言っている中で、「利用者が低い」ことが混乱を招くのではないかという心配だと思う。新しいことを入れれば混乱はついて回るとは思うが、導入のメリットが大きいのであれば、何らかの施策を講じながらその利用率を増やしていくことが、行政としてはよりよい方向なのかなと思う。"
+            },
+            {
+              "no": 3,
+              "speaker": "小井戸真人",
+              "summary": "マイナ保険証については、その方向性かなと思っているが、国は期限を切って自治体に促進するよう促してきて、マイナンバーカードのときも、例えば交付率によって地方交付税を算定させるといった取扱いについて、国の対応はちょっとどうかなと思うし、国は５０％を目標にしているということになると、いろいろな面で自治体に対して要求してくるのではないかなとは思っている。ただ、今回のこの条例改正は、資格確認書を提供するということと、利用者に対して直接的なデメリットというか、不都合というものが特に感じられないということであれば、この条例については、この方向性でいくべきかなと思っている。"
+            },
+            {
+              "no": 4,
+              "speaker": "益田大輔",
+              "summary": "先ほどの委員が言ったとおり、マイナ保険証の問題は、システムにも結構穴があるであろうとか、悪用される可能性とかも結構、処方関連で、タイムラグがあるので、非常に微妙なところはあるし、メリットがあると言いながら２.９６％ぐらいというのは、いいと思っていても変わることにためらう現状維持のバイアスは絶対かかるし、５０％というのはどういう根拠なのか、５０％でいいのかという話もあると思う。恐らくというか、市民にしてみると、例えば、保険証が廃止になることは結構衝撃的なことなので、そこに関する不安がかなり強く、今回の議案が出ることでちょっと不安が解消するというか、こういう選択があるんだということにつながると思うので、むしろこの議案は市民にとってはいいのではないかと個人的には思っている。必ず混乱は起こると思うが、その混乱が混乱を呼ぶ悪循環にならないことが非常に重要で、最終的にはマイナンバーのメリットをみんなが享受できる形にスムーズにいけばと思っていて、この議案は、むしろ重要なことだと認識している。"
+            },
+            {
+              "no": 5,
+              "speaker": "沼津光夫",
+              "summary": "先ほど、この条例については、この方向性でいくべきかなと述べた委員の考え方でいいと思った。"
+            },
+            {
+              "no": 6,
+              "speaker": "山腰恵一",
+              "summary": "マイナ保険証がまだまだ進んでいない中においても、普通の保険証に代わるものが資格確認書になっていくことについては、なるべく混乱を起こさずにスムーズにできればいいのかなと思っている。"
+            },
+            {
+              "no": 7,
+              "speaker": "水野千惠子",
+              "summary": "この議案書を見る限り本当に理解するのは非常に難しく、１２月２日から施行するということで、国が１２月に進めていくということで市もそれに合わせていかなければならず、非常に混乱することは想定される。国としても、まだ国民が非常に理解がまだ追いついていないところなので、反対の意見も非常に多く、今からいろいろな部分が議論されていくと思うので、市は市民が理解していくように持っていくということで大変かとは思うが、マイナ保険証がもっと進むことは、後期高齢者の方ばかりでなく一般の方にとっても大事なことだと思っているので、何とか進めていってほしい。この議案に関する部分では、それでよろしいかなと思っている。"
+            },
+            {
+              "no": 8,
+              "speaker": "坂下美千代",
+              "summary": "そもそも健康保険証の廃止は、任意であるはずのマイナンバーカード取得を事実上強制するものになっていると考え、この状態のままで１２月の保険証の廃止に進んでいくのではなく、紙の保険証を残してほしいと考えていて、それが国民皆保険を守ることにつながるのではないかと思っている。また、デジタル化を進めるためには、もっと時間をかけて丁寧に個人の情報の保護の立場も盛り込んでいくべきだと考えるので、今回の規約の変更については反対の立場を取る。"
+            },
+            {
+              "no": 9,
+              "speaker": "倉田博之",
+              "summary": "委員長への確認だが、これは岐阜県後期高齢者医療広域連合規約を改正するものか。高山市議会がこれに反対した場合は、この規約の改正はどうなるのか。"
+            }
+          ],
+          "closing": "それでは、以上で委員間討議を終結いたします。"
+        },
+        "results": [
+          "御異議ありという意見がありましたので、起立により採決します。",
+          "起立多数です。よって、本案は原案のとおり可決すべきものと決しました。"
+        ],
+        "after": [],
+        "points": [
+          {
+            "no": 1,
+            "text": "マイナンバーカードの利用状況、発行状況",
+            "missing": "マイナンバーカードの発行状況を尋ねた問いは見当たらない",
+            "count": 1,
+            "questioners": [
+              "益田大輔"
+            ],
+            "related": []
+          },
+          {
+            "no": 2,
+            "text": "改正に伴う影響がどのようになるのか",
+            "missing": null,
+            "count": 6,
+            "questioners": [
+              "益田大輔",
+              "坂下美千代",
+              "倉田博之"
+            ],
+            "related": []
+          },
+          {
+            "no": 3,
+            "text": "周知がどのように進められるのか",
+            "missing": null,
+            "count": 1,
+            "questioners": [
+              "山腰恵一"
+            ],
+            "related": []
+          },
+          {
+            "no": 4,
+            "text": "課題に対する周知方法",
+            "missing": null,
+            "count": 1,
+            "questioners": [
+              "山腰恵一"
+            ],
+            "related": []
+          }
+        ],
+        "other": {
+          "count": 1,
+          "questioners": [
+            "坂下美千代"
+          ]
+        },
+        "exchanges": [
+          {
+            "no": 1,
+            "questioner": "益田大輔",
+            "questioner_title": "委員",
+            "points": [
+              2
+            ],
+            "question": "高齢者の医療の確保に関する法律の改正で、当然、対象が高齢者になり、改正を理解してそれに対応するのは、かなり難しい面も出てくる方もいると思う。こういったときに漏れ出てしまうというか、対応を諦めてしまうというか、そういった層の想定や、混乱が起こるかどうか、その辺りに関してどういうふうに想定しているか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "国保年金課長",
+                "summary": "後期高齢者の保険証は、毎年８月１日から７月３１日までの１年間の期間のものを渡していて、今年度の更新に向けて７月に１年間有効期限のある保険証を渡すように準備を進めているが、その保険証を送る際に、マイナンバー保険証についてのチラシを同封するように準備を進めている。今回の法改正で１２月２日以降は保険証が廃止され、新規の保険証は発行できないが、現在持っている保険証は、最大１年間ということだが、後期の保険証は７月３１日までは使えるので、１２月に緊急、すぐにすごい「混雑」が起こるとは考えていない。来年、令和７年の７月３１日に保険証が切れる際には、その前に、今年の７月と同じようにお知らせを送る際に、マイナ保険証を持っていない方には、今までと同じように全員に資格確認書として、今の保険証に書いてある記載内容と同じ内容が記載されている証書を送り、マイナ保険証を持っている方にも、例えば何かの不具合で読み取れない場合もあるので、資格情報のお知らせを併せて送り、全員に保険証に代わるものを送るので、その点は混乱がないと考えている。ただ、当然、知らない方もいるので、引き続き周知にはしっかりと努めたいと考えている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 2,
+            "questioner": "益田大輔",
+            "questioner_title": "委員",
+            "points": [
+              1
+            ],
+            "question": "マイナ保険証の利用状況や、医療機関等々の対応などは、どういうふうに現状を把握しているのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "国保年金課長",
+                "summary": "マイナ保険証の利用率は、高山市の後期高齢者の場合、３月分のレセプトの枚数で比較したときに、２.９６％という実績が出ている。国からは、今年度の１１月までに５０％にこれを引き上げるように通知が出されている。一番重要なのは、医療機関においてマイナ保険証を利用してもらうことが大切かと思うので、現在、医療機関にもポスターなどが厚生労働省から送付されていて、しっかりと医療機関において周知をしてもらう手続が今されている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 3,
+            "questioner": "坂下美千代",
+            "questioner_title": "委員",
+            "points": [
+              2
+            ],
+            "question": "１２月２日から施行すると書いてあるので、マイナンバーカードを持っていない方には、資格確認書がその日までに送られてくるのか。そうではなく、今は保険証があり、１年間、来年の夏ぐらいまで有効なので、その間に送られてくるのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "国保年金課長",
+                "summary": "資格確認書の送付は、現時点では、保険証の有効期限内は送付する予定はないので、通常の１年更新の方は来年の７月に送ることになっている。しかし、年度途中で７５歳になる方や住所が変わった場合には、１２月２日以降は新しい保険証は発行できないので、それらの方や、保険証を紛失した方には、その都度、届出が出された時点で資格確認書を送ったり、窓口で渡したりする予定である。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 4,
+            "questioner": "坂下美千代",
+            "questioner_title": "委員",
+            "points": [
+              2
+            ],
+            "question": "資格確認書の有効期限はどんなふうになっているか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "国保年金課長",
+                "summary": "法律では最大５年まで期間を定めてよいとなっているが、現在、県の広域連合で想定している中では、今までの保険証と同じように１年更新でと検討している。これはまだ検討中だが、現在はそのように検討している。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 5,
+            "questioner": "坂下美千代",
+            "questioner_title": "委員",
+            "points": [
+              2
+            ],
+            "question": "改正前の中にも資格証明書があり、今、資格証明書や短期被保険者証を持っている方がいるかと思うが、その対象者がマイナンバーカードを取得していない場合は、どんな証明書が配布されるのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "国保年金課長",
+                "summary": "短期の方も、同じように資格確認書を渡す予定で準備を進めている。資格証明書は、後期は国の通知により資格証明書は出さないように通知されているので、高山市では資格証明書の方はいない。短期証の方は、短期証という制度がなくなるので、通常の方と同じ資格確認書を送ることになる。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 6,
+            "questioner": "坂下美千代",
+            "questioner_title": "委員",
+            "points": [
+              2
+            ],
+            "question": "幾つかの介護保険事業所や障がい者支援事業所に現状を聞いてきたところ、介護支援事業所では、入所者が病院にかかる際は家族が保険証を持って出かけるので預からないのが基本だが、急変したときのために保険証のコピーは預かっていて、マイナ保険証は預かれないので、まだ詳しいことが決まっていないことが不安だという話、障がい者支援事業所では、市の説明会で、入所者でマイナ保険証を持っている方も持っていない方も皆に資格確認書を送る、それを使って受診してくださいという話を聞いたが、まだはっきり分からないので不安でいっぱいだという話だった。その辺りを教えてもらうことと、後期高齢者なので障がい者の施設にはたくさんいないかもしれないが、入所施設への対応をこれからどうしていくか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "国保年金課長",
+                "summary": "現在、国において政令や省令、事務取扱について検討中なので、正式に決まっているわけではないが、先日の厚生労働省の説明会を聞いた限りでは、市から本人の申請なしに送るのは、資格確認書や資格のお知らせの書類になる。例えば、施設に入所していたり、家族以外の方が病院に連れて行ったりという方は、本人の申請によるが、マイナ保険証を持っている方であっても、資格確認書が欲しいと申請をすれば、別途交付をするように進めると話は聞いている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 7,
+            "questioner": "坂下美千代",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "まだ決まっていないということで、決まったら周知をされていくことになるかと思うが、いつ頃ということも今のところはまだ分からないか。６か月ぐらいあるわけだが。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "国保年金課長",
+                "summary": "最初に部長も説明したが、法の施行が１２月ということもあり、関係する国保の条例は、国の政令などが公表された後にということで、９月議会にかける予定でいるので、その際には、もろもろのことが決まっているのではないかと考えている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 8,
+            "questioner": "山腰恵一",
+            "questioner_title": "委員",
+            "points": [
+              3,
+              4
+            ],
+            "question": "先ほど別の委員の質疑の中で市民への周知ということがあり、今後、こういう混乱をなるべくさせないためにもしっかりとした周知を行ってもらわないとと思うが、それについてどのような考えなのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "国保年金課長",
+                "summary": "市民への周知は、先ほど説明したとおり、まずは、今年７月の保険証の更新の際には、全員に周知をするためのチラシを配布する。そのほか、ヒッツＦＭや広報たかやまなどを通じて、そのほかにも様々な機会を捉えて、市民に周知を図りたいと考えている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 9,
+            "questioner": "倉田博之",
+            "questioner_title": "委員",
+            "points": [
+              2
+            ],
+            "question": "単純な事務の質問だが、別表１の第３号なのだが、これまで被保険者証を返還するという作業が利用者に何らか発生していたものが、今年の１２月３日以降、来年の７月３１日までにはもう返還を受け付けないので、そこでは返還する作業はもう発生しないということになるのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "国保年金課長",
+                "summary": "これも国の政省令がちょっとまだ正式には出ていないので想定だが、今までの法律には健康保険証や資格証明書は返還をするようにという記載があり、新しい法律には返還という文言はない。ただ、例えば住所の違ったものや負担割合の違うものを持っていると、間違って医療機関に出されることがあるので、極力、変更などがあった場合には、今まで持っているものを返してもらって交換ということでやらせてもらいたいとなる想定である。ただ、強制ではないので、例えば当日手続に来たときに持ってこなかったと言われたら、自宅で廃棄してくださいということを、現行の保険証についてもそのように対応しているので、同じような対応になるかと考えている。"
+              }
+            ],
+            "untouched": null
+          }
+        ]
+      },
+      "search_text": "今お聞きすると、マイナンバーカードの利用状況、発行状況、それから、改正に伴う影響がどのようになるのか聞きたいと言われたというふうに思います。\nあとは、周知がどのように進められるのか、課題に対する周知方法もあると思うんですけれども、その辺についても確認したいという御意見だったと思いますが、そのほうで進めていただくということでよろしいでしょうか。\n坂下美千代\nマイナンバーカードにひもづいた保険証についてメリットがあることは否定するものではないが、利用率が低い状態で、全国ではトラブルが起きている。マイナ保険証のトラブルは命に関わる問題であり、マイナ保険証を取得しにくい高齢者や障がい者は医療を受ける権利が奪われることになりかねないと考え、市の介護や障がい者の事業所でも不安を抱えている状態があるかと思う。そのため、市民が納得して安心した状態にすべき、それから、次のことに向かっていくべき必要があると思うので、その辺り、皆から意見を伺いたい。\n倉田博之\n個人的な考え方だが、申出をした委員も、マイナンバーカードのメリットが大きいことは理解すると言っている中で、「利用者が低い」ことが混乱を招くのではないかという心配だと思う。新しいことを入れれば混乱はついて回るとは思うが、導入のメリットが大きいのであれば、何らかの施策を講じながらその利用率を増やしていくことが、行政としてはよりよい方向なのかなと思う。\n小井戸真人\nマイナ保険証については、その方向性かなと思っているが、国は期限を切って自治体に促進するよう促してきて、マイナンバーカードのときも、例えば交付率によって地方交付税を算定させるといった取扱いについて、国の対応はちょっとどうかなと思うし、国は５０％を目標にしているということになると、いろいろな面で自治体に対して要求してくるのではないかなとは思っている。ただ、今回のこの条例改正は、資格確認書を提供するということと、利用者に対して直接的なデメリットというか、不都合というものが特に感じられないということであれば、この条例については、この方向性でいくべきかなと思っている。\n益田大輔\n先ほどの委員が言ったとおり、マイナ保険証の問題は、システムにも結構穴があるであろうとか、悪用される可能性とかも結構、処方関連で、タイムラグがあるので、非常に微妙なところはあるし、メリットがあると言いながら２.９６％ぐらいというのは、いいと思っていても変わることにためらう現状維持のバイアスは絶対かかるし、５０％というのはどういう根拠なのか、５０％でいいのかという話もあると思う。恐らくというか、市民にしてみると、例えば、保険証が廃止になることは結構衝撃的なことなので、そこに関する不安がかなり強く、今回の議案が出ることでちょっと不安が解消するというか、こういう選択があるんだということにつながると思うので、むしろこの議案は市民にとってはいいのではないかと個人的には思っている。必ず混乱は起こると思うが、その混乱が混乱を呼ぶ悪循環にならないことが非常に重要で、最終的にはマイナンバーのメリットをみんなが享受できる形にスムーズにいけばと思っていて、この議案は、むしろ重要なことだと認識している。\n沼津光夫\n先ほど、この条例については、この方向性でいくべきかなと述べた委員の考え方でいいと思った。\n山腰恵一\nマイナ保険証がまだまだ進んでいない中においても、普通の保険証に代わるものが資格確認書になっていくことについては、なるべく混乱を起こさずにスムーズにできればいいのかなと思っている。\n水野千惠子\nこの議案書を見る限り本当に理解するのは非常に難しく、１２月２日から施行するということで、国が１２月に進めていくということで市もそれに合わせていかなければならず、非常に混乱することは想定される。国としても、まだ国民が非常に理解がまだ追いついていないところなので、反対の意見も非常に多く、今からいろいろな部分が議論されていくと思うので、市は市民が理解していくように持っていくということで大変かとは思うが、マイナ保険証がもっと進むことは、後期高齢者の方ばかりでなく一般の方にとっても大事なことだと思っているので、何とか進めていってほしい。この議案に関する部分では、それでよろしいかなと思っている。\n坂下美千代\nそもそも健康保険証の廃止は、任意であるはずのマイナンバーカード取得を事実上強制するものになっていると考え、この状態のままで１２月の保険証の廃止に進んでいくのではなく、紙の保険証を残してほしいと考えていて、それが国民皆保険を守ることにつながるのではないかと思っている。また、デジタル化を進めるためには、もっと時間をかけて丁寧に個人の情報の保護の立場も盛り込んでいくべきだと考えるので、今回の規約の変更については反対の立場を取る。\n倉田博之\n委員長への確認だが、これは岐阜県後期高齢者医療広域連合規約を改正するものか。高山市議会がこれに反対した場合は、この規約の改正はどうなるのか。\nマイナンバーカードの利用状況、発行状況\nマイナンバーカードの発行状況を尋ねた問いは見当たらない\n改正に伴う影響がどのようになるのか\n周知がどのように進められるのか\n課題に対する周知方法\n益田大輔\n高齢者の医療の確保に関する法律の改正で、当然、対象が高齢者になり、改正を理解してそれに対応するのは、かなり難しい面も出てくる方もいると思う。こういったときに漏れ出てしまうというか、対応を諦めてしまうというか、そういった層の想定や、混乱が起こるかどうか、その辺りに関してどういうふうに想定しているか。\n国保年金課長\n後期高齢者の保険証は、毎年８月１日から７月３１日までの１年間の期間のものを渡していて、今年度の更新に向けて７月に１年間有効期限のある保険証を渡すように準備を進めているが、その保険証を送る際に、マイナンバー保険証についてのチラシを同封するように準備を進めている。今回の法改正で１２月２日以降は保険証が廃止され、新規の保険証は発行できないが、現在持っている保険証は、最大１年間ということだが、後期の保険証は７月３１日までは使えるので、１２月に緊急、すぐにすごい「混雑」が起こるとは考えていない。来年、令和７年の７月３１日に保険証が切れる際には、その前に、今年の７月と同じようにお知らせを送る際に、マイナ保険証を持っていない方には、今までと同じように全員に資格確認書として、今の保険証に書いてある記載内容と同じ内容が記載されている証書を送り、マイナ保険証を持っている方にも、例えば何かの不具合で読み取れない場合もあるので、資格情報のお知らせを併せて送り、全員に保険証に代わるものを送るので、その点は混乱がないと考えている。ただ、当然、知らない方もいるので、引き続き周知にはしっかりと努めたいと考えている。\n益田大輔\nマイナ保険証の利用状況や、医療機関等々の対応などは、どういうふうに現状を把握しているのか。\n国保年金課長\nマイナ保険証の利用率は、高山市の後期高齢者の場合、３月分のレセプトの枚数で比較したときに、２.９６％という実績が出ている。国からは、今年度の１１月までに５０％にこれを引き上げるように通知が出されている。一番重要なのは、医療機関においてマイナ保険証を利用してもらうことが大切かと思うので、現在、医療機関にもポスターなどが厚生労働省から送付されていて、しっかりと医療機関において周知をしてもらう手続が今されている。\n坂下美千代\n１２月２日から施行すると書いてあるので、マイナンバーカードを持っていない方には、資格確認書がその日までに送られてくるのか。そうではなく、今は保険証があり、１年間、来年の夏ぐらいまで有効なので、その間に送られてくるのか。\n国保年金課長\n資格確認書の送付は、現時点では、保険証の有効期限内は送付する予定はないので、通常の１年更新の方は来年の７月に送ることになっている。しかし、年度途中で７５歳になる方や住所が変わった場合には、１２月２日以降は新しい保険証は発行できないので、それらの方や、保険証を紛失した方には、その都度、届出が出された時点で資格確認書を送ったり、窓口で渡したりする予定である。\n坂下美千代\n資格確認書の有効期限はどんなふうになっているか。\n国保年金課長\n法律では最大５年まで期間を定めてよいとなっているが、現在、県の広域連合で想定している中では、今までの保険証と同じように１年更新でと検討している。これはまだ検討中だが、現在はそのように検討している。\n坂下美千代\n改正前の中にも資格証明書があり、今、資格証明書や短期被保険者証を持っている方がいるかと思うが、その対象者がマイナンバーカードを取得していない場合は、どんな証明書が配布されるのか。\n国保年金課長\n短期の方も、同じように資格確認書を渡す予定で準備を進めている。資格証明書は、後期は国の通知により資格証明書は出さないように通知されているので、高山市では資格証明書の方はいない。短期証の方は、短期証という制度がなくなるので、通常の方と同じ資格確認書を送ることになる。\n坂下美千代\n幾つかの介護保険事業所や障がい者支援事業所に現状を聞いてきたところ、介護支援事業所では、入所者が病院にかかる際は家族が保険証を持って出かけるので預からないのが基本だが、急変したときのために保険証のコピーは預かっていて、マイナ保険証は預かれないので、まだ詳しいことが決まっていないことが不安だという話、障がい者支援事業所では、市の説明会で、入所者でマイナ保険証を持っている方も持っていない方も皆に資格確認書を送る、それを使って受診してくださいという話を聞いたが、まだはっきり分からないので不安でいっぱいだという話だった。その辺りを教えてもらうことと、後期高齢者なので障がい者の施設にはたくさんいないかもしれないが、入所施設への対応をこれからどうしていくか。\n国保年金課長\n現在、国において政令や省令、事務取扱について検討中なので、正式に決まっているわけではないが、先日の厚生労働省の説明会を聞いた限りでは、市から本人の申請なしに送るのは、資格確認書や資格のお知らせの書類になる。例えば、施設に入所していたり、家族以外の方が病院に連れて行ったりという方は、本人の申請によるが、マイナ保険証を持っている方であっても、資格確認書が欲しいと申請をすれば、別途交付をするように進めると話は聞いている。\n坂下美千代\nまだ決まっていないということで、決まったら周知をされていくことになるかと思うが、いつ頃ということも今のところはまだ分からないか。６か月ぐらいあるわけだが。\n国保年金課長\n最初に部長も説明したが、法の施行が１２月ということもあり、関係する国保の条例は、国の政令などが公表された後にということで、９月議会にかける予定でいるので、その際には、もろもろのことが決まっているのではないかと考えている。\n山腰恵一\n先ほど別の委員の質疑の中で市民への周知ということがあり、今後、こういう混乱をなるべくさせないためにもしっかりとした周知を行ってもらわないとと思うが、それについてどのような考えなのか。\n国保年金課長\n市民への周知は、先ほど説明したとおり、まずは、今年７月の保険証の更新の際には、全員に周知をするためのチラシを配布する。そのほか、ヒッツＦＭや広報たかやまなどを通じて、そのほかにも様々な機会を捉えて、市民に周知を図りたいと考えている。\n倉田博之\n単純な事務の質問だが、別表１の第３号なのだが、これまで被保険者証を返還するという作業が利用者に何らか発生していたものが、今年の１２月３日以降、来年の７月３１日までにはもう返還を受け付けないので、そこでは返還する作業はもう発生しないということになるのか。\n国保年金課長\nこれも国の政省令がちょっとまだ正式には出ていないので想定だが、今までの法律には健康保険証や資格証明書は返還をするようにという記載があり、新しい法律には返還という文言はない。ただ、例えば住所の違ったものや負担割合の違うものを持っていると、間違って医療機関に出されることがあるので、極力、変更などがあった場合には、今まで持っているものを返してもらって交換ということでやらせてもらいたいとなる想定である。ただ、強制ではないので、例えば当日手続に来たときに持ってこなかったと言われたら、自宅で廃棄してくださいということを、現行の保険証についてもそのように対応しているので、同じような対応になるかと考えている。",
+      "exchange_count": 9,
+      "point_count": 4,
+      "no_question_point_count": 0,
+      "untouched_count": 0,
+      "discussion_statement_count": 9,
+      "part_count": 0,
+      "committee_order": 2
+    },
+    {
+      "session_slug": "reiwa6-06-teireikai",
+      "bill_number": "議第78号",
+      "committee_name": "予算決算特別委員会",
+      "joint_key": null,
+      "ronten_date": null,
+      "shinsa_dates": [
+        "2024-06-18"
+      ],
+      "review": {
+        "joint_bills": [
+          "議第78号"
+        ],
+        "honkaigi_shitsugi": null,
+        "ronten_sources": [],
+        "discussion": {
+          "held": false,
+          "quotes": [
+            "申出がないようですので、委員間討議を省略します。"
+          ],
+          "statements": [],
+          "closing": null
+        },
+        "results": [
+          "異議なしと認めます。よって、本案は原案どおり可決すべきものと決しました。"
+        ],
+        "after": [],
+        "points": [],
+        "exchanges": [
+          {
+            "no": 1,
+            "questioner": "丸山純平",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "農業用施設の雪害に対する助成について、補助対象、被災件数が２５９棟とあったが、この件数はどのように把握しているのか。また、実際の被害等、被災件数、この補助対象になっている件数はどこまでカバーできているのか、その認識を含めて聞きたい。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "農務課長",
+                "summary": "被害件数の把握は、発災後に、こちらも含めて、県、農業共済など、ＪＡも含めて、関係機関とそれぞれ情報を共有しながら最終取りまとめた。その後の補助申請は、説明会等を開催して、そこに参加できなかった人には、個別に電話連絡をして、意思確認をして現在進めているところ。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 2,
+            "questioner": "丸山純平",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "実際の補助内容として、補助率だったり、金額だったり、その他に関してはどこまでカバーできているのか、実際に被災した当事者の声として、もっともっと支援を望む声があるのかだったり、その辺りも含めて聞きたい。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "農務課長",
+                "summary": "今回のこちらは、被害額の３分の１相当である。さらに、農家によっては、おおむね７割程度の方が、農業共済というか、セーフティーネットに加入しているということで、そちらからの支援もあり、その金額は、農家の方がそれぞれ判断して保険に加入したりしているという状況である。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 3,
+            "questioner": "中村匠郎",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "雪害対策に対する補正について、雪害に対して補正を組むという考え方に対して、未然に防ぐ、ハウスを補強していくという考え方もあろうかと思い、農家によっては、通年経営を可能にするためにハウスを補強していきたいという声があるが、そういった雪の被害を未然に防ぐ、ないしは通年経営を可能とするためにハウスを補強していく予算、こういった考えはあるか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "農務課長",
+                "summary": "今回の雪害は、基本、原状復旧が原則ということで進めている。そんな中で、生産団体より、今の被災に遭った方以外の方々からも、補強に関する相談とか要望をもらっているので、全体を含めて、今後、補強をどうやって取り組んでいこうかというのは県とも相談しているので、また今後、そういった事業を進めていきたいと考えている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 4,
+            "questioner": "益田大輔",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "ローカル１０,０００プロジェクトに関して、記者会見資料等もあるが、どのくらいの応募とか相談があって、この後、総務省に行ったりすると思うが、どういう流れになるのかを確認したい。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "雇用・産業創出課長",
+                "summary": "ローカル１０,０００プロジェクトは、国のほうで、金融機関の融資を受けながら、地域資源を活用した先進的で持続可能な地域課題の解決につながる新規性、モデル性の高い事業を支援している。市も、地域資源を磨き上げたり、まちの稼ぐ力や商品の付加価値を向上する者に対する支援に取り組んでいる。今回は、朝日地区の事業者が、この循環交付金の活用について、地元金融機関、商工会などと協議をする中で、この交付金を使いたいという協議があり、市も、その内容について一緒に協議をする中で国に申請をし、総務省から内示があったので、今回補正で協議している。相談があったのは、その１社、ということである。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 5,
+            "questioner": "益田大輔",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "例えばローカル１０,０００がどのくらい市民に浸透して、それをやろうという動きがあるかというのは、まちの力として非常に大きいと思うが、そういうときに、市としては、このローカル１０,０００をどういうふうに使っていきたいとか、市としての独自というか、そういう考え方があれば聞きたい。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "雇用・産業創出課長",
+                "summary": "ローカル１０,０００プロジェクトの国の要件は、先ほど述べた、地域密着の形、地域課題への対応、融資が要件になっていること、また、モデル性とか新規性があることがある。そこを踏まえて、市としては、現在、企業誘致の対象としている業種に対して、相談があれば検討していくことにしている。具体的には、農業、製造業、情報サービス業、インターネット付随サービス業、道路貨物運輸業、高等教育、専修学校、学術研究機関、コールセンター、新エネルギーなどが該当になってくる。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 6,
+            "questioner": "益田大輔",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "ということは、今述べた企業誘致がベースとして考えていくということか。このジビエの会社ができたその後、ローカル１０,０００を使ってまちづくりという、どういう効果をというか、その後の伴走的なところはどういうふうに考えているのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "雇用・産業創出課長",
+                "summary": "この申請に対しては、地域住民や移住希望者を採用することで雇用につながること、雇用者を鳥獣捕獲技術の継承、担い手として育成すること、また、有害鳥獣を処分したときに埋めなければいけないというところがあるので、そちらの高齢者等の負担を軽減することが、新規性、モデル性、公益性として総務省の中でも評価されている。また、ジビエ肉なので、そういったものを市内はもとより市外へ販売することで、稼ぐ力をつけていこうというところである。支援体制は、商工会、金融機関、また行政等で、伴走型というか、ラウンドテーブルを設けて支援していくという形にしている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 7,
+            "questioner": "益田大輔",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "中学校校舎の改修に関して、車椅子を利用する生徒が入学するときには、基本的に改修するという考え方でいいのかどうか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "教育総務課長",
+                "summary": "学校施設のバリアフリー化に対しては、これまで長寿命化改修の中でエレベーター設置をするということで進めてきた。中学校に上がると、やはり体格も大きくなったり、階数も高い学校もあるので、その辺り、安全に行ったり、周りの負担感、そういったものの対応のためにエレベーターを設置していくものになる。学校、特に中学校においては、エレベーターの設置が必要だと考えていて、今後も、学校状況などを見ながら対応していきたいと考えている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 8,
+            "questioner": "益田大輔",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "障害者差別解消法等々があって、合理的配慮をしっかりやらないとというのが、民間も４月から義務化されると思うが、例えばにじ色を使いたいと言ったときに、実際それが、エレベーターがある、ないという話になってきたりすると思う。そういったところに関してはどういう考え方を持っているのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "教育総務課長",
+                "summary": "例えばにじ色のような施設だと、エレベーターは今実際ない。こういった施設をそういった支援が必要な方が利用したいという場合は、今、こちらで、階段を昇降するような機械も持っている。そういったものも含めながら運用の中で対応していきたいと考えている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 9,
+            "questioner": "益田大輔",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "医療ＤＸに関して、がん医療対策ネットワーク形成事業のところの医療情報共有システムは、例えば重点的にどの科をということを考えているのか、総合的に全てを考えているのか、この辺り、どういうふうなところなのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "医療政策課長",
+                "summary": "医療ＤＸは、今回、コミュニケーションアプリと手術支援のシステムを考えていて、基本的に、１つの目的としてはがんということで、消化器とかそういうところを考えている。国の補助金の関係で、がんということを前面には出しているが、医療機関との調整の中では、診療科目、がんだけに限らず、これから使っていく中で幅広く活用してもらいたいと考えている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 10,
+            "questioner": "益田大輔",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "遠隔手術支援システムに関して、例えば、今、日赤、久美愛で、どのくらい手術が行われていて、これを利用することによって、例えばどのくらい対応できるようになるとか、そういった試算はあるか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "医療政策課長",
+                "summary": "両病院の手術の件数は、がんに関して、それぞれ日赤が年間に約３００件、久美愛は２００件と聞いている。これは市内で手術をした件数である。県外の、例えば岐阜大学病院には、大体、高山から外来で２００件ぐらいが出ていると聞いている。この中のどれだけが手術を岐阜大学で受けているかは、詳細は分からないが、大学のほうへ行かなくてはいけなかった方は、例えば岐阜大学病院で受けたものの大体４割ぐらいが、このシステムを入れることで市内で完結できるようになると聞いている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 11,
+            "questioner": "益田大輔",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "例えば遠隔操作でやってもらえるのと、遠隔で手術支援ということだと、ありがたい面と、ちょっと困るというか、手術はその現場だけで行うわけではなく、その準備等々がすごく重要で、本当にやっていくとなると手術ロボットなどが大事だと思うので、例えば外科の現場の先生がどのくらい希望しているかという声がすごく重要だと思うが、その辺りの現場の声はどういうふうに把握しているか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "医療政策課長",
+                "summary": "両病院と、この導入をする中で協議をする中では、例えば日赤病院だと、月に何回か岐阜大学から執刀のために高山に来ている先生がいる。この先生が全部が全部来なくてよくなるわけではないが、例えば遠隔だけで済ませるようなことができるようになる、あるいは、往診の場合でも、例えば手術前、手術後の往診を、今までだと手術をする岐阜大学病院へ行かなくてはいけなかったものが、モニターで、例えばオンラインの診療で済ますという、こういうところがメリットになると考えている。現場の先生らがどれぐらいこの手術ができるかというところは、これからちょっと確認をして、今協議をしているところで、今はこういう状況である。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 12,
+            "questioner": "片野晶子",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "雪害対策について、今回７４件の被害中、５１件の申請、それから２５９棟のうち１４０棟の申請があったと聞いているが、申請がない理由は把握しているか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "農務課長",
+                "summary": "今現在、そのような形で取りまとめを進めているが、取り組まなかった主な理由としては、少数の被害であったことや、先ほど述べた共済の支援金でほぼ賄えるということ、また、残念ながら、復旧せずに少し減反をするというようなことも聞いている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 13,
+            "questioner": "片野晶子",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "別の委員も言っていたが、今、気候が変化してきていて、暖かい日が続いている、突然雪が降るというような状況の中で、ハウスが潰れてからという補助ももちろん大事だが、潰れないような対策として、ハウス内を温めておくような暖房費の補助もあるといいというような声がある。その辺りは今後検討する予定はあるか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "農務課長",
+                "summary": "暖房費については、春先早くに営農を開始するというところかと思うが、いろいろな経営の仕方がある中で、そちらについては、今現在すぐにというわけにはいかないが、先ほど述べたように、補強に対するような要望をもらっているので、そういった面でカバーできないかということは考えていきたいと思う。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 14,
+            "questioner": "伊東寿充",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "６款、１項、１目商工振興費の循環交付金３,１８０万円について、これにひもづいて、いわゆるローカルスタートアップの支援事業というものがあったと思う。このローカルスタートアップの支援制度、例えば創業支援等事業計画の作成、創業塾、創業セミナー、研修、そしてビジネスコンテスト、それから創業に至るという道筋の中で、高山市も当然やっているが、この辺りの活用や状況について聞きたい。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "雇用・産業創出課長",
+                "summary": "創業支援については、委員の述べたとおり、商工会議所、商工会のほうで創業支援セミナーを実施し、そのセミナーを終えた方が起業する場合に特定創業支援事業補助金として市独自で支援をしている。委員の紹介のあった国のほうのスタートアップの事業は、現在のところ、高山市では実施しておらず、前述したようなところで創業の支援に努めているところである。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 15,
+            "questioner": "伊東寿充",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "９款、３項、３目学校整備費のエレベーターの改修の設計委託について、実際の登下校に際して、エレベーターだけでいいのかという話になると思うので、これにひもづいて、例えばバリアフリー、あるいは登下校に伴う支障はないのかみたいなことについて議論があったのか、あるいは措置はあるのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "教育総務課長",
+                "summary": "障がいを持つ方の登校については、学校とも相談をしながら保護者のほうで対応してもらっている。こちらとしては、学校施設内の対応というところで、段差の解消、スロープの設置、またトイレの改修等々、そういったところで安心に学校生活が送れるように努めていきたいと考えている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 16,
+            "questioner": "伊東寿充",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "それは、同時にやってもらえるという解釈でよいか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "教育総務課長",
+                "summary": "今回の予算とはまた別になるが、別の予算のほうで対応していきたいと考えている。"
+              }
+            ],
+            "untouched": {
+              "asked": [
+                "それは、同時にやっていただけるという解釈でよろしいでしょうか"
+              ],
+              "answered": [
+                "今回の予算とはまた別になりますが、別の予算のほうで対応していきたいというふうに考えております"
+              ]
+            }
+          },
+          {
+            "no": 17,
+            "questioner": "岩垣和彦",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "土地開発公社の解散について、現状、この予算の中で、市の債権放棄の額はいつ決定するのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "契約管財課長",
+                "summary": "債権放棄の額は、この議会で補正予算を認めてもらった後に、高山市が借入金について代位弁済をして、その後、公社が高山市に土地を代物弁済して、足りない分を債権放棄する。そこで債権放棄の額が決定するが、代物弁済するとか、債権放棄するというのを７月に行う予定なので、そのときに決定して、その後の手続を進めていくことになる。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 18,
+            "questioner": "岩垣和彦",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "そのときに、議会や市民に債権放棄の額が具体的に幾らになったのかということは報告があるのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "契約管財課長",
+                "summary": "債権放棄については議決事項になるので、議案に併せて知らせていくという流れになると思っている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 19,
+            "questioner": "岩垣和彦",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "債権放棄について、これは法律上で明記されているのかよく分からないが、上限額というのは決まっているのか、全くそういうものは決まっていないのか、その辺の解釈を聞きたい。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "契約管財課長",
+                "summary": "今回の債権放棄は、地方自治法で債権放棄については議決されるということで最終決定するが、地方自治法などについて、金額というものはないので、上限とかそういうものは決まっていない。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 20,
+            "questioner": "岩垣和彦",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "これは、官と官の関係は全てそういう状況になるという理解でよいか。要は、土地開発公社も公の機関、市も当然行政、公の機関で、そういう関係は全てルール的なものは一切存在しないという解釈でよいか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "契約管財課長",
+                "summary": "上限があるかないかという点については、官と官というよりは、高山市が、相手が官でも民でも、債権放棄をするというところについて上限の金額は定まっていない。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 21,
+            "questioner": "車戸明良",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "財産収入の出資金の返還収入について、恐らく市が１００％出資しているということで返還すると思うが、一般的には破産したりすると出資金は返ってこないのに、解散して「債務放棄」もするのに出資金だけは戻ってくるというのは、公社という公共団体ということで、この出資金は返すというシステムなのか。また、出資金は８００万円と思うが、若干少ないような提示になっているので、その辺も併せて聞きたい。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "契約管財課長",
+                "summary": "高山市が１００％出資した土地開発公社だが、出資金は当初から８００万円で、ずっと８００万円。この出資金は、公社の通常の資金繰りのためのもので、土地を買うとかそういうときにはまた銀行から借りるので、出資金のほうは使っていない。今回、公社が解散するに当たって、出資金を例えばゼロにするとかそういうことは、公社の内部で決めた後に県の認可も要るということで、県の認可を得るのに、出資金だけなくするということはなかなか認められず、解散するということで県の認可を取らなければいけないので、公社の出資金８００万円については、県の認可が得られないのでそのままになって、最後に市に返すという形を今回取っている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 22,
+            "questioner": "車戸明良",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "返ってくるのが８００万円だが１,０００円足らないのは、８００万円から１,０００円か２,０００円は何かの形で、当然、経費か何かで取ってあるから８００万円を切るのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "契約管財課長",
+                "summary": "当初予算で１,０００円計上されていたので、そうなっている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 23,
+            "questioner": "車戸明良",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "今回の補正の主立った収入源は繰越金６億７,０００万円強で、３月議会で実質収支は３４億円あって黒字、そのうちの半分は恐らく財調へ積んだと思い、残り１７億円ぐらいの繰越金があったと思う。先般の専決で１億円を使い、この後出てくる災害のほうだったか、これで２億６,０００万円ほど計上してあり、今、６億７,０００万円となると、最終的に、これから使える繰越金の金額は幾らくらいと財政課は算定しているか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "財政課長",
+                "summary": "「繰越しをすれば」、５年度末の見込みとしては、今議会の冒頭に、市長から諸般の報告の中でおおよそ説明し、約３０億円ということで話した。これまでの専決の中で、その後の災害の補正も含めて約１億円ほどの財源として使う。さらに先ほど言った決算積立てを約半分ほど積むということになると、差引き約５億円ほどが今後の補正対応ということになろうかと思う。"
+              }
+            ],
+            "untouched": null
+          }
+        ],
+        "has_ronten": false
+      },
+      "search_text": "丸山純平\n農業用施設の雪害に対する助成について、補助対象、被災件数が２５９棟とあったが、この件数はどのように把握しているのか。また、実際の被害等、被災件数、この補助対象になっている件数はどこまでカバーできているのか、その認識を含めて聞きたい。\n農務課長\n被害件数の把握は、発災後に、こちらも含めて、県、農業共済など、ＪＡも含めて、関係機関とそれぞれ情報を共有しながら最終取りまとめた。その後の補助申請は、説明会等を開催して、そこに参加できなかった人には、個別に電話連絡をして、意思確認をして現在進めているところ。\n丸山純平\n実際の補助内容として、補助率だったり、金額だったり、その他に関してはどこまでカバーできているのか、実際に被災した当事者の声として、もっともっと支援を望む声があるのかだったり、その辺りも含めて聞きたい。\n農務課長\n今回のこちらは、被害額の３分の１相当である。さらに、農家によっては、おおむね７割程度の方が、農業共済というか、セーフティーネットに加入しているということで、そちらからの支援もあり、その金額は、農家の方がそれぞれ判断して保険に加入したりしているという状況である。\n中村匠郎\n雪害対策に対する補正について、雪害に対して補正を組むという考え方に対して、未然に防ぐ、ハウスを補強していくという考え方もあろうかと思い、農家によっては、通年経営を可能にするためにハウスを補強していきたいという声があるが、そういった雪の被害を未然に防ぐ、ないしは通年経営を可能とするためにハウスを補強していく予算、こういった考えはあるか。\n農務課長\n今回の雪害は、基本、原状復旧が原則ということで進めている。そんな中で、生産団体より、今の被災に遭った方以外の方々からも、補強に関する相談とか要望をもらっているので、全体を含めて、今後、補強をどうやって取り組んでいこうかというのは県とも相談しているので、また今後、そういった事業を進めていきたいと考えている。\n益田大輔\nローカル１０,０００プロジェクトに関して、記者会見資料等もあるが、どのくらいの応募とか相談があって、この後、総務省に行ったりすると思うが、どういう流れになるのかを確認したい。\n雇用・産業創出課長\nローカル１０,０００プロジェクトは、国のほうで、金融機関の融資を受けながら、地域資源を活用した先進的で持続可能な地域課題の解決につながる新規性、モデル性の高い事業を支援している。市も、地域資源を磨き上げたり、まちの稼ぐ力や商品の付加価値を向上する者に対する支援に取り組んでいる。今回は、朝日地区の事業者が、この循環交付金の活用について、地元金融機関、商工会などと協議をする中で、この交付金を使いたいという協議があり、市も、その内容について一緒に協議をする中で国に申請をし、総務省から内示があったので、今回補正で協議している。相談があったのは、その１社、ということである。\n益田大輔\n例えばローカル１０,０００がどのくらい市民に浸透して、それをやろうという動きがあるかというのは、まちの力として非常に大きいと思うが、そういうときに、市としては、このローカル１０,０００をどういうふうに使っていきたいとか、市としての独自というか、そういう考え方があれば聞きたい。\n雇用・産業創出課長\nローカル１０,０００プロジェクトの国の要件は、先ほど述べた、地域密着の形、地域課題への対応、融資が要件になっていること、また、モデル性とか新規性があることがある。そこを踏まえて、市としては、現在、企業誘致の対象としている業種に対して、相談があれば検討していくことにしている。具体的には、農業、製造業、情報サービス業、インターネット付随サービス業、道路貨物運輸業、高等教育、専修学校、学術研究機関、コールセンター、新エネルギーなどが該当になってくる。\n益田大輔\nということは、今述べた企業誘致がベースとして考えていくということか。このジビエの会社ができたその後、ローカル１０,０００を使ってまちづくりという、どういう効果をというか、その後の伴走的なところはどういうふうに考えているのか。\n雇用・産業創出課長\nこの申請に対しては、地域住民や移住希望者を採用することで雇用につながること、雇用者を鳥獣捕獲技術の継承、担い手として育成すること、また、有害鳥獣を処分したときに埋めなければいけないというところがあるので、そちらの高齢者等の負担を軽減することが、新規性、モデル性、公益性として総務省の中でも評価されている。また、ジビエ肉なので、そういったものを市内はもとより市外へ販売することで、稼ぐ力をつけていこうというところである。支援体制は、商工会、金融機関、また行政等で、伴走型というか、ラウンドテーブルを設けて支援していくという形にしている。\n益田大輔\n中学校校舎の改修に関して、車椅子を利用する生徒が入学するときには、基本的に改修するという考え方でいいのかどうか。\n教育総務課長\n学校施設のバリアフリー化に対しては、これまで長寿命化改修の中でエレベーター設置をするということで進めてきた。中学校に上がると、やはり体格も大きくなったり、階数も高い学校もあるので、その辺り、安全に行ったり、周りの負担感、そういったものの対応のためにエレベーターを設置していくものになる。学校、特に中学校においては、エレベーターの設置が必要だと考えていて、今後も、学校状況などを見ながら対応していきたいと考えている。\n益田大輔\n障害者差別解消法等々があって、合理的配慮をしっかりやらないとというのが、民間も４月から義務化されると思うが、例えばにじ色を使いたいと言ったときに、実際それが、エレベーターがある、ないという話になってきたりすると思う。そういったところに関してはどういう考え方を持っているのか。\n教育総務課長\n例えばにじ色のような施設だと、エレベーターは今実際ない。こういった施設をそういった支援が必要な方が利用したいという場合は、今、こちらで、階段を昇降するような機械も持っている。そういったものも含めながら運用の中で対応していきたいと考えている。\n益田大輔\n医療ＤＸに関して、がん医療対策ネットワーク形成事業のところの医療情報共有システムは、例えば重点的にどの科をということを考えているのか、総合的に全てを考えているのか、この辺り、どういうふうなところなのか。\n医療政策課長\n医療ＤＸは、今回、コミュニケーションアプリと手術支援のシステムを考えていて、基本的に、１つの目的としてはがんということで、消化器とかそういうところを考えている。国の補助金の関係で、がんということを前面には出しているが、医療機関との調整の中では、診療科目、がんだけに限らず、これから使っていく中で幅広く活用してもらいたいと考えている。\n益田大輔\n遠隔手術支援システムに関して、例えば、今、日赤、久美愛で、どのくらい手術が行われていて、これを利用することによって、例えばどのくらい対応できるようになるとか、そういった試算はあるか。\n医療政策課長\n両病院の手術の件数は、がんに関して、それぞれ日赤が年間に約３００件、久美愛は２００件と聞いている。これは市内で手術をした件数である。県外の、例えば岐阜大学病院には、大体、高山から外来で２００件ぐらいが出ていると聞いている。この中のどれだけが手術を岐阜大学で受けているかは、詳細は分からないが、大学のほうへ行かなくてはいけなかった方は、例えば岐阜大学病院で受けたものの大体４割ぐらいが、このシステムを入れることで市内で完結できるようになると聞いている。\n益田大輔\n例えば遠隔操作でやってもらえるのと、遠隔で手術支援ということだと、ありがたい面と、ちょっと困るというか、手術はその現場だけで行うわけではなく、その準備等々がすごく重要で、本当にやっていくとなると手術ロボットなどが大事だと思うので、例えば外科の現場の先生がどのくらい希望しているかという声がすごく重要だと思うが、その辺りの現場の声はどういうふうに把握しているか。\n医療政策課長\n両病院と、この導入をする中で協議をする中では、例えば日赤病院だと、月に何回か岐阜大学から執刀のために高山に来ている先生がいる。この先生が全部が全部来なくてよくなるわけではないが、例えば遠隔だけで済ませるようなことができるようになる、あるいは、往診の場合でも、例えば手術前、手術後の往診を、今までだと手術をする岐阜大学病院へ行かなくてはいけなかったものが、モニターで、例えばオンラインの診療で済ますという、こういうところがメリットになると考えている。現場の先生らがどれぐらいこの手術ができるかというところは、これからちょっと確認をして、今協議をしているところで、今はこういう状況である。\n片野晶子\n雪害対策について、今回７４件の被害中、５１件の申請、それから２５９棟のうち１４０棟の申請があったと聞いているが、申請がない理由は把握しているか。\n農務課長\n今現在、そのような形で取りまとめを進めているが、取り組まなかった主な理由としては、少数の被害であったことや、先ほど述べた共済の支援金でほぼ賄えるということ、また、残念ながら、復旧せずに少し減反をするというようなことも聞いている。\n片野晶子\n別の委員も言っていたが、今、気候が変化してきていて、暖かい日が続いている、突然雪が降るというような状況の中で、ハウスが潰れてからという補助ももちろん大事だが、潰れないような対策として、ハウス内を温めておくような暖房費の補助もあるといいというような声がある。その辺りは今後検討する予定はあるか。\n農務課長\n暖房費については、春先早くに営農を開始するというところかと思うが、いろいろな経営の仕方がある中で、そちらについては、今現在すぐにというわけにはいかないが、先ほど述べたように、補強に対するような要望をもらっているので、そういった面でカバーできないかということは考えていきたいと思う。\n伊東寿充\n６款、１項、１目商工振興費の循環交付金３,１８０万円について、これにひもづいて、いわゆるローカルスタートアップの支援事業というものがあったと思う。このローカルスタートアップの支援制度、例えば創業支援等事業計画の作成、創業塾、創業セミナー、研修、そしてビジネスコンテスト、それから創業に至るという道筋の中で、高山市も当然やっているが、この辺りの活用や状況について聞きたい。\n雇用・産業創出課長\n創業支援については、委員の述べたとおり、商工会議所、商工会のほうで創業支援セミナーを実施し、そのセミナーを終えた方が起業する場合に特定創業支援事業補助金として市独自で支援をしている。委員の紹介のあった国のほうのスタートアップの事業は、現在のところ、高山市では実施しておらず、前述したようなところで創業の支援に努めているところである。\n伊東寿充\n９款、３項、３目学校整備費のエレベーターの改修の設計委託について、実際の登下校に際して、エレベーターだけでいいのかという話になると思うので、これにひもづいて、例えばバリアフリー、あるいは登下校に伴う支障はないのかみたいなことについて議論があったのか、あるいは措置はあるのか。\n教育総務課長\n障がいを持つ方の登校については、学校とも相談をしながら保護者のほうで対応してもらっている。こちらとしては、学校施設内の対応というところで、段差の解消、スロープの設置、またトイレの改修等々、そういったところで安心に学校生活が送れるように努めていきたいと考えている。\n伊東寿充\nそれは、同時にやってもらえるという解釈でよいか。\n教育総務課長\n今回の予算とはまた別になるが、別の予算のほうで対応していきたいと考えている。\n岩垣和彦\n土地開発公社の解散について、現状、この予算の中で、市の債権放棄の額はいつ決定するのか。\n契約管財課長\n債権放棄の額は、この議会で補正予算を認めてもらった後に、高山市が借入金について代位弁済をして、その後、公社が高山市に土地を代物弁済して、足りない分を債権放棄する。そこで債権放棄の額が決定するが、代物弁済するとか、債権放棄するというのを７月に行う予定なので、そのときに決定して、その後の手続を進めていくことになる。\n岩垣和彦\nそのときに、議会や市民に債権放棄の額が具体的に幾らになったのかということは報告があるのか。\n契約管財課長\n債権放棄については議決事項になるので、議案に併せて知らせていくという流れになると思っている。\n岩垣和彦\n債権放棄について、これは法律上で明記されているのかよく分からないが、上限額というのは決まっているのか、全くそういうものは決まっていないのか、その辺の解釈を聞きたい。\n契約管財課長\n今回の債権放棄は、地方自治法で債権放棄については議決されるということで最終決定するが、地方自治法などについて、金額というものはないので、上限とかそういうものは決まっていない。\n岩垣和彦\nこれは、官と官の関係は全てそういう状況になるという理解でよいか。要は、土地開発公社も公の機関、市も当然行政、公の機関で、そういう関係は全てルール的なものは一切存在しないという解釈でよいか。\n契約管財課長\n上限があるかないかという点については、官と官というよりは、高山市が、相手が官でも民でも、債権放棄をするというところについて上限の金額は定まっていない。\n車戸明良\n財産収入の出資金の返還収入について、恐らく市が１００％出資しているということで返還すると思うが、一般的には破産したりすると出資金は返ってこないのに、解散して「債務放棄」もするのに出資金だけは戻ってくるというのは、公社という公共団体ということで、この出資金は返すというシステムなのか。また、出資金は８００万円と思うが、若干少ないような提示になっているので、その辺も併せて聞きたい。\n契約管財課長\n高山市が１００％出資した土地開発公社だが、出資金は当初から８００万円で、ずっと８００万円。この出資金は、公社の通常の資金繰りのためのもので、土地を買うとかそういうときにはまた銀行から借りるので、出資金のほうは使っていない。今回、公社が解散するに当たって、出資金を例えばゼロにするとかそういうことは、公社の内部で決めた後に県の認可も要るということで、県の認可を得るのに、出資金だけなくするということはなかなか認められず、解散するということで県の認可を取らなければいけないので、公社の出資金８００万円については、県の認可が得られないのでそのままになって、最後に市に返すという形を今回取っている。\n車戸明良\n返ってくるのが８００万円だが１,０００円足らないのは、８００万円から１,０００円か２,０００円は何かの形で、当然、経費か何かで取ってあるから８００万円を切るのか。\n契約管財課長\n当初予算で１,０００円計上されていたので、そうなっている。\n車戸明良\n今回の補正の主立った収入源は繰越金６億７,０００万円強で、３月議会で実質収支は３４億円あって黒字、そのうちの半分は恐らく財調へ積んだと思い、残り１７億円ぐらいの繰越金があったと思う。先般の専決で１億円を使い、この後出てくる災害のほうだったか、これで２億６,０００万円ほど計上してあり、今、６億７,０００万円となると、最終的に、これから使える繰越金の金額は幾らくらいと財政課は算定しているか。\n財政課長\n「繰越しをすれば」、５年度末の見込みとしては、今議会の冒頭に、市長から諸般の報告の中でおおよそ説明し、約３０億円ということで話した。これまでの専決の中で、その後の災害の補正も含めて約１億円ほどの財源として使う。さらに先ほど言った決算積立てを約半分ほど積むということになると、差引き約５億円ほどが今後の補正対応ということになろうかと思う。",
+      "exchange_count": 23,
+      "point_count": 0,
+      "no_question_point_count": 0,
+      "untouched_count": 1,
+      "discussion_statement_count": 0,
+      "part_count": 0,
+      "committee_order": 4
+    },
+    {
+      "session_slug": "reiwa6-06-teireikai",
+      "bill_number": "議第79号",
+      "committee_name": "予算決算特別委員会",
+      "joint_key": null,
+      "ronten_date": null,
+      "shinsa_dates": [
+        "2024-06-18"
+      ],
+      "review": {
+        "joint_bills": [
+          "議第79号"
+        ],
+        "honkaigi_shitsugi": null,
+        "ronten_sources": [],
+        "discussion": {
+          "held": false,
+          "quotes": [
+            "申出がないようですので、委員間討議を省略します。"
+          ],
+          "statements": [],
+          "closing": null
+        },
+        "results": [
+          "異議なしと認めます。よって、本案は原案どおり可決すべきものと決しました。"
+        ],
+        "after": [],
+        "points": [],
+        "exchanges": [
+          {
+            "no": 1,
+            "questioner": "片野晶子",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "今回、新型コロナワクチンの国の予防接種健康被害救済制度に基づく被害認定件数を、近いところで把握しているか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "医療保健部長",
+                "summary": "「今この場面では把握しておりませんので、少しお時間をいただきたいと思います。」と答えた。"
+              },
+              {
+                "role": "医療政策課長",
+                "summary": "あとで、先ほどの答弁として、予防接種の被害調査の高山市内の状況は、申請が６件、そのうち４件が現時点で認定されている。審査待ちが２件となっている。"
+              }
+            ],
+            "untouched": null,
+            "chair": [
+              {
+                "position": "between",
+                "after_answer": 1,
+                "text": "そのほかございますか。先ほどの答弁はできますか。"
+              }
+            ]
+          },
+          {
+            "no": 2,
+            "questioner": "片野晶子",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "２０２４年２月の日経ビジネスに「急増するコロナワクチンによる健康被害、国の調査を」という記事があり、被害認定件数が、２月で５,７３５件、うち死亡認定は４２０件、自分もちょっと調べてはみたが、トータルの数が出ておらず、月ごとになっているので、日経ビジネスの数を今述べたが、その後も、毎月数百件の新規案件が受理されているということがある。そういった中で、過去の全てのコロナワクチンの被害件数、過去４５年間の全てのワクチンのそれより１.６倍も、今、短期３年間で、コロナワクチンの認定件数はあるということ、そのような現状は把握しているか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "医療保健部長",
+                "summary": "市としては、市の中で認定した件数とかは把握しているが、随時国の状況まで把握しているわけではない。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 3,
+            "questioner": "片野晶子",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "今回の秋接種の対象者、それから知らせる方法などを聞きたい。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "医療政策課長",
+                "summary": "こちらの補正は国保診療所の関係になるが、通常、ワクチンだと秋から始まるので、基本的には、今回は６５歳以上の方が対象者ということになるので、この方に対して接種を個別に案内するということで予定をしている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 4,
+            "questioner": "倉田博之",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "この１,４００万円の一般会計から繰入れについて、よく予算決算の中で言われるのは、一般会計への繰入れのルール上の問題があるということを聞いている。これは医療費のほうへ充当されるわけではなく、予防事業のほうへ充当されるから、すっとこういう形で繰入れができるという、そういうルールなのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "医療保健部長",
+                "summary": "これは、国保の診療所の直診勘定への繰入金ということになるので、そこの医薬材料費の高騰分を一般会計からもらう、一般会計は国から交付金としてもらうという流れになっているので、その流れになっているところである。"
+              }
+            ],
+            "untouched": null
+          }
+        ],
+        "has_ronten": false
+      },
+      "search_text": "片野晶子\nそのほかございますか。先ほどの答弁はできますか。\n今回、新型コロナワクチンの国の予防接種健康被害救済制度に基づく被害認定件数を、近いところで把握しているか。\n医療保健部長\n「今この場面では把握しておりませんので、少しお時間をいただきたいと思います。」と答えた。\n医療政策課長\nあとで、先ほどの答弁として、予防接種の被害調査の高山市内の状況は、申請が６件、そのうち４件が現時点で認定されている。審査待ちが２件となっている。\n片野晶子\n２０２４年２月の日経ビジネスに「急増するコロナワクチンによる健康被害、国の調査を」という記事があり、被害認定件数が、２月で５,７３５件、うち死亡認定は４２０件、自分もちょっと調べてはみたが、トータルの数が出ておらず、月ごとになっているので、日経ビジネスの数を今述べたが、その後も、毎月数百件の新規案件が受理されているということがある。そういった中で、過去の全てのコロナワクチンの被害件数、過去４５年間の全てのワクチンのそれより１.６倍も、今、短期３年間で、コロナワクチンの認定件数はあるということ、そのような現状は把握しているか。\n医療保健部長\n市としては、市の中で認定した件数とかは把握しているが、随時国の状況まで把握しているわけではない。\n片野晶子\n今回の秋接種の対象者、それから知らせる方法などを聞きたい。\n医療政策課長\nこちらの補正は国保診療所の関係になるが、通常、ワクチンだと秋から始まるので、基本的には、今回は６５歳以上の方が対象者ということになるので、この方に対して接種を個別に案内するということで予定をしている。\n倉田博之\nこの１,４００万円の一般会計から繰入れについて、よく予算決算の中で言われるのは、一般会計への繰入れのルール上の問題があるということを聞いている。これは医療費のほうへ充当されるわけではなく、予防事業のほうへ充当されるから、すっとこういう形で繰入れができるという、そういうルールなのか。\n医療保健部長\nこれは、国保の診療所の直診勘定への繰入金ということになるので、そこの医薬材料費の高騰分を一般会計からもらう、一般会計は国から交付金としてもらうという流れになっているので、その流れになっているところである。",
+      "exchange_count": 4,
+      "point_count": 0,
+      "no_question_point_count": 0,
+      "untouched_count": 0,
+      "discussion_statement_count": 0,
+      "part_count": 0,
+      "committee_order": 4
+    },
+    {
+      "session_slug": "reiwa6-06-teireikai",
+      "bill_number": "議第80号",
+      "committee_name": "予算決算特別委員会",
+      "joint_key": null,
+      "ronten_date": null,
+      "shinsa_dates": [
+        "2024-06-18"
+      ],
+      "review": {
+        "joint_bills": [
+          "議第80号"
+        ],
+        "honkaigi_shitsugi": null,
+        "ronten_sources": [],
+        "discussion": {
+          "held": false,
+          "quotes": [
+            "申出がないようですので、委員間討議を省略します。"
+          ],
+          "statements": [],
+          "closing": null
+        },
+        "results": [
+          "異議なしと認めます。よって、本案は原案どおり可決すべきものと決しました。"
+        ],
+        "after": [],
+        "points": [],
+        "exchanges": [
+          {
+            "no": 1,
+            "questioner": "伊東寿充",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "予備費について、１２款、１項、１目、１００万円を切って積んだという話だが、高山市における予備費の充用のルール、いわゆる適法性であったり適切性に基づくルールがどういったものなのか、当初予算における額というものの妥当性はどのぐらいあるのか、考え方について確認したい。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "財政課長",
+                "summary": "予備費は、まずもって地方自治法の中で、予算外の支出や、予算を超過したときの財源に充てるものとして組まなければならないとなっているので、高山市としては、当初予算に１億円を上げている。この額は、特に定められたものはなく、各自治体の判断でするということで、高山市も、過去の災害や突発事故の事例なども勘案して、現在１億円としている。予備費の充用のルールも、特段定められた基準といったものはないので、例えば必要とする予算がいつの時期なのかとか、事業費がどれぐらいの規模になるのかとか、そういったことをもろもろ勘案した中で予備費を使っていくというようなこととしている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 2,
+            "questioner": "岩垣和彦",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "これまでも議会からも、予備費の執行については柔軟に対応するべきというような見解も持って質疑をしてきたが、今回、この災害対策に併せて急遽こういう状況になった理由は、また別にあるのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "財政課長",
+                "summary": "今回は、まず災害において、まずもって応急復旧に充てなければならないことや、先ほど説明があったように、公共災害については、早急に測量等、設計委託もやらなければならないという中で、今回、タイミング的なことも含めて予備費を使ったという結果である。過去においても、例えば除雪や、古くは例えばマイマイガの対応など、様々なその時々の状況に応じて対応している。ケース・バイ・ケースということになろうかと思う。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 3,
+            "questioner": "岩垣和彦",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "そうすると、今回のこの災害対応については、近日中に事業発注が見込まれる予定であるのか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "財政課長",
+                "summary": "例えば土砂撤去などの災害復旧は、既に応急対応済みということになっているし、公共災害の設計についても、早急にやらなければならないということについて、これも既に発注ということになっている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 4,
+            "questioner": "岩垣和彦",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "発注ということになっているのであれば、具体的な予算を詰めて予算計上することも可能だと思うが、その辺はどうか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "財政課長",
+                "summary": "実は、災害の関係は、おおむね発生してから１か月以内に県に災害の概要を報告する必要があり、それに必要な、例えば設計等を行う必要がある。それは、通常の予算を組んで云々でいくと、その時間がやはり足らないということになるので、今回は予備費を使って早期発注をしたということである。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 5,
+            "questioner": "倉田博之",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "予備費が当初予算よりも１億円増額されて、先ほど予備費が少なくなってきたという話があるが、１億円から２億円に増額になっているのは、今言われたような使途は決まっている予備費だということからか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "財政課長",
+                "summary": "予備費に特段の使途とか、定められた内容があるわけではなく、あくまで冒頭に話したように、予測できない案件や、予算が足らなくなったというときのみに使うということになっている。今回、１億円を当初の予算にプラス、さらに１億円しているが、例えば今回の災害のように、９,０００万円近くを必要とするケースが、今後、例えばこれから降雨の時期にも入ってくるので、そういったところの備えも含めて、プラス１億円した２億円ということにしている。"
+              }
+            ],
+            "untouched": null
+          },
+          {
+            "no": 6,
+            "questioner": "倉田博之",
+            "questioner_title": "委員",
+            "points": [],
+            "question": "次年度以降の当初予算の予備費の考え方としては、今回、途中で１億円増額するということであれば、来期は、１億円の予備費では足らないという考え方で次期の予算は組んでいくということになるのではないか、そういう考え方でよいか。",
+            "question_is_quote": false,
+            "answers": [
+              {
+                "role": "財政課長",
+                "summary": "予備費の額については少し研究しなければならないと思っていたので、今回たまたまこうした補正をしたので、次年度予算については、予備費の額についても、どうするかということはちょっと検討していきたいと思っている。"
+              }
+            ],
+            "untouched": null
+          }
+        ],
+        "has_ronten": false
+      },
+      "search_text": "伊東寿充\n予備費について、１２款、１項、１目、１００万円を切って積んだという話だが、高山市における予備費の充用のルール、いわゆる適法性であったり適切性に基づくルールがどういったものなのか、当初予算における額というものの妥当性はどのぐらいあるのか、考え方について確認したい。\n財政課長\n予備費は、まずもって地方自治法の中で、予算外の支出や、予算を超過したときの財源に充てるものとして組まなければならないとなっているので、高山市としては、当初予算に１億円を上げている。この額は、特に定められたものはなく、各自治体の判断でするということで、高山市も、過去の災害や突発事故の事例なども勘案して、現在１億円としている。予備費の充用のルールも、特段定められた基準といったものはないので、例えば必要とする予算がいつの時期なのかとか、事業費がどれぐらいの規模になるのかとか、そういったことをもろもろ勘案した中で予備費を使っていくというようなこととしている。\n岩垣和彦\nこれまでも議会からも、予備費の執行については柔軟に対応するべきというような見解も持って質疑をしてきたが、今回、この災害対策に併せて急遽こういう状況になった理由は、また別にあるのか。\n財政課長\n今回は、まず災害において、まずもって応急復旧に充てなければならないことや、先ほど説明があったように、公共災害については、早急に測量等、設計委託もやらなければならないという中で、今回、タイミング的なことも含めて予備費を使ったという結果である。過去においても、例えば除雪や、古くは例えばマイマイガの対応など、様々なその時々の状況に応じて対応している。ケース・バイ・ケースということになろうかと思う。\n岩垣和彦\nそうすると、今回のこの災害対応については、近日中に事業発注が見込まれる予定であるのか。\n財政課長\n例えば土砂撤去などの災害復旧は、既に応急対応済みということになっているし、公共災害の設計についても、早急にやらなければならないということについて、これも既に発注ということになっている。\n岩垣和彦\n発注ということになっているのであれば、具体的な予算を詰めて予算計上することも可能だと思うが、その辺はどうか。\n財政課長\n実は、災害の関係は、おおむね発生してから１か月以内に県に災害の概要を報告する必要があり、それに必要な、例えば設計等を行う必要がある。それは、通常の予算を組んで云々でいくと、その時間がやはり足らないということになるので、今回は予備費を使って早期発注をしたということである。\n倉田博之\n予備費が当初予算よりも１億円増額されて、先ほど予備費が少なくなってきたという話があるが、１億円から２億円に増額になっているのは、今言われたような使途は決まっている予備費だということからか。\n財政課長\n予備費に特段の使途とか、定められた内容があるわけではなく、あくまで冒頭に話したように、予測できない案件や、予算が足らなくなったというときのみに使うということになっている。今回、１億円を当初の予算にプラス、さらに１億円しているが、例えば今回の災害のように、９,０００万円近くを必要とするケースが、今後、例えばこれから降雨の時期にも入ってくるので、そういったところの備えも含めて、プラス１億円した２億円ということにしている。\n倉田博之\n次年度以降の当初予算の予備費の考え方としては、今回、途中で１億円増額するということであれば、来期は、１億円の予備費では足らないという考え方で次期の予算は組んでいくということになるのではないか、そういう考え方でよいか。\n財政課長\n予備費の額については少し研究しなければならないと思っていたので、今回たまたまこうした補正をしたので、次年度予算については、予備費の額についても、どうするかということはちょっと検討していきたいと思っている。",
+      "exchange_count": 6,
+      "point_count": 0,
+      "no_question_point_count": 0,
+      "untouched_count": 0,
+      "discussion_statement_count": 0,
+      "part_count": 0,
+      "committee_order": 4
+    },
     {
       "session_slug": "reiwa6-09-teireikai",
       "bill_number": "議第90号",

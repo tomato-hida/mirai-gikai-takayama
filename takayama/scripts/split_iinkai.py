@@ -177,6 +177,14 @@ FILES = [
     "2024-09-19_yosan-kessan_shinsa.txt",
     "2024-09-20_yosan-kessan_shinsa.txt",
     "2024-09-24_yosan-kessan_shinsa.txt",
+    # 令和6年第3回定例会（6月）総務環境委員会（6月4日の論点整理は委員の発言が無い）
+    "2024-06-04_soumu-kankyou_ronten.txt",
+    "2024-06-13_soumu-kankyou_shinsa.txt",
+    # 令和6年第3回定例会（6月）福祉文教委員会
+    "2024-06-04_fukushi-bunkyou_ronten.txt",
+    "2024-06-14_fukushi-bunkyou_shinsa.txt",
+    # 令和6年第3回定例会（6月）予算決算特別委員会（議第78〜80号。産業建設委員会は付託なし）
+    "2024-06-18_yosan-kessan_shinsa.txt",
 ]
 
 # 行の頭に全角の空白が無いが、前の発言の続きとして扱う行（記録のファイル → 行番号。1 から数える）
