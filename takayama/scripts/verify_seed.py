@@ -642,7 +642,53 @@ CR_UNTOUCHED_KEYS = {"asked", "answered"}
 CR_PART_REVIEW_KEYS = {"method", "parts"}
 CR_PART_KEYS = {"no", "label", "date", "explainers", "exchange_count", "questioners"}
 CR_PART_EXCHANGE_KEYS = {"part", "part_no"}
+# 採決のあとの協議（令和6年3月の議第39号。まとめたファイルの shinsa.after_vote。2026-12-17 追加）
+CR_AFTER_VOTE_KEYS = {"announced", "opening", "statements", "decided", "next_day"}
+CR_AFTER_VOTE_STATEMENT_KEYS = {"no", "speaker", "speaker_is_member", "summary"}
+TOP_ROLES = {"市長", "副市長", "教育長"}  # 記録の字のままの欄では、氏が入っていても記録の字のまま（2026-12-17）
 STAFF_SUFFIX = r"(?:市長|副市長|部長|課長|室長|所長|局長|署長|消防長|教育長|参事|担当監|監|係長|職員|主幹|主査|さん|君|氏)"
+
+
+def after_vote_verbatim(gav) -> set[str]:
+    """生成物の採決のあとの協議のうち、記録の字のままの欄（採決の前の言葉・始めの言葉・委員長の言葉・決まったこと・翌日の言葉。
+    verify_after_vote で記録の行と一字も同じことを見たもの）の字。"""
+    if not isinstance(gav, dict):
+        return set()
+    out = {*gav.get("announced", []), gav.get("opening"), *gav.get("decided", []),
+           *(x.get("text") for x in gav.get("statements", []) if x.get("chair")),
+           *(x.get("text") for x in (gav.get("next_day") or {}).get("words", []))}
+    return {t for t in out if isinstance(t, str)}
+
+
+def staff_name_hits(texts: list[str], staff: list[dict], verbatim: set[str]) -> list[str]:
+    """理事者・事務局の氏名（氏名そのもの、空白なし、「氏＋役職」）が入っている字があれば、その人の役職を返す（氏名は返さない）。
+    記録の字のままの欄（verbatim）は、市長・副市長・教育長の氏が入っていても記録の字のまま（チャットの側の決定、2026-12-17）。
+    職員などの氏名は、そこでも止める（市長と同じ氏の職員がいるので、市長・副市長・教育長の「氏＋その役職」の字を除いてから見る）。"""
+    top_forms = sorted({x["name"].split("　")[0] + x["role"] for x in staff if x["role"] in TOP_ROLES and "　" in x["name"]},
+                       key=len, reverse=True)
+
+    def without_top(t: str) -> str:
+        if t in verbatim:
+            for form in top_forms:
+                t = t.replace(form, "")
+        return t
+
+    hits: list[str] = []
+    for x in staff:
+        full = x["name"].replace("　", "")
+        sur = x["name"].split("　")[0] if "　" in x["name"] else None
+        for t0 in texts:
+            if x["role"] in TOP_ROLES and t0 in verbatim:
+                continue
+            t = without_top(t0)
+            hit = full in t or (x["name"] in t)
+            if sur is not None:
+                hit = hit or re.search(re.escape(sur) + STAFF_SUFFIX, t) is not None
+            else:
+                hit = hit or re.search(re.escape(full[:2]) + STAFF_SUFFIX, t) is not None or re.search(re.escape(full[:3]) + STAFF_SUFFIX, t) is not None
+            if hit:
+                hits.append(x["role"])
+    return hits
 
 
 def all_strings(o) -> list[str]:
@@ -653,6 +699,92 @@ def all_strings(o) -> list[str]:
     if isinstance(o, list):
         return [x for v in o for x in all_strings(v)]
     return []
+
+
+def record_rows(f: str) -> list[str]:
+    """委員会の記録の行の本文（行の頭の「記号＋見出し＋全角の空白」と、頭と終わりの全角の空白を除く）。"""
+    rec = (IINKAI_DIR / f).read_text(encoding="utf-8").split("\n")
+    return [re.sub(r"^[○◆◎][^　]+　", "", x.rstrip("\r")).strip("　") for x in rec]
+
+
+def verify_after_vote(label: str, bill_number: str, sav: dict, gav, sh: dict, members: set[str]) -> str:
+    """採決のあとの協議（まとめたファイルの shinsa.after_vote。令和6年3月の議第39号。2026-12-17 追加）。
+    生成物の字のまま持つもの（採決の前の委員長の言葉・始めの言葉・委員長の言葉・決まったこと・翌日の言葉）を、記録の行で引いて比べる
+    （まとめたファイルを信じない）。発言は話し手と要約がまとめたファイルと同じで、範囲の ◆・◎ がちょうど1回ずつ入る。数を数え直して返す"""
+    w = f"{label} 採決のあとの協議"
+    check(isinstance(gav, dict) and set(gav) == CR_AFTER_VOTE_KEYS, f"{w}: 項目が違います {sorted(set(gav or {}) ^ CR_AFTER_VOTE_KEYS)}")
+    gav = gav if isinstance(gav, dict) else {}
+    f = sav["file"]
+    rows = record_rows(f)
+    segs = [x for x in json.loads((SPLIT_IINKAI_DIR / f.replace(".txt", ".speeches.json")).read_text(encoding="utf-8"))["segments"] if x["kind"] == "speech"]
+
+    def seg_at(ln: int) -> dict | None:
+        return next((x for x in segs if x["start_line"] <= ln <= x["end_line"]), None)
+
+    def is_chair(ln: int) -> bool:
+        sg = seg_at(ln)
+        return bool(sg) and sg["marker"] == "○" and sg["role"] == "委員長"
+
+    a, z = sav["range"]
+    res_lines = [x["line"] for x in sh["results"]]
+    check(sav["date"] == sh["date"] and f == sh["file"] and f.startswith(sav["date"] + "_"), f"{w}: 日か記録が、採決の記録と違います")
+    check(a > max(res_lines), f"{w}: 範囲（{a}行〜）が採決の結果より後ではありません")
+    # 採決の前の委員長の言葉（announced。無い下書きは空）：委員長の発言の行で、委員間討議の発言より後・採決の結果より前、記録の字のまま
+    sann = sav.get("announced") or []
+    dis_lines = [ln for x in sh["discussion"].get("statements") or [] for ln in (x.get("lines") or [x.get("line")]) if ln]
+    for x in sann:
+        check(is_chair(x["line"]) and rows[x["line"] - 1] == x["text"], f"{w}: 採決の前の委員長の言葉（{x['line']}行）が、記録の委員長の行と一字も同じではありません")
+        check(max(dis_lines or [0]) < x["line"] < min(res_lines), f"{w}: 採決の前の委員長の言葉（{x['line']}行）が、委員間討議のあと・採決の結果の前にありません")
+    check(gav.get("announced") == [rows[x["line"] - 1] for x in sann], f"{w}: 採決の前の委員長の言葉が、記録の行と違います")
+    op = sav["opening"]
+    check(a <= op["line"] <= z and is_chair(op["line"]) and gav.get("opening") == rows[op["line"] - 1] == op["text"], f"{w}: 始めの言葉が、記録の {op['line']} 行（委員長）と一字も同じではありません")
+    sst, gst = sav["statements"], gav.get("statements") or []
+    check(len(sst) == len(gst), f"{w}: 発言と委員長の言葉の数が違います")
+    used: list[int] = []
+    n_member = n_staff = n_chair = 0
+    for ss, gs in zip(sst, gst):
+        if ss.get("chair") is True:
+            n_chair += 1
+            check(set(gs) == CR_CHAIR_STATEMENT_KEYS and gs.get("chair") is True, f"{w} 委員長の言葉 {ss['line']}行: 項目が違います")
+            check(a <= ss["line"] <= z and is_chair(ss["line"]) and gs.get("text") == ss["text"] and bool(ss["text"]) and ss["text"] in rows[ss["line"] - 1],
+                  f"{w} 委員長の言葉 {ss['line']}行: 記録のその行（委員長の発言）にありません")
+            continue
+        check(set(gs) == CR_AFTER_VOTE_STATEMENT_KEYS, f"{w} 発言{ss['no']}: 項目が違います")
+        check(gs.get("no") == ss["no"] and gs.get("speaker") == ss["speaker"] and gs.get("summary") == ss["summary"], f"{w} 発言{ss['no']}: 話し手か要約がまとめたファイルと違います")
+        mem = ss["speaker"] in members
+        check(gs.get("speaker_is_member") is mem, f"{w} 発言{ss['no']}: speaker_is_member が違います")
+        for ln in ss["lines"]:
+            sg = next((x for x in segs if x["start_line"] == ln), None)
+            ok = bool(sg) and a <= ln <= z and (sg["marker"] == "◆" and sg["speaker"] == ss["speaker"] if mem else sg["marker"] == "◎" and sg["role"] == ss["speaker"])
+            check(ok, f"{w} 発言{ss['no']}: {ln} 行が {ss['speaker']} の発言の始めではありません")
+            used.append(ln)
+        if mem:
+            n_member += 1
+        else:
+            n_staff += 1
+    want_q = sorted(x["start_line"] for x in segs if a <= x["start_line"] <= z and x["marker"] in ("◆", "◎"))
+    check(sorted(used) == want_q, f"{w}: 範囲の ◆・◎ の発言が、ちょうど1回ずつ入っていません")
+    check([x["no"] for x in sst if not x.get("chair")] == list(range(1, n_member + n_staff + 1)), f"{w}: 発言の no が1から順ではありません")
+    sdec = sav["decided"]
+    for x in sdec:
+        check(a <= x["line"] <= z and rows[x["line"] - 1] == x["text"], f"{w}: 決まったこと（{x['line']}行）が記録の行と一字も同じではありません")
+    check(gav.get("decided") == [rows[x["line"] - 1] for x in sdec], f"{w}: 決まったことの字が記録と違います")
+    nd = sav["next_day"]
+    nrows = record_rows(nd["file"])
+    nsegs = [x for x in json.loads((SPLIT_IINKAI_DIR / nd["file"].replace(".txt", ".speeches.json")).read_text(encoding="utf-8"))["segments"] if x["kind"] == "speech"]
+    check(nd["file"].startswith(nd["date"] + "_") and nd["date"] > sav["date"], f"{w}: 翌日の言葉の日か記録が違います")
+    gnd = gav.get("next_day") or {}
+    check(gnd.get("date") == nd["date"] and gnd.get("words") == [{"role": x["role"], "text": x["text"]} for x in nd["words"]], f"{w}: 翌日の言葉がまとめたファイルと違います")
+    for x in nd["words"]:
+        sg = next((y for y in nsegs if y["start_line"] <= x["line"] <= y["end_line"]), None)
+        body = nrows[x["line"] - 1]
+        # 行の頭から終わりまで記録の字のまま。長い言葉（市長の言葉）は、行の頭から「。」まではよい（頭を除いたものは止める）
+        same = x["text"] == body or (body.startswith(x["text"]) and x["text"].endswith("。"))
+        check(bool(sg) and sg["role"] == x["role"] and bool(x["text"]) and same, f"{w}: 翌日の言葉（{x['line']}行）が記録の行（{x['role']}）と合いません")
+    return (
+        f"    {bill_number} 採決のあとの協議: 委員の発言 {n_member} / 議会事務局などの発言 {n_staff} / 委員長の言葉 {n_chair}"
+        f" / 採決の前の委員長の言葉 {len(sann)} / 決まったこと {len(sdec)} / 翌日の言葉 {len(nd['words'])}"
+    )
 
 
 def verify_committee_reviews(gen: dict) -> str:
@@ -709,6 +841,10 @@ def verify_committee_reviews(gen: dict) -> str:
             if srg and srg["file"] not in roster_files:
                 roster_files.append(srg["file"])
             roster_files += [x["file"] for x in sparts if x["file"] not in roster_files]
+            # 採決のあとの協議がある議案（令和6年3月の議第39号）は、翌日の言葉の記録の出席者も合わせる（市長などの氏名が入っていないかを見るため）
+            snd = (r["shinsa"].get("after_vote") or {}).get("next_day")
+            if snd and snd["file"] not in roster_files:
+                roster_files.append(snd["file"])
             for f in roster_files:
                 roster = json.loads((SPLIT_IINKAI_DIR / f.replace(".txt", ".speeches.json")).read_text(encoding="utf-8"))["roster"]
                 for x in roster:
@@ -745,6 +881,9 @@ def verify_committee_reviews(gen: dict) -> str:
             sca = r["shinsa"].get("chair_after")
             if sca:
                 want_rkeys = want_rkeys | {"chair_after"}
+            sav = r["shinsa"].get("after_vote")
+            if sav:
+                want_rkeys = want_rkeys | {"after_vote"}
             sres = r["shinsa"]["results"]
             if any(x.get("bill_result") is False for x in sres):
                 want_rkeys = want_rkeys | {"result_kinds"}
@@ -993,6 +1132,17 @@ def verify_committee_reviews(gen: dict) -> str:
                             alast = max([ln for a in se["answers"] for ln in a["lines"]] + [qmax])
                             nxt = src_ex[i_ex + 1] if i_ex + 1 < len(src_ex) else None
                             same_file = nxt is not None and (not sparts or part_file[nxt["part"]] == part_file[se["part"]])
+                            if c["line"] < alast:
+                                # late でない答弁のあとで、そのあとに late の答弁があるもの（令和6年3月の議第40号 やり取り10 の234・238行。
+                                # 2026-12-17 追加）：生成物は between で、after_answer は言葉より後に始まる最初の late の答弁より前の答弁の数
+                                k = next((j for j, a in enumerate(se["answers"]) if a.get("late") and min(a["lines"]) > c["line"]), None)
+                                on_time = max([ln for a in se["answers"] if not a.get("late") for ln in a["lines"]] + [qmax])
+                                check(k is not None and k >= 1 and c["line"] > on_time
+                                      and all(max(a["lines"]) < c["line"] for a in se["answers"][:k])
+                                      and (not same_file or c["line"] < min(nxt["question_lines"])),
+                                      f"{w}: 答弁のあとの委員長の言葉（{c['line']} 行）が、late でない答弁のあと・late の答弁の前にありません")
+                                want_ch.append({"position": "between", "after_answer": k, "text": body})
+                                continue
                             ok = c["line"] > alast and (not same_file or c["line"] < min(nxt["question_lines"]))
                             check(ok, f"{w}: 答弁のあとの委員長の言葉（{c['line']} 行）が、答弁のあと・次の問いの前にありません")
                             pos = "after"
@@ -1038,9 +1188,20 @@ def verify_committee_reviews(gen: dict) -> str:
                 check(ge.get("question_is_quote") is bool(se["question_quote"]), f"{w}: question_is_quote が違います")
                 ans = ge.get("answers") or []
                 check(len(ans) == len(se["answers"]), f"{w}: 答弁の数が違います")
+                ex_file = srg["file"] if srg else (part_file[se["part"]] if sparts else r["shinsa"]["file"])
                 for sa, ga in zip(se["answers"], ans):
                     # 審査の日と別の日の委員会での答弁（source_date・source_file。令和7年12月の議第111号の12月17日の訂正）だけ date を持つ
                     sdate = sa.get("source_date")
+                    if sdate and sa.get("source_file") == ex_file:
+                        # 同じ日の記録の、議案の範囲の外の答弁（令和6年3月の産業建設 議第6号の421行。2026-12-17 追加）：date を持たない。
+                        # late で、ファイルの日が source_date で、行はその記録の ◎ の発言の始めで役職が同じ
+                        check(set(ga) == CR_ANSWER_KEYS, f"{w}: 同じ日の記録の答弁が date を持っています")
+                        check(ga.get("role") == sa["role"] and ga.get("summary") == sa["summary"], f"{w}: 答弁の役職か要約がまとめたファイルと違います")
+                        check(sa.get("late") is True and ex_file.startswith(sdate + "_"), f"{w}: 同じ日の記録の答弁が late でないか、source_date が記録の日と違います")
+                        for ln in sa["lines"]:
+                            sg = segs.get(ln)
+                            check(bool(sg) and sg["marker"] == "◎" and sg["role"] == sa["role"], f"{w}: 同じ日の記録の {ln} 行が {sa['role']} の発言の始めではありません")
+                        continue
                     check(set(ga) == CR_ANSWER_KEYS | ({"date"} if sdate else set()), f"{w}: 答弁の項目が違います")
                     check(ga.get("role") == sa["role"] and ga.get("summary") == sa["summary"], f"{w}: 答弁の役職か要約がまとめたファイルと違います")
                     if sdate:
@@ -1164,6 +1325,10 @@ def verify_committee_reviews(gen: dict) -> str:
                 check(min(x["line"] for x in sca) > max(x["line"] for x in sres), f"{label}: 採決のあとの委員長の言葉が、結果の行より後ではありません")
             else:
                 check("chair_after" not in rv, f"{label}: 採決のあとの委員長の言葉が無いのに chair_after があります")
+            if sav:
+                count_lines.append(verify_after_vote(label, bill_number, sav, rv.get("after_vote"), r["shinsa"], members))
+            else:
+                check("after_vote" not in rv, f"{label}: 採決のあとの協議が無いのに after_vote があります")
 
             # search_text：論点の文・missing・関わる発言の言葉、やり取りごとに委員の氏名・問い・役職・要約を改行でつなぐ
             # 区切りを持つ議案は、頭に審査の方法の文、区切りの名前をその区切りの最初のやり取りの前に
@@ -1181,6 +1346,10 @@ def verify_committee_reviews(gen: dict) -> str:
                     parts.append(sp["missing"])
                 parts.extend(x["quote"] for x in sp.get("related") or [])
             parts.extend(x["text"] for x in sca or [])
+            # 採決のあとの協議（ある議案だけ）：発言の話し手と要約・委員長の言葉を記録の順に、そのあとに決まったことの字
+            for ss in (sav or {}).get("statements") or []:
+                parts.extend([ss["text"]] if ss.get("chair") else [ss["speaker"], ss["summary"]])
+            parts.extend(x["text"] for x in (sav or {}).get("decided") or [])
             for se in src_ex:
                 if sparts and se["no"] == 1:
                     parts.append(plabel[se["part"]])
@@ -1195,17 +1364,9 @@ def verify_committee_reviews(gen: dict) -> str:
             texts = all_strings(g)
             for t in texts:
                 check(not re.search(r"（\d+(?:[・、]\d+)*行）", t), f"{label}: 行番号の書き方「（…行）」が入っています: {t[:30]}")
-            # 理事者・事務局の氏名（氏名そのもの、空白なし、「氏＋役職」）
-            for x in staff:
-                full = x["name"].replace("　", "")
-                sur = x["name"].split("　")[0] if "　" in x["name"] else None
-                for t in texts:
-                    hit = full in t or (x["name"] in t)
-                    if sur is not None:
-                        hit = hit or re.search(re.escape(sur) + STAFF_SUFFIX, t) is not None
-                    else:
-                        hit = hit or re.search(re.escape(full[:2]) + STAFF_SUFFIX, t) is not None or re.search(re.escape(full[:3]) + STAFF_SUFFIX, t) is not None
-                    check(not hit, f"{label}: 理事者・事務局の氏名が入っています（{x['role']}）")
+            # 理事者・事務局の氏名（氏名そのもの、空白なし、「氏＋役職」）。記録の字のままの欄は after_vote_verbatim
+            for role in staff_name_hits(texts, staff, after_vote_verbatim(rv.get("after_vote"))):
+                check(False, f"{label}: 理事者・事務局の氏名が入っています（{role}）")
           # 一括審査：まとまりの行は、議案番号のほかは全部同じ（review・数・日付・委員会の順）
           if len(group_rows) > 1:
               def same_part(x: dict) -> dict:

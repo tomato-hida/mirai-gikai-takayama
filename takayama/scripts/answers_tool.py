@@ -145,6 +145,16 @@ SESSIONS = {
             "2025-12-10": "2025-12-10_dai4gou",
         },
     },
+    "reiwa6-03-teireikai": {
+        "label": "令和6年第1回定例会",
+        "drafted_on": "2026-12-17",
+        "drafts": DRAFTS_ROOT / "reiwa6-03-teireikai",
+        "date_file": {
+            "2024-03-08": "2024-03-08_dai2gou",
+            "2024-03-11": "2024-03-11_dai3gou",
+            "2024-03-12": "2024-03-12_dai4gou",
+        },
+    },
     "reiwa6-06-teireikai": {
         "label": "令和6年第3回定例会",
         "drafted_on": "2026-12-17",
@@ -213,6 +223,109 @@ NUM_TOKEN = re.compile(
     r"(?:令和|平成|昭和)?[0-9０-９]+(?:[.,．，][0-9０-９]+)*[^\s0-9０-９、。（）「」・,，]{0,2}"
 )
 TITLES = r"(市長|副市長|部長|局長|教育長|室長|支所長|議員|議長|副議長|君|氏|さん|管理者|消防長)"
+# 氏と役職のあいだに入りうる字（「（氏）議会事務局長」「（氏）教育委員会事務局長」。名簿の役職が「事務局長」のときも当てる。2026-12-17）
+OFFICE_PREFIX = r"(?:議会|教育委員会|監査委員|選挙管理委員会|農業委員会)?(?:事務)?"
+# 注記の欄で、理事者・事務局の「氏＋役職」に当てる、名簿に無くても使われる役職の言い方
+OFFICIAL_TITLES = ("市長", "副市長", "教育長", "事務局長", "局長", "次長", "部長", "課長", "室長", "支所長", "職員", "書記", "消防長", "会計管理者")
+# 氏に見えるが人を指さない言い方（市の名前、金森氏＝高山の城主の家）
+NOT_PERSON = ("高山市", "金森氏")
+# 役職が長いと、役職と氏名のあいだの全角の空白は1つ（「飛騨高山プロモーション戦略部長　（氏名）君」）
+ROSTER_LINE = re.compile(r"　*(\S+?)　+(\S+(?:　\S+)?)君")
+_MEMBER_SURNAMES: set[str] | None = None
+
+
+def surname_of(name: str) -> str:
+    return name.split("　")[0] if "　" in name else name[:2]
+
+
+def all_member_surnames() -> set[str]:
+    """会議録のどれかの日の、出席議員・欠席議員の氏。"""
+    global _MEMBER_SURNAMES
+    if _MEMBER_SURNAMES is None:
+        _MEMBER_SURNAMES = set()
+        for f in (REPO_ROOT / KAIGI_DIR).glob("*.txt"):
+            sec = ""
+            for line in f.read_bytes().decode("utf-8").split("\r\n"):
+                if line.startswith("◯"):
+                    sec = line
+                elif "＝＝" in line or line.startswith(("○", "◆", "◎")):
+                    sec = ""
+                elif sec.startswith(("◯出席議員", "◯欠席議員")):
+                    m = ROSTER_LINE.fullmatch(line)
+                    if m:
+                        _MEMBER_SURNAMES.add(surname_of(m.group(2)))
+    return _MEMBER_SURNAMES
+
+
+def official_roster() -> tuple[dict[str, str], dict[str, str], set[str]]:
+    """会期の会議録の「説明のため出席した者」「事務局出席職員」の、氏名→役職、氏→役職、役職。"""
+    names: dict[str, str] = {}
+    surnames: dict[str, str] = {}
+    roles: set[str] = set(OFFICIAL_TITLES)
+    for stem in DATE_FILE.values():
+        sec = ""
+        for line in (REPO_ROOT / KAIGI_DIR / f"{stem}.txt").read_bytes().decode("utf-8").split("\r\n"):
+            if line.startswith("◯"):
+                sec = line
+            elif "＝＝" in line or line.startswith(("○", "◆", "◎")):
+                sec = ""
+            elif sec.startswith(("◯説明のため出席した者", "◯事務局出席職員")):
+                m = ROSTER_LINE.fullmatch(line)
+                if m:
+                    names.setdefault(m.group(2).replace("　", ""), m.group(1))
+                    surnames.setdefault(surname_of(m.group(2)), m.group(1))
+                    roles.add(m.group(1))
+        # 答弁（◎）の見出しの氏名（名簿の行の形が崩れていても当てるため）
+        for sg in load_split(next(d for d, st in DATE_FILE.items() if st == stem))["segments"]:
+            if sg["kind"] == "speech" and sg["marker"] == "◎" and sg.get("speaker"):
+                names.setdefault(sg["speaker"], sg["role"])
+                surnames.setdefault(sg["speaker"][:2], sg["role"])
+                roles.add(sg["role"])
+    return names, surnames, roles
+
+
+def official_name_hits(text: str, roster: tuple[dict[str, str], dict[str, str], set[str]]) -> list[str]:
+    """注記の文の中の、理事者・事務局の氏名と「氏＋役職」。氏名そのものは返さず、役職で返す。
+    議員の氏と同じ氏は、役職が続くときだけ当てる（「さん」「君」「氏」では当てない）。"""
+    names, surnames, roles = roster
+    members = all_member_surnames()
+    role_alt = "|".join(sorted((re.escape(r) for r in roles), key=len, reverse=True))
+    out = [f"理事者・事務局の氏名（{role}）が入っています" for nm, role in sorted(names.items()) if nm in text]
+    skip = {i for w in NOT_PERSON for x in re.finditer(re.escape(w), text) for i in range(x.start(), x.end())}
+    longer = surnames.keys() | members
+    for sur in sorted(surnames):
+        tail = role_alt if sur in members else role_alt + "|さん|君|氏"
+        for m in re.finditer(re.escape(sur) + OFFICE_PREFIX + "(" + tail + ")", text):
+            if m.start() in skip:
+                continue
+            e = m.start() + len(sur)
+            if any(len(x) > len(sur) and e - len(x) >= 0 and text[e - len(x):e] == x for x in longer):
+                continue
+            msg = f"「氏＋役職」の形の名前（（氏）{m.group(0)[len(sur):]}）が入っている可能性"
+            if msg not in out:
+                out.append(msg)
+    return out
+
+
+def note_fields(d: dict) -> list[tuple[str, str]]:
+    """下書きの注記の欄（画面に出さない）：_note・doubts・小項目の clue と note・irregular の what・unmatched の reason。"""
+    out: list[tuple[str, str]] = []
+    if isinstance(d.get("_note"), str):
+        out.append(("_note", d["_note"]))
+    for i, t in enumerate(d.get("doubts") or []):
+        if isinstance(t, str):
+            out.append((f"doubts[{i}]", t))
+    for it in d.get("items") or []:
+        for k in ("clue", "note"):
+            if isinstance(it.get(k), str):
+                out.append((f"{it.get('item')}.{k}", it[k]))
+    for i, x in enumerate(d.get("irregular") or []):
+        if isinstance(x, dict) and isinstance(x.get("what"), str):
+            out.append((f"irregular[{i}].what", x["what"]))
+    for i, u in enumerate(d.get("unmatched") or []):
+        if isinstance(u, dict) and isinstance(u.get("reason"), str):
+            out.append((f"unmatched[{i}].reason", u["reason"]))
+    return out
 
 
 def load_questions() -> dict:
@@ -437,7 +550,7 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
                     if nm in summ:
                         errs.append(f"{label}#{ei} {lines}: 氏名「{nm}」が入っています")
                     sur = nm[:2]
-                    if re.search(re.escape(sur) + TITLES, summ):
+                    if re.search(re.escape(sur) + OFFICE_PREFIX + TITLES, summ):
                         errs.append(f"{label}#{ei} {lines}: 「{sur}＋役職」の形の名前が入っている可能性")
     for u in d.get("unmatched", []):
         if not u.get("reason"):
@@ -450,6 +563,10 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
                 used_answers.append(ln)
             else:
                 used_questions.add(ln)
+    # 注記の欄の、理事者・事務局の氏名（議員の氏名はよい。2026-12-17）
+    roster = official_roster()
+    for where, text in note_fields(d):
+        errs.extend(f"{where}: {m}" for m in official_name_hits(text, roster))
     all_answers = [ln for ln, s in sp.items() if s["marker"] == "◎"]
     all_questions = [ln for ln, s in sp.items() if s["marker"] == "◆"]
     dup = {ln for ln in used_answers if used_answers.count(ln) > 1}

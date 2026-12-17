@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { CommitteeExchange, CommitteeReviewRecord } from "../types";
 import {
+  AFTER_VOTE_BADGE,
+  AFTER_VOTE_DECIDED_HEADING,
   buildCommitteeReviewView,
   CHAIR_AFTER_HEADING,
   COMMITTEE_REVIEW_NOTES,
@@ -1186,5 +1188,82 @@ describe("閉会中の継続審査と採決のあとの委員長の言葉（令�
     expect(
       view.summaryLines.some((x) => x.startsWith(CHAIR_AFTER_HEADING))
     ).toBe(false);
+  });
+});
+
+describe("採決のあとの協議（令和6年3月の議第39号）", () => {
+  const after_vote = {
+    announced: ["採決の前の言葉A。", "採決の前の言葉B。"],
+    opening: "それでは、決議についてを議題とします。",
+    statements: [
+      {
+        no: 1,
+        speaker: "倉田博之",
+        speaker_is_member: true,
+        summary: "発言の要約1。",
+      },
+      { chair: true as const, text: "委員長の言葉。" },
+      {
+        no: 2,
+        speaker: "議会事務局長",
+        speaker_is_member: false,
+        summary: "発言の要約2。",
+      },
+    ],
+    decided: [
+      "そういう形でよろしいでしょうか。",
+      "〔「異議なし」と呼ぶ者あり〕",
+    ],
+    next_day: {
+      date: "2024-03-22",
+      words: [
+        { role: "委員長", text: "申し上げます。" },
+        { role: "委員長", text: "よろしくお願いいたします。" },
+        { role: "市長", text: "おはようございます。" },
+        { role: "市長", text: "取り組んでまいります。" },
+      ],
+    },
+  };
+
+  it("採決の前の言葉、始めの言葉の見出しと札、発言（委員は「委員」を付け、委員でない人は役職のまま）、決まったこと、翌日の言葉", () => {
+    const view = buildCommitteeReviewView(record({}, { after_vote }));
+    const av = view.afterVote;
+    expect(av).not.toBeNull();
+    expect(av?.announcedLine).toBe(
+      "委員長（採決の前に）：「採決の前の言葉A。」「採決の前の言葉B。」"
+    );
+    expect(av?.badge).toBe(AFTER_VOTE_BADGE);
+    expect(av?.heading).toBe("「それでは、決議についてを議題とします。」");
+    expect(av?.statements).toEqual([
+      { no: 1, speaker: "倉田博之委員", summary: "発言の要約1。" },
+      { chair: true, text: "委員長：「委員長の言葉。」" },
+      { no: 2, speaker: "議会事務局長", summary: "発言の要約2。" },
+    ]);
+    expect(av?.decidedHeading).toBe(AFTER_VOTE_DECIDED_HEADING);
+    expect(av?.decidedLines).toEqual([
+      "「そういう形でよろしいでしょうか。」",
+      "〔「異議なし」と呼ぶ者あり〕",
+    ]);
+    expect(av?.nextDayHeading).toBe("令和6年3月22日の委員会のはじめに");
+    expect(av?.nextDayLines).toEqual([
+      "委員長：「申し上げます。」「よろしくお願いいたします。」",
+      "市長：「おはようございます。」「取り組んでまいります。」",
+    ]);
+  });
+
+  it("採決の前の言葉が無ければ、その行を出さない", () => {
+    const view = buildCommitteeReviewView(
+      record({}, { after_vote: { ...after_vote, announced: [] } })
+    );
+    expect(view.afterVote?.announcedLine).toBeNull();
+  });
+
+  it("項目が無い議案（前からの会期）は null で、要点の行と注記も変わらない", () => {
+    const a = buildCommitteeReviewView(record());
+    const b = buildCommitteeReviewView(record({}, { after_vote }));
+    expect(a.afterVote).toBeNull();
+    expect(b.summaryLines).toEqual(a.summaryLines);
+    expect(b.notes).toEqual(a.notes);
+    expect(b.discussion).toEqual(a.discussion);
   });
 });

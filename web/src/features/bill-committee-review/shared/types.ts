@@ -160,6 +160,33 @@ export type CommitteeReviewBody = {
   };
   /** 採決のあとの委員長の言葉（令和6年9月の議第97・98号・議第91号・認第1号から。ある議案だけ）。記録の字のまま、記録の順 */
   chair_after?: string[];
+  /** 採決のあとの協議（令和6年3月の議第39号から。ある議案だけ） */
+  after_vote?: CommitteeAfterVote;
+};
+
+/**
+ * 採決のあとの協議（令和6年3月の予算決算 議第39号：起立採決のあと、委員会が決議などの扱いを協議した所と、翌日の委員長の意見と市長の言葉）。
+ * 委員長の言葉・決まったこと・翌日の言葉は記録の字のまま、発言は要約。行番号は持たない
+ */
+export type CommitteeAfterVote = {
+  /** 採決の前に、委員長が採決のあとに協議すると述べた言葉（記録の字のまま。無い議案は空） */
+  announced: string[];
+  /** 協議の始めの委員長の言葉 */
+  opening: string;
+  /** 発言の要約（委員は氏名、委員でない人は役職）と、委員長の言葉を記録の順に */
+  statements: (
+    | {
+        no: number;
+        speaker: string;
+        speaker_is_member: boolean;
+        summary: string;
+      }
+    | { chair: true; text: string }
+  )[];
+  /** 決まったこと（記録の字のまま。〔「異議なし」と呼ぶ者あり〕の行も） */
+  decided: string[];
+  /** 翌日の委員会のはじめの言葉（日と、役職ごとの記録の字） */
+  next_day: { date: string; words: { role: string; text: string }[] };
 };
 
 /** DB の1行（画面に要る列だけ。search_text は取らない） */
@@ -272,6 +299,26 @@ export type CommitteeReviewView = {
   noQuestionLines: string[] | null;
   /** 採決のあとの理事者の発言（ある議案だけ）。結果の下に出す */
   after: { heading: string; note: string; lines: string[] } | null;
+  /** 採決のあとの協議がある議案（令和6年3月の議第39号）だけ。結果のすぐ下に出す。ほかは null */
+  afterVote: {
+    /** 「委員長（採決の前に）：「…」「…」」。言葉が無いときは null */
+    announcedLine: string | null;
+    /** 小さい札（「採決のあとの協議」） */
+    badge: string;
+    /** 見出し：始めの委員長の言葉を「」で */
+    heading: string;
+    statements: (
+      | { no: number; speaker: string; summary: string }
+      | { chair: true; text: string }
+    )[];
+    decidedHeading: string;
+    /** 決まったこと：委員長の言葉は「」で、〔…〕の行は記録の字のまま */
+    decidedLines: string[];
+    /** 「令和6年3月22日の委員会のはじめに」 */
+    nextDayHeading: string;
+    /** 「委員長：「…」「…」」「市長：「…」「…」」（続く同じ役職の言葉は1行に） */
+    nextDayLines: string[];
+  } | null;
   /** 委員間討議があった議案だけ */
   discussion: {
     label: string;

@@ -87,6 +87,15 @@ export function pointGroupHeading(committee: string): string {
 /** 採決のあとの委員長の言葉の、要点の行の見出し */
 export const CHAIR_AFTER_HEADING = "採決のあとの委員長の言葉";
 
+/** 採決のあとの協議（令和6年3月の議第39号）の札と、決まったことの見出し */
+export const AFTER_VOTE_BADGE = "採決のあとの協議";
+export const AFTER_VOTE_DECIDED_HEADING = "決まったこと";
+
+/** 翌日の言葉の見出し：「令和6年3月22日の委員会のはじめに」 */
+export function afterVoteNextDayHeading(date: string): string {
+  return `${formatReiwaDate(date)}の委員会のはじめに`;
+}
+
 /** 議案の結果でない採決（result_kinds）の、結果の行の見出し。表に無い種類は種類の名前のまま */
 export const RESULT_KIND_HEADINGS: Record<string, string> = {
   継続審査の採決: "継続審査とするかの採決",
@@ -407,6 +416,48 @@ export function buildCommitteeReviewView(
       .join("、");
   }
 
+  // 採決のあとの協議（令和6年3月の議第39号）。委員長の言葉と決まったことと翌日の言葉は記録の字のまま「」で
+  const av = r.after_vote;
+  let afterVote: CommitteeReviewView["afterVote"] = null;
+  if (av) {
+    // 翌日の言葉は、続く同じ役職の言葉を1行にまとめる（委員長、市長の順）
+    const nextDayLines: string[] = [];
+    let k = 0;
+    while (k < av.next_day.words.length) {
+      const role = av.next_day.words[k].role;
+      let j = k;
+      while (j < av.next_day.words.length && av.next_day.words[j].role === role)
+        j++;
+      nextDayLines.push(
+        `${role}：${quotedJoin(av.next_day.words.slice(k, j).map((x) => x.text))}`
+      );
+      k = j;
+    }
+    afterVote = {
+      announcedLine:
+        av.announced.length > 0
+          ? `委員長（採決の前に）：${quotedJoin(av.announced)}`
+          : null,
+      badge: AFTER_VOTE_BADGE,
+      heading: `「${av.opening}」`,
+      statements: av.statements.map((x) =>
+        "chair" in x
+          ? { chair: true as const, text: `委員長：「${x.text}」` }
+          : {
+              no: x.no,
+              speaker: x.speaker_is_member ? `${x.speaker}委員` : x.speaker,
+              summary: x.summary,
+            }
+      ),
+      decidedHeading: AFTER_VOTE_DECIDED_HEADING,
+      decidedLines: av.decided.map((x) =>
+        x.startsWith("〔") ? x : `「${x}」`
+      ),
+      nextDayHeading: afterVoteNextDayHeading(av.next_day.date),
+      nextDayLines,
+    };
+  }
+
   // 見出しの数は委員の発言だけ。委員長の言葉は数に入れず、番号も付けない
   const memberStatementCount = r.discussion.statements.filter(
     (x) => !("chair" in x)
@@ -496,6 +547,7 @@ export function buildCommitteeReviewView(
             lines: r.after.map((x) => `${x.role}：${x.summary}`),
           }
         : null,
+    afterVote,
     discussion,
     sourceText: `出典：高山市議会 ${sourceRecords}。高山市議会の会議録検索システムで読めます。`,
   };

@@ -26,6 +26,7 @@
 令和7年第6回定例会（12月、reiwa7-12-teireikai。総務環境・福祉文教・産業建設・予算決算特別委員会。表と論点は Claude Code が記録から作った）。
 令和6年第5回定例会（12月、reiwa6-12-teireikai。2026-12-16。いまは産業建設委員会の議第100号（連合審査会の形）だけ。ほかはあとで足す）。
 令和6年第3回定例会（6月、reiwa6-06-teireikai。2026-12-17。総務環境・福祉文教・予算決算特別委員会の12件。表と論点は Claude Code が記録から作った）。
+令和6年第1回定例会（3月、reiwa6-03-teireikai。2026-12-17。総務環境・福祉文教・産業建設・予算決算特別委員会の46件。表と論点は Claude Code が記録から作った）。
 check は、下書きの置き場所 takayama/committee/drafts/<会期>/<委員会>/ から会期と委員会を決める。
 下書きは、まとまりごとに1つ。ファイル名は議案番号を「・」でつないだもの（「議第17号・議第18号.json」）。
 論点は、論点整理の日の委員長のまとめを「、」の切れ目で分けたもの（チャットの側で決めた分け方。文字は変えない）。
@@ -155,7 +156,31 @@ check が確かめること:
   1つの議案に組み立てて入れる（通らなければ止まる）。組み立て：overall（method・overview_explanation）、
   shinsa.dates（区切りの日）・date・file（part00 のまま）・parts（区切りごとに no・label・date・file・range・open・close・
   explanation・seq_range・unmatched・doubts・irregular）・exchanges（区切りの下書きのやり取りを一字も変えず、頭に part と
-  seq（議案を通した番号）を足して記録の順に）・discussion・results（part00 のまま）、doubts・irregular（part00 のまま）
+  seq（議案を通した番号）を足して記録の順に）・discussion・results（part00 のまま）、doubts・irregular（part00 のまま）。
+  shinsa.after_vote（下）は、全体のファイルにあればそのまま運ぶ（2026-12-17 追加）
+- 採決のあとの協議（shinsa.after_vote。2026-12-17 追加。令和6年3月の予算決算 議第39号の全体のファイル。表の議案の after_vote）：
+  起立採決のあと、委員だけで「決議について」協議した所（3月21日 1571〜1645行）と、翌日の委員長の意見と市長の言葉（3月22日 89〜92行）。
+  形は {date, file, range, opening: {line, text}, statements, decided: [{line, text}], next_day: {date, file, words: [{line, role, text}]}}。
+  date・file・range が表と同じ。表の range は採決の結果の行より後の同じ日の記録で、表の next_day の行はその日の最初の議案の範囲より前。
+  opening（表の opening_line）と decided（表の decided_lines。〔「異議なし」と呼ぶ者あり〕の行も含む）は記録の行と一字も同じ。
+  statements は委員間討議と同じ形：委員・議会事務局長の発言は {no, lines, speaker, summary}（no は 1 から順。speaker は委員は見出しの
+  氏名、◎ は役職だけ。要約は委員 1〜3文・◎ 1〜4文、数字と「」は原文に、氏名なし。◎ の見出しの氏も入れない）。委員長の言葉は
+  {chair: true, line, text}（委員長の発言の中の行で、text はその行にそのまま。opening・decided の行と二重にしない）。委員長の言葉も含めて
+  記録の順。range の ◆・◎ がちょうど1回ずつ statements に入る（この範囲は委員間討議・区切りの範囲と重ならないので、ほかの欄と二重に
+  数えない）。表の irregular_lines（〔発言する者あり〕など）は irregular のどれかの lines にあること（statements には入らない）。
+  next_day の date・file が表と同じ、words の行が表の lines と同じ、role がその行を含む発言の見出しの役職、text がその行と一字も同じ
+  （表の cut_ok_lines の行（市長の言葉）は、行の頭から「。」までで止めてよい）。表に after_vote が無い議案の下書きは持たない。
+  22日 90行（委員長の言葉）は、頭の市長への呼びかけも含めて行の頭から終わりまで記録の字のまま（記録をそのまま写す所は、市長・副市長・
+  教育長の氏が入っていても記録の字のまま。チャットの側の決定、2026-12-17）。記録の字のままの欄（announced・opening・委員長の言葉・decided・
+  next_day の text）には氏名の確かめをかけない。要約など、こちらが書く文にはこれまでどおりかける。next_day は _note を持たない。
+  採決の前の委員長の言葉（表の announced_lines。2026-12-17 追加。21日 1552〜1553行「決議を行うべきとの意見がありました」「議案の採決の
+  後、改めて協議を行います」）：下書きは announced（[{line, text}]）を持ち、行が表と同じ、text がその行と一字も同じ。表の行は、委員間討議の
+  終わり（closing_line）より後、採決の結果の行（result_lines）より前の、同じ日の委員長の発言の中。委員間討議（quotes・closing・委員長の
+  言葉）・results・chair_after・協議の opening・decided・委員長の言葉と同じ行にしない。表に announced_lines が無ければ announced を持たない
+- 同じ日の記録の、議案の範囲の外の答弁の訂正（2026-12-17 追加。令和6年3月の産業建設 議第6号の421行）：表の late_sources に審査の日と
+  同じ日・ファイルで持つ。要約の頭の日付（「１２月１７日の委員会で、」）は要らない。ほかは別の日の記録の答弁と同じ
+- 採決を諮ったあとに質疑に戻った所（表の reopen_range。2026-12-17 追加。令和6年3月の予算決算 議第47号の925〜935行）：その範囲の
+  late の答弁は、委員間討議と採決の行より後でもよい（もとのやり取りより後であることは見る）
 """
 
 from __future__ import annotations
@@ -2833,6 +2858,559 @@ COMMITTEES_R6_0606 = {
 }
 
 
+# 令和6年第1回定例会（3月、reiwa6-03-teireikai）（2026-12-17 追加。第16段階）。表と論点は Claude Code が記録から作った
+# （論点は委員長のまとめの文の「、」の切れ目。字は記録のまま）。付託の数：総務環境7、福祉文教13、産業建設12、予算決算特別14（46件）。
+# 範囲・討議・起立は「委員会の下調べ_令和6年3月.md」と記録で確かめた。表の並びは記録の順。
+YK6_0319 = {"date": "2024-03-19", "file": "2024-03-19_yosan-kessan_shinsa.txt"}
+YK6_0321 = {"date": "2024-03-21", "file": "2024-03-21_yosan-kessan_shinsa.txt"}
+YK6_0322 = {"date": "2024-03-22", "file": "2024-03-22_yosan-kessan_shinsa.txt"}
+SK6_0318 = {"date": "2024-03-18", "file": "2024-03-18_sangyou-kensetsu_shinsa.txt"}
+COMMITTEES_R6_0303 = {
+    # 総務環境：論点整理は3月6日（委員の意見はどの議案も休憩中で記録に無く、委員長のまとめだけ。議第3号の77行の伊東委員の ◆ は
+    # 審査の進め方の言葉）。審査は3月14日（記録の順 9、2、3、4、5、8、7）。14日の出席の欄に「議長」（14行）と傍聴議員3人（15〜17行）。
+    # 議第4号は委員間討議（申出は371行の上嶋委員。「申し出ます」の言葉は無く理由をそのまま述べる）と起立採決（388・391行）。
+    # 359行で一度質疑を終えたあと、360〔「先ほどの答弁、回答」〕、362行 伊東委員、365行 市民課長が前の答弁を補う（下書きで late）、369行で改めて終える
+    "soumu-kankyou": {
+        "name": "総務環境委員会",
+        "ronten": {"date": "2024-03-06", "file": "2024-03-06_soumu-kankyou_ronten.txt"},
+        "shinsa": {"date": "2024-03-14", "file": "2024-03-14_soumu-kankyou_shinsa.txt"},
+        "bills": [
+            {
+                # 3月6日 22〜40行、まとめは30〜32行（33行は「大きく言えば、この３つくらいに…」の進め方の言葉）。
+                # 31行の2つ目は頭の「または」を残した（字のまま）。審査 62〜105行
+                "bill_numbers": ["議第9号"],
+                "range": [62, 105],
+                "honkaigi_line": 24,
+                "source_lines": [30, 31, 32],
+                "points": [
+                    "目的と背景",
+                    "市内には該当物件はあるのかないのか",
+                    "またはできる見込みは想定されるのか",
+                    "業務の、このようなできた場合の業務体制はしっかり整っているのか",
+                    "市内の事業者に影響はあるのか",
+                    "その金額の妥当性や法律についても、合わせてどのような影響があるか",
+                ],
+                "discussion": {"held": False, "line": 100},
+                "result_lines": [104],
+            },
+            {
+                # 3月6日 41〜58行、まとめは49〜50行。50行の「その内容については、どういう内容かは、…住民の監査請求の件かもしれないし」は
+                # 2点目の補いなので論点にしない。審査 110〜167行
+                "bill_numbers": ["議第2号"],
+                "range": [110, 167],
+                "honkaigi_line": 43,
+                "source_lines": [49, 50],
+                "points": [
+                    "なぜ改正をしたかというような内容、すなわち何で条ずれが起きたのか",
+                    "その内容についてはどのようになっているか",
+                    "行政運営上どのような影響がこのことにあるのか",
+                ],
+                "discussion": {"held": False, "line": 162},
+                "result_lines": [166],
+            },
+            {
+                # 3月6日 60〜86行。本会議の質疑あり（62〜65行。62行「本会議における質疑はありました。」を honkaigi_line にする。
+                # 令和6年12月の総務環境 152行と同じ）。まとめは71〜73行と、それを言い直した74〜76行。論点は言い直し（74〜76行）から切り出す。
+                # 78行の「社会福祉協議会のこと」は論点のまとめに入れていない。審査 172〜276行
+                "bill_numbers": ["議第3号"],
+                "range": [172, 276],
+                "honkaigi_line": 62,
+                "source_lines": [74, 75, 76],
+                "points": [
+                    "今回の見直しの狙い、課題はどういうふうになって見直ししたのか",
+                    "年齢範囲がしっかり分かる、どんな範囲なのか",
+                    "こども政策の方向性はどういうふうになっているのか",
+                    "教育委員会との連携",
+                    "こども家庭センターと発達支援センターの違い",
+                    "これで医療保健の推進はできるのか",
+                    "医療政策の方向性というものをどのように考えているのか",
+                    "国民年金課というものの意図と、どのようなことの政策をしようとしているのか",
+                ],
+                "discussion": {"held": False, "line": 271},
+                "result_lines": [275],
+            },
+            {
+                # 3月6日 87〜107行、まとめは95〜98行。審査 281〜392行。
+                # 委員間討議：370行で申出を尋ね、371〜372行 上嶋委員（申出の理由）、373〜375行 委員長「原案のとおり可決すべきものと決してよいか悪いか、
+                # これを基軸に委員間討議を行います。」、376〜381行（岩垣・伊東・石原・戸田・平戸）、384行で終結。
+                # 起立：386行で諮り、387〔「異議あり」〕、388行「起立によりまして採決を行います。」、391行「起立多数です。」
+                "bill_numbers": ["議第4号"],
+                "range": [281, 392],
+                "honkaigi_line": 89,
+                "source_lines": [95, 96, 97, 98],
+                "points": [
+                    "市民生活の影響はどうなるか",
+                    "行政業務の影響はどうなるか",
+                    "その方法は、マイナンバーを含めた、どのような給付とか、いろいろなことの業務をする場合の考えか",
+                    "マイナンバーを活用する場合の不同意の同意ということがあったりして、ここら辺の確認はどのようにしてやられて、給付をされるのか",
+                    "今の保険証の関係",
+                ],
+                "discussion": {"held": True, "quote_lines": [373, 374], "range": [371, 384], "closing_line": 384},
+                "result_lines": [388, 391],
+            },
+            {
+                # 3月6日 108〜127行、まとめは116〜120行（121行は進め方の言葉）。審査 397〜500行
+                "bill_numbers": ["議第5号"],
+                "range": [397, 500],
+                "honkaigi_line": 110,
+                "source_lines": [116, 117, 118, 119, 120],
+                "points": [
+                    "本案の改正を行うためにどれくらいの規模になるか",
+                    "影響額はどれくらいになるか",
+                    "この概要で定められた月数とか、それから、時間とか、そういうことがこのとおりにいくのか",
+                    "一般職のように、勤務評定とか成績表とか、いろいろなことの違いはなく、一律にこのように支給するのか",
+                    "テレワークとか在宅勤務とかというようなことをどのように加味されるのか",
+                    "６か月という縛りはどのような弊害が出てくるのか",
+                    "配偶者控除についても、諸々のこういうことで、それを行うための課題",
+                    "指定管理についての影響",
+                    "諸々の周りの労働環境に関して、どのような影響があるか",
+                    "ほかの自治体との状況はどうか",
+                    "高山市の妥当性",
+                ],
+                "discussion": {"held": False, "line": 495},
+                "result_lines": [499],
+            },
+            {
+                # 3月6日 129〜149行、まとめは137〜140行。137行の「上嶋さんが言ったように、…」は人の名前を含む補いなので論点に入れない。審査 501〜568行。
+                # 委員間討議の省略は563行「省略いたします。」
+                "bill_numbers": ["議第8号"],
+                "range": [501, 568],
+                "honkaigi_line": 131,
+                "source_lines": [137, 138, 139, 140],
+                "points": [
+                    "現状で一体どれくらい職員を派遣したのか",
+                    "その後の今後の予定、今度は復旧になるんですが、そのときはどのような予定があるのか",
+                    "派遣された職員はどのような業務をされている、どのようなことなのか",
+                    "１,０８０円という根拠はどこから来ているんですか",
+                    "全体像はどのような形になって、こういうふうになっているのか",
+                    "１,０８０円のほかにどんな加算額があったりするのか",
+                    "ちゃんと１,０８０円の妥当性",
+                    "今から高山市全体が被災に遭った場合、職員の今みたいな条例を改正する部分とリンクするところがあるかとか、考え方はどうなのか",
+                ],
+                "discussion": {"held": False, "line": 563},
+                "result_lines": [567],
+            },
+            {
+                # 3月6日 150〜164行、まとめは158行。審査 569〜618行。委員間討議の省略は613行「それでは、省略いたします。」
+                "bill_numbers": ["議第7号"],
+                "range": [569, 618],
+                "honkaigi_line": 152,
+                "source_lines": [158],
+                "points": [
+                    "獣医師の採用状況というのがどうなって",
+                    "どのような、今業務の内容を求めているのか",
+                    "金額の妥当性といいますか、６万円、５万円ということの根拠",
+                    "処遇改善のほかにどんな課題があって、確保をしようとしているのか",
+                ],
+                "discussion": {"held": False, "line": 613},
+                "result_lines": [617],
+            },
+        ],
+    },
+    # 福祉文教：論点整理は3月6日（意見はどの議案も休憩中で記録に無く、委員長のまとめだけ。議案の中の ◆ は0）。審査は3月15日。
+    # 一括審査が2組（議第21・22・11・12号、議第23・24号。どちらも論点整理の回でも一括）。bill_numbers は記録（議題の言葉）の順。
+    # 議第14号は委員間討議（608行 坂下委員の申出）と起立採決（634・637行）。623行は副委員長が「◆水野千惠子委員」の見出しで話している
+    # （切り分けの道具の例外。記録の字のまま）
+    "fukushi-bunkyou": {
+        "name": "福祉文教委員会",
+        "ronten": {"date": "2024-03-06", "file": "2024-03-06_fukushi-bunkyou_ronten.txt"},
+        "shinsa": {"date": "2024-03-15", "file": "2024-03-15_fukushi-bunkyou_shinsa.txt"},
+        "bills": [
+            {
+                # 3月6日 23〜38行、まとめは31行。「人員ですね」は字のまま短い（「人員」だけ）。
+                # 26行の「議第８６号…から、議第８８号…までの３件」は前の会期（令和5年9月）の議案への言及。審査 64〜195行
+                "bill_numbers": ["議第21号", "議第22号", "議第11号", "議第12号"],
+                "range": [64, 195],
+                "honkaigi_line": 25,
+                "source_lines": [31],
+                "points": [
+                    "１１号で小規模保育事業というようなところで、それがどう有利なのか",
+                    "人員",
+                    "今、小規模という限定をしてしまうと、今後移住とかという話で、児童なり生徒、そして園児が増えた場合にどのような対応になるのか",
+                    "給食に関しましては、要は園児から中学校までということで、いろいろな層がありますので、その点の調理をどのような形で、人的も含めてやれるのか",
+                ],
+                "discussion": {"held": False, "line": 190},
+                "result_lines": [194],
+            },
+            {
+                # 3月6日 39〜52行、まとめは47行。審査 200〜252行
+                "bill_numbers": ["議第10号"],
+                "range": [200, 252],
+                "honkaigi_line": 41,
+                "source_lines": [47],
+                "points": [
+                    "なぜこの時期なのか",
+                    "ホームページの掲載に関して",
+                ],
+                "discussion": {"held": False, "line": 247},
+                "result_lines": [251],
+            },
+            {
+                # 3月6日 53〜66行、まとめは61行。審査 253〜305行
+                "bill_numbers": ["議第13号"],
+                "range": [253, 305],
+                "honkaigi_line": 55,
+                "source_lines": [61],
+                "points": [
+                    "今のこの法律改正された、要は背景ですね、そういったことに伴って、現場の状態がどのように影響があるのか",
+                    "グループホームの関係ですね、そっちでどのような対応がされていくのか",
+                ],
+                "discussion": {"held": False, "line": 300},
+                "result_lines": [304],
+            },
+            {
+                # 3月6日 67〜81行、まとめは75行（76行は進め方の言葉）。3つ目は「、」で切ると何の影響か分からないので1つに。審査 306〜376行
+                "bill_numbers": ["議第15号"],
+                "range": [306, 376],
+                "honkaigi_line": 69,
+                "source_lines": [75],
+                "points": [
+                    "改正における効果",
+                    "今の料金改正に伴いまして、基金を取り崩してやられるという、それの影響とか、今後の方針",
+                    "今の１３段階で、今の改正が、もともとは、市は１３段階ですけど、国に合わせて１３段階というふうな一覧表が出ていますけれども、その辺の、要は金額が多少変わるものですから、それに対する影響",
+                ],
+                "discussion": {"held": False, "line": 371},
+                "result_lines": [375],
+            },
+            {
+                # 3月6日 82〜96行、まとめは90行（91行は資料を読み直す進め方の言葉）。1つ目は例を並べた所を1つに。審査 377〜554行
+                "bill_numbers": ["議第16号"],
+                "range": [377, 554],
+                "honkaigi_line": 84,
+                "source_lines": [90],
+                "points": [
+                    "例えば、書面表示が、今度ウェブサイトにも掲載するというような形に変わったり、今の次のページですけれども、努力義務を緩和するとか、いろいろな表現の仕方で、そこの内容",
+                    "介護支援専門員の人数の話",
+                ],
+                "discussion": {"held": False, "line": 549},
+                "result_lines": [553],
+            },
+            {
+                # 3月6日 97〜110行、まとめは105行。「小井戸委員のほうから」「副委員長のほうから」は人を指す言葉なので外した。
+                # 4つ目は「退職者の医療制度、…どのぐらいの数なのか」を1つに。審査 559〜638行。
+                # 委員間討議：607行で申出を尋ね、608行 ◆坂下委員「委員間討議を申し出ます。」、609行で始め、611〜627行、630行で終える。
+                # 起立：632行で諮り、633〔「異議あり」〕、634行「起立により採決をします。」、637行「起立多数です。」
+                "bill_numbers": ["議第14号"],
+                "range": [559, 638],
+                "honkaigi_line": 99,
+                "source_lines": [105],
+                "points": [
+                    "今の後期高齢者支援賦課金の限度額についての変更",
+                    "その下の低所得者の保険料の基準額の見直し",
+                    "全体のお話と部分的な値上がりというのは、それが全体に対してどのような形で影響するのか",
+                    "退職者の医療制度、説明はあったんですけど、またあえてその辺もまた問いただして聞いてもらって、どのぐらいの数なのか",
+                ],
+                "discussion": {"held": True, "quote_lines": [609], "range": [608, 630], "closing_line": 630},
+                "result_lines": [634, 637],
+            },
+            {
+                # 3月6日 111〜124行、まとめは119行。審査 639〜668行
+                "bill_numbers": ["議第33号"],
+                "range": [639, 668],
+                "honkaigi_line": 113,
+                "source_lines": [119],
+                "points": [
+                    "今はこの委託を廃止して、影響はないのか",
+                    "過去の実績については、どのような形で取られていたのか",
+                    "マイナンバーでの取得が可能になったので、この委託自体の廃止につながったのか",
+                ],
+                "discussion": {"held": False, "line": 663},
+                "result_lines": [667],
+            },
+            {
+                # 3月6日 125〜139行、まとめは133行。4つ目は「、」で切ると「明記が１０％以内というのはないな」が残るので1つに。審査 673〜741行
+                "bill_numbers": ["議第23号", "議第24号"],
+                "range": [673, 741],
+                "honkaigi_line": 127,
+                "source_lines": [133],
+                "points": [
+                    "市民以外の方の対応はどのような形になるのか",
+                    "使い方の関係",
+                    "予約システムの関係でどのような形になるか",
+                    "使用料の関係で、明記が１０％以内というのはないな、実際１０％なのか、０から１０％の間で変動するのか",
+                    "図書館については、面積要件というような形で記載されているけれども、その辺の取扱い",
+                ],
+                "discussion": {"held": False, "line": 736},
+                "result_lines": [740],
+            },
+            {
+                # 3月6日 140〜152行、まとめは148行。審査 742〜779行
+                "bill_numbers": ["議第25号"],
+                "range": [742, 779],
+                "honkaigi_line": 142,
+                "source_lines": [148],
+                "points": [
+                    "料金の改定ということで、高校生をどのような形で捉えていくのか",
+                    "団体が利用した場合に割引制度が実際明記されていませんが、そういった可能性はあるのか",
+                    "多目的に利用するという形の中で、使用料がどのような対応でされるのか",
+                ],
+                "discussion": {"held": False, "line": 774},
+                "result_lines": [778],
+            },
+        ],
+    },
+    # 産業建設：論点整理は3月6日。委員の意見が記録にある（休憩中ではない）。委員長は委員の意見をまとめて述べていない議案が多い。
+    # 論点は、委員長が論点として審査で聞いてほしいことを述べた言葉からだけ切り出す（委員の意見からは切り出さない。
+    # 令和7年9月の「委員の発言があっても、論点は委員長のまとめの文から」と同じ）。そうした言葉が無い議案は論点なし
+    # （議第6・29・20・26・27・28号、議第31・32号。議第31・32号の179行は途中で切れていて、まとめになっていない）。
+    # 87行は事件番号が抜けている（「次に、議第１８号」。記録の字のまま）。副委員長（西本泰輝）は ○ で話す（193行だけ ◆ の見出し）。
+    # 審査は3月18日。一括審査が2組（議第17・30号、議第31・32号）。議第26号は質疑0問（552行）。
+    # 議第18号は委員間討議（389行 片野委員。附帯決議・附帯意見を付けるかの討議。405行は ○ 副委員長）のあと異議なし（起立なし。413行「決します。」）。
+    # 415行は採決のあとの委員長の言葉（理事者への求め。chair_after_lines）。
+    # 420〜421行：休憩のあと、農政部長が議第6号の答弁（中筬委員の問い）を訂正。議第18号の審査の後・議第19号の前で、どの議案の範囲にも
+    # 入らない。議第6号の late_sources（同じ日の記録。2026-12-17 に同じ日も受けるようにした。要約の頭の日付は要らない）に持つ
+    "sangyou-kensetsu": {
+        "name": "産業建設委員会",
+        "ronten": {"date": "2024-03-06", "file": "2024-03-06_sangyou-kensetsu_ronten.txt"},
+        "shinsa": SK6_0318,
+        "bills": [
+            {
+                # 3月6日 24〜37行。委員の意見 29〜31行、委員長のまとめは無い（32行「そのほか何か」）。審査 73〜132行。
+                # 委員間討議の言葉は127行「申出がないようなので、委員間討議は終了します。」（「省略」ではない。字のまま）
+                "bill_numbers": ["議第6号"],
+                "range": [73, 132],
+                "honkaigi_line": 26,
+                "source_lines": [],
+                "points": [],
+                "discussion": {"held": False, "line": 127},
+                "result_lines": [131],
+                "late_sources": [{"shinsa": SK6_0318, "lines": [421]}],
+            },
+            {
+                # 3月6日 38〜52行。委員の意見 43〜47行、委員長のまとめは無い（46行は片野委員への問い返し）。審査 133〜194行
+                "bill_numbers": ["議第29号"],
+                "range": [133, 194],
+                "honkaigi_line": 40,
+                "source_lines": [],
+                "points": [],
+                "discussion": {"held": False, "line": 189},
+                "result_lines": [193],
+            },
+            {
+                # 3月6日 53〜86行。委員の意見 58〜72行（副委員長 70・71・75・77行）。74行の委員長の言葉（審査でしっかり詰めてほしいこと）から切り出す。
+                # 79〜85行は現地調査（3月13日）。審査 199〜307行
+                "bill_numbers": ["議第17号", "議第30号"],
+                "range": [199, 307],
+                "honkaigi_line": 56,
+                "source_lines": [74],
+                "points": [
+                    "本当に譲渡がいいのか悪いのか",
+                    "譲渡に当たってのそういう審査の中で、どういうふうな審査の中で譲渡に至ったか",
+                    "どの辺の基準でそういうふうになったんや",
+                ],
+                "discussion": {"held": False, "line": 302},
+                "result_lines": [306],
+            },
+            {
+                # 3月6日 87〜107行。委員の意見 93〜98行。97行（中村委員の意見を受けた委員長の言葉）と100行（「そのほか何か」のあとの言葉）から切り出す。
+                # 97行の「ジェック」は事業者の名前（字のまま）。審査 312〜414行。
+                # 委員間討議：388行で申出を尋ね、389行 ◆片野委員、390〜392行 委員長、391行「片野委員より委員間討議の申出がありましたので、これより
+                # 原案のとおり可決すべきものと決してよいか、委員間討議をしたいと思いますが。」、394〜396行 休憩、398行「附帯決議をつけるのがどうなのか
+                # ということでの委員間討議」、409行で終結。412〔「異議なし」〕、413行（起立なし）。
+                "bill_numbers": ["議第18号"],
+                "range": [312, 414],
+                "honkaigi_line": 89,
+                "source_lines": [97, 100],
+                "points": [
+                    "初め指定管理をジェックにするに当たって、そういうふうになったのか",
+                    "前の業者からそういう意向があって外した経緯",
+                    "行政としては、指定管理を含めて委託が主になっていた中で、あえて直営にする意味合い",
+                ],
+                "discussion": {"held": True, "quote_lines": [391], "range": [389, 409], "closing_line": 409},
+                "result_lines": [413],
+                "chair_after_lines": [415],
+            },
+            {
+                # 3月6日 108〜130行。113〜115行は条ずれの議案の聞き方の話。121行の委員長の言葉（中村委員の意見を受けて、審査で聞いてほしいこと）から切り出す。
+                # 審査 422〜449行
+                "bill_numbers": ["議第19号"],
+                "range": [422, 449],
+                "honkaigi_line": 110,
+                "source_lines": [121],
+                "points": [
+                    "もっと市営住宅の条件の緩和なり、もっと条件の入りやすい体制を取ってほしい、できんのか",
+                ],
+                "discussion": {"held": False, "line": 444},
+                "result_lines": [448],
+            },
+            {
+                # 3月6日 131〜142行。委員の意見 135〜137行、委員長のまとめは無い（139行「それでは、そのような意見をお願いします。」）。審査 450〜532行
+                "bill_numbers": ["議第20号"],
+                "range": [450, 532],
+                "honkaigi_line": 133,
+                "source_lines": [],
+                "points": [],
+                "discussion": {"held": False, "line": 527},
+                "result_lines": [531],
+            },
+            {
+                # 3月6日 143〜149行。委員の意見なし（146行は「聞けば定義的なことぐらい」の進め方の言葉）。審査 537〜558行。
+                # 質疑0問：552行「質疑はないようですので、以上で質疑を終わります。」、553行「委員間討議も省略します。」
+                "bill_numbers": ["議第26号"],
+                "range": [537, 558],
+                "honkaigi_line": 145,
+                "source_lines": [],
+                "points": [],
+                "discussion": {"held": False, "line": 553},
+                "result_lines": [557],
+                "no_question_line": 552,
+            },
+            {
+                # 3月6日 150〜158行。委員の意見なし。審査 559〜588行
+                "bill_numbers": ["議第27号"],
+                "range": [559, 588],
+                "honkaigi_line": 152,
+                "source_lines": [],
+                "points": [],
+                "discussion": {"held": False, "line": 583},
+                "result_lines": [587],
+            },
+            {
+                # 3月6日 159〜171行。副委員長（○）164・166行、◆中筬 165行。委員長のまとめは無い。審査 589〜644行
+                "bill_numbers": ["議第28号"],
+                "range": [589, 644],
+                "honkaigi_line": 161,
+                "source_lines": [],
+                "points": [],
+                "discussion": {"held": False, "line": 639},
+                "result_lines": [643],
+            },
+            {
+                # 3月6日 172〜203行。委員の意見 177・186〜197行。179行の委員長の言葉は途中で切れ（「…固定資産税を含めて。」で休憩）、
+                # 195〜198行は進め方の言葉なので、論点なし。審査 645〜724行
+                "bill_numbers": ["議第31号", "議第32号"],
+                "range": [645, 724],
+                "honkaigi_line": 174,
+                "source_lines": [],
+                "points": [],
+                "discussion": {"held": False, "line": 719},
+                "result_lines": [723],
+            },
+        ],
+    },
+    # 予算決算特別委員会（3月19・21・22日）。論点整理の回が無い（"ronten": None）。委員長は水門義昭（議長）。
+    # 3月19日 167〜181行は委員長の互選と副委員長の指名で、どの議案の範囲にも入れない（167〜170行は ○水門義昭議長 の見出し）。
+    # 19日：補正予算の議第34〜38号。議第34号は記録では「補正予算（第１１号）」（182・185・187行。本会議の3月26日に号数と総額が整理された）。
+    # 議第35〜38号は質疑0問（346・378・403・430行）で、申出を尋ねずに「委員間討議は省略させていただきます。」。
+    # 議第35号の339〜342行は、説明のあとの財務部長の説明の足し（訂正ではない。下書きでは explanation の2つ目の行）。
+    # 議第39号（当初予算。19日と21日）は款ごとの区切り（parts）。21日 1571〜1645行の「決議について」の協議と、22日 89〜92行の委員長の意見と
+    # 市長の言葉は、議第39号の採決のあとの協議（after_vote）。
+    # 22日：特別会計・企業会計の8件（記録の順 40・45・41・42・43・44・46・47）。議第40・42号は委員間討議と起立採決、議第43号は委員間討議のあと異議なし。
+    # 議第47号は、採決のお諮り（925行）のあとに答弁の訂正（932行）があり、質疑に戻って（933行）、935行で改めて質疑を終えた（reopen_range）
+    "yosan-kessan": {
+        "name": "予算決算特別委員会",
+        "ronten": None,
+        "shinsa": YK6_0319,
+        "bills": [
+            # 182行で議題、309行で結果、310行で終了
+            {"bill_numbers": ["議第34号"], "range": [182, 310], "points": [], "discussion": {"held": False, "line": 305}, "result_lines": [309]},
+            {"bill_numbers": ["議第35号"], "range": [315, 352], "points": [], "discussion": {"held": False, "line": 347}, "result_lines": [351], "no_question_line": 346},
+            {"bill_numbers": ["議第36号"], "range": [357, 384], "points": [], "discussion": {"held": False, "line": 379}, "result_lines": [383], "no_question_line": 378},
+            {"bill_numbers": ["議第37号"], "range": [389, 409], "points": [], "discussion": {"held": False, "line": 404}, "result_lines": [408], "no_question_line": 403},
+            {"bill_numbers": ["議第38号"], "range": [414, 436], "points": [], "discussion": {"held": False, "line": 431}, "result_lines": [435], "no_question_line": 430},
+            # 議第39号（当初予算）。3月19日と21日の2日にまたがる。委員長が審査の方法を述べて（19日 482行）、款ごとに9つに区切っている
+            # （令和7年3月の議第40号と同じ持ち方。区切りの組み方は違う：令和6年は第１０款が区切り4に入り、区切り7は第１１款と第１２款）。
+            # range は「説明を求めます」の行から質疑を終える行まで（区切り9は説明が無く、質疑を始める行から）。label は open_line の中の字のまま。
+            # 区切り4は650行で一度「質疑を終結……。」、653行 雇用・産業創出課長の答弁の訂正（下書きで late）、657行で改めて終える。
+            # 区切り7は質疑0問（1148行）。区切り8の終わり（1285行）と区切り9の始まり（1286行）は委員長の同じ発言の中。
+            # 委員間討議（21日 1449〜1546行。申出は倉田委員と上嶋委員）と起立採決（1561・1564行）は全体のファイル（part00）
+            {
+                "bill_numbers": ["議第39号"],
+                "points": [],
+                "ranges": [
+                    {"shinsa": YK6_0319, "range": [441, 1472]},
+                    {"shinsa": YK6_0321, "range": [149, 1566]},
+                ],
+                "method_line": {"shinsa": YK6_0319, "line": 482},
+                "overview_explanation": {"shinsa": YK6_0319, "lines": [443]},
+                "parts": [
+                    {"no": 1, "label": "第８款消防費", "shinsa": YK6_0319, "range": [485, 583], "open_line": 501, "close_line": 583},
+                    {"no": 2, "label": "第１款議会費及び第２款総務費", "shinsa": YK6_0319, "range": [588, 1086], "open_line": 690, "close_line": 1086},
+                    {"no": 3, "label": "第３款民生費及び第４款衛生費", "shinsa": YK6_0319, "range": [1091, 1472], "open_line": 1170, "close_line": 1472},
+                    {"no": 4, "label": "第５款農林水産業費、第６款商工費及び第１０款災害復旧費", "shinsa": YK6_0321, "range": [150, 657], "open_line": 231, "close_line": 657},
+                    {"no": 5, "label": "第７款土木費", "shinsa": YK6_0321, "range": [662, 794], "open_line": 707, "close_line": 794},
+                    {"no": 6, "label": "第９款教育費", "shinsa": YK6_0321, "range": [799, 1129], "open_line": 850, "close_line": 1129},
+                    {"no": 7, "label": "第１１款公債費及び第１２款予備費", "shinsa": YK6_0321, "range": [1134, 1148], "open_line": 1146, "close_line": 1148, "no_question_line": 1148},
+                    {"no": 8, "label": "歳入全款", "shinsa": YK6_0321, "range": [1153, 1285], "open_line": 1228, "close_line": 1285},
+                    {"no": 9, "label": "一般会計全般", "shinsa": YK6_0321, "range": [1286, 1446], "open_line": 1286, "close_line": 1446},
+                ],
+                "discussion": {"held": True, "shinsa": YK6_0321, "quote_lines": [1449], "range": [1449, 1546], "closing_line": 1546},
+                "result_shinsa": YK6_0321,
+                "result_lines": [1561, 1564],
+                # 採決のあとの協議（2026-12-17 追加）。21日 1567〜1570行の休憩（1569〔理事者退席〕）のあと、1571行で再開し、
+                # 1572行「それでは、先ほどの委員間討議の中で出されました決議についてを議題とします。」で始め、委員だけで協議した
+                # （◆11：倉田8・車戸2・益田1、◎8：議会事務局長）。決まったこと：1634〜1635行（1636〔「異議なし」〕）、1637〜1638行
+                # （1639〔「異議なし」〕）、1640〜1642行（1643〔「異議なし」〕）。1644〜1645行（お礼と散会）は入れない。
+                # 不規則発言：1602〔発言する者あり〕、1623〔発言する者あり〕、1628〔「何を言っているのや」〕（irregular に行だけ）。
+                # 翌日（22日）：89〜90行 委員長、91〜92行 市長（議第40号の議題 93行より前）。市長の言葉（91・92行）は文の切れ目で止めて引いてよい。
+                # 90行は頭の市長への呼びかけも含めて、行の終わりまで記録の字のまま引く（チャットの側の決定、2026-12-17。head_cut はやめた）
+                # announced_lines：採決の前（委員間討議の終結 1546行のあとの休憩を解いた 1551行の発言の中）に、委員長が「決議を行うべきとの
+                # 意見がありました」「議案の採決の後、改めて協議を行います」と述べた 1552〜1553行（チャットの側の決定、2026-12-17）。
+                # 1547〜1548・1551・1554・1557〜1558行（休憩・再開・流れの言葉）は入れない
+                "after_vote": {
+                    "shinsa": YK6_0321,
+                    "announced_lines": [1552, 1553],
+                    "range": [1571, 1645],
+                    "opening_line": 1572,
+                    "decided_lines": [1634, 1635, 1636, 1637, 1638, 1639, 1640, 1641, 1642, 1643],
+                    "irregular_lines": [1602, 1623, 1628],
+                    "next_day": {"shinsa": YK6_0322, "lines": [89, 90, 91, 92], "cut_ok_lines": [91, 92]},
+                },
+            },
+            # 3月22日（特別会計・企業会計の8件）。表の並びは記録の順（40・45・41・42・43・44・46・47）。
+            # 87〜92行（開会、委員長の意見、市長の言葉）は議第39号の after_vote
+            {
+                # 委員間討議：276行で申出を尋ね、277〔挙手する者あり〕、280行で始め、282〜284行 坂下委員（申出の理由）、286行 委員長が福祉文教委員会での
+                # 議論を尋ね、287行 ◆沼津委員（福祉文教委員長）、305〜307行で終結。起立：310〔「異議あり」〕、311行・314行
+                "bill_numbers": ["議第40号"],
+                "shinsa": YK6_0322,
+                "range": [93, 315],
+                "points": [],
+                "discussion": {"held": True, "quote_lines": [280], "range": [280, 307], "closing_line": 307},
+                "result_lines": [311, 314],
+            },
+            {"bill_numbers": ["議第45号"], "shinsa": YK6_0322, "range": [316, 369], "points": [], "discussion": {"held": False, "line": 364}, "result_lines": [368]},
+            {"bill_numbers": ["議第41号"], "shinsa": YK6_0322, "range": [374, 428], "points": [], "discussion": {"held": False, "line": 423}, "result_lines": [427]},
+            {
+                # 497行（松山委員の次の問いへの答えの頭で、前の答弁を直している）。委員間討議：518〜519行 委員長（福祉文教委員会での議論に触れる）、
+                # 520〜524行 名前の無い声、526〜527行で始め、528〜531行 坂下委員、533 倉田・534 益田、538行で終結。
+                # 起立：541〔「異議あり」〕、542行、545行「着席お願いします。」、546行「起立多数です。…」
+                "bill_numbers": ["議第42号"],
+                "shinsa": YK6_0322,
+                "range": [433, 547],
+                "points": [],
+                "discussion": {"held": True, "quote_lines": [526], "range": [526, 538], "closing_line": 538},
+                "result_lines": [542, 546],
+            },
+            {
+                # 委員間討議：683行 ◆小井戸委員（申出。賛成の立場）、684〜685行 委員長、686〜698行、703行で終結。690〔「違うんじゃない」〕。
+                # 起立は無い（706〔「異議なし」〕、707行）
+                "bill_numbers": ["議第43号"],
+                "shinsa": YK6_0322,
+                "range": [552, 708],
+                "points": [],
+                "discussion": {"held": True, "quote_lines": [684, 685], "range": [683, 703], "closing_line": 703},
+                "result_lines": [707],
+            },
+            {"bill_numbers": ["議第44号"], "shinsa": YK6_0322, "range": [713, 769], "points": [], "discussion": {"held": False, "line": 764}, "result_lines": [768]},
+            {"bill_numbers": ["議第46号"], "shinsa": YK6_0322, "range": [774, 842], "points": [], "discussion": {"held": False, "line": 837}, "result_lines": [841]},
+            {
+                # 888〜890行は説明の数字の訂正（889行 水道部長。下書きでは explanation の2つ目の行）。
+                # 925行で採決を諮ったあと、926・928・931行 名前の無い声、932行 下水道課長の答弁の訂正（下書きで late）、933行で質疑に戻り、935行で終える。
+                # reopen_range（2026-12-17 追加）：この範囲の late の答弁は、委員間討議（923行）より後でもよい
+                "bill_numbers": ["議第47号"],
+                "shinsa": YK6_0322,
+                "range": [843, 940],
+                "points": [],
+                "discussion": {"held": False, "line": 923},
+                "result_lines": [939],
+                "reopen_range": [925, 935],
+            },
+        ],
+    },
+}
+
+
 SESSIONS = {
     "reiwa8-03-teireikai": COMMITTEES_0303,
     "reiwa8-06-teireikai": COMMITTEES_0306,
@@ -2844,6 +3422,7 @@ SESSIONS = {
     "reiwa6-12-teireikai": COMMITTEES_R6_1212,
     "reiwa6-06-teireikai": COMMITTEES_R6_0606,
     "reiwa6-09-teireikai": COMMITTEES_R6_0909,
+    "reiwa6-03-teireikai": COMMITTEES_R6_0303,
 }
 
 # 数字の直後の2文字には「。」も含める（「１件。」が「１件でございます」で通らないように）。
@@ -2859,6 +3438,101 @@ def is_question(s: dict | None) -> bool:
 
 
 HONORIFIC = r"(委員長|副委員長|委員|議員|議長|さん|君|氏)"
+# 氏と役職のあいだに入りうる字（名簿の役職が「局長」「事務局長」のとき、「（氏）議会事務局長」「（氏）教育委員会事務局長」と書かれる。2026-12-17）
+OFFICE_PREFIX = r"(?:議会|教育委員会|監査委員|選挙管理委員会|農業委員会)?(?:事務)?"
+# 注記の欄で、理事者・事務局の「氏＋役職」に当てる、名簿に無くても使われる役職の言い方
+OFFICIAL_TITLES = ("市長", "副市長", "教育長", "事務局長", "局長", "次長", "部長", "課長", "職員", "書記", "消防長", "会計管理者")
+
+
+# 氏に見えるが人を指さない言い方（市の名前、金森氏＝高山の城主の家）。注記の確かめで当てない
+NOT_PERSON = ("高山市", "金森氏")
+_MEMBER_SURNAMES: set[str] | None = None
+
+
+def all_member_surnames() -> set[str]:
+    """委員会の記録の、どれかの回の出席議員の氏（ほかの委員会の議員を「さん」で呼んだ所を、理事者と取り違えないため）。"""
+    global _MEMBER_SURNAMES
+    if _MEMBER_SURNAMES is None:
+        _MEMBER_SURNAMES = set()
+        for f in SPLIT_DIR.glob("*.speeches.json"):
+            for p in json.loads(f.read_text(encoding="utf-8")).get("roster", []):
+                if p["group"] == "出席議員":
+                    _MEMBER_SURNAMES.add(p["name"].split("　")[0] if "　" in p["name"] else p["name"][:2])
+    return _MEMBER_SURNAMES
+
+
+def official_patterns(*splits: dict) -> tuple[dict[str, str], dict[str, str], set[str], set[str]]:
+    """理事者・事務局（議員でない人）の 氏名→役職、氏→役職、議員の氏、理事者・事務局の役職。"""
+    names: dict[str, str] = {}
+    surnames: dict[str, str] = {}
+    member_surnames: set[str] = set(all_member_surnames())
+    roles: set[str] = set(OFFICIAL_TITLES)
+    for sp in splits:
+        for p in sp["roster"]:
+            plain = p["name"].replace("　", "")
+            sur = p["name"].split("　")[0] if "　" in p["name"] else plain[:2]
+            if p["group"] == "出席議員":
+                member_surnames.add(sur)
+                continue
+            names.setdefault(plain, p["role"])
+            surnames.setdefault(sur, p["role"])
+            roles.add(p["role"])
+        for s in speeches(sp):
+            if s["marker"] == "◎":
+                sur = s["heading"][: len(s["heading"]) - len(s["role"])]
+                if sur:
+                    surnames.setdefault(sur, s["role"])
+    return names, surnames, member_surnames, roles
+
+
+def official_name_hits(text: str, *splits: dict) -> list[str]:
+    """注記の文の中の、理事者・事務局の氏名と「氏＋役職」。氏名そのものは返さず、名簿の役職で返す。
+    議員の氏と同じ氏は、役職が続くときだけ当てる（「さん」「君」「氏」では当てない）。"""
+    names, surnames, member_surnames, roles = official_patterns(*splits)
+    role_alt = "|".join(sorted((re.escape(r) for r in roles), key=len, reverse=True))
+    out = []
+    for nm, role in sorted(names.items()):
+        if nm in text:
+            out.append(f"理事者・事務局の氏名（{role}）が入っています")
+    said: list[str] = []
+    # 人を指さない言い方の字の中（「金森氏」の「森氏」など）は当てない
+    skip = {i for w in NOT_PERSON for x in re.finditer(re.escape(w), text) for i in range(x.start(), x.end())}
+    longer = surnames.keys() | member_surnames
+    for sur in sorted(surnames):
+        tail = role_alt if sur in member_surnames else role_alt + "|さん|君|氏"
+        for m in re.finditer(re.escape(sur) + OFFICE_PREFIX + "(" + tail + ")", text):
+            if m.start() in skip:
+                continue
+            # もっと長い氏の終わりの字（「伊東さん」の「東さん」、「小林」の「林」）なら、長い氏のほうで決める
+            e = m.start() + len(sur)
+            if any(len(x) > len(sur) and e - len(x) >= 0 and text[e - len(x):e] == x for x in longer):
+                continue
+            # 役職は、氏のあとに書かれた字で知らせる（同じ所に当たった氏が2つあっても1つに）
+            msg = f"「氏＋役職」の形の名前（（氏）{m.group(0)[len(sur):]}）が入っている可能性"
+            if msg not in said:
+                said.append(msg)
+    return out + said
+
+
+def note_fields(d: dict) -> list[tuple[str, str]]:
+    """下書きの注記の欄（画面に出さない）：doubts・point_clue・irregular の what・unmatched の reason・_note。"""
+    out: list[tuple[str, str]] = []
+    if isinstance(d.get("_note"), str):
+        out.append(("_note", d["_note"]))
+    for i, t in enumerate(d.get("doubts") or []):
+        if isinstance(t, str):
+            out.append((f"doubts[{i}]", t))
+    for i, x in enumerate(d.get("irregular") or []):
+        if isinstance(x, dict) and isinstance(x.get("what"), str):
+            out.append((f"irregular[{i}].what", x["what"]))
+    sh = d.get("shinsa") if isinstance(d.get("shinsa"), dict) else {}
+    for i, e in enumerate(sh.get("exchanges") or []):
+        if isinstance(e, dict) and isinstance(e.get("point_clue"), str):
+            out.append((f"exchanges[{i}].point_clue", e["point_clue"]))
+    for i, u in enumerate(sh.get("unmatched") or []):
+        if isinstance(u, dict) and isinstance(u.get("reason"), str):
+            out.append((f"unmatched[{i}].reason", u["reason"]))
+    return out
 
 
 def group_key(bill_numbers: list[str]) -> str:
@@ -3201,10 +3875,214 @@ def assemble_parts(folder: Path) -> dict:
             "results": p0["shinsa"]["results"],
             # 採決のあとの委員長の言葉（全体のファイルにある議案だけ。令和6年9月の認第1号）
             **({"chair_after": p0["shinsa"]["chair_after"]} if "chair_after" in p0["shinsa"] else {}),
+            # 採決のあとの協議（全体のファイルにある議案だけ。令和6年3月の議第39号。2026-12-17 追加）。中身はそのまま
+            **({"after_vote": p0["shinsa"]["after_vote"]} if "after_vote" in p0["shinsa"] else {}),
         },
         "doubts": p0["doubts"],
         "irregular": p0["irregular"],
     }
+
+
+def check_after_vote(tav: dict, av, c: dict, result_shinsa: dict, result_lines: list[int], irregular, errs: list[str], check_numbers, check_names,
+                     disc: dict | None = None, sh: dict | None = None) -> None:
+    """採決のあとの協議（shinsa.after_vote。2026-12-17 追加。令和6年3月の予算決算 議第39号の全体のファイル）。
+    表の議案の after_vote（shinsa・range・opening_line・decided_lines・irregular_lines・next_day）と照らす。
+    下書きの形：{date, file, range, opening: {line, text}, statements: [{no, lines, speaker, summary} か {chair: true, line, text}],
+    decided: [{line, text}], next_day: {date, file, words: [{line, role, text}]}}
+    表に announced_lines があれば、下書きは announced（[{line, text}]。採決の前の委員長の言葉）も持つ（2026-12-17 追加）。
+    disc は表の委員間討議（closing_line を見る）、sh は下書きの shinsa（討議・採決の結果などと二重でないかを見る）"""
+    W = "shinsa.after_vote"
+    sh_ = tav["shinsa"]
+    lines = load_lines(sh_["file"])
+    split = load_split(sh_["file"])
+    a, z = tav["range"]
+    # 表そのものの確かめ：協議は採決の結果より後（同じ日の記録）、翌日の行はその日の最初の議案の範囲より前
+    if sh_ != result_shinsa or a <= max(result_lines):
+        errs.append(f"表の after_vote の範囲 {a}〜{z} が、採決の結果（{result_shinsa['date']} {max(result_lines)} 行）より後の同じ日の記録ではありません")
+    nd = tav["next_day"]
+    first_next = [x["range"][0] for x in c["bills"] if "range" in x and x.get("shinsa", c["shinsa"]) == nd["shinsa"]]
+    if first_next and max(nd["lines"]) >= min(first_next):
+        errs.append(f"表の after_vote の翌日の行 {nd['lines']} が、その日の最初の議案の範囲（{min(first_next)} 行〜）より前ではありません")
+    # 採決の前の委員長の言葉（表の announced_lines。2026-12-17 追加。3月21日 1552〜1553行）：委員間討議の終わり（表の closing_line）より後、
+    # 採決の結果の行（表の result_lines）より前の、同じ日の委員長の発言の中の行
+    ann = tav.get("announced_lines")
+    if ann is not None:
+        closing = (disc or {}).get("closing_line")
+        if not isinstance(ann, list) or not ann or ann != sorted(set(ann)):
+            errs.append(f"表の after_vote の announced_lines {ann} は、記録の順の行の配列（重なり無し）")
+        elif closing is None or (disc or {}).get("shinsa", result_shinsa) != result_shinsa:
+            errs.append("表の after_vote の announced_lines は、委員間討議（closing_line）がある議案で、討議と採決の結果が同じ日の記録のときだけ持てる")
+        else:
+            r_split = load_split(result_shinsa["file"])
+            for ln in ann:
+                if not (closing < ln < min(result_lines)):
+                    errs.append(f"表の after_vote の announced_lines の {ln} 行が、委員間討議の終わり（{closing} 行）より後、採決の結果の行（{result_lines}）より前ではありません")
+                    continue
+                s = next((x for x in speeches(r_split) if x["start_line"] <= ln <= x["end_line"]), None)
+                if not s or s["marker"] != "○" or s["role"] != "委員長":
+                    errs.append(f"表の after_vote の announced_lines の {ln} 行は、委員長の発言の中の行ではありません")
+    if not isinstance(av, dict):
+        errs.append(f"表では採決のあとの協議がある議案なので、{W}（date・file・range・opening・statements・decided・next_day{'・announced' if ann is not None else ''}）を入れる")
+        return
+    keys = {"date", "file", "range", "opening", "statements", "decided", "next_day"} | ({"announced"} if ann is not None else set())
+    if set(av) != keys:
+        errs.append(f"{W} が持つのは {'・'.join(sorted(keys))} だけ（今 {sorted(av)}）")
+    if ann is None and "announced" in av:
+        errs.append(f"{W}.announced は、表に採決の前の委員長の言葉（announced_lines）がある議案だけが持つ")
+    if ann is not None and "announced" in av:
+        an = av.get("announced")
+        check_line_texts(f"{W}.announced", an, ann, load_lines(result_shinsa["file"]), errs)
+        for v in an if isinstance(an, list) else []:
+            if not isinstance(v, dict) or set(v) != {"line", "text"}:
+                errs.append(f"{W}.announced {v.get('line') if isinstance(v, dict) else v}行: 持つのは line・text だけ")
+        # 二重にしない：委員間討議（quotes・closing・委員長の言葉）・採決の結果・chair_after と、協議の opening・decided・委員長の言葉
+        other: dict[int, str] = {}
+        dsh = sh or {}
+        ds = dsh.get("discussion") if isinstance(dsh.get("discussion"), dict) else {}
+        for k in ("quotes", "statements"):
+            for v in ds.get(k) or []:
+                if isinstance(v, dict) and isinstance(v.get("line"), int):
+                    other.setdefault(v["line"], f"discussion.{k}")
+        if isinstance(ds.get("closing"), dict) and isinstance(ds["closing"].get("line"), int):
+            other.setdefault(ds["closing"]["line"], "discussion.closing")
+        for k in ("results", "chair_after"):
+            for v in dsh.get(k) or []:
+                if isinstance(v, dict) and isinstance(v.get("line"), int):
+                    other.setdefault(v["line"], k)
+        if isinstance(av.get("opening"), dict) and isinstance(av["opening"].get("line"), int):
+            other.setdefault(av["opening"]["line"], "after_vote.opening")
+        for k in ("decided", "statements"):
+            for v in av.get(k) or []:
+                if isinstance(v, dict) and isinstance(v.get("line"), int):
+                    other.setdefault(v["line"], f"after_vote.{k}")
+        for v in an if isinstance(an, list) else []:
+            if isinstance(v, dict) and v.get("line") in other:
+                errs.append(f"{W}.announced {v['line']}行: {other[v['line']]} と同じ行です（二重に入れない）")
+    for k, want in (("date", sh_["date"]), ("file", sh_["file"]), ("range", tav["range"])):
+        if av.get(k) != want:
+            errs.append(f"{W}.{k} は {want}（今 {av.get(k)!r}）")
+    op = av.get("opening")
+    if not isinstance(op, dict) or set(op) != {"line", "text"}:
+        errs.append(f"{W}.opening は {{line, text}}")
+    else:
+        check_line_texts(f"{W}.opening", [op], [tav["opening_line"]], lines, errs)
+    check_line_texts(f"{W}.decided", av.get("decided"), tav["decided_lines"], lines, errs)
+    for v in av.get("decided") or []:
+        if isinstance(v, dict) and set(v) != {"line", "text"}:
+            errs.append(f"{W}.decided {v.get('line')}行: 持つのは line・text だけ")
+    # 協議の発言
+    sp = {s["start_line"]: s for s in speeches(split) if a <= s["start_line"] <= z}
+    want_q = sorted(ln for ln, s in sp.items() if s["marker"] in ("◆", "◎"))
+    sts = av.get("statements")
+    if not isinstance(sts, list):
+        errs.append(f"{W}.statements は配列")
+        sts = []
+    chair_sts = [x for x in sts if isinstance(x, dict) and x.get("chair") is True]
+    member_sts = [x for x in sts if not (isinstance(x, dict) and x.get("chair") is True)]
+    if [x.get("no") if isinstance(x, dict) else None for x in member_sts] != list(range(1, len(member_sts) + 1)):
+        errs.append(f"{W}.statements の委員・議会事務局長の発言の no は 1 から順に")
+    taken = {tav["opening_line"], *tav["decided_lines"]}
+    used_chair: list[int] = []
+    for cs in chair_sts:
+        ln = cs.get("line")
+        w = f"{W} 委員長の言葉 {ln}行"
+        if set(cs) - {"chair", "line", "text"}:
+            errs.append(f"{w}: 持ってよい項目は chair・line・text だけ（今 {sorted(cs)}）")
+        if not isinstance(ln, int) or not (a <= ln <= z):
+            errs.append(f"{w}: 行が協議の範囲 {a}〜{z} の中にありません")
+            continue
+        s = next((x for x in speeches(split) if x["start_line"] <= ln <= x["end_line"]), None)
+        if not s or s["marker"] != "○" or s["role"] != "委員長":
+            errs.append(f"{w}: 委員長の発言の中の行ではありません")
+        txt = cs.get("text")
+        if not txt or txt not in line_body(lines[ln - 1]):
+            errs.append(f"{w}: text がその行にそのままありません（要約しない）")
+        if ln in taken:
+            errs.append(f"{w}: opening・decided の行と同じ行です（二重に入れない）")
+        if ln in used_chair:
+            errs.append(f"{w}: 同じ行が2回使われています")
+        used_chair.append(ln)
+    used: list[int] = []
+    for st in member_sts:
+        if not isinstance(st, dict):
+            errs.append(f"{W}.statements: dict にする")
+            continue
+        w = f"{W} 発言{st.get('no')}"
+        if set(st) - {"no", "lines", "speaker", "summary"}:
+            errs.append(f"{w}: 持ってよい項目は no・lines・speaker・summary だけ（今 {sorted(st)}）")
+        src, who, marks = "", set(), set()
+        for ln in st.get("lines") or []:
+            s = sp.get(ln)
+            if not s or s["marker"] not in ("◆", "◎"):
+                errs.append(f"{w}: lines {ln} は協議の範囲の中の ◆・◎ の開始行ではありません")
+                continue
+            marks.add(s["marker"])
+            # 委員は氏名、委員でも理事者でもない議会事務局長（◎）は役職だけ
+            who.add(s["speaker"] if s["marker"] == "◆" else s["role"])
+            src += speech_body(s)
+            used.append(ln)
+        if not st.get("lines"):
+            errs.append(f"{w}: lines がありません")
+        if who and who != {st.get("speaker")}:
+            errs.append(f"{w}: speaker「{st.get('speaker')}」が見出し（委員は氏名、◎ は役職）{sorted(who)} と違います")
+        summ = st.get("summary") or ""
+        n = count_sentences(summ)
+        mx = 4 if "◎" in marks else 3
+        if not (1 <= n <= mx) or not ends_ok(summ):
+            errs.append(f"{w}: 要約は1〜{mx}文（今 {n} 文）で「。」で終わる")
+        check_numbers(w, summ, src)
+        check_names(w, summ)
+        # 議会事務局長は役職だけ：協議の範囲の ◎ の見出しの氏（見出しから役職を除いたもの）が要約に無いこと
+        # （名簿の役職は「局長」などで、check_names の「氏＋役職」の形では当たらないことがあるため）
+        for s in sp.values():
+            if s["marker"] == "◎":
+                sur = s["heading"][: len(s["heading"]) - len(s["role"])]
+                if sur and sur in summ:
+                    errs.append(f"{w}: ◎ の話し手の氏「{sur}」が入っています（役職だけにする）")
+    order = [(x.get("line") if x in chair_sts else min(x.get("lines") or [0])) if isinstance(x, dict) else None for x in sts]
+    if any(not isinstance(v, int) for v in order) or order != sorted(order):
+        errs.append(f"{W}.statements は、委員長の言葉も含めて記録の順に")
+    dup = sorted({ln for ln in used if used.count(ln) > 1})
+    if dup:
+        errs.append(f"{W}: 同じ ◆・◎ が2回使われています: {dup}")
+    miss = sorted(set(want_q) - set(used))
+    if miss:
+        errs.append(f"{W}: statements に入っていない ◆・◎: {miss}")
+    # 不規則発言（〔発言する者あり〕など）は statements に入れず、irregular に行だけ
+    irr_lines = {ln for i in irregular or [] if isinstance(i, dict) for ln in (i.get("lines") or [])}
+    for ln in tav["irregular_lines"]:
+        if ln not in irr_lines:
+            errs.append(f"{W}: {ln} 行（不規則発言）が irregular にありません")
+    # 翌日の言葉（委員長と市長。記録の字のまま。cut_ok_lines の行は、文の切れ目で止めて引いてよい）
+    # 22日 90行（委員長の言葉）も、頭の市長への呼びかけを含めて行の字のまま（記録の字のままの欄なので、氏名の確かめはかけない）
+    nx = av.get("next_day")
+    if not isinstance(nx, dict) or set(nx) != {"date", "file", "words"}:
+        errs.append(f"{W}.next_day は {{date, file, words}}")
+        return
+    if nx.get("date") != nd["shinsa"]["date"] or nx.get("file") != nd["shinsa"]["file"]:
+        errs.append(f"{W}.next_day の date・file は {nd['shinsa']['date']}・{nd['shinsa']['file']}")
+        return
+    n_lines = load_lines(nd["shinsa"]["file"])
+    n_split = load_split(nd["shinsa"]["file"])
+    words = nx.get("words")
+    if not isinstance(words, list) or [v.get("line") if isinstance(v, dict) else None for v in words] != nd["lines"]:
+        errs.append(f"{W}.next_day.words の行は {nd['lines']}")
+        return
+    for v in words:
+        ln = v["line"]
+        w = f"{W}.next_day {ln}行"
+        if set(v) != {"line", "role", "text"}:
+            errs.append(f"{w}: 持つのは line・role・text だけ")
+        s = next((x for x in speeches(n_split) if x["start_line"] <= ln <= x["end_line"]), None)
+        if not s or s["role"] != v.get("role"):
+            errs.append(f"{w}: role「{v.get('role')}」がその行を含む発言の見出しの役職（{s['role'] if s else None}）と違います")
+        body = line_body(n_lines[ln - 1])
+        txt = v.get("text") or ""
+        if txt == body:
+            continue
+        if ln in nd.get("cut_ok_lines", []) and txt and body.startswith(txt) and txt.endswith("。"):
+            continue
+        errs.append(f"{w}: text がその行と一字も同じではありません" + ("（文の切れ目で止めるなら、行の頭から「。」まで）" if ln in nd.get("cut_ok_lines", []) else ""))
 
 
 def check_draft(path: Path, quiet: bool = False) -> list[str]:
@@ -3255,6 +4133,7 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
             "discussion": tdis0,
             "result_lines": whole["result_lines"],
             **({"chair_after_lines": whole["chair_after_lines"]} if "chair_after_lines" in whole else {}),
+            **({"after_vote": whole["after_vote"]} if "after_vote" in whole else {}),
         }
     elif is_part:
         dp = d.get("part")
@@ -3305,9 +4184,10 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
     if RONTEN is not None:
         r_lines = load_lines(RONTEN["file"])
         r_split = load_split(RONTEN["file"])
-        names, surnames, roles = name_patterns(r_split, *[load_split(m["file"]) for m in MORE], s_split, *rg_extra)
+        pat_splits = [r_split, *[load_split(m["file"]) for m in MORE], s_split, *rg_extra]
     else:
-        names, surnames, roles = name_patterns(s_split, *rg_extra)
+        pat_splits = [s_split, *rg_extra]
+    names, surnames, roles = name_patterns(*pat_splits)
     role_alt = "|".join(sorted((re.escape(r) for r in roles), key=len, reverse=True))
 
     def check_names(where: str, text: str) -> None:
@@ -3315,7 +4195,8 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
             if nm in text:
                 errs.append(f"{where}: 氏名「{nm}」が入っています")
         for sur in surnames:
-            if re.search(re.escape(sur) + "(" + role_alt + "|" + HONORIFIC + ")", text):
+            # OFFICE_PREFIX：名簿の役職が「局長」などのとき、「（氏）議会事務局長」「（氏）教育委員会事務局長」にも当てる（2026-12-17）
+            if re.search(re.escape(sur) + OFFICE_PREFIX + "(" + role_alt + "|" + HONORIFIC + ")", text):
                 errs.append(f"{where}: 「{sur}＋役職」の形の名前が入っている可能性")
 
     def check_numbers(where: str, text: str, src: str) -> None:
@@ -3431,9 +4312,10 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
             if k in sh:
                 errs.append(f"全体のファイルの shinsa は {k} を持たない（区切りの下書きに入れる。予算全体の説明は overall.overview_explanation）")
         # chair_after（採決のあとの委員長の言葉。2026-12-16 追加）は、表の議案に chair_after_lines がある議案だけ（下で確かめる）
-        extra = set(sh) - {"date", "file", "discussion", "results", "chair_after"}
+        # after_vote（採決のあとの協議。2026-12-17 追加）は、表の議案に after_vote がある議案だけ（下で確かめる）
+        extra = set(sh) - {"date", "file", "discussion", "results", "chair_after", "after_vote"}
         if extra:
-            errs.append(f"全体のファイルの shinsa が持ってよいのは date・file・discussion・results（と chair_after）だけ（今 {sorted(extra)}）")
+            errs.append(f"全体のファイルの shinsa が持ってよいのは date・file・discussion・results（と chair_after・after_vote）だけ（今 {sorted(extra)}）")
         prev_end = a
     elif RG:
         # 連合審査会の議案（2026-12-16 追加）：委員会の審査の日は説明を省いた（skipped_explanation）ので explanation は null。
@@ -3665,7 +4547,10 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
             if a_roles and a_roles != {an.get("role")}:
                 errs.append(f"{wa}: role「{an.get('role')}」が見出しの役職 {sorted(a_roles)} と違います")
             summ = an.get("summary") or ""
-            if o_sp is not None and "from_part" not in an:
+            # 同じ日の記録で、議案の範囲の外にある答弁の訂正（2026-12-17 追加。令和6年3月の産業建設 議第6号：議第18号の審査のあとの
+            # 421行）は、表の late_sources に審査の日と同じ日・ファイルで持つ。要約の頭の日付は要らない
+            same_day = an.get("source_date") == SHINSA["date"] and an.get("source_file") == SHINSA["file"]
+            if o_sp is not None and "from_part" not in an and not same_day:
                 # 別の日の記録の答弁は、要約を「１２月１７日の委員会で、」のようにその日で始める。この日の数字だけは原文に無くてよい
                 _, mo, dy = (an.get("source_date") or "--").split("-")
                 head = f"{int(mo)}月{int(dy)}日の委員会で、".translate(str.maketrans("0123456789", "０１２３４５６７８９"))
@@ -3798,7 +4683,14 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
                 lo_what = "もとのやり取りの最後の行"
             if not lns:
                 errs.append(f"{wa}: late の答弁に lines がありません")
+            # 採決を諮ったあとに質疑に戻った所（表の reopen_range。2026-12-17 追加。令和6年3月の予算決算 議第47号の925〜935行）の
+            # late の答弁は、委員間討議と採決の行より後でもよい（もとのやり取りより後であることは見る）
+            rr = b.get("reopen_range") if part is None else None
             for ln in lns:
+                if rr and isinstance(ln, int) and rr[0] <= ln <= rr[1]:
+                    if not lo < ln:
+                        errs.append(f"{wa}: late の {ln} 行は、{lo_what}（{lo} 行）より後ではありません")
+                    continue
                 if not (lo < ln < stop):
                     errs.append(f"{wa}: late の {ln} 行は、{lo_what}（{lo} 行）より後で、{'質疑を終える行' if part is not None else '委員間討議と採決の行'}（{stop} 行）より前ではありません")
 
@@ -4024,6 +4916,16 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
             if isinstance(v, dict) and set(v) != {"line", "text"}:
                 errs.append(f"shinsa.chair_after {v.get('line')}行: 持つのは line・text だけ")
 
+    # 採決のあとの協議（shinsa.after_vote。2026-12-17 追加。令和6年3月の予算決算 議第39号の全体のファイル）。表に after_vote がある
+    # 議案の全体のファイルだけが持つ。ほかの下書き（前の会期のものも）は項目を持たない
+    tav = b.get("after_vote") if overall else None
+    if tav is None:
+        if "after_vote" in sh:
+            errs.append("shinsa.after_vote は、表で採決のあとの協議（after_vote）がある議案の全体のファイル（part00）だけが持つ")
+    else:
+        check_after_vote(tav, sh.get("after_vote"), c, whole["result_shinsa"], b["result_lines"], d.get("irregular"), errs, check_numbers, check_names,
+                         disc=whole["discussion"], sh=sh)
+
     # 採決のあとの理事者の発言（shinsa.after、[{lines, role, summary}]。2026-12-11 追加。令和7年3月の産業建設
     # 議第32〜34号の376行の市長）：議案の範囲の終わりより後、次の議案の範囲の始まりより前の ◎ の開始行。
     # 表の after_lines と同じ行。項目が無ければ空と読む（ほかの下書きには足さない）
@@ -4148,6 +5050,10 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
     for i in d.get("doubts") or []:
         if not isinstance(i, str):
             errs.append("doubts は文字の並び")
+    # 注記の欄（doubts・point_clue・irregular・unmatched の reason・_note）の、理事者・事務局の氏名（2026-12-17）。
+    # 議員の氏名はよい。氏名は出さず、名簿の役職で知らせる
+    for where, text in note_fields(d):
+        errs.extend(f"{where}: {m}" for m in official_name_hits(text, *pat_splits))
 
     if overall:
         ov = d.get("overall")
@@ -4193,6 +5099,11 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
         if overall:
             ov = d.get("overall") or {}
             print(f"{key} 全体のファイル: 審査の方法 {(ov.get('method') or {}).get('line')}行 / 予算全体の説明 {(ov.get('overview_explanation') or {}).get('lines')}行（{(ov.get('overview_explanation') or {}).get('role')}） / 区切り {len(ov.get('parts') or [])} / 討議の ◆ {len(all_q)}")
+        av_ = sh.get("after_vote") if overall else None
+        if isinstance(av_, dict):
+            sts_ = [x for x in av_.get("statements") or [] if isinstance(x, dict)]
+            who_ = collections.Counter(x.get("speaker") for x in sts_ if not x.get("chair"))
+            print(f"  採決のあとの協議 {av_.get('date')} {(av_.get('range') or [None, None])[0]}〜{(av_.get('range') or [None, None])[1]}行: " + (f"採決の前の言葉 {[x.get('line') for x in av_['announced'] if isinstance(x, dict)]}行 / " if isinstance(av_.get("announced"), list) else "") + f"発言 {sum(who_.values())}（" + "・".join(f"{k}{v}" for k, v in who_.items()) + f"） / 委員長の言葉 {sum(1 for x in sts_ if x.get('chair'))} / 決まったこと {len(av_.get('decided') or [])}行 / 翌日 {len(((av_.get('next_day') or {}).get('words')) or [])}行")
         print(f"{key}" + (f" 区切り{part['no']}「{part['label']}」" if part else "") + f": やり取り {len(exchanges)} / 答弁の要約 {n_ans} / unmatched {len(sh.get('unmatched') or [])} / ◆ {len(all_q)} ◎ {len(all_a)}")
         if part:
             who = collections.Counter(e.get("questioner") for e in exchanges)
@@ -4361,6 +5272,10 @@ def cmd_check_bill(bill: str, session: str | None = None) -> None:
     if d0:
         sts = (d0["shinsa"].get("discussion") or {}).get("statements") or []
         print(f"全体のファイル: 委員間討議の発言 {sum(1 for s in sts if not s.get('chair'))}（" + "・".join(s.get("speaker") for s in sts if not s.get("chair")) + "）/ 委員長の言葉 " + "・".join(f"{s.get('line')}行" for s in sts if s.get("chair")) + f" / 結果 {[r.get('line') for r in d0['shinsa'].get('results') or []]}")
+        av_ = d0["shinsa"].get("after_vote")
+        if isinstance(av_, dict):
+            sts_ = [x for x in av_.get("statements") or [] if isinstance(x, dict)]
+            print("採決のあとの協議: " + (f"採決の前の言葉 {[x.get('line') for x in av_['announced'] if isinstance(x, dict)]}行 / " if isinstance(av_.get("announced"), list) else "") + f"発言 {sum(1 for x in sts_ if not x.get('chair'))} / 委員長の言葉 {sum(1 for x in sts_ if x.get('chair'))} / 決まったこと {len(av_.get('decided') or [])}行 / 翌日 {len(((av_.get('next_day') or {}).get('words')) or [])}行")
     if errs:
         print(f"NG（{len(errs)} 件）")
         for e in errs:

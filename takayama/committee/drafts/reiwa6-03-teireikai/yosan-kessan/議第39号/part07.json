@@ -1,0 +1,46 @@
+{
+  "session": "reiwa6-03-teireikai",
+  "bill_numbers": [
+    "議第39号"
+  ],
+  "committee": "予算決算特別委員会",
+  "ronten": null,
+  "part": {
+    "no": 7,
+    "label": "第１１款公債費及び第１２款予備費"
+  },
+  "shinsa": {
+    "date": "2024-03-21",
+    "file": "2024-03-21_yosan-kessan_shinsa.txt",
+    "range": [
+      1134,
+      1148
+    ],
+    "open": {
+      "line": 1146,
+      "text": "ただいま説明のありました第１１款公債費及び第１２款予備費について、御質疑のある委員の挙手を願います。"
+    },
+    "close": {
+      "line": 1148,
+      "text": "御質疑はないようでありますので、以上をもちまして、質疑を終結します。"
+    },
+    "explanation": [
+      {
+        "lines": [
+          1135
+        ],
+        "role": "財務部長"
+      }
+    ],
+    "exchanges": [],
+    "unmatched": [],
+    "no_question": {
+      "line": 1148,
+      "text": "御質疑はないようでありますので、以上をもちまして、質疑を終結します。"
+    }
+  },
+  "doubts": [
+    "区切り7は質疑が無い（範囲に ◆ が無い）。exchanges と unmatched は空の配列にし、shinsa.no_question に1148行の委員長の言葉を入れた（表の no_question_line）。close も1148行。1147行の〔「なし」と呼ぶ者あり〕は入れていない。1149行の「休憩します。」は質疑を終えたあと（令和7年3月の議第40号の区切り7と同じ形）。"
+  ],
+  "irregular": []
+}

@@ -1,0 +1,691 @@
+"""
+committee_tool.py のテスト（高山市版、2026-12-17）。
+
+  python -m unittest takayama/scripts/test_committee_tool.py
+
+標準ライブラリだけで動く。いまは、採決のあとの協議（shinsa.after_vote。令和6年3月の予算決算 議第39号）の確かめと、
+令和6年3月定例会の表（reiwa6-03-teireikai）を見る。after_vote は、正しい形の下書き（記録から組み立てる）が通ることと、
+わざと崩した下書きで止まること（否定のテスト）を確かめる。注記の欄（doubts など）の理事者・事務局の氏名の確かめも見る
+（テストの中に実在の氏名は書かない。名簿から引くか、作った氏名を使う）。
+"""
+
+from __future__ import annotations
+
+import copy
+import json
+import re
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import committee_tool as ct  # noqa: E402
+
+SESSION = "reiwa6-03-teireikai"
+
+
+def table_39() -> tuple[dict, dict]:
+    c = ct.SESSIONS[SESSION]["yosan-kessan"]
+    b = next(x for x in c["bills"] if x["bill_numbers"] == ["議第39号"])
+    return c, b
+
+
+def checkers(errs: list[str]):
+    """check_draft の中の check_numbers・check_names と同じ確かめ（3月21日の記録の名簿と見出しから）。"""
+    names, surnames, roles = ct.name_patterns(ct.load_split(ct.YK6_0321["file"]))
+    role_alt = "|".join(sorted((re.escape(r) for r in roles), key=len, reverse=True))
+
+    def check_numbers(where: str, text: str, src: str) -> None:
+        for tok in ct.NUM_TOKEN.findall(text):
+            if tok not in src:
+                errs.append(f"{where}: 数字「{tok}」が原文にありません")
+        for q in ct.QUOTE_ANY.findall(text):
+            if q not in src:
+                errs.append(f"{where}: 「{q}」が原文にありません")
+
+    def check_names(where: str, text: str) -> None:
+        for nm in names:
+            if nm in text:
+                errs.append(f"{where}: 氏名「{nm}」が入っています")
+        for sur in surnames:
+            if re.search(re.escape(sur) + ct.OFFICE_PREFIX + "(" + role_alt + "|" + ct.HONORIFIC + ")", text):
+                errs.append(f"{where}: 「{sur}＋役職」の形の名前が入っている可能性")
+
+    return check_numbers, check_names
+
+
+def good_after_vote() -> tuple[dict, list]:
+    """記録から組み立てた、決まりどおりの after_vote と irregular。要約は数字も名前も無い短い文。"""
+    _, b = table_39()
+    tav = b["after_vote"]
+    lines = ct.load_lines(tav["shinsa"]["file"])
+    split = ct.load_split(tav["shinsa"]["file"])
+    a, z = tav["range"]
+    sts: list[dict] = []
+    no = 0
+    for s in ct.speeches(split):
+        if not (a <= s["start_line"] <= z):
+            continue
+        if s["start_line"] == 1575:
+            # 委員長の言葉（協議の決め方。1576行の中の文）
+            sts.append({"chair": True, "line": 1576, "text": "最終的には、全会一致でないと決議も出せませんので、皆様方の採決を後で取りたいと思っております。"})
+        if s["marker"] in ("◆", "◎"):
+            no += 1
+            sts.append({
+                "no": no,
+                "lines": [s["start_line"]],
+                "speaker": s["speaker"] if s["marker"] == "◆" else s["role"],
+                "summary": "協議の進め方について述べた。",
+            })
+    n_lines = ct.load_lines(tav["next_day"]["shinsa"]["file"])
+    words = []
+    for ln, role in ((89, "委員長"), (90, "委員長"), (91, "市長"), (92, "市長")):
+        body = ct.line_body(n_lines[ln - 1])
+        if ln == 92:
+            body = body[: body.index("。") + 1]  # 文の切れ目で止めて引く
+        words.append({"line": ln, "role": role, "text": body})
+    av = {
+        "announced": [{"line": ln, "text": ct.line_body(lines[ln - 1])} for ln in tav["announced_lines"]],
+        "date": tav["shinsa"]["date"],
+        "file": tav["shinsa"]["file"],
+        "range": tav["range"],
+        "opening": {"line": 1572, "text": ct.line_body(lines[1571])},
+        "statements": sts,
+        "decided": [{"line": ln, "text": ct.line_body(lines[ln - 1])} for ln in tav["decided_lines"]],
+        "next_day": {"date": tav["next_day"]["shinsa"]["date"], "file": tav["next_day"]["shinsa"]["file"], "words": words},
+    }
+    irregular = [{"lines": [1602, 1623, 1628], "what": "〔発言する者あり〕〔「何を言っているのや」と呼ぶ者あり〕（だれの声か分からない）"}]
+    return av, irregular
+
+
+def good_shinsa() -> dict:
+    """下書きの shinsa のうち、announced の二重を見るのに使う所（委員間討議の quotes・closing と、採決の結果）。記録から組み立てる。"""
+    lines = ct.load_lines(ct.YK6_0321["file"])
+    lb = lambda ln: {"line": ln, "text": ct.line_body(lines[ln - 1])}  # noqa: E731
+    return {
+        "discussion": {"held": True, "quotes": [lb(1449)], "statements": [], "closing": lb(1546)},
+        "results": [lb(1561), lb(1564)],
+    }
+
+
+def run(av, irregular, tav: dict | None = None, disc: dict | None = None, sh: dict | None = None) -> list[str]:
+    c, b = table_39()
+    errs: list[str] = []
+    cn, cm = checkers(errs)
+    ct.check_after_vote(tav or b["after_vote"], av, c, b["result_shinsa"], b["result_lines"], irregular, errs, cn, cm,
+                        disc=disc or b["discussion"], sh=sh or good_shinsa())
+    return errs
+
+
+class AfterVoteTableTest(unittest.TestCase):
+    def test_table_shape(self) -> None:
+        _, b = table_39()
+        tav = b["after_vote"]
+        self.assertEqual(tav["range"], [1571, 1645])
+        self.assertEqual(tav["opening_line"], 1572)
+        lines = ct.load_lines(tav["shinsa"]["file"])
+        self.assertIn("決議についてを議題とします", lines[1571])
+        # ◆11（倉田8・車戸2・益田1）、◎8（議会事務局長）
+        split = ct.load_split(tav["shinsa"]["file"])
+        sp = [s for s in ct.speeches(split) if 1571 <= s["start_line"] <= 1645]
+        q = [s["speaker"] for s in sp if s["marker"] == "◆"]
+        self.assertEqual((len(q), q.count("倉田博之"), q.count("車戸明良"), q.count("益田大輔")), (11, 8, 2, 1))
+        self.assertEqual([s["role"] for s in sp if s["marker"] == "◎"], ["議会事務局長"] * 8)
+
+
+class AfterVoteGoodTest(unittest.TestCase):
+    def test_good_passes(self) -> None:
+        av, irr = good_after_vote()
+        self.assertEqual(run(av, irr), [])
+
+    def test_verbatim_with_mayor_name_passes(self) -> None:
+        # 90行は頭の市長への呼びかけ（市長の氏＋市長）も含めて記録の字のまま。この字には氏名の確かめをかけない
+        # （同じ字を要約に書けば止まる：test_mayor_name_in_summary）
+        av, irr = good_after_vote()
+        n_lines = ct.load_lines(ct.YK6_0322["file"])
+        self.assertEqual(av["next_day"]["words"][1]["text"], ct.line_body(n_lines[89]))
+        errs: list[str] = []
+        _, cn = checkers(errs)
+        cn("x", av["next_day"]["words"][1]["text"])
+        self.assertTrue(errs, "90行の字に、市長の氏＋役職が当たらない（名簿を確かめる）")
+        self.assertEqual(run(av, irr), [])
+
+    def test_full_mayor_line_passes(self) -> None:
+        av, irr = good_after_vote()
+        n_lines = ct.load_lines(ct.YK6_0322["file"])
+        av["next_day"]["words"][3]["text"] = ct.line_body(n_lines[91])
+        self.assertEqual(run(av, irr), [])
+
+
+class AfterVoteNegativeTest(unittest.TestCase):
+    """わざと崩した下書きで止まる。"""
+
+    def assertStops(self, av, irr, needle: str, tav: dict | None = None, disc: dict | None = None, sh: dict | None = None) -> None:
+        errs = run(av, irr, tav, disc, sh)
+        self.assertTrue(errs, "止まらなかった")
+        self.assertTrue(any(needle in e for e in errs), f"「{needle}」の誤りが無い: {errs}")
+
+    def test_missing(self) -> None:
+        _, irr = good_after_vote()
+        self.assertStops(None, irr, "after_vote（date・file")
+
+    def test_extra_key(self) -> None:
+        av, irr = good_after_vote()
+        av["title"] = "附帯決議の協議"
+        self.assertStops(av, irr, "が持つのは")
+
+    def test_wrong_range(self) -> None:
+        av, irr = good_after_vote()
+        av["range"] = [1565, 1645]
+        self.assertStops(av, irr, "after_vote.range")
+
+    def test_opening_changed(self) -> None:
+        av, irr = good_after_vote()
+        av["opening"]["text"] = "附帯決議について協議します。"
+        self.assertStops(av, irr, "after_vote.opening: text が 1572 行")
+
+    def test_opening_wrong_line(self) -> None:
+        av, irr = good_after_vote()
+        av["opening"] = {"line": 1573, "text": ct.line_body(ct.load_lines(ct.YK6_0321["file"])[1572])}
+        self.assertStops(av, irr, "after_vote.opening の行は [1572]")
+
+    def test_member_dropped(self) -> None:
+        av, irr = good_after_vote()
+        av["statements"] = [x for x in av["statements"] if x.get("lines") != [1604]]
+        for i, x in enumerate([x for x in av["statements"] if not x.get("chair")], 1):
+            x["no"] = i
+        self.assertStops(av, irr, "statements に入っていない ◆・◎: [1604]")
+
+    def test_member_twice(self) -> None:
+        av, irr = good_after_vote()
+        st = next(x for x in av["statements"] if x.get("lines") == [1586])
+        st["lines"] = [1586, 1604]
+        av["statements"] = [x for x in av["statements"] if x.get("lines") != [1604]]
+        for i, x in enumerate([x for x in av["statements"] if not x.get("chair")], 1):
+            x["no"] = i
+        st2 = next(x for x in av["statements"] if x.get("lines") == [1574])
+        st2["lines"] = [1574, 1577]
+        self.assertStops(av, irr, "同じ ◆・◎ が2回")
+
+    def test_secretary_with_name(self) -> None:
+        av, irr = good_after_vote()
+        st = next(x for x in av["statements"] if x.get("lines") == [1587])
+        st["speaker"] = "川田秀文"
+        self.assertStops(av, irr, "speaker「川田秀文」")
+
+    def test_name_in_summary(self) -> None:
+        av, irr = good_after_vote()
+        st = next(x for x in av["statements"] if x.get("lines") == [1587])
+        st["summary"] = "川田議会事務局長が、附帯決議と附帯意見と決議の違いを説明した。"
+        self.assertStops(av, irr, "氏「川田」")
+
+    def test_mayor_name_in_summary(self) -> None:
+        # 記録の字のままの欄（90行）にある市長の氏＋役職も、こちらが書く要約に写せば止まる
+        av, irr = good_after_vote()
+        head = av["next_day"]["words"][1]["text"]
+        head = head[: head.index("市長") + 2]
+        st = next(x for x in av["statements"] if x.get("lines") == [1587])
+        st["summary"] = head + "に伝える意見の形を説明した。"
+        self.assertStops(av, irr, "＋役職」の形の名前")
+
+    def test_number_not_in_source(self) -> None:
+        av, irr = good_after_vote()
+        st = next(x for x in av["statements"] if x.get("lines") == [1618])
+        st["summary"] = "述べる場は３パターンではなく４パターンあると述べた。"
+        self.assertStops(av, irr, "数字「４パタ")
+
+    def test_too_many_sentences(self) -> None:
+        av, irr = good_after_vote()
+        st = next(x for x in av["statements"] if x.get("lines") == [1574])
+        st["summary"] = "一。二。三。四。"
+        self.assertStops(av, irr, "要約は1〜3文")
+
+    def test_irregular_as_statement(self) -> None:
+        av, irr = good_after_vote()
+        av["statements"].append({"no": 20, "lines": [1628], "speaker": "不明", "summary": "何を言っているのかと言った。"})
+        self.assertStops(av, irr, "lines 1628 は協議の範囲の中の ◆・◎ の開始行ではありません")
+
+    def test_irregular_missing(self) -> None:
+        av, _ = good_after_vote()
+        self.assertStops(av, [{"lines": [1602, 1623], "what": "発言する者あり"}], "1628 行（不規則発言）が irregular にありません")
+
+    def test_chair_paraphrased(self) -> None:
+        av, irr = good_after_vote()
+        ch = next(x for x in av["statements"] if x.get("chair"))
+        ch["text"] = "全会一致でないと決議は出せないと述べた。"
+        self.assertStops(av, irr, "text がその行にそのままありません")
+
+    def test_chair_not_chair_line(self) -> None:
+        av, irr = good_after_vote()
+        ch = next(x for x in av["statements"] if x.get("chair"))
+        ch["line"] = 1574
+        ch["text"] = "皆さんとの議論"
+        self.assertStops(av, irr, "委員長の発言の中の行ではありません")
+
+    def test_chair_same_as_decided(self) -> None:
+        av, irr = good_after_vote()
+        lines = ct.load_lines(ct.YK6_0321["file"])
+        av["statements"].append({"chair": True, "line": 1640, "text": ct.line_body(lines[1639])})
+        self.assertStops(av, irr, "opening・decided の行と同じ行")
+
+    def test_out_of_order(self) -> None:
+        av, irr = good_after_vote()
+        av["statements"][0], av["statements"][1] = av["statements"][1], av["statements"][0]
+        self.assertStops(av, irr, "記録の順")
+
+    def test_decided_summarized(self) -> None:
+        av, irr = good_after_vote()
+        av["decided"][6]["text"] = "全員一致で、委員長が意見を述べることに決めた。"
+        self.assertStops(av, irr, "after_vote.decided: text が 1640 行")
+
+    def test_decided_line_dropped(self) -> None:
+        av, irr = good_after_vote()
+        av["decided"] = av["decided"][:-1]
+        self.assertStops(av, irr, "after_vote.decided の行は")
+
+    def test_next_day_chair_cut(self) -> None:
+        av, irr = good_after_vote()
+        av["next_day"]["words"][1]["text"] = "ふるさと納税には相当な覚悟を持って取り組んでいただきたいと存じます。"
+        self.assertStops(av, irr, "next_day 90行: text")
+
+    def test_next_day_chair_head_cut(self) -> None:
+        # 90行を、頭の市長への呼びかけ（読点まで）を除いて書いたもの（記録の字と違う。head_cut はやめた）
+        av, irr = good_after_vote()
+        n_lines = ct.load_lines(ct.YK6_0322["file"])
+        body = ct.line_body(n_lines[89])
+        av["next_day"]["words"][1]["text"] = body[body.index("、") + 1:]
+        self.assertStops(av, irr, "next_day 90行: text がその行と一字も同じではありません")
+
+    def test_next_day_chair_name_only_cut(self) -> None:
+        # 90行の頭の氏名と役職だけを除いたもの
+        av, irr = good_after_vote()
+        n_lines = ct.load_lines(ct.YK6_0322["file"])
+        body = ct.line_body(n_lines[89])
+        av["next_day"]["words"][1]["text"] = body[body.index("市長") + 2:]
+        self.assertStops(av, irr, "next_day 90行: text")
+
+    def test_next_day_chair_cut_middle(self) -> None:
+        # 途中の字を削ったもの
+        av, irr = good_after_vote()
+        av["next_day"]["words"][1]["text"] = av["next_day"]["words"][1]["text"].replace("相当な", "")
+        self.assertStops(av, irr, "next_day 90行: text")
+
+    def test_next_day_chair_stop_at_period(self) -> None:
+        # 90行は cut_ok_lines ではないので、行の頭から「。」までで止めたものも止まる
+        av, irr = good_after_vote()
+        t = av["next_day"]["words"][1]["text"]
+        av["next_day"]["words"][1]["text"] = t[: t.index("。") + 1]
+        self.assertStops(av, irr, "next_day 90行: text")
+
+    def test_next_day_note(self) -> None:
+        # next_day は _note を持たない
+        av, irr = good_after_vote()
+        av["next_day"]["_note"] = "90行は、行の字のまま引いた。"
+        self.assertStops(av, irr, "next_day は {date, file, words}")
+
+    def test_next_day_mayor_cut_mid_sentence(self) -> None:
+        av, irr = good_after_vote()
+        av["next_day"]["words"][3]["text"] = "今回のふるさと納税の件につきましては"
+        self.assertStops(av, irr, "next_day 92行: text")
+
+    def test_next_day_role(self) -> None:
+        av, irr = good_after_vote()
+        av["next_day"]["words"][2]["role"] = "委員長"
+        self.assertStops(av, irr, "next_day 91行: role")
+
+    def test_next_day_missing_line(self) -> None:
+        av, irr = good_after_vote()
+        av["next_day"]["words"] = av["next_day"]["words"][:3]
+        self.assertStops(av, irr, "next_day.words の行は [89, 90, 91, 92]")
+
+    def test_next_day_wrong_date(self) -> None:
+        av, irr = good_after_vote()
+        av["next_day"]["date"] = "2024-03-21"
+        self.assertStops(av, irr, "next_day の date・file")
+
+    def test_table_range_before_vote(self) -> None:
+        av, irr = good_after_vote()
+        _, b = table_39()
+        tav = copy.deepcopy(b["after_vote"])
+        tav["range"] = [1560, 1645]
+        self.assertStops(av, irr, "採決の結果", tav)
+
+    def test_table_next_day_inside_bill(self) -> None:
+        av, irr = good_after_vote()
+        _, b = table_39()
+        tav = copy.deepcopy(b["after_vote"])
+        tav["next_day"]["lines"] = [89, 90, 91, 92, 93]
+        self.assertStops(av, irr, "その日の最初の議案の範囲", tav)
+
+
+class AnnouncedTest(unittest.TestCase):
+    """採決の前の委員長の言葉（after_vote.announced。表の announced_lines。3月21日 1552〜1553行）。"""
+
+    def assertStops(self, av, irr, needle: str, tav: dict | None = None, disc: dict | None = None, sh: dict | None = None) -> None:
+        errs = run(av, irr, tav, disc, sh)
+        self.assertTrue(errs, "止まらなかった")
+        self.assertTrue(any(needle in e for e in errs), f"「{needle}」の誤りが無い: {errs}")
+
+    def tav(self, **kw) -> dict:
+        _, b = table_39()
+        t = copy.deepcopy(b["after_vote"])
+        t.update(kw)
+        return t
+
+    def test_table_lines(self) -> None:
+        _, b = table_39()
+        self.assertEqual(b["after_vote"]["announced_lines"], [1552, 1553])
+        lines = ct.load_lines(ct.YK6_0321["file"])
+        self.assertIn("決議を行うべきとの意見がありました", lines[1551])
+        self.assertIn("議案の採決の後、改めて協議を行います", lines[1552])
+        # 委員間討議の終わり（1546）より後、採決の結果（1561・1564）より前
+        self.assertTrue(b["discussion"]["closing_line"] < 1552 < 1553 < min(b["result_lines"]))
+
+    def test_good_has_announced(self) -> None:
+        av, irr = good_after_vote()
+        self.assertEqual([x["line"] for x in av["announced"]], [1552, 1553])
+        self.assertEqual(run(av, irr), [])
+
+    def test_missing(self) -> None:
+        av, irr = good_after_vote()
+        del av["announced"]
+        self.assertStops(av, irr, "が持つのは announced・")
+
+    def test_text_changed(self) -> None:
+        av, irr = good_after_vote()
+        av["announced"][0]["text"] = "委員間討議で、決議を行うべきとの意見があった。"
+        self.assertStops(av, irr, "after_vote.announced: text が 1552 行と一字も同じではありません")
+
+    def test_text_with_head_space(self) -> None:
+        av, irr = good_after_vote()
+        lines = ct.load_lines(ct.YK6_0321["file"])
+        av["announced"][1]["text"] = lines[1552]  # 行の頭の全角の空白を残したまま
+        self.assertStops(av, irr, "text が 1553 行と一字も同じではありません")
+
+    def test_line_dropped(self) -> None:
+        av, irr = good_after_vote()
+        av["announced"].pop()
+        self.assertStops(av, irr, "after_vote.announced の行は [1552, 1553]")
+
+    def test_progress_line_added(self) -> None:
+        av, irr = good_after_vote()
+        lines = ct.load_lines(ct.YK6_0321["file"])
+        av["announced"].append({"line": 1554, "text": ct.line_body(lines[1553])})  # 「休憩します。」は入れない
+        self.assertStops(av, irr, "after_vote.announced の行は [1552, 1553]")
+
+    def test_wrong_line(self) -> None:
+        av, irr = good_after_vote()
+        av["announced"][0]["line"] = 1551
+        self.assertStops(av, irr, "after_vote.announced の行は [1552, 1553]")
+
+    def test_not_array(self) -> None:
+        av, irr = good_after_vote()
+        av["announced"] = "ただいまの委員間討議におきまして、決議を行うべきとの意見がありました。"
+        self.assertStops(av, irr, "after_vote.announced は配列")
+
+    def test_extra_item_key(self) -> None:
+        av, irr = good_after_vote()
+        av["announced"][0]["role"] = "委員長"
+        self.assertStops(av, irr, "after_vote.announced 1552行: 持つのは line・text だけ")
+
+    def test_table_before_discussion_end(self) -> None:
+        av, irr = good_after_vote()
+        lines = ct.load_lines(ct.YK6_0321["file"])
+        av["announced"] = [{"line": 1544, "text": ct.line_body(lines[1543])}]
+        self.assertStops(av, irr, "委員間討議の終わり（1546 行）より後、採決の結果の行", self.tav(announced_lines=[1544]))
+
+    def test_table_at_closing(self) -> None:
+        av, irr = good_after_vote()
+        lines = ct.load_lines(ct.YK6_0321["file"])
+        av["announced"] = [{"line": 1546, "text": ct.line_body(lines[1545])}]
+        self.assertStops(av, irr, "委員間討議の終わり（1546 行）より後", self.tav(announced_lines=[1546]))
+
+    def test_table_after_result(self) -> None:
+        av, irr = good_after_vote()
+        lines = ct.load_lines(ct.YK6_0321["file"])
+        av["announced"] = [{"line": 1566, "text": ct.line_body(lines[1565])}]
+        self.assertStops(av, irr, "採決の結果の行（[1561, 1564]）より前ではありません", self.tav(announced_lines=[1566]))
+
+    def test_table_not_chair(self) -> None:
+        av, irr = good_after_vote()
+        lines = ct.load_lines(ct.YK6_0321["file"])
+        sp = ct.load_split(ct.YK6_0321["file"])
+        # 1547〜1560行のうち、委員長の発言の中ではない行（〔「異議あり」と呼ぶ者あり〕など）があれば、それで止まる
+        ln = next((x for x in range(1547, 1561)
+                   if not any(s["start_line"] <= x <= s["end_line"] and s["marker"] == "○" and s["role"] == "委員長" for s in ct.speeches(sp))), None)
+        if ln is None:
+            self.skipTest("1547〜1560行はどれも委員長の発言の中")
+        av["announced"] = [{"line": ln, "text": ct.line_body(lines[ln - 1])}]
+        self.assertStops(av, irr, "委員長の発言の中の行ではありません", self.tav(announced_lines=[ln]))
+
+    def test_table_unsorted(self) -> None:
+        av, irr = good_after_vote()
+        av["announced"].reverse()
+        self.assertStops(av, irr, "記録の順の行の配列", self.tav(announced_lines=[1553, 1552]))
+
+    def test_table_without_discussion(self) -> None:
+        av, irr = good_after_vote()
+        _, b = table_39()
+        disc = {k: v for k, v in b["discussion"].items() if k != "closing_line"}
+        self.assertStops(av, irr, "委員間討議（closing_line）がある議案", disc=disc)
+
+    def test_not_in_table(self) -> None:
+        av, irr = good_after_vote()
+        t = self.tav()
+        del t["announced_lines"]
+        self.assertStops(av, irr, "announced は、表に採決の前の委員長の言葉", t)
+
+    def test_twice_with_closing(self) -> None:
+        av, irr = good_after_vote()
+        sh = good_shinsa()
+        sh["discussion"]["closing"] = dict(av["announced"][0])
+        self.assertStops(av, irr, "after_vote.announced 1552行: discussion.closing と同じ行です（二重に入れない）", sh=sh)
+
+    def test_twice_with_discussion_chair(self) -> None:
+        av, irr = good_after_vote()
+        sh = good_shinsa()
+        sh["discussion"]["statements"].append({"chair": True, **av["announced"][1]})
+        self.assertStops(av, irr, "after_vote.announced 1553行: discussion.statements と同じ行です", sh=sh)
+
+    def test_twice_with_results(self) -> None:
+        av, irr = good_after_vote()
+        sh = good_shinsa()
+        sh["results"].insert(0, dict(av["announced"][0]))
+        self.assertStops(av, irr, "after_vote.announced 1552行: results と同じ行です", sh=sh)
+
+    def test_twice_with_chair_after(self) -> None:
+        av, irr = good_after_vote()
+        sh = good_shinsa()
+        sh["chair_after"] = [dict(av["announced"][1])]
+        self.assertStops(av, irr, "after_vote.announced 1553行: chair_after と同じ行です", sh=sh)
+
+    def test_twice_with_after_vote_chair(self) -> None:
+        av, irr = good_after_vote()
+        av["statements"].insert(0, {"chair": True, **av["announced"][0]})
+        self.assertStops(av, irr, "after_vote.announced 1552行: after_vote.statements と同じ行です")
+
+
+class AfterVoteOnlyWhereTableSaysTest(unittest.TestCase):
+    """表に after_vote が無い議案の下書きに after_vote を足すと止まる（前の会期の下書きを写して確かめる）。"""
+
+    def test_other_draft_with_after_vote(self) -> None:
+        src = ct.DRAFTS_ROOT / "reiwa6-06-teireikai" / "yosan-kessan" / "議第78号.json"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            dst = root / "reiwa6-06-teireikai" / "yosan-kessan" / "議第78号.json"
+            dst.parent.mkdir(parents=True)
+            shutil.copy(src, dst)
+            saved = ct.DRAFTS_ROOT
+            ct.DRAFTS_ROOT = root
+            try:
+                self.assertEqual(ct.check_draft(dst, quiet=True), [])
+                d = json.loads(dst.read_text(encoding="utf-8"))
+                d["shinsa"]["after_vote"], _ = good_after_vote()
+                dst.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+                errs = ct.check_draft(dst, quiet=True)
+            finally:
+                ct.DRAFTS_ROOT = saved
+        self.assertTrue(any("after_vote は、表で採決のあとの協議" in e for e in errs), errs)
+
+
+def fake_split() -> dict:
+    """作った氏名の名簿（理事者・事務局・議員）。"""
+    return {
+        "roster": [
+            {"group": "出席議員", "role": "委員", "name": "乙山花子", "line": 1},
+            {"group": "出席議員", "role": "委員", "name": "丙川　一", "line": 2},
+            {"group": "理事者", "role": "市長", "name": "甲野　太郎", "line": 3},
+            {"group": "理事者", "role": "教育委員会事務局長", "name": "丁田次郎", "line": 4},
+            {"group": "理事者", "role": "総務課職員", "name": "川　三郎", "line": 5},
+            {"group": "事務局", "role": "局長", "name": "戊井四郎", "line": 6},
+        ],
+        "segments": [],
+    }
+
+
+class NoteNamesUnitTest(unittest.TestCase):
+    """official_name_hits（作った名簿で）：理事者・事務局の氏名は止まり、議員の氏名や人でない言い方は止まらない。"""
+
+    def hits(self, text: str) -> list[str]:
+        return ct.official_name_hits(text, fake_split())
+
+    def test_full_name(self) -> None:
+        self.assertEqual(self.hits("答弁した甲野太郎は"), ["理事者・事務局の氏名（市長）が入っています"])
+
+    def test_surname_role(self) -> None:
+        self.assertTrue(self.hits("「甲野市長が述べた」"))
+        self.assertTrue(self.hits("甲野さんが"))
+
+    def test_kyokucho_hole(self) -> None:
+        # 名簿の役職は「局長」：「（氏）議会事務局長」「（氏）事務局長」にも当てる
+        self.assertTrue(self.hits("戊井議会事務局長の説明"))
+        self.assertTrue(self.hits("戊井事務局長の説明"))
+        self.assertTrue(self.hits("丁田教育委員会事務局長が"))
+        self.assertTrue(self.hits("丁田事務局長が"))
+
+    def test_heading(self) -> None:
+        self.assertTrue(self.hits("見出しは「◎川総務課職員」"))
+
+    def test_members_ok(self) -> None:
+        self.assertEqual(self.hits("乙山花子委員と丙川委員、乙山さん"), [])
+
+    def test_not_person(self) -> None:
+        self.assertEqual(self.hits("高山市長と金森氏の講演"), [])
+
+    def test_inside_longer_surname(self) -> None:
+        # 1字の氏「川」は、議員の氏「丙川」の終わりの字なら当てない
+        self.assertEqual(self.hits("丙川さんが言われた"), [])
+        self.assertTrue(self.hits("川さんが言われた"))
+
+    def test_note_fields(self) -> None:
+        d = {"_note": "a", "doubts": ["b"], "irregular": [{"lines": [1], "what": "c"}],
+             "shinsa": {"exchanges": [{"point_clue": "d"}, {"point_clue": None}], "unmatched": [{"lines": [2], "reason": "e"}],
+                        "after_vote": {"next_day": {"_note": "f"}}}}
+        # next_day._note は使わなくなった（3月22日 90行も記録の字のまま。2026-12-17）ので、注記の欄に数えない
+        self.assertEqual([t for _, t in ct.note_fields(d)], ["a", "b", "c", "d", "e"])
+
+
+class NoteNamesInCheckTest(unittest.TestCase):
+    """check_draft：前の会期の下書きを写し、注記の欄に、記録の名簿の理事者・事務局の氏名を入れると止まる（否定のテスト）。"""
+
+    SRC = ("reiwa8-06-teireikai", "yosan-kessan", "議第49号.json")
+
+    def run_with(self, edit) -> list[str]:
+        src = ct.DRAFTS_ROOT.joinpath(*self.SRC)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            dst = root.joinpath(*self.SRC)
+            dst.parent.mkdir(parents=True)
+            shutil.copy(src, dst)
+            saved = ct.DRAFTS_ROOT
+            ct.DRAFTS_ROOT = root
+            try:
+                d = json.loads(dst.read_text(encoding="utf-8"))
+                edit(d)
+                dst.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+                return ct.check_draft(dst, quiet=True)
+            finally:
+                ct.DRAFTS_ROOT = saved
+
+    def roster(self) -> list[dict]:
+        d = json.loads(ct.DRAFTS_ROOT.joinpath(*self.SRC).read_text(encoding="utf-8"))
+        return ct.load_split(d["shinsa"]["file"])["roster"]
+
+    def person(self, group: str, role: str | None = None) -> dict:
+        return next(p for p in self.roster() if p["group"] == group and (role is None or p["role"] == role))
+
+    def test_as_is(self) -> None:
+        self.assertEqual(self.run_with(lambda d: None), [])
+
+    def test_doubts_full_name(self) -> None:
+        p = self.person("理事者", "市長")
+        errs = self.run_with(lambda d: d.setdefault("doubts", []).append(f"{p['name'].replace('　', '')}が答えた"))
+        self.assertTrue(any("doubts[" in e and "理事者・事務局の氏名（市長）" in e for e in errs), errs)
+
+    def test_doubts_quote_surname(self) -> None:
+        # 記録の引用（「」の中）でも、注記の欄では止まる
+        p = self.person("理事者", "市長")
+        sur = p["name"].split("　")[0]
+        errs = self.run_with(lambda d: d.setdefault("doubts", []).append(f"1行の「{sur}市長が」は「市長が」と書いた"))
+        self.assertTrue(any("doubts[" in e and "「氏＋役職」" in e for e in errs), errs)
+
+    def test_irregular_and_unmatched(self) -> None:
+        p = self.person("事務局", "局長")
+        sur = p["name"].split("　")[0]
+
+        def edit(d: dict) -> None:
+            d.setdefault("irregular", []).append({"lines": [1], "what": f"{sur}議会事務局長の説明"})
+            d["shinsa"].setdefault("unmatched", [])
+            for u in d["shinsa"]["unmatched"]:
+                u["reason"] += f"（{sur}事務局長）"
+        errs = self.run_with(edit)
+        self.assertTrue(any(e.startswith("irregular[") and "「氏＋役職」" in e for e in errs), errs)
+
+    def test_summary_kyokucho_hole(self) -> None:
+        # 要約の確かめ（check_names）も「（氏）議会事務局長」に当たる
+        p = self.person("事務局", "局長")
+        sur = p["name"].split("　")[0]
+
+        def edit(d: dict) -> None:
+            a = d["shinsa"]["exchanges"][0]["answers"][0]
+            a["summary"] = a["summary"][:-1] + f"と{sur}議会事務局長が述べた。"
+        errs = self.run_with(edit)
+        self.assertTrue(any(f"「{sur}＋役職」" in e for e in errs), errs)
+
+    def test_member_ok(self) -> None:
+        p = self.person("出席議員")
+        errs = self.run_with(lambda d: d.setdefault("doubts", []).append(f"{p['name'].replace('　', '')}委員の問い"))
+        self.assertEqual(errs, [])
+
+
+class SessionTableTest(unittest.TestCase):
+    """令和6年3月定例会の表：46件、論点が委員長のまとめの行にそのままある。"""
+
+    def test_count(self) -> None:
+        cs = ct.SESSIONS[SESSION]
+        got = {k: sum(len(b["bill_numbers"]) for b in c["bills"]) for k, c in cs.items()}
+        self.assertEqual(got, {"soumu-kankyou": 7, "fukushi-bunkyou": 13, "sangyou-kensetsu": 12, "yosan-kessan": 14})
+
+    def test_points_in_sources(self) -> None:
+        for c in ct.SESSIONS[SESSION].values():
+            if c["ronten"] is None:
+                continue
+            r = ct.load_lines(c["ronten"]["file"])
+            for b in c["bills"]:
+                srcs = [ct.line_body(r[ln - 1]) for ln in b["source_lines"]]
+                for p in b["points"]:
+                    self.assertTrue(any(p in s for s in srcs), (b["bill_numbers"], p))
+
+    def test_parts_labels(self) -> None:
+        _, b = table_39()
+        for pt in b["parts"]:
+            ls = ct.load_lines(pt["shinsa"]["file"])
+            self.assertIn(pt["label"], ls[pt["open_line"] - 1])
+        self.assertEqual([p["no"] for p in b["parts"]], list(range(1, 10)))
+
+
+if __name__ == "__main__":
+    unittest.main()

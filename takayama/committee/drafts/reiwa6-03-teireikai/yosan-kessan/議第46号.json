@@ -1,0 +1,167 @@
+{
+ "session": "reiwa6-03-teireikai",
+ "bill_numbers": [
+  "議第46号"
+ ],
+ "committee": "予算決算特別委員会",
+ "ronten": null,
+ "shinsa": {
+  "date": "2024-03-22",
+  "file": "2024-03-22_yosan-kessan_shinsa.txt",
+  "range": [
+   774,
+   842
+  ],
+  "explanation": {
+   "lines": [
+    776
+   ],
+   "role": "水道部長"
+  },
+  "no_question": null,
+  "exchanges": [
+   {
+    "no": 1,
+    "questioner": "益田大輔",
+    "question_lines": [
+     818
+    ],
+    "question_summary": "記者会見資料の中のＡＩを活用した漏水リスク調査について、どのくらいの精度が期待されるのか、また、そのことによってこれから仕事がどう変わってくるのか教えてほしい。",
+    "question_quote": null,
+    "points": [],
+    "point_clue": null,
+    "chair": [],
+    "answers": [
+     {
+      "lines": [
+       820
+      ],
+      "role": "上水道課長",
+      "summary": "これまで有水率の向上対策として、不明水の調査や、近年３年間ではまちなかに絞って古い埋設年度の管の調査で４０か所程度漏水箇所を見つけて効果はあったが、有水率という数字には結びつかないというような課題があったので、新たな手法としてＡＩを活用したリスク調査をする。衛星画像のデータや、市で持っている管路の情報等のデータをＡＩに学習させて、漏水があった場合は１００メートル四方で、レベル１からレベル５までの５段階でリスクが分類される。レベル５は一番赤いレベルで、市内全域のうち赤い部分について効率的に調査ができることが期待でき、今後老朽管を更新する場合に色分けで優先順位を決めたりするメリットがあると考えている。"
+     }
+    ],
+    "untouched": null
+   },
+   {
+    "no": 2,
+    "questioner": "益田大輔",
+    "question_lines": [
+     821
+    ],
+    "question_summary": "精度としてどのくらいというデータは出ているのか。",
+    "question_quote": null,
+    "points": [],
+    "point_clue": null,
+    "chair": [],
+    "answers": [
+     {
+      "lines": [
+       822
+      ],
+      "role": "上水道課長",
+      "summary": "まだ実績としては、５年度では大体１０程度で、６年度は５０自治体で採用というようなことは聞いているが、ヒット率でいえば大体３割程度というようなことを聞いている。"
+     }
+    ],
+    "untouched": null
+   },
+   {
+    "no": 3,
+    "questioner": "中筬博之",
+    "question_lines": [
+     823
+    ],
+    "question_summary": "ＡＩを活用した漏水リスク調査の６２０万円という予算は、令和６年度１回だけの調査ということでよいか。",
+    "question_quote": null,
+    "points": [],
+    "point_clue": null,
+    "chair": [],
+    "answers": [
+     {
+      "lines": [
+       824
+      ],
+      "role": "上水道課長",
+      "summary": "そのとおりである。"
+     }
+    ],
+    "untouched": null
+   },
+   {
+    "no": 4,
+    "questioner": "中筬博之",
+    "question_lines": [
+     825
+    ],
+    "question_summary": "この１回の調査で、市域全部を網羅できるということか。",
+    "question_quote": null,
+    "points": [],
+    "point_clue": null,
+    "chair": [],
+    "answers": [
+     {
+      "lines": [
+       826
+      ],
+      "role": "上水道課長",
+      "summary": "そのとおりで、市内全域である。"
+     }
+    ],
+    "untouched": null
+   },
+   {
+    "no": 5,
+    "questioner": "中筬博之",
+    "question_lines": [
+     827
+    ],
+    "question_summary": "予算書では営業費用の中の委託費だと思うが、どのように表現されているのか。",
+    "question_quote": null,
+    "points": [],
+    "point_clue": null,
+    "chair": [],
+    "answers": [
+     {
+      "lines": [
+       829
+      ],
+      "role": "上水道課長",
+      "summary": "予算書の委託料の中の量水器取替業務等委託料の一部である。"
+     }
+    ],
+    "untouched": null
+   }
+  ],
+  "unmatched": [
+   {
+    "lines": [
+     830
+    ],
+    "reason": "「分かりました。以上です。」だけの言葉（830～831行）。答弁は無い。"
+   }
+  ],
+  "discussion": {
+   "held": false,
+   "quotes": [
+    {
+     "line": 837,
+     "text": "申出がないようですので、委員間討議を省略します。"
+    }
+   ],
+   "statements": [],
+   "closing": null
+  },
+  "results": [
+   {
+    "line": 841,
+    "text": "御異議なしと認めます。よって、本案は原案のとおり可決すべきものと決しました。"
+   }
+  ]
+ },
+ "doubts": [
+  "予算決算特別委員会は論点整理の回が無い（ronten は null。やり取りの points は空、point_clue は null）。",
+  "理事者の説明（776～815行、水道部長）は要約しない。",
+  "やり取り2の答弁（822行）の「５年度では大体１０程度で、６年度は５０自治体ですと、採用というようなことは聞いている」は、１０が自治体の数かは言っていないが、記録の字のまま「１０程度」と書いた。",
+  "問いの中の資料のページ（828行「予算書でいうと、３１ページの中に」）と答弁の「予算書３１ページの」（829行）は入れていない。"
+ ],
+ "irregular": []
+}

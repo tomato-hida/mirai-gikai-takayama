@@ -282,6 +282,30 @@ SESSIONS: dict[str, dict] = {
             {"questioner": "倉田博之", "location": "1-①〜⑧", "kind": "段落", "detail": "どれも小項目の題（「着工の遅れについて」など）のあとに本文が続く。文字版は題と本文を改行で分け、本文の頭に全角の空白がある。PDF は題の行のあとに1行あけて本文"},
         ],
     },
+    "r6-03": {
+        "year": 2024,  # 令和6年
+        "raw_txt": "202403ippannsitumon.raw.txt",
+        "pdf": "202403ippannsitumon.pdf",
+        "out_json": "reiwa6-03-teireikai.questions.json",
+        "source_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/019/108/202403ippannsitumon.pdf",
+        "session_slug": "reiwa6-03-teireikai",
+        "title": "令和６年第１回高山市議会定例会 一般質問",
+        "footer_re": re.compile(r"^-\s*(\d+)\s*-$"),
+        "tsuukoku_txt": "kaigiroku/tsuukoku_032600sr.txt",
+        "attendance_txt": "kaigiroku/2024-03-01_dai1gou.txt",
+        "speech_txts": [
+            "kaigiroku/2024-03-08_dai2gou.txt",
+            "kaigiroku/2024-03-11_dai3gou.txt",
+            "kaigiroku/2024-03-12_dai4gou.txt",
+        ],
+        "drafted_on": "2026-12-17",
+        "ruby_fixes": [],
+        # 通告の PDF と文字版（tsuukoku_032600sr.txt）の違い。数と順は同じ。文言は PDF のとおり
+        "notice_text_differences": [
+            {"questioner": "倉田博之", "location": "3-④", "kind": "全角・半角", "detail": "PDF「４１．」→文字版「４１.」、PDF「３９．」→文字版「３９.」、PDF「６２．」→文字版「６２.」、PDF「２７．」→文字版「２７.」"},
+            {"questioner": "倉田博之", "location": "3-⑤", "kind": "全角・半角", "detail": "PDF「約２，」→文字版「約２,」、PDF「約１，」→文字版「約１,」、PDF「４０，」→文字版「４０,」"},
+        ],
+    },
     "r6-06": {
         "year": 2024,  # 令和6年
         "raw_txt": "202406ippan.raw.txt",

@@ -1,0 +1,52 @@
+{
+ "session": "reiwa6-03-teireikai",
+ "bill_numbers": [
+  "議第36号"
+ ],
+ "committee": "予算決算特別委員会",
+ "ronten": null,
+ "shinsa": {
+  "date": "2024-03-19",
+  "file": "2024-03-19_yosan-kessan_shinsa.txt",
+  "range": [
+   357,
+   384
+  ],
+  "explanation": {
+   "lines": [
+    359
+   ],
+   "role": "財務部長"
+  },
+  "no_question": {
+   "line": 378,
+   "text": "御質疑はないようでありますので、以上をもちまして、質疑を終結します。"
+  },
+  "exchanges": [],
+  "unmatched": [],
+  "discussion": {
+   "held": false,
+   "quotes": [
+    {
+     "line": 379,
+     "text": "本案についての委員間討議は省略させていただきます。"
+    }
+   ],
+   "statements": [],
+   "closing": null
+  },
+  "results": [
+   {
+    "line": 383,
+    "text": "御異議なしと認めます。よって、本案は原案のとおり可決すべきものと決しました。"
+   }
+  ]
+ },
+ "doubts": [
+  "予算決算特別委員会は論点整理の回が無い（ronten は null。やり取りの points は空、point_clue は null）。",
+  "質疑は0問。375～376行で委員長が質疑を尋ね、377行は〔「なし」と呼ぶ者あり〕、378行で「御質疑はないようでありますので、以上をもちまして、質疑を終結します。」と言っている。exchanges は空、shinsa.no_question に378行の言葉を入れた。",
+  "理事者の説明（359～374行、財務部長）は要約しない。",
+  "委員長は、委員間討議の申出を尋ねずに「本案についての委員間討議は省略させていただきます。」（379行）と言っている。discussion.quotes には、その行の文をそのまま入れた。"
+ ],
+ "irregular": []
+}

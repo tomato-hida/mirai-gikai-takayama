@@ -81,6 +81,7 @@ export function CommitteeReviewSection({
           anchorId={i === 0 ? COMMITTEE_REVIEW_ANCHOR : undefined}
           toggleId={`committee-review-toggle-${i}`}
           discussionToggleId={`committee-review-discussion-toggle-${i}`}
+          afterVoteToggleId={`committee-review-after-vote-toggle-${i}`}
         />
       ))}
     </>
@@ -92,11 +93,13 @@ function CommitteeReview({
   anchorId,
   toggleId,
   discussionToggleId,
+  afterVoteToggleId,
 }: {
   view: ReturnType<typeof buildCommitteeReviewView>;
   anchorId?: string;
   toggleId: string;
   discussionToggleId: string;
+  afterVoteToggleId: string;
 }) {
   const minutesSearchUrl = toSafeExternalUrl(
     siteConfig.councilMinutesSearchUrl
@@ -115,6 +118,14 @@ function CommitteeReview({
             <li key={line}>{line}</li>
           ))}
         </ul>
+
+        {/* 採決のあとの協議（令和6年3月の議第39号から。ある議案だけ）。結果の行のすぐ下に置く */}
+        {view.afterVote && (
+          <AfterVoteBlock
+            afterVote={view.afterVote}
+            toggleId={afterVoteToggleId}
+          />
+        )}
 
         {/* 採決のあとの理事者の発言（ある議案だけ）。結果の行の下に置く */}
         {view.after && (
@@ -369,6 +380,68 @@ function CommitteeReview({
   );
 }
 
+/**
+ * 採決のあとの協議（令和6年3月の議第39号）：採決の前の委員長の言葉、始めの言葉を見出しにした発言の要約
+ * （委員間討議と同じ見た目と畳み方）、決まったこと、翌日の言葉の順
+ */
+function AfterVoteBlock({
+  afterVote,
+  toggleId,
+}: {
+  afterVote: NonNullable<
+    ReturnType<typeof buildCommitteeReviewView>["afterVote"]
+  >;
+  toggleId: string;
+}) {
+  return (
+    <div className="space-y-4 text-sm leading-relaxed">
+      {afterVote.announcedLine && <p>{afterVote.announcedLine}</p>}
+      <ClampedBlock
+        label={afterVote.heading}
+        badge={afterVote.badge}
+        toggleId={toggleId}
+        collapsible={afterVote.statements.length >= CLAMP_MIN_EXCHANGES}
+        bodyClassName={STATEMENTS}
+      >
+        {afterVote.statements.map((x, i) =>
+          // 委員長の言葉は、委員間討議の中の委員長の言葉と同じ見た目
+          "chair" in x ? (
+            // biome-ignore lint/suspicious/noArrayIndexKey: 記録の順のまま並べるだけで、並びは変わらない
+            <p key={`c-${i}`} className="text-sm leading-relaxed">
+              {x.text}
+            </p>
+          ) : (
+            <div key={`s-${x.no}`} className="text-sm leading-relaxed">
+              <p className="font-semibold">
+                <span className="mr-2">{x.no}</span>
+                <span>{x.speaker}</span>
+              </p>
+              <p className="mt-1">{x.summary}</p>
+            </div>
+          )
+        )}
+      </ClampedBlock>
+      <div>
+        <p className="font-semibold">{afterVote.decidedHeading}</p>
+        <div className="mt-1 space-y-1">
+          {afterVote.decidedLines.map((line, i) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: 〔「異議なし」と呼ぶ者あり〕の行は同じ字が続くので、記録の順の番号で見分ける
+            <p key={i}>{line}</p>
+          ))}
+        </div>
+      </div>
+      <div>
+        <p className="font-semibold">{afterVote.nextDayHeading}</p>
+        <div className="mt-1 space-y-1">
+          {afterVote.nextDayLines.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /** 論点の表の1行 */
 function PointRow({
   p,
@@ -565,6 +638,7 @@ function PartTable({ rows }: { rows: CommitteePartRow[] }) {
 function ClampedBlock({
   label,
   labelId,
+  badge,
   toggleId,
   collapsible,
   bodyClassName,
@@ -572,6 +646,8 @@ function ClampedBlock({
   children,
 }: {
   label: string;
+  /** 見出しの前の小さい札（採決のあとの協議だけ） */
+  badge?: string;
   /** 見出しの id（区切りの表から飛ぶ先）。飛んだ先で固定のヘッダーに隠れないように scroll-mt を付ける */
   labelId?: string;
   toggleId: string;
@@ -588,6 +664,13 @@ function ClampedBlock({
           id={labelId}
           className="scroll-mt-24 px-4 py-3 text-sm font-semibold pc:scroll-mt-36"
         >
+          {label}
+        </p>
+      ) : badge ? (
+        <p className="px-4 py-3 text-sm font-semibold">
+          <span className="mr-2 inline-block rounded border border-gray-300 px-1.5 text-xs font-normal text-mirai-text-secondary">
+            {badge}
+          </span>
           {label}
         </p>
       ) : (

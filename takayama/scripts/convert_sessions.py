@@ -538,7 +538,15 @@ def chair_of(e: dict, w: str) -> list[dict]:
         if c.get("position") == "after":
             last = max([ln for a in e["answers"] for ln in a["lines"]] + list(qs))
             if not c["line"] > last:
-                fail(f"{w}: 答弁のあとの委員長の言葉（{c['line']} 行）が、最後の答弁より後ではありません")
+                # late でない答弁のあとで、そのあとに late の答弁があるもの（令和6年3月の予算決算 議第40号 やり取り10 の
+                # 234・238行。2026-12-17 追加）：画面では late の答弁の前に出すので、before_late と同じく between にする。
+                # after_answer は、その言葉より後に始まる最初の late の答弁より前の答弁の数
+                k = next((i for i, a in enumerate(e["answers"]) if a.get("late") and min(a["lines"]) > c["line"]), None)
+                last_on_time = max([ln for a in e["answers"] if not a.get("late") for ln in a["lines"]] + list(qs))
+                if k is None or k < 1 or not c["line"] > last_on_time or any(max(a["lines"]) > c["line"] for a in e["answers"][:k]):
+                    fail(f"{w}: 答弁のあとの委員長の言葉（{c['line']} 行）が、最後の答弁より後ではありません")
+                out.append({"position": "between", "after_answer": k, "text": c["text"]})
+                continue
             pos = "after"
         elif c.get("position") == "before_answer":
             first = min(ln for a in e["answers"] if not a.get("late") for ln in a["lines"])
@@ -576,6 +584,50 @@ def chair_of(e: dict, w: str) -> list[dict]:
             fail(f"{w}: 委員長の言葉（{c['line']} 行）が、最初の問いの前でも、問いと問いの間でもありません")
         out.append({"position": pos, "text": c["text"]})
     return out
+
+
+AFTER_VOTE_KEYS = {"date", "file", "range", "opening", "statements", "decided", "next_day"}
+
+
+def build_after_vote(av: dict, members: set[str], where: str) -> dict:
+    """採決のあとの協議（下書きの shinsa.after_vote。令和6年3月の予算決算 議第39号。2026-12-17 追加）→ review.after_vote。
+    採決の前の委員長の言葉（announced）・始めの言葉（opening）・委員長の言葉・決まったこと（decided）・翌日の言葉は記録の字のまま、
+    発言は話し手と要約。行番号・ファイルの名前・range は落とす。announced が無い下書きは空の配列。
+    話し手が委員でないもの（議会事務局長）は、記録のその行の ◎ の見出しの役職であること"""
+    w = f"{where} 採決のあとの協議"
+    extra = set(av) - AFTER_VOTE_KEYS - {"announced"}
+    if extra or not AFTER_VOTE_KEYS <= set(av):
+        fail(f"{w}: 項目が {'・'.join(sorted(AFTER_VOTE_KEYS))}（と announced）ではありません（今 {sorted(av)}）")
+    segs = {s["start_line"]: s for s in load_iinkai_split(av["file"])["segments"] if s["kind"] == "speech"}
+    statements = []
+    for x in av["statements"]:
+        if x.get("chair") is True:
+            if set(x) != {"chair", "line", "text"}:
+                fail(f"{w} 委員長の言葉: 項目が chair・line・text ではありません")
+            statements.append({"chair": True, "text": x["text"]})
+            continue
+        if set(x) != {"no", "lines", "speaker", "summary"}:
+            fail(f"{w} 発言{x.get('no')}: 項目が no・lines・speaker・summary ではありません")
+        is_member = x["speaker"] in members
+        if not is_member:
+            roles = {segs[ln]["role"] for ln in x["lines"] if ln in segs and segs[ln]["marker"] == "◎"}
+            if roles != {x["speaker"]} or not all(ln in segs for ln in x["lines"]):
+                fail(f"{w} 発言{x['no']}: 話し手「{x['speaker']}」が委員でも、記録のその行の ◎ の役職でもありません")
+        statements.append({"no": x["no"], "speaker": x["speaker"], "speaker_is_member": is_member, "summary": x["summary"]})
+    ann = av.get("announced") or []
+    for x in ann:
+        if set(x) != {"line", "text"}:
+            fail(f"{w}: announced の項目が line・text ではありません")
+    nd = av["next_day"]
+    if set(nd) != {"date", "file", "words"}:
+        fail(f"{w}: next_day の項目が date・file・words ではありません")
+    return {
+        "announced": [x["text"] for x in ann],
+        "opening": av["opening"]["text"],
+        "statements": statements,
+        "decided": [x["text"] for x in av["decided"]],
+        "next_day": {"date": nd["date"], "words": [{"role": x["role"], "text": x["text"]} for x in nd["words"]]},
+    }
 
 
 def build_committee_review(r: dict, where: str) -> tuple[dict, str]:
@@ -698,8 +750,14 @@ def build_committee_review(r: dict, where: str) -> tuple[dict, str]:
             "question": question,
             "question_is_quote": is_quote,
             # 審査の日と別の日の委員会での答弁（下書きの source_date。令和7年12月の議第111号の12月17日の訂正）だけ、date を持つ
+            # 同じ日の記録の、議案の範囲の外の答弁（令和6年3月の産業建設 議第6号の421行。source_file がやり取りの記録と同じ）は
+            # date を持たない（要約の頭に日付を付けない。2026-12-17 追加）
             "answers": [
-                {"role": a["role"], "summary": a["summary"], **({"date": a["source_date"]} if a.get("source_date") else {})}
+                {
+                    "role": a["role"],
+                    "summary": a["summary"],
+                    **({"date": a["source_date"]} if a.get("source_date") and a.get("source_file") != exchange_file(r, e) else {}),
+                }
                 for a in e["answers"]
             ],
             "untouched": untouched,
@@ -795,6 +853,9 @@ def build_committee_review(r: dict, where: str) -> tuple[dict, str]:
         # 採決のあとの委員長の言葉（令和6年9月の議第97・98号・議第91号・認第1号から）。記録の字のまま、記録の順（行番号は落とす）。
         # 無い議案は項目を持たない
         review["chair_after"] = [x["text"] for x in ca]
+    av = sh.get("after_vote")
+    if av:
+        review["after_vote"] = build_after_vote(av, members, where)
     if points:
         # 論点が無い議案は「論点のほか」も無いので other を持たない
         review["other"] = {"count": len(others), "questioners": questioners_of(others)}
@@ -851,6 +912,16 @@ def build_committee_review(r: dict, where: str) -> tuple[dict, str]:
         parts.extend(x["quote"] for x in p["related"])
     # 採決のあとの委員長の言葉（ある議案だけ）。継続審査の言葉は、画面の注記に日と会期だけを出すので、検索には入れない
     parts.extend(review.get("chair_after") or [])
+    # 採決のあとの協議（ある議案だけ。令和6年3月の議第39号）：発言の要約（話し手と要約、委員長の言葉）と、決まったことの字
+    rav = review.get("after_vote")
+    if rav:
+        for x in rav["statements"]:
+            if x.get("chair"):
+                parts.append(x["text"])
+                continue
+            parts.append(x["speaker"])
+            parts.append(x["summary"])
+        parts.extend(rav["decided"])
     labels = {p["no"]: p["label"] for p in review.get("parts") or []}
     for e in exchanges:
         if e.get("part") in labels and e.get("part_no") == 1:
@@ -1135,6 +1206,13 @@ export interface TakayamaSeedCommitteeReview {{
       vote: {{ date: string; session: string; text: string }};
     }};
     chair_after?: string[];
+    after_vote?: {{
+      announced: string[];
+      opening: string;
+      statements: ({{ no: number; speaker: string; speaker_is_member: boolean; summary: string }} | {{ chair: true; text: string }})[];
+      decided: string[];
+      next_day: {{ date: string; words: {{ role: string; text: string }}[] }};
+    }};
   }};
   search_text: string;
   exchange_count: number;

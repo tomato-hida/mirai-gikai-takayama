@@ -1,0 +1,59 @@
+{
+ "session": "reiwa6-03-teireikai",
+ "bill_numbers": [
+  "議第26号"
+ ],
+ "committee": "産業建設委員会",
+ "ronten": {
+  "date": "2024-03-06",
+  "file": "2024-03-06_sangyou-kensetsu_ronten.txt",
+  "honkaigi_shitsugi": {
+   "line": 145,
+   "text": "本会議における質疑はありませんでした。"
+  },
+  "sources": [],
+  "points": []
+ },
+ "shinsa": {
+  "date": "2024-03-18",
+  "file": "2024-03-18_sangyou-kensetsu_shinsa.txt",
+  "range": [
+   537,
+   558
+  ],
+  "explanation": {
+   "lines": [
+    539
+   ],
+   "role": "水道部長"
+  },
+  "no_question": {
+   "line": 552,
+   "text": "質疑はないようですので、以上で質疑を終わります。"
+  },
+  "exchanges": [],
+  "unmatched": [],
+  "discussion": {
+   "held": false,
+   "quotes": [
+    {
+     "line": 553,
+     "text": "委員間討議も省略します。"
+    }
+   ],
+   "statements": [],
+   "closing": null
+  },
+  "results": [
+   {
+    "line": 557,
+    "text": "異議なしと認めます。よって、本案は原案どおり可決すべきものと決しました。"
+   }
+  ]
+ },
+ "doubts": [
+  "論点：論点整理の回（3月6日 143〜149行）では委員の発言は無く、委員長は146行で「これについてもさっきと同じなので、聞けば定義的なことぐらいでしたいと思いますが、よろしいですか。」と述べただけ。表のとおり論点なし（points と sources は空）。",
+  "質疑0問：550行で委員長が「御質疑はありませんか。よろしいですか。」と尋ね、551行〔「なし」と呼ぶ者あり〕のあと、552行「質疑はないようですので、以上で質疑を終わります。」（no_question）。続く553行「委員間討議も省略します。」は、申出を尋ねずに委員間討議を省略した言葉（令和7年3月の予算決算 議第38号の245行と同じ形）で、discussion.quotes に入れた。委員長報告（第5号 316行）も「委員からは、特段の質疑もなく」としている。"
+ ],
+ "irregular": []
+}

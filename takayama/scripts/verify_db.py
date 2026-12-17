@@ -312,6 +312,7 @@ def main() -> None:
     db_reviews = {(*bill_key_by_id.get(r["bill_id"], (None, None)), r["committee_name"]): r for r in reviews}
     n_rounds_reviews = 0
     n_rengou_reviews = 0
+    n_after_vote_reviews = 0
     r_fields = [
         "joint_key", "ronten_date", "shinsa_dates", "review", "search_text", "exchange_count", "point_count",
         "no_question_point_count", "untouched_count", "discussion_statement_count", "part_count", "committee_order",
@@ -356,6 +357,26 @@ def main() -> None:
                 check(all(e.get("questioner_committee") in cs for e in exs), f"{label}：問いをした委員の委員会が、論点整理の回の委員会に無い")
             else:
                 check(all("questioner_committee" not in e for e in exs), f"{label}：連合審査会でないのに、やり取りが委員会を持っている")
+            # 採決のあとの協議（令和6年3月の議第39号。2026-12-17 追加）：review 全体は上で生成物と比べている。ここでは DB の値だけで形を見る。
+            # 字のまま持つものは空でなく、発言は話し手と要約（委員でない話し手は役職）、委員長の言葉は番号を持たず、
+            # 翌日の言葉の日は審査の日より後。行番号・ファイルの名前は持たない
+            av = rv.get("after_vote")
+            if av is not None:
+                n_after_vote_reviews += 1
+                sts = av.get("statements") or []
+                mem = [x for x in sts if not x.get("chair")]
+                nd = av.get("next_day") or {}
+                ok = (
+                    set(av) == {"announced", "opening", "statements", "decided", "next_day"}
+                    and bool(av.get("opening")) and bool(av.get("decided")) and all(isinstance(x, str) and x for x in av.get("announced", []) + av.get("decided", []))
+                    and all(set(x) == {"chair", "text"} and x["text"] for x in sts if x.get("chair"))
+                    and all(set(x) == {"no", "speaker", "speaker_is_member", "summary"} and x["summary"] for x in mem)
+                    and [x["no"] for x in mem] == list(range(1, len(mem) + 1))
+                    and set(nd) == {"date", "words"} and bool(nd["words"]) and nd["date"] > max(d["shinsa_dates"])
+                    and all(set(w) == {"role", "text"} and w["text"] for w in nd["words"])
+                )
+                check(ok, f"{label}：採決のあとの協議の形が違う")
+                check(not re.search(r'"(line|lines|file|range|_note)"', json.dumps(av, ensure_ascii=False)), f"{label}：採決のあとの協議に行番号かファイルの名前が残っている")
             # 議案の結果でない採決の印（議第100号の継続審査の採決）：results と同じ数で、議案の結果（null）が1つ以上
             kinds = rv.get("result_kinds")
             if kinds is not None:
@@ -405,7 +426,7 @@ def main() -> None:
     print(
         "照合 OK："
         f"会期{len(sessions)}・議案{len(bills)}・中身{len(contents)}・タグ{len(tags)}・組{len(bills_tags)}、"
-        f"一般質問{len(questions)}、委員会の審査{len(reviews)}（論点整理の回が2つある審査{n_rounds_reviews}・連合審査会の審査{n_rengou_reviews}）。"
+        f"一般質問{len(questions)}、委員会の審査{len(reviews)}（論点整理の回が2つある審査{n_rounds_reviews}・連合審査会の審査{n_rengou_reviews}・採決のあとの協議がある審査{n_after_vote_reviews}）。"
         f"原文の列は断られる。読めてはいけない表{forbidden_ok}/{len(FORBIDDEN_TABLES)}は0行か断られる。"
         f"書き込みは断られる（{write_refused}）"
     )

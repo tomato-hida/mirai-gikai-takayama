@@ -756,3 +756,90 @@ describe("CommitteeReviewSection（連合審査会。令和6年12月の議第100
     ).toBeInTheDocument();
   });
 });
+
+describe("CommitteeReviewSection の採決のあとの協議（令和6年3月の議第39号）", () => {
+  function withAfterVote(n: number): CommitteeReviewRecord {
+    const r = record(3, 3);
+    r.review.results = [
+      "起立多数です。よって、本案は原案のとおり可決すべきものと決しました。",
+    ];
+    r.review.after_vote = {
+      announced: ["採決の後、改めて協議を行います。"],
+      opening: "決議についてを議題とします。",
+      statements: Array.from({ length: n }, (_, i) =>
+        i === 1
+          ? { chair: true as const, text: "委員長の言葉。" }
+          : {
+              no: i === 0 ? 1 : i,
+              speaker: i === 0 ? "倉田博之" : "議会事務局長",
+              speaker_is_member: i === 0,
+              summary: `協議の発言${i}`,
+            }
+      ),
+      decided: [
+        "そういう形でよろしいでしょうか。",
+        "〔「異議なし」と呼ぶ者あり〕",
+        "〔「異議なし」と呼ぶ者あり〕",
+      ],
+      next_day: {
+        date: "2024-03-22",
+        words: [
+          { role: "委員長", text: "申し上げます。" },
+          { role: "市長", text: "取り組んでまいります。" },
+        ],
+      },
+    };
+    return r;
+  }
+
+  it("結果のすぐ下に、採決の前の言葉・札と始めの言葉の見出し・発言・決まったこと・翌日の言葉の順で、質疑より前", () => {
+    const { container } = render(
+      <CommitteeReviewSection reviews={[withAfterVote(4)]} />
+    );
+    const text = container.textContent ?? "";
+    const order = [
+      "結果：「起立多数です。",
+      "委員長（採決の前に）：「採決の後、改めて協議を行います。」",
+      "採決のあとの協議",
+      "「決議についてを議題とします。」",
+      "倉田博之委員",
+      "委員長：「委員長の言葉。」",
+      "議会事務局長",
+      "決まったこと",
+      "「そういう形でよろしいでしょうか。」",
+      "令和6年3月22日の委員会のはじめに",
+      "委員長：「申し上げます。」",
+      "市長：「取り組んでまいります。」",
+      "質疑と答弁の要約（記録の順）",
+      "委員間討議の発言の要約（記録の順）",
+    ];
+    const at = order.map((x) => text.indexOf(x));
+    expect(at.every((x) => x >= 0)).toBe(true);
+    expect([...at].sort((a, b) => a - b)).toEqual(at);
+    expect(screen.getAllByText("〔「異議なし」と呼ぶ者あり〕")).toHaveLength(2);
+  });
+
+  it("発言が3つ以上なら、質疑・委員間討議とは別に開け閉めする（委員間討議と同じ畳み方）", () => {
+    const { container } = render(
+      <CommitteeReviewSection reviews={[withAfterVote(4)]} />
+    );
+    const boxes = [...container.querySelectorAll("input[type=checkbox]")];
+    expect(boxes).toHaveLength(3);
+    expect(new Set(boxes.map((b) => b.id)).size).toBe(3);
+    // 閉じたままでも、発言の文字は全部描く
+    expect(screen.getByText("協議の発言3")).toBeInTheDocument();
+  });
+
+  it("発言が2つ以下なら畳まない", () => {
+    const { container } = render(
+      <CommitteeReviewSection reviews={[withAfterVote(2)]} />
+    );
+    expect(container.querySelectorAll("input[type=checkbox]")).toHaveLength(2);
+  });
+
+  it("項目が無い議案は、協議の欄を出さない", () => {
+    render(<CommitteeReviewSection reviews={[record(3, 3)]} />);
+    expect(screen.queryByText("採決のあとの協議")).toBeNull();
+    expect(screen.queryByText("決まったこと")).toBeNull();
+  });
+});
