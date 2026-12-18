@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "seed": "tsx main/run.ts",
+    "seed:plan": "tsx main/plan.ts",
     "seed:csv": "tsx csv/import-csv.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"

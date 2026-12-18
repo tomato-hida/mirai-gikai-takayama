@@ -1,7 +1,8 @@
 """
 DB の中身を、匿名の鍵（anon）で読んで、生成物と照らす（高山市版、2026-12-09）。
 
-  python takayama/scripts/verify_db.py
+  python takayama/scripts/verify_db.py                          全体の確かめ（本番に入れたあとは、これを流す）
+  python takayama/scripts/verify_db.py --sessions <slug>[,<slug>…]   指した会期の分だけを比べる速い確かめ
 
 - 向き先は環境変数 VERIFY_SUPABASE_URL・VERIFY_SUPABASE_ANON_KEY。
   無ければ、リポジトリの .env の NEXT_PUBLIC_SUPABASE_URL・NEXT_PUBLIC_SUPABASE_ANON_KEY（手元の DB）。
@@ -26,12 +27,21 @@ DB の中身を、匿名の鍵（anon）で読んで、生成物と照らす（�
    通ってしまったら、足した行をすぐ消して、止まって知らせる（終わりの値 2）
 
 すべて通れば「照合 OK」と出して 0 で終わる。食い違いがあれば、その場所を出して 1 で終わる。
+
+読み取り（2026-12-19 から）：
+- 大きい表は小分けにして読む（委員会の審査は1回に50行。review の列が大きいため。ほかは500行）。
+  読んだものをつないでから、いままでと同じ確かめに渡す（確かめの中身は変えていない）
+- 1回の読み取りが時間切れ（statement timeout・57014）や一時の誤り（5xx・つながらない）で返ったら、
+  2・5・10秒あけて3回までやり直す。それでも読めなければ「照合できず（読めなかった）」と出して 3 で終わる
+  （比べる前に止まったもので、「照合 NG」（1）とは違う。決まり：少しおいて1回だけ流し直す。それでも読めなければ戻す）
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
+import time
 import re
 import sys
 import urllib.error
@@ -80,6 +90,26 @@ QUESTION_COLUMNS = (
 VISIBLE_BILL_STATUSES = ("published", "coming_soon")
 
 errors: list[str] = []
+
+# 1回に読む行の数（表ごと。委員会の審査は review の列が大きいので少なく）
+PAGE_ROWS = {"bill_committee_reviews": 50}
+DEFAULT_PAGE_ROWS = 500
+# 読み取りのやり直しの間（秒）。テストで 0 にする
+RETRY_WAITS = [2, 5, 10]
+# 一時の誤りとみなす返事（時間切れ・混み合い・前の Cloudflare の時間切れ）
+TRANSIENT_STATUS = {408, 425, 429, 500, 502, 503, 504, 520, 521, 522, 523, 524}
+EXIT_NG = 1
+EXIT_UNREADABLE = 3
+
+
+class ReadFailed(Exception):
+    """比べる前に、DB を読めなかった（照合 NG とは別）"""
+
+
+def is_transient(status: int, data) -> bool:
+    if status in TRANSIENT_STATUS or status < 0:
+        return True
+    return isinstance(data, dict) and data.get("code") == "57014"  # statement timeout
 
 
 def check(cond: bool, message: str) -> None:
@@ -166,20 +196,49 @@ class Api:
                 return e.code, json.loads(raw)
             except Exception:
                 return e.code, {"message": raw[:200].decode("utf-8", "replace")}
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            # つながらない・時間切れ。一時の誤りとして返す（status -1）
+            return -1, {"message": str(e)[:200]}
 
-    def select_all(self, table: str, columns: str, order: str = "id") -> list[dict]:
+    def read(self, path: str, label: str, headers=None):
+        """読み取りを1回。一時の誤りなら、間をあけて3回までやり直す。読めなければ ReadFailed"""
+        last = ""
+        for attempt in range(len(RETRY_WAITS) + 1):
+            if attempt:
+                print(f"   ↻ {label}：{RETRY_WAITS[attempt - 1]}秒待って、読み直し {attempt} 回目（前の返事: {last}）")
+                time.sleep(RETRY_WAITS[attempt - 1])
+            status, data = self.request("GET", path, headers=headers)
+            if status in (200, 206):
+                return data
+            last = f"{status} {short(data)}"
+            if not is_transient(status, data):
+                break
+        raise ReadFailed(f"{label} を読めませんでした（{last}）")
+
+    def select_all(self, table: str, columns: str, order: str = "id", flt: str = "") -> list[dict]:
+        """表を、PAGE_ROWS 行ずつ小分けにして読む（flt は PostgREST の絞り込み。例 council_session_id=in.(…)）"""
         rows: list[dict] = []
-        step = 500
+        step = PAGE_ROWS.get(table, DEFAULT_PAGE_ROWS)
         while True:
             q = f"{table}?select={urllib.parse.quote(columns, safe=',()*:!')}&order={order}"
-            status, data = self.request(
-                "GET", q, headers={"Range-Unit": "items", "Range": f"{len(rows)}-{len(rows) + step - 1}"}
+            if flt:
+                q += "&" + flt
+            data = self.read(
+                q,
+                f"{table}（{len(rows) + 1}行目から {step} 行）",
+                headers={"Range-Unit": "items", "Range": f"{len(rows)}-{len(rows) + step - 1}"},
             )
-            if status not in (200, 206):
-                raise RuntimeError(f"{table} を読めません（{status} {short(data)}）")
             rows.extend(data)
             if len(data) < step:
                 return rows
+
+    def select_in(self, table: str, columns: str, column: str, values: list[str], order: str = "id") -> list[dict]:
+        """column の値が values のどれかの行を、小分けにして読む（URL が長くなりすぎないように40ずつ）"""
+        rows: list[dict] = []
+        for i in range(0, len(values), 40):
+            part = ",".join(values[i:i + 40])
+            rows.extend(self.select_all(table, columns, order=order, flt=f"{column}=in.({part})"))
+        return rows
 
 
 def short(data) -> str:
@@ -206,29 +265,87 @@ def compare_fields(label: str, expected: dict, actual: dict, fields: list[str]) 
         check(expected.get(f) == actual.get(f), f"{label}：{f} が生成物と違う")
 
 
-def main() -> None:
-    url, key, where = target()
-    host = urllib.parse.urlparse(url).hostname or "?"
-    print(f"向き先：{host}（{where}。匿名の鍵で読む）")
-    api = Api(url, key)
-    gen = load_generated()
+def target_label(host: str) -> str:
+    """出力の1行目の向き先。手元かクラウドか、一目で分かる字に"""
+    if host in ("127.0.0.1", "localhost", "::1"):
+        return f"【手元】{host}"
+    return f"★★ クラウド ★★ {host}"
 
-    # ---- 読む ----
+
+BILL_COLUMNS = "id,council_session_id,bill_number,name,status,status_note,publish_status,published_at,pdf_url"
+CONTENT_COLUMNS = "id,bill_id,difficulty_level,title,summary,content"
+REVIEW_COLUMNS = (
+    "id,bill_id,committee_name,joint_key,ronten_date,shinsa_dates,review,search_text,exchange_count,"
+    "point_count,no_question_point_count,untouched_count,discussion_statement_count,part_count,committee_order"
+)
+
+
+def read_db(api: Api, slugs: list[str] | None):
+    """DB を読む。slugs を渡したときは、その会期の行だけを読む（会期とタグの表は全部）"""
     sessions = api.select_all("council_sessions", "id,name,slug,start_date,end_date,council_url,is_active")
     tags = api.select_all("tags", "id,label,description,featured_priority")
-    bills = api.select_all(
-        "bills", "id,council_session_id,bill_number,name,status,status_note,publish_status,published_at,pdf_url"
-    )
-    contents = api.select_all("bill_contents", "id,bill_id,difficulty_level,title,summary,content")
-    bills_tags = api.select_all("bills_tags", "bill_id,tag_id", order="bill_id")
-    questions = api.select_all("general_questions", QUESTION_COLUMNS)
-    reviews = api.select_all(
-        "bill_committee_reviews",
-        "id,bill_id,committee_name,joint_key,ronten_date,shinsa_dates,review,search_text,exchange_count,"
-        "point_count,no_question_point_count,untouched_count,discussion_statement_count,part_count,committee_order",
-    )
+    if slugs is None:
+        bills = api.select_all("bills", BILL_COLUMNS)
+        contents = api.select_all("bill_contents", CONTENT_COLUMNS)
+        bills_tags = api.select_all("bills_tags", "bill_id,tag_id", order="bill_id")
+        questions = api.select_all("general_questions", QUESTION_COLUMNS)
+        reviews = api.select_all("bill_committee_reviews", REVIEW_COLUMNS)
+        return sessions, tags, bills, contents, bills_tags, questions, reviews
+    sids = [s["id"] for s in sessions if s["slug"] in slugs]
+    bills = api.select_in("bills", BILL_COLUMNS, "council_session_id", sids) if sids else []
+    bill_ids = [b["id"] for b in bills]
+    contents = api.select_in("bill_contents", CONTENT_COLUMNS, "bill_id", bill_ids)
+    bills_tags = api.select_in("bills_tags", "bill_id,tag_id", "bill_id", bill_ids, order="bill_id")
+    questions = api.select_in("general_questions", QUESTION_COLUMNS, "council_session_id", sids) if sids else []
+    reviews = api.select_in("bill_committee_reviews", REVIEW_COLUMNS, "bill_id", bill_ids)
+    return sessions, tags, bills, contents, bills_tags, questions, reviews
 
-    slug_by_session = {s["id"]: s["slug"] for s in sessions}
+
+def only_sessions(gen: dict, slugs: list[str]) -> dict:
+    """生成物から、指した会期の分だけを切り出す（タグは全部）"""
+    k = set(slugs)
+    return {
+        **gen,
+        "sessions": [s for s in gen["sessions"] if s["slug"] in k],
+        "bills": [b for b in gen["bills"] if b["session_slug"] in k],
+        "generalQuestions": [q for q in gen["generalQuestions"] if q["session_slug"] in k],
+        "committeeReviews": [r for r in gen["committeeReviews"] if r["session_slug"] in k],
+    }
+
+
+def parse_args(argv: list[str] | None = None) -> list[str] | None:
+    ap = argparse.ArgumentParser(description="DB の中身を、匿名の鍵で読んで、生成物と照らす")
+    ap.add_argument("--sessions", help="指した会期（slug をコンマで）の分だけを比べる速い確かめ")
+    a = ap.parse_args(argv)
+    if not a.sessions:
+        return None
+    return [s.strip() for s in a.sessions.split(",") if s.strip()]
+
+
+def main(argv: list[str] | None = None) -> None:
+    slugs = parse_args(argv)
+    url, key, where = target()
+    host = urllib.parse.urlparse(url).hostname or "?"
+    print(f"向き先：{target_label(host)}（{where}。匿名の鍵で読む）")
+    api = Api(url, key)
+    gen = load_generated()
+    if slugs is not None:
+        unknown = [s for s in slugs if s not in {x["slug"] for x in gen["sessions"]}]
+        if unknown:
+            sys.exit(f"生成物に無い会期です：{'、'.join(unknown)}")
+        gen = only_sessions(gen, slugs)
+        print(f"会期を指した確かめ：{','.join(slugs)}（ほかの会期の行は読まない。本番に入れたあとは、全体の確かめを流すこと）")
+
+    # ---- 読む（小分けに。読めなければ ReadFailed で、照合 NG とは別の終わり方をする） ----
+    try:
+        sessions_all, tags, bills, contents, bills_tags, questions, reviews = read_db(api, slugs)
+    except ReadFailed as e:
+        print(f"照合できず（読めなかった。比べる前に止まった）：{e}")
+        print("決まり：少しおいて1回だけ流し直す。それでも読めなければ戻す（README_TAKAYAMA.md）")
+        sys.exit(EXIT_UNREADABLE)
+    sessions = sessions_all if slugs is None else [s for s in sessions_all if s["slug"] in slugs]
+
+    slug_by_session = {s["id"]: s["slug"] for s in sessions_all}
     bill_key_by_id = {b["id"]: (slug_by_session.get(b["council_session_id"]), b["bill_number"]) for b in bills}
     tag_label_by_id = {t["id"]: t["label"] for t in tags}
 
@@ -489,6 +606,8 @@ def main() -> None:
     hidden_rows = 0
     session_id_by_slug = {v: k for k, v in slug_by_session.items()}
     for slug, cs_ in vs.ct.SESSIONS.items():
+        if slugs is not None and slug not in slugs:
+            continue
         words: dict[str, set[str]] = {}
         for c in cs_.values():
             got, errs = vs.ct.hidden_names(c)
@@ -552,11 +671,11 @@ def main() -> None:
             print("  -", e)
         if len(errors) > 50:
             print(f"  …ほか {len(errors) - 50}件")
-        sys.exit(1)
+        sys.exit(EXIT_NG)
     hidden_line = (f"{vs.ct.hidden_redacted_note()}。" if vs.ct.hidden_redacted_note()
                    else f"出さない氏名は{'・'.join(hidden_sessions) or '（当たる会期なし）'}の{hidden_rows}行に無い。")
     print(
-        "照合 OK："
+        f"照合 OK{'（会期を指した確かめ：' + ','.join(slugs) + '）' if slugs else ''}："
         f"会期{len(sessions)}・議案{len(bills)}・中身{len(contents)}・タグ{len(tags)}・組{len(bills_tags)}、"
         f"一般質問{len(questions)}、委員会の審査{len(reviews)}（論点整理の回が2つある審査{n_rounds_reviews}・連合審査会の審査{n_rengou_reviews}・採決のあとの協議がある審査{n_after_vote_reviews}・"
         f"討議をするかを決めた所を持つ審査{n_proposal_reviews}（討議をした{n_proposal_held}・しなかった{n_proposal_reviews - n_proposal_held}）・"
