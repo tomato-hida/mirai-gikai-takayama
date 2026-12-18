@@ -92,6 +92,18 @@ export const CHAIR_AFTER_HEADING = "採決のあとの委員長の言葉";
 export const AFTER_VOTE_BADGE = "採決のあとの協議";
 export const AFTER_VOTE_DECIDED_HEADING = "決まったこと";
 
+/** 同じ日に委員長が理事者に述べた言葉（令和5年9月の議第103号から）の見出し。文言は指示書のとおり */
+export const AFTER_VOTE_CONVEYED_HEADING = "委員長から理事者へ（同じ日）";
+
+/** 討議をするかを起立で決めた所（令和5年9月の議第83号・認第1号・認第5号から）の塊の見出しと、その下の1文。文言は指示書のとおり */
+export const PROPOSAL_HEADING = "委員間討議の申出";
+export const PROPOSAL_NOTE = "委員間討議をするかどうかを、起立で決めています。";
+
+/** 委員の発言の話し手の札：「水野千惠子委員」。副委員長の ○ の発言（speaker_title）は「西本泰輝副委員長」 */
+function memberLabel(x: { speaker: string; speaker_title?: string }): string {
+  return `${x.speaker}${x.speaker_title ?? "委員"}`;
+}
+
 /** 翌日の言葉の見出し：「令和6年3月22日の委員会のはじめに」 */
 export function afterVoteNextDayHeading(date: string): string {
   return `${formatReiwaDate(date)}の委員会のはじめに`;
@@ -332,9 +344,16 @@ export function buildCommitteeReviewView(
       `${record.committee_name}での説明と質疑：${quotedJoin([r.rengou.skipped_explanation, r.rengou.no_question_words])}`
     );
   }
+  const proposal = r.discussion.proposal ?? null;
   if (r.discussion.quotes.length > 0) {
     summaryLines.push(
       `委員間討議：${discussionQuotedJoin(r.discussion.quotes)}`
+    );
+  } else if (proposal?.result === "not_held" && proposal.standing.length > 0) {
+    // 討議をするかを起立で決めて、しなかった議案（令和5年9月の認第1号・認第5号）：起立の結果の言葉を、記録の字のまま「」で
+    // （こちらの言葉で言いかえない）。区切りのある議案（認第1号）も、ここ（全体の欄）に出る
+    summaryLines.push(
+      `委員間討議：「${proposal.standing[proposal.standing.length - 1]}」`
     );
   }
   if (r.results.length > 0) {
@@ -523,16 +542,16 @@ export function buildCommitteeReviewView(
   const av = r.after_vote;
   let afterVote: CommitteeReviewView["afterVote"] = null;
   if (av) {
-    // 翌日の言葉は、続く同じ役職の言葉を1行にまとめる（委員長、市長の順）
+    // 翌日の言葉は、続く同じ役職の言葉を1行にまとめる（委員長、市長の順）。翌日の言葉が無い議案（議第103号）は空
     const nextDayLines: string[] = [];
+    const words = av.next_day?.words ?? [];
     let k = 0;
-    while (k < av.next_day.words.length) {
-      const role = av.next_day.words[k].role;
+    while (k < words.length) {
+      const role = words[k].role;
       let j = k;
-      while (j < av.next_day.words.length && av.next_day.words[j].role === role)
-        j++;
+      while (j < words.length && words[j].role === role) j++;
       nextDayLines.push(
-        `${role}：${quotedJoin(av.next_day.words.slice(k, j).map((x) => x.text))}`
+        `${role}：${quotedJoin(words.slice(k, j).map((x) => x.text))}`
       );
       k = j;
     }
@@ -548,7 +567,7 @@ export function buildCommitteeReviewView(
           ? { chair: true as const, text: `委員長：「${x.text}」` }
           : {
               no: x.no,
-              speaker: x.speaker_is_member ? `${x.speaker}委員` : x.speaker,
+              speaker: x.speaker_is_member ? memberLabel(x) : x.speaker,
               summary: x.summary,
             }
       ),
@@ -556,7 +575,17 @@ export function buildCommitteeReviewView(
       decidedLines: av.decided.map((x) =>
         x.startsWith("〔") ? x : `「${x}」`
       ),
-      nextDayHeading: afterVoteNextDayHeading(av.next_day.date),
+      // 同じ日に委員長が理事者に述べた言葉（議第103号から。ある議案だけ）
+      conveyed:
+        av.conveyed && av.conveyed.words.length > 0
+          ? {
+              heading: AFTER_VOTE_CONVEYED_HEADING,
+              lines: av.conveyed.words.map((x) => `「${x}」`),
+            }
+          : null,
+      nextDayHeading: av.next_day
+        ? afterVoteNextDayHeading(av.next_day.date)
+        : null,
       nextDayLines,
     };
   }
@@ -573,11 +602,26 @@ export function buildCommitteeReviewView(
             ? { chair: true as const, text: `委員長：「${x.text}」` }
             : {
                 no: x.no,
-                speaker: `${x.speaker}委員`,
+                speaker: memberLabel(x),
                 summary: x.summary,
               }
         ),
         closing: r.discussion.closing ? `「${r.discussion.closing}」` : null,
+      }
+    : null;
+
+  // 討議をするかを起立で決めた所（令和5年9月の議第83号・認第1号・認第5号から）：記録の順に、委員の発言（要約）と委員長の言葉（「」）、
+  // 終わりに起立の行（起立を求めた言葉・〔賛成者起立〕・結果の言葉。記録の字のまま）
+  const proposalView: CommitteeReviewView["proposal"] = proposal
+    ? {
+        heading: PROPOSAL_HEADING,
+        note: PROPOSAL_NOTE,
+        statements: proposal.statements.map((x) =>
+          "chair" in x
+            ? { chair: true as const, text: `委員長：「${x.text}」` }
+            : { no: x.no, speaker: memberLabel(x), summary: x.summary }
+        ),
+        standingLine: `起立：${discussionQuotedJoin(proposal.standing)}`,
       }
     : null;
 
@@ -663,6 +707,7 @@ export function buildCommitteeReviewView(
           }
         : null,
     afterVote,
+    proposal: proposalView,
     discussion,
     sourceText: `出典：高山市議会 ${sourceRecords}。高山市議会の会議録検索システムで読めます。`,
   };

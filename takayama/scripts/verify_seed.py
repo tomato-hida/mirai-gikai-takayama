@@ -758,8 +758,41 @@ def verify_about_bills_review(label: str, slug: str, r: dict, rv: dict, bill_num
         f"（2つ以上の議案 {sum(1 for x in d_tagged if len(x) > 1)}） / 名指しの問いが無い議案 {len(d_unnamed)}（下書きから数えた数と同じ）"
     )
 # 採決のあとの協議（令和6年3月の議第39号。まとめたファイルの shinsa.after_vote。2026-12-17 追加）
-CR_AFTER_VOTE_KEYS = {"announced", "opening", "statements", "decided", "next_day"}
+CR_AFTER_VOTE_KEYS = {"announced", "opening", "statements", "decided"}
+# 無くてよいもの（2026-12-18、令和5年 第7段階 F）：next_day は、まとめたファイルにあるときだけ（令和6年3月の議第39号）。
+# conveyed（同じ日に委員長が理事者に述べた言葉）は、まとめたファイルにあるときだけ（令和5年9月の議第103号）
 CR_AFTER_VOTE_STATEMENT_KEYS = {"no", "speaker", "speaker_is_member", "summary"}
+# 話し手の肩書（副委員長の ○ の発言だけ。2026-12-18）。委員の ◆ の発言は持たない
+CR_SPEAKER_TITLE_KEY = "speaker_title"
+VICE_CHAIR = "副委員長"
+# 委員間討議の発言に speaker_title を付けない会期（convert_sessions.py の DISCUSSION_TITLE_LEGACY_SESSIONS と同じものを、ここで別に持つ）。
+# この形を入れる前にまとめたファイルがあった会期。前からの review を一字も変えないため
+CR_DISCUSSION_TITLE_LEGACY_SESSIONS = {
+    "reiwa5-12-teireikai", "reiwa6-03-teireikai", "reiwa6-06-teireikai", "reiwa6-09-teireikai",
+    "reiwa6-12-teireikai", "reiwa7-03-teireikai", "reiwa7-06-teireikai", "reiwa7-09-teireikai",
+    "reiwa7-12-teireikai", "reiwa8-03-teireikai", "reiwa8-06-teireikai", "reiwa8-09-teireikai",
+}
+# 討議をするかを決めた所（review.discussion.proposal。令和5年9月の議第83号・認第1号・認第5号。2026-12-18）
+CR_PROPOSAL_KEYS = {"statements", "standing", "result"}
+CR_PROPOSAL_RESULTS = {"held": True, "not_held": False}
+proposal_totals = {"reviews": 0, "held": 0, "not_held": 0}
+after_vote_totals = {"reviews": 0, "conveyed": 0, "next_day": 0}
+
+
+def is_member_head(sg: dict | None, speaker: str) -> tuple[bool, str | None]:
+    """委員の発言の始めの見出しか（◆ か、副委員長の ○）と、そのときの肩書（◆ は None、○ は「副委員長」）。"""
+    if not sg or sg.get("speaker") != speaker:
+        return False, None
+    if sg["marker"] == "◆":
+        return True, None
+    if sg["marker"] == "○" and sg["role"] == VICE_CHAIR:
+        return True, VICE_CHAIR
+    return False, None
+
+
+def member_head_starts(segs: list[dict], a: int, z: int) -> list[int]:
+    """範囲 a〜z の、委員の発言（◆ と副委員長の ○）の始めの行。"""
+    return sorted(x["start_line"] for x in segs if a <= x["start_line"] <= z and (x["marker"] == "◆" or (x["marker"] == "○" and x["role"] == VICE_CHAIR)))
 TOP_ROLES = {"市長", "副市長", "教育長"}  # 記録の字のままの欄では、氏が入っていても記録の字のまま（2026-12-17）
 STAFF_SUFFIX = r"(?:市長|副市長|部長|課長|室長|所長|局長|署長|消防長|教育長|参事|担当監|監|係長|職員|主幹|主査|さん|君|氏)"
 
@@ -771,7 +804,8 @@ def after_vote_verbatim(gav) -> set[str]:
         return set()
     out = {*gav.get("announced", []), gav.get("opening"), *gav.get("decided", []),
            *(x.get("text") for x in gav.get("statements", []) if x.get("chair")),
-           *(x.get("text") for x in (gav.get("next_day") or {}).get("words", []))}
+           *(x.get("text") for x in (gav.get("next_day") or {}).get("words", [])),
+           *((gav.get("conveyed") or {}).get("words") or [])}
     return {t for t in out if isinstance(t, str)}
 
 
@@ -827,7 +861,9 @@ def verify_after_vote(label: str, bill_number: str, sav: dict, gav, sh: dict, me
     生成物の字のまま持つもの（採決の前の委員長の言葉・始めの言葉・委員長の言葉・決まったこと・翌日の言葉）を、記録の行で引いて比べる
     （まとめたファイルを信じない）。発言は話し手と要約がまとめたファイルと同じで、範囲の ◆・◎ がちょうど1回ずつ入る。数を数え直して返す"""
     w = f"{label} 採決のあとの協議"
-    check(isinstance(gav, dict) and set(gav) == CR_AFTER_VOTE_KEYS, f"{w}: 項目が違います {sorted(set(gav or {}) ^ CR_AFTER_VOTE_KEYS)}")
+    after_vote_totals["reviews"] += 1
+    want_keys = CR_AFTER_VOTE_KEYS | ({"next_day"} if "next_day" in sav else set()) | ({"conveyed"} if "conveyed" in sav else set())
+    check(isinstance(gav, dict) and set(gav) == want_keys, f"{w}: 項目が違います {sorted(set(gav or {}) ^ want_keys)}")
     gav = gav if isinstance(gav, dict) else {}
     f = sav["file"]
     rows = record_rows(f)
@@ -864,41 +900,142 @@ def verify_after_vote(label: str, bill_number: str, sav: dict, gav, sh: dict, me
             check(a <= ss["line"] <= z and is_chair(ss["line"]) and gs.get("text") == ss["text"] and bool(ss["text"]) and ss["text"] in rows[ss["line"] - 1],
                   f"{w} 委員長の言葉 {ss['line']}行: 記録のその行（委員長の発言）にありません")
             continue
-        check(set(gs) == CR_AFTER_VOTE_STATEMENT_KEYS, f"{w} 発言{ss['no']}: 項目が違います")
-        check(gs.get("no") == ss["no"] and gs.get("speaker") == ss["speaker"] and gs.get("summary") == ss["summary"], f"{w} 発言{ss['no']}: 話し手か要約がまとめたファイルと違います")
         mem = ss["speaker"] in members
-        check(gs.get("speaker_is_member") is mem, f"{w} 発言{ss['no']}: speaker_is_member が違います")
+        titles = set()
         for ln in ss["lines"]:
             sg = next((x for x in segs if x["start_line"] == ln), None)
-            ok = bool(sg) and a <= ln <= z and (sg["marker"] == "◆" and sg["speaker"] == ss["speaker"] if mem else sg["marker"] == "◎" and sg["role"] == ss["speaker"])
-            check(ok, f"{w} 発言{ss['no']}: {ln} 行が {ss['speaker']} の発言の始めではありません")
+            # 委員は ◆ か副委員長の ○（令和5年9月の議第103号の358行。2026-12-18）、委員でない人は ◎ の役職
+            head_ok, title = is_member_head(sg, ss["speaker"]) if mem else (bool(sg) and sg["marker"] == "◎" and sg["role"] == ss["speaker"], None)
+            check(head_ok and a <= ln <= z, f"{w} 発言{ss['no']}: {ln} 行が {ss['speaker']} の発言の始めではありません")
+            titles.add(title)
             used.append(ln)
+        check(len(titles) == 1, f"{w} 発言{ss['no']}: 行によって話し手の肩書が違います")
+        title = next(iter(titles)) if len(titles) == 1 else None
+        want_skeys = CR_AFTER_VOTE_STATEMENT_KEYS | ({CR_SPEAKER_TITLE_KEY} if title else set())
+        check(set(gs) == want_skeys and gs.get(CR_SPEAKER_TITLE_KEY) == title, f"{w} 発言{ss['no']}: 項目か話し手の肩書が違います")
+        check(gs.get("no") == ss["no"] and gs.get("speaker") == ss["speaker"] and gs.get("summary") == ss["summary"], f"{w} 発言{ss['no']}: 話し手か要約がまとめたファイルと違います")
+        check(gs.get("speaker_is_member") is mem, f"{w} 発言{ss['no']}: speaker_is_member が違います")
         if mem:
             n_member += 1
         else:
             n_staff += 1
-    want_q = sorted(x["start_line"] for x in segs if a <= x["start_line"] <= z and x["marker"] in ("◆", "◎"))
-    check(sorted(used) == want_q, f"{w}: 範囲の ◆・◎ の発言が、ちょうど1回ずつ入っていません")
+    # 範囲の ◆・◎・副委員長の ○（2026-12-18 から）がちょうど1回ずつ
+    want_q = sorted(set(member_head_starts(segs, a, z)) | {x["start_line"] for x in segs if a <= x["start_line"] <= z and x["marker"] == "◎"})
+    check(sorted(used) == want_q, f"{w}: 範囲の ◆・◎・副委員長の ○ の発言が、ちょうど1回ずつ入っていません")
     check([x["no"] for x in sst if not x.get("chair")] == list(range(1, n_member + n_staff + 1)), f"{w}: 発言の no が1から順ではありません")
     sdec = sav["decided"]
     for x in sdec:
         check(a <= x["line"] <= z and rows[x["line"] - 1] == x["text"], f"{w}: 決まったこと（{x['line']}行）が記録の行と一字も同じではありません")
     check(gav.get("decided") == [rows[x["line"] - 1] for x in sdec], f"{w}: 決まったことの字が記録と違います")
-    nd = sav["next_day"]
-    nrows = record_rows(nd["file"])
-    nsegs = [x for x in json.loads((SPLIT_IINKAI_DIR / nd["file"].replace(".txt", ".speeches.json")).read_text(encoding="utf-8"))["segments"] if x["kind"] == "speech"]
-    check(nd["file"].startswith(nd["date"] + "_") and nd["date"] > sav["date"], f"{w}: 翌日の言葉の日か記録が違います")
-    gnd = gav.get("next_day") or {}
-    check(gnd.get("date") == nd["date"] and gnd.get("words") == [{"role": x["role"], "text": x["text"]} for x in nd["words"]], f"{w}: 翌日の言葉がまとめたファイルと違います")
-    for x in nd["words"]:
-        sg = next((y for y in nsegs if y["start_line"] <= x["line"] <= y["end_line"]), None)
-        body = nrows[x["line"] - 1]
-        # 行の頭から終わりまで記録の字のまま。長い言葉（市長の言葉）は、行の頭から「。」まではよい（頭を除いたものは止める）
-        same = x["text"] == body or (body.startswith(x["text"]) and x["text"].endswith("。"))
-        check(bool(sg) and sg["role"] == x["role"] and bool(x["text"]) and same, f"{w}: 翌日の言葉（{x['line']}行）が記録の行（{x['role']}）と合いません")
+    # 同じ日に委員長が理事者に述べた言葉（conveyed。令和5年9月の議第103号の369行。2026-12-18 追加）：協議と同じ日の記録の、協議の範囲の中で
+    # 決まったことより後の委員長の行と一字も同じ。opening・decided・委員長の言葉の行と二重にしない
+    scv = sav.get("conveyed")
+    n_conveyed = 0
+    if scv is not None:
+        gcv = gav.get("conveyed") or {}
+        check(scv["date"] == sav["date"] and scv["file"] == f, f"{w}: 理事者への言葉の日か記録が、協議と違います")
+        other = {op["line"], *(x["line"] for x in sdec), *(x["line"] for x in sst if x.get("chair") is True)}
+        for x in scv["words"]:
+            ok = a <= x["line"] <= z and is_chair(x["line"]) and x["line"] > max(y["line"] for y in sdec) and x["line"] not in other
+            check(ok and rows[x["line"] - 1] == x["text"], f"{w}: 理事者への言葉（{x['line']}行）が、決まったことより後の委員長の行と一字も同じではありません")
+        check(set(gcv) == {"date", "words"} and gcv.get("date") == scv["date"] and gcv.get("words") == [rows[x["line"] - 1] for x in scv["words"]],
+              f"{w}: 理事者への言葉が、記録の行と違います")
+        n_conveyed = len(scv["words"])
+        after_vote_totals["conveyed"] += 1
+    nd = sav.get("next_day")
+    n_next = 0
+    if nd is not None:
+        after_vote_totals["next_day"] += 1
+        nrows = record_rows(nd["file"])
+        nsegs = [x for x in json.loads((SPLIT_IINKAI_DIR / nd["file"].replace(".txt", ".speeches.json")).read_text(encoding="utf-8"))["segments"] if x["kind"] == "speech"]
+        check(nd["file"].startswith(nd["date"] + "_") and nd["date"] > sav["date"], f"{w}: 翌日の言葉の日か記録が違います")
+        gnd = gav.get("next_day") or {}
+        check(gnd.get("date") == nd["date"] and gnd.get("words") == [{"role": x["role"], "text": x["text"]} for x in nd["words"]], f"{w}: 翌日の言葉がまとめたファイルと違います")
+        for x in nd["words"]:
+            sg = next((y for y in nsegs if y["start_line"] <= x["line"] <= y["end_line"]), None)
+            body = nrows[x["line"] - 1]
+            # 行の頭から終わりまで記録の字のまま。長い言葉（市長の言葉）は、行の頭から「。」まではよい（頭を除いたものは止める）
+            same = x["text"] == body or (body.startswith(x["text"]) and x["text"].endswith("。"))
+            check(bool(sg) and sg["role"] == x["role"] and bool(x["text"]) and same, f"{w}: 翌日の言葉（{x['line']}行）が記録の行（{x['role']}）と合いません")
+        n_next = len(nd["words"])
     return (
         f"    {bill_number} 採決のあとの協議: 委員の発言 {n_member} / 議会事務局などの発言 {n_staff} / 委員長の言葉 {n_chair}"
-        f" / 採決の前の委員長の言葉 {len(sann)} / 決まったこと {len(sdec)} / 翌日の言葉 {len(nd['words'])}"
+        f" / 採決の前の委員長の言葉 {len(sann)} / 決まったこと {len(sdec)} / 理事者への言葉 {n_conveyed} / 翌日の言葉 {n_next}"
+    )
+
+
+def verify_proposal(label: str, bill_number: str, sdis: dict, gdis: dict, f: str, members: set[str]) -> str:
+    """討議をするかを決めた所（まとめたファイルの shinsa.discussion.proposal。令和5年9月の議第83号・認第1号・認第5号。2026-12-18 追加）。
+    委員長の言葉と起立の行（起立を求めた言葉・〔賛成者起立〕・結果の言葉）が、記録のその行に字のままあること（まとめたファイルを信じずに
+    記録から引く）。発言は話し手と要約がまとめたファイルと同じで、範囲の ◆（と副委員長の ○）がちょうど1回ずつ入ること。
+    result と discussion.held が食い違わないこと。数を数え直して返す"""
+    w = f"{label} 討議をするかを決めた所"
+    spr = sdis["proposal"]
+    gpr = gdis.get("proposal")
+    check(isinstance(gpr, dict) and set(gpr) == CR_PROPOSAL_KEYS, f"{w}: 項目が違います {sorted(set(gpr or {}) ^ CR_PROPOSAL_KEYS)}")
+    gpr = gpr if isinstance(gpr, dict) else {}
+    res = spr["result"]
+    check(res in CR_PROPOSAL_RESULTS and gpr.get("result") == res, f"{w}: result がまとめたファイルと違うか、held・not_held ではありません")
+    check(CR_PROPOSAL_RESULTS.get(res) is bool(sdis["held"]) and gdis.get("held") is bool(sdis["held"]), f"{w}: result（{res}）と委員間討議の held（{sdis['held']}）が食い違います")
+    rows = record_rows(f)
+    segs = [x for x in json.loads((SPLIT_IINKAI_DIR / f.replace(".txt", ".speeches.json")).read_text(encoding="utf-8"))["segments"] if x["kind"] == "speech"]
+
+    def seg_at(ln: int) -> dict | None:
+        return next((x for x in segs if x["start_line"] <= ln <= x["end_line"]), None)
+
+    def is_chair(ln: int) -> bool:
+        sg = seg_at(ln)
+        return bool(sg) and sg["marker"] == "○" and sg["role"] == "委員長"
+
+    a, z = spr["lines"]
+    sst, gst = spr["statements"], gpr.get("statements") or []
+    check(len(sst) == len(gst), f"{w}: 発言と委員長の言葉の数が違います")
+    used: list[int] = []
+    chair_lines: list[int] = []
+    order: list[int] = []
+    n_member = n_chair = 0
+    for ss, gs in zip(sst, gst):
+        if ss.get("chair") is True:
+            n_chair += 1
+            check(set(gs) == CR_CHAIR_STATEMENT_KEYS and gs.get("chair") is True, f"{w} 委員長の言葉 {ss['line']}行: 項目が違います")
+            check(a <= ss["line"] <= z and is_chair(ss["line"]) and gs.get("text") == ss["text"] and bool(ss["text"]) and ss["text"] in rows[ss["line"] - 1],
+                  f"{w} 委員長の言葉 {ss['line']}行: 記録のその行（委員長の発言）にありません")
+            chair_lines.append(ss["line"])
+            order.append(ss["line"])
+            continue
+        n_member += 1
+        check(ss["speaker"] in members, f"{w} 発言{ss['no']}: 発言した人が出席者の一覧の委員にいません")
+        titles = set()
+        for ln in ss["lines"]:
+            ok, title = is_member_head(next((x for x in segs if x["start_line"] == ln), None), ss["speaker"])
+            check(ok and a <= ln <= z, f"{w} 発言{ss['no']}: {ln} 行が {ss['speaker']} の発言（◆ か副委員長の ○）の始めではありません")
+            titles.add(title)
+            used.append(ln)
+        check(len(titles) == 1, f"{w} 発言{ss['no']}: 行によって話し手の肩書が違います")
+        title = next(iter(titles)) if len(titles) == 1 else None
+        want_skeys = CR_STATEMENT_KEYS | ({CR_SPEAKER_TITLE_KEY} if title else set())
+        check(set(gs) == want_skeys and gs.get(CR_SPEAKER_TITLE_KEY) == title, f"{w} 発言{ss['no']}: 項目か話し手の肩書が違います")
+        check(gs.get("no") == ss["no"] and gs.get("speaker") == ss["speaker"] and gs.get("summary") == ss["summary"], f"{w} 発言{ss['no']}: 話し手か要約がまとめたファイルと違います")
+        order.append(min(ss["lines"]))
+    check(order == sorted(order), f"{w}: 発言と委員長の言葉が記録の順ではありません")
+    check(sorted(used) == member_head_starts(segs, a, z), f"{w}: 範囲の ◆・副委員長の ○ の発言が、ちょうど1回ずつ入っていません")
+    check([x["no"] for x in sst if not x.get("chair")] == list(range(1, n_member + 1)), f"{w}: 発言の no が1から順ではありません")
+    # 起立の行：範囲の中、記録の順、委員長の行か〔…〕の行で、行と一字も同じ。委員長の言葉の行と二重にしない。終わりは結果の言葉（委員長）
+    sstd = spr["standing"]
+    std_lines = [x["line"] for x in sstd]
+    check(bool(sstd) and std_lines == sorted(set(std_lines)) and all(a <= ln <= z for ln in std_lines) and min(std_lines) > max(order or [0]),
+          f"{w}: 起立の行が、範囲の中の、発言と委員長の言葉より後の記録の順ではありません")
+    check(not set(std_lines) & set(chair_lines), f"{w}: 起立の行が委員長の言葉の行と重なっています")
+    for x in sstd:
+        body = rows[x["line"] - 1]
+        check((is_chair(x["line"]) or (body.startswith("〔") and body.endswith("〕"))) and body == x["text"],
+              f"{w}: 起立の行（{x['line']}行）が、記録の委員長の行か〔…〕の行と一字も同じではありません")
+    check(bool(sstd) and is_chair(std_lines[-1]), f"{w}: 起立の行の終わりが、委員長の結果の言葉ではありません")
+    check(gpr.get("standing") == [rows[x["line"] - 1] for x in sstd], f"{w}: 起立の行の字が記録と違います")
+    proposal_totals["reviews"] += 1
+    proposal_totals[res] += 1
+    return (
+        f"    {bill_number} 討議をするかを決めた所: 結果 {res} / 委員の発言 {n_member} / 委員長の言葉 {n_chair} / 起立の行 {len(sstd)}"
     )
 
 
@@ -1109,7 +1246,8 @@ def verify_committee_reviews(gen: dict) -> str:
                 check("rengou" not in rv, f"{label}: 連合審査会でないのに rengou があります")
             sdis = r["shinsa"]["discussion"]
             gdis = rv.get("discussion") or {}
-            check(isinstance(gdis, dict) and set(gdis) == CR_DISCUSSION_KEYS, f"{label}: 委員間討議の項目が違います")
+            want_dkeys = CR_DISCUSSION_KEYS | ({"proposal"} if sdis.get("proposal") else set())
+            check(isinstance(gdis, dict) and set(gdis) == want_dkeys, f"{label}: 委員間討議の項目が違います {sorted(set(gdis or {}) ^ want_dkeys)}")
             check(gdis.get("held") is bool(sdis["held"]), f"{label}: 委員間討議の held が違います")
             check(gdis.get("quotes") == [x["text"] for x in sdis["quotes"]], f"{label}: 委員間討議の始めの文が違います")
             check(gdis.get("closing") == (sdis["closing"]["text"] if sdis.get("closing") else None), f"{label}: 委員間討議の終わりの文が違います")
@@ -1132,10 +1270,19 @@ def verify_committee_reviews(gen: dict) -> str:
                         body = re.sub(r"^[○◆◎][^　]+　", "", row).strip("　")
                         check(bool(gs.get("text")) and gs.get("text") in body, f"{w}: 文が記録のその行にありません")
                     continue
-                check(set(gs) == CR_STATEMENT_KEYS, f"{label} 討議{ss['no']}: 項目が違います")
+                # 話し手の肩書（副委員長の ○ の発言だけ speaker_title。2026-12-18）。前からの会期は持たない
+                want_title = None
+                if slug not in CR_DISCUSSION_TITLE_LEGACY_SESSIONS:
+                    heads = [is_member_head(next((x for x in all_segs if x["start_line"] == ln), None), ss["speaker"]) for ln in ss.get("lines") or []]
+                    check(bool(heads) and all(h[0] for h in heads) and len({h[1] for h in heads}) == 1, f"{label} 討議{ss['no']}: 行が委員（◆ か副委員長の ○）の発言の始めではありません")
+                    want_title = heads[0][1] if heads else None
+                check(set(gs) == CR_STATEMENT_KEYS | ({CR_SPEAKER_TITLE_KEY} if want_title else set()) and gs.get(CR_SPEAKER_TITLE_KEY) == want_title,
+                      f"{label} 討議{ss['no']}: 項目か話し手の肩書が違います")
                 check(gs.get("no") == ss["no"] and gs.get("speaker") == ss["speaker"] and gs.get("summary") == ss["summary"],
                       f"{label} 討議{ss['no']}: 発言の要約か発言した委員がまとめたファイルと違います")
                 check(gs.get("speaker") in members, f"{label} 討議{ss['no']}: 発言した委員が出席者の一覧にいません")
+            if sdis.get("proposal"):
+                count_lines.append(verify_proposal(label, bill_number, sdis, gdis, r["shinsa"]["file"], members))
             # 尋ねた人の肩書（記録の見出し）。区切りを持つ議案は、やり取りの区切りの日の記録で確かめる
             def speech_segs(f: str) -> dict:
                 return {x["start_line"]: x for x in json.loads((SPLIT_IINKAI_DIR / f.replace(".txt", ".speeches.json")).read_text(encoding="utf-8"))["segments"] if x["kind"] == "speech"}
@@ -1462,6 +1609,11 @@ def verify_committee_reviews(gen: dict) -> str:
             parts: list[str] = [r["overall"]["method"]["text"]] if sparts else []
             parts += all_src
             plabel = {x["no"]: x["label"] for x in sparts}
+            # 討議をするかを決めた所（ある議案だけ）：委員の氏名と要約・委員長の言葉を記録の順に、そのあとに起立の行。委員間討議の発言より前
+            spr_ = sdis.get("proposal") or {}
+            for ss in spr_.get("statements") or []:
+                parts.extend([ss["text"]] if ss.get("chair") else [ss["speaker"], ss["summary"]])
+            parts.extend(x["text"] for x in spr_.get("standing") or [])
             for ss in sst:
                 if ss.get("chair"):
                     parts.append(ss["text"])
@@ -1477,6 +1629,7 @@ def verify_committee_reviews(gen: dict) -> str:
             for ss in (sav or {}).get("statements") or []:
                 parts.extend([ss["text"]] if ss.get("chair") else [ss["speaker"], ss["summary"]])
             parts.extend(x["text"] for x in (sav or {}).get("decided") or [])
+            parts.extend(x["text"] for x in ((sav or {}).get("conveyed") or {}).get("words") or [])
             for se in src_ex:
                 if sparts and se["no"] == 1:
                     parts.append(plabel[se["part"]])
@@ -1508,6 +1661,9 @@ def verify_committee_reviews(gen: dict) -> str:
         f"文はまとめたファイルと一字も違わず、数と尋ねた委員は数えたものと同じ。理事者・事務局の氏名 0（一覧 {n_staff} 人で確かめた）\n"
         f"  どの議案についての問いかの札：札を持つ審査 {about_bills_totals['reviews']}（一括審査 {about_bills_totals['groups']} まとまり・{about_bills_totals['bills']} 件）"
         f" / 札のあるやり取り {about_bills_totals['tagged']} / 名指しの問いが無い議案 {about_bills_totals['unnamed']}。札の番号はまとまりの議案の中、数は下書きから数えた数と同じ\n"
+        f"  討議をするかを決めた所を持つ審査 {proposal_totals['reviews']}（討議をした {proposal_totals['held']}・しなかった {proposal_totals['not_held']}）。"
+        "委員長の言葉と起立の行は記録の行と一字も同じ、範囲の ◆・副委員長の ○ はちょうど1回ずつ、result と held は食い違わない\n"
+        f"  採決のあとの協議を持つ審査 {after_vote_totals['reviews']}（同じ日の理事者への言葉を持つもの {after_vote_totals['conveyed']}・翌日の言葉を持つもの {after_vote_totals['next_day']}）\n"
         + "\n".join(count_lines)
     )
 

@@ -2,9 +2,12 @@ import { describe, expect, it } from "vitest";
 import type { CommitteeReviewListRecord } from "../types";
 import {
   aboutBillsSessionCounts,
+  afterVoteBillNumbers,
   buildCommitteeReviewList,
   compareBillNumber,
+  DISCUSSION_LABEL,
   partsPointLabel,
+  proposalSessionCounts,
   totalCommitteeReviewCounts,
 } from "./build-committee-review-list";
 
@@ -498,5 +501,82 @@ describe("aboutBillsSessionCounts（どの議案についての問いかの札�
       billCount: 5,
       unnamedBillCount: 2,
     });
+  });
+});
+
+describe("討議をするかを起立で決めた議案と、採決のあとの協議（2026-12-18、令和5年 第7段階）", () => {
+  // 令和5年9月：議第83号（討議をした。委員間討議の発言13）、認第1号・認第5号（しなかった。討議の発言0）
+  const r509 = [
+    rec({
+      billId: "83",
+      billNumber: "議第83号",
+      committeeName: "福祉文教委員会",
+      committeeOrder: 2,
+      discussionStatementCount: 13,
+      proposalResult: "held",
+    }),
+    rec({
+      billId: "n1",
+      billNumber: "認第1号",
+      committeeName: "予算決算特別委員会",
+      committeeOrder: 4,
+      rontenDate: null,
+      pointCount: 0,
+      partCount: 12,
+      proposalResult: "not_held",
+    }),
+    rec({
+      billId: "n5",
+      billNumber: "認第5号",
+      committeeName: "予算決算特別委員会",
+      committeeOrder: 4,
+      rontenDate: null,
+      pointCount: 0,
+      proposalResult: "not_held",
+    }),
+    rec({
+      billId: "103",
+      billNumber: "議第103号",
+      committeeName: "産業建設委員会",
+      committeeOrder: 3,
+      discussionStatementCount: 11,
+      afterVote: true,
+    }),
+    rec({ billId: "95", billNumber: "議第95号" }),
+  ];
+
+  it("数は一覧の行から：3（討議をした1、しなかった2）。持たない会期は null", () => {
+    expect(proposalSessionCounts(r509)).toEqual({
+      billCount: 3,
+      heldCount: 1,
+      notHeldCount: 2,
+    });
+    expect(
+      proposalSessionCounts([rec({}), rec({ proposalResult: null })])
+    ).toBeNull();
+    expect(proposalSessionCounts([])).toBeNull();
+  });
+
+  it("一覧の「委員間討議あり」は、討議をした議第83号だけ（認第1・5号は何も出ない。討議の発言の数で決めたまま）", () => {
+    const rows = buildCommitteeReviewList(r509).flatMap((g) => g.rows);
+    const mark = (n: string) =>
+      rows.find((r) => r.bills.some((b) => b.billNumber === n))?.discussion;
+    expect(mark("議第83号")).toBe(true);
+    expect(mark("認第1号")).toBe(false);
+    expect(mark("認第5号")).toBe(false);
+    expect(DISCUSSION_LABEL).toBe("委員間討議あり");
+  });
+
+  it("採決のあとの協議がある議案の番号（議案番号の順。重ねない）", () => {
+    expect(afterVoteBillNumbers(r509)).toEqual(["議第103号"]);
+    expect(
+      afterVoteBillNumbers([
+        rec({ billNumber: "議第40号", afterVote: true }),
+        rec({ billNumber: "議第39号", afterVote: true }),
+        rec({ billNumber: "議第39号", afterVote: true, committeeName: "別" }),
+        rec({ billNumber: "議第41号" }),
+      ])
+    ).toEqual(["議第39号", "議第40号"]);
+    expect(afterVoteBillNumbers([rec({})])).toEqual([]);
   });
 });

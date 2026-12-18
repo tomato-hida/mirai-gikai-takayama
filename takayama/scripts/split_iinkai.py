@@ -230,6 +230,20 @@ FILES = [
     "2023-12-18_sangyou-kensetsu_shinsa.txt",
     # 令和5年第5回定例会（12月）予算決算特別委員会（互選と議第164〜168・172号）
     "2023-12-19_yosan-kessan_shinsa.txt",
+    # 令和5年第4回定例会（9月）総務環境委員会
+    "2023-09-06_soumu-kankyou_ronten.txt",
+    "2023-09-14_soumu-kankyou_shinsa.txt",
+    # 令和5年第4回定例会（9月）福祉文教委員会
+    "2023-09-06_fukushi-bunkyou_ronten.txt",
+    "2023-09-15_fukushi-bunkyou_shinsa.txt",
+    # 令和5年第4回定例会（9月）産業建設委員会（13日は追加の議第103号の論点整理。現地調査をはさむ）
+    "2023-09-06_sangyou-kensetsu_ronten.txt",
+    "2023-09-13_sangyou-kensetsu_ronten.txt",
+    "2023-09-19_sangyou-kensetsu_shinsa.txt",
+    # 令和5年第4回定例会（9月）予算決算特別委員会（互選と認第1号の初日、認第1号の続き、認第2〜9号と議第94〜96号）
+    "2023-09-20_yosan-kessan_shinsa.txt",
+    "2023-09-21_yosan-kessan_shinsa.txt",
+    "2023-09-22_yosan-kessan_shinsa.txt",
 ]
 
 # 行の頭に全角の空白が無いが、前の発言の続きとして扱う行（記録のファイル → 行番号。1 から数える）
@@ -272,6 +286,8 @@ HEADING_ROLE_LINES: dict[str, dict[int, tuple[str, str]]] = {
     "2024-03-15_fukushi-bunkyou_shinsa.txt": {623: ("委員", "副委員長"), 804: ("委員", "副委員長")},
     # 「◆西本泰輝委員」。一覧では副委員長（令和6年3月6日の産業建設の論点整理）
     "2024-03-06_sangyou-kensetsu_ronten.txt": {193: ("委員", "副委員長")},
+    # 「◆水野千惠子委員」。一覧では副委員長（2026-12-18、令和5年9月6日の福祉文教の論点整理。議第83号の論点の話）
+    "2023-09-06_fukushi-bunkyou_ronten.txt": {84: ("委員", "副委員長"), 131: ("委員", "副委員長")},
 }
 
 # 見出しと出席者の一覧で、氏の字の形だけが違う所（記録のファイル → 見出しの字 → 一覧の字）

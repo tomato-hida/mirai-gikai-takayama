@@ -114,6 +114,7 @@ export function CommitteeReviewSection({
           toggleId={`committee-review-toggle-${i}`}
           discussionToggleId={`committee-review-discussion-toggle-${i}`}
           afterVoteToggleId={`committee-review-after-vote-toggle-${i}`}
+          proposalToggleId={`committee-review-proposal-toggle-${i}`}
         />
       ))}
     </>
@@ -126,12 +127,14 @@ function CommitteeReview({
   toggleId,
   discussionToggleId,
   afterVoteToggleId,
+  proposalToggleId,
 }: {
   view: ReturnType<typeof buildCommitteeReviewView>;
   anchorId?: string;
   toggleId: string;
   discussionToggleId: string;
   afterVoteToggleId: string;
+  proposalToggleId: string;
 }) {
   const minutesSearchUrl = toSafeExternalUrl(
     siteConfig.councilMinutesSearchUrl
@@ -363,6 +366,42 @@ function CommitteeReview({
           </ClampedBlock>
         )}
 
+        {/* 討議をするかを起立で決めた議案（令和5年9月の議第83号・認第1号・認第5号から）だけ：委員間討議の塊のすぐ上に「委員間討議の申出」 */}
+        {view.proposal && (
+          <ClampedBlock
+            label={view.proposal.heading}
+            toggleId={proposalToggleId}
+            collapsible={view.proposal.statements.length >= CLAMP_MIN_EXCHANGES}
+            bodyClassName={STATEMENTS}
+            intro={
+              <p className="-mt-2 px-4 pb-3 text-xs leading-relaxed text-mirai-text-secondary">
+                {view.proposal.note}
+              </p>
+            }
+          >
+            {view.proposal.statements.map((x, i) =>
+              // 委員長の言葉は、委員間討議の中の委員長の言葉と同じ見た目（記録の文字のまま。強めない）
+              "chair" in x ? (
+                // biome-ignore lint/suspicious/noArrayIndexKey: 記録の順のまま並べるだけで、並びは変わらない
+                <p key={`c-${i}`} className="text-sm leading-relaxed">
+                  {x.text}
+                </p>
+              ) : (
+                <div key={`s-${x.no}`} className="text-sm leading-relaxed">
+                  <p className="font-semibold">
+                    <span className="mr-2">{x.no}</span>
+                    <span>{x.speaker}</span>
+                  </p>
+                  <p className="mt-1">{x.summary}</p>
+                </div>
+              )
+            )}
+            <p className="text-sm leading-relaxed">
+              {view.proposal.standingLine}
+            </p>
+          </ClampedBlock>
+        )}
+
         {/* 委員間討議（討議があった議案だけ）。吹き出しは使わず、ただの行 */}
         {view.discussion && (
           <ClampedBlock
@@ -420,8 +459,8 @@ function CommitteeReview({
 }
 
 /**
- * 採決のあとの協議（令和6年3月の議第39号）：採決の前の委員長の言葉、始めの言葉を見出しにした発言の要約
- * （委員間討議と同じ見た目と畳み方）、決まったこと、翌日の言葉の順
+ * 採決のあとの協議（令和6年3月の議第39号・令和5年9月の議第103号）：採決の前の委員長の言葉、始めの言葉を見出しにした発言の要約
+ * （委員間討議と同じ見た目と畳み方）、決まったこと、同じ日の委員長から理事者への言葉（ある議案だけ）、翌日の言葉（ある議案だけ）の順
  */
 function AfterVoteBlock({
   afterVote,
@@ -469,14 +508,28 @@ function AfterVoteBlock({
           ))}
         </div>
       </div>
-      <div>
-        <p className="font-semibold">{afterVote.nextDayHeading}</p>
-        <div className="mt-1 space-y-1">
-          {afterVote.nextDayLines.map((line) => (
-            <p key={line}>{line}</p>
-          ))}
+      {/* 同じ日に委員長が理事者に述べた言葉（令和5年9月の議第103号から。ある議案だけ） */}
+      {afterVote.conveyed && (
+        <div>
+          <p className="font-semibold">{afterVote.conveyed.heading}</p>
+          <div className="mt-1 space-y-1">
+            {afterVote.conveyed.lines.map((line) => (
+              <p key={line}>{line}</p>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
+      {/* 翌日の言葉（令和6年3月の議第39号。ある議案だけ。無ければ塊を出さない） */}
+      {afterVote.nextDayHeading && (
+        <div>
+          <p className="font-semibold">{afterVote.nextDayHeading}</p>
+          <div className="mt-1 space-y-1">
+            {afterVote.nextDayLines.map((line) => (
+              <p key={line}>{line}</p>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

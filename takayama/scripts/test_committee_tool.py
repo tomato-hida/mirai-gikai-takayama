@@ -40,7 +40,7 @@ def checkers(errs: list[str]):
 
     def check_numbers(where: str, text: str, src: str) -> None:
         for tok in ct.NUM_TOKEN.findall(text):
-            if tok not in src:
+            if tok not in src and not ct.polite_aru_ok(tok, src):
                 errs.append(f"{where}: 数字「{tok}」が原文にありません")
         for q in ct.QUOTE_ANY.findall(text):
             if q not in src:
@@ -703,7 +703,7 @@ class FileNameRuleTest(unittest.TestCase):
             for c in ct.SESSIONS[s].values():
                 for b in c["bills"]:
                     self.assertEqual(ct.file_key(b["bill_numbers"], s), "・".join(b["bill_numbers"]))
-        self.assertEqual(ct.JOINED_NAME_SESSIONS, set(ct.SESSIONS) - {R5})
+        self.assertEqual(ct.JOINED_NAME_SESSIONS, set(ct.SESSIONS) - {R5, "reiwa5-09-teireikai"})
 
     def test_old_drafts_names(self) -> None:
         # 前からの会期の下書きのファイル名・区切りのフォルダ名に「〜」は無い（新しい会期は「〜」の形を使う）
@@ -858,6 +858,386 @@ class R5SessionTableTest(unittest.TestCase):
                     rr = ct.load_lines(m["file"]) if m else r
                     srcs = [ct.line_body(rr[ln - 1]) for ln in (m["source_lines"] if m else b["source_lines"])]
                     self.assertTrue(any(p in s for s in srcs), (b["bill_numbers"], p))
+
+
+
+R509 = "reiwa5-09-teireikai"
+
+
+def r509_bill(cdir: str, first: str) -> tuple[dict, dict]:
+    c = ct.SESSIONS[R509][cdir]
+    return c, next(b for b in c["bills"] if b["bill_numbers"][0] == first)
+
+
+def r509_checkers(errs: list[str], fname: str):
+    names, surnames, roles = ct.name_patterns(ct.load_split(fname))
+    role_alt = "|".join(sorted((re.escape(r) for r in roles), key=len, reverse=True))
+
+    def check_numbers(where: str, text: str, src: str) -> None:
+        for tok in ct.NUM_TOKEN.findall(text):
+            if tok not in src and not ct.polite_aru_ok(tok, src):
+                errs.append(f"{where}: 数字「{tok}」が原文にありません")
+
+    def check_names(where: str, text: str) -> None:
+        for nm in names:
+            if nm in text:
+                errs.append(f"{where}: 氏名「{nm}」が入っています")
+
+    return check_numbers, check_names
+
+
+def r509_lb(lines: list[str], ln: int) -> dict:
+    return {"line": ln, "text": ct.line_body(lines[ln - 1])}
+
+
+def r509_statements(split: dict, x0: int, x1: int, with_answers: bool = False) -> list[dict]:
+    out = []
+    for s in ct.speeches(split):
+        if x0 <= s["start_line"] <= x1 and (ct.is_question(s) or (with_answers and s["marker"] == "◎")):
+            out.append({"no": len(out) + 1, "lines": [s["start_line"]], "speaker": s["role"] if s["marker"] == "◎" else s["speaker"], "summary": "意見を述べた。"})
+    return out
+
+
+def r509_draft(cdir: str, first: str) -> dict:
+    """記録から組み立てた、決まりどおりの小さな下書き（要約は決まり文句）。区切りでない議案だけ。"""
+    c, b = r509_bill(cdir, first)
+    sh = b.get("shinsa", c["shinsa"])
+    lines, split = ct.load_lines(sh["file"]), ct.load_split(sh["file"])
+    a, z = b["range"]
+    tdis = b["discussion"]
+    starts = [b["result_lines"][0]]
+    if tdis["held"]:
+        starts.append(tdis["range"][0])
+    if "proposal" in tdis:
+        starts.append(tdis["proposal"]["lines"][0])
+    stop = min(starts)
+    ex: list[dict] = []
+    exchanges: list[dict] = []
+    unmatched: list[dict] = []
+    cur = None
+    for s in ct.speeches(split):
+        ln = s["start_line"]
+        if not (a <= ln < stop):
+            continue
+        if ct.is_question(s):
+            if cur is not None and not cur["answers"]:
+                exchanges.pop()
+                unmatched.append({"lines": cur["question_lines"], "reason": "答弁の無い発言。"})
+            cur = {"no": 0, "question_lines": [ln], "questioner": s["speaker"], "question_summary": "問うた。", "question_quote": None,
+                   "points": [], "point_clue": None, "answers": []}
+            exchanges.append(cur)
+        elif s["marker"] == "◎":
+            tgt = ex if cur is None else cur["answers"]
+            if tgt and tgt[-1]["role"] == s["role"]:
+                tgt[-1]["lines"].append(ln)
+            else:
+                tgt.append({"lines": [ln], "role": s["role"]} if cur is None else {"lines": [ln], "role": s["role"], "summary": "答えた。"})
+    if cur is not None and not cur["answers"]:
+        exchanges.pop()
+        unmatched.append({"lines": cur["question_lines"], "reason": "答弁の無い発言。"})
+    for i, e in enumerate(exchanges, 1):
+        e["no"] = i
+    rt = b.get("ronten", c["ronten"])
+    ronten = None
+    if rt is not None:
+        rl = ct.load_lines(rt["file"])
+        ronten = {"date": rt["date"], "file": rt["file"], "honkaigi_shitsugi": r509_lb(rl, b["honkaigi_line"]),
+                  "sources": [r509_lb(rl, ln) for ln in b["source_lines"]],
+                  "points": [{"no": i, "text": p, "missing": None, "related": []} for i, p in enumerate(b["points"], 1)]}
+    if tdis["held"]:
+        dis = {"held": True, "quotes": [r509_lb(lines, ln) for ln in tdis["quote_lines"]], "statements": r509_statements(split, *tdis["range"]),
+               "closing": r509_lb(lines, tdis["closing_line"])}
+    else:
+        q = list(tdis.get("lines") or ([] if tdis.get("line") is None else [tdis["line"]]))
+        dis = {"held": False, "quotes": [r509_lb(lines, ln) for ln in q], "statements": [], "closing": None}
+    if "proposal" in tdis:
+        tp = tdis["proposal"]
+        dis["proposal"] = {"lines": list(tp["lines"]), "statements": r509_statements(split, *tp["lines"]),
+                           "standing": [r509_lb(lines, ln) for ln in tp["standing_lines"]], "result": tp["result"]}
+    shd = {"date": sh["date"], "file": sh["file"], "range": b["range"], "explanation": ex[0] if len(ex) == 1 else ex,
+           "exchanges": exchanges, "unmatched": unmatched, "discussion": dis, "results": [r509_lb(lines, ln) for ln in b["result_lines"]],
+           "no_question": None}
+    if "after_vote" in b:
+        tav = b["after_vote"]
+        shd["after_vote"] = {
+            "date": sh["date"], "file": sh["file"], "range": tav["range"], "opening": r509_lb(lines, tav["opening_line"]),
+            "statements": r509_statements(split, *tav["range"], with_answers=True),
+            "decided": [r509_lb(lines, ln) for ln in tav["decided_lines"]],
+            "announced": [r509_lb(lines, ln) for ln in tav["announced_lines"]],
+            "conveyed": {"date": sh["date"], "file": sh["file"], "words": [r509_lb(lines, ln) for ln in tav["conveyed_lines"]]},
+        }
+    return {"session": R509, "bill_numbers": b["bill_numbers"], "committee": c["name"], "ronten": ronten, "shinsa": shd, "doubts": [], "irregular": []}
+
+
+def r509_check(d: dict, cdir: str) -> list[str]:
+    """下書きを一時のフォルダに置いて check_draft にかける。"""
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        dst = root / R509 / cdir / (ct.file_key(d["bill_numbers"], R509) + ".json")
+        dst.parent.mkdir(parents=True)
+        dst.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+        saved = ct.DRAFTS_ROOT
+        ct.DRAFTS_ROOT = root
+        try:
+            return ct.check_draft(dst, quiet=True)
+        finally:
+            ct.DRAFTS_ROOT = saved
+
+
+class R509SessionTableTest(unittest.TestCase):
+    """令和5年9月定例会の表：4委員会・21のまとまり・25件、論点が委員長のまとめの行にそのままある、認第1号は区切り12。"""
+
+    def test_count(self) -> None:
+        cs = ct.SESSIONS[R509]
+        self.assertEqual([len(c["bills"]) for c in cs.values()], [2, 3, 4, 12])
+        self.assertEqual(sum(len(b["bill_numbers"]) for c in cs.values() for b in c["bills"]), 25)
+
+    def test_points_in_sources(self) -> None:
+        for c in ct.SESSIONS[R509].values():
+            for b in c["bills"]:
+                rt = b.get("ronten", c["ronten"])
+                if rt is None:
+                    self.assertEqual(b["points"], [])
+                    continue
+                r = ct.load_lines(rt["file"])
+                srcs = [ct.line_body(r[ln - 1]) for ln in b["source_lines"]]
+                for p in b["points"]:
+                    self.assertTrue(any(p in s for s in srcs), (b["bill_numbers"], p))
+
+    def test_parts(self) -> None:
+        _, b = r509_bill("yosan-kessan", "認第1号")
+        self.assertEqual([p["no"] for p in b["parts"]], list(range(1, 13)))
+        self.assertEqual([p["no"] for p in b["parts"] if "no_question_line" in p], [2, 4, 11])
+        for pt in b["parts"]:
+            self.assertIn(pt["label"], ct.load_lines(pt["shinsa"]["file"])[pt["open_line"] - 1])
+
+    def test_new_shapes_only_marked(self) -> None:
+        got = [(k, b["bill_numbers"][0]) for s, cs in ct.SESSIONS.items() for k, c in cs.items() for b in c["bills"] if "proposal" in b["discussion"]]
+        self.assertEqual(got, [("fukushi-bunkyou", "議第83号"), ("yosan-kessan", "認第1号"), ("yosan-kessan", "認第5号")])
+        got = [(s, b["bill_numbers"][0]) for s, cs in ct.SESSIONS.items() for c in cs.values() for b in c["bills"] if "after_vote" in b]
+        self.assertEqual(got, [("reiwa6-03-teireikai", "議第39号"), (R509, "議第103号")])
+
+    def test_regular_drafts_pass(self) -> None:
+        # 討議をするかを決めた所（議第83号・認第5号）、採決のあとの協議（議第103号）、討議の申出から（認第2号）、質疑0問（議第95号）
+        for cdir, first in (("fukushi-bunkyou", "議第83号"), ("yosan-kessan", "認第5号"), ("sangyou-kensetsu", "議第103号"),
+                            ("yosan-kessan", "認第2号"), ("yosan-kessan", "議第95号")):
+            d = r509_draft(cdir, first)
+            if first == "議第95号":
+                d["shinsa"]["no_question"] = r509_lb(ct.load_lines(d["shinsa"]["file"]), 984)
+            self.assertEqual(r509_check(d, cdir), [], first)
+
+
+class ProposalTest(unittest.TestCase):
+    """討議をするかを決めた所（discussion.proposal。2026-12-18 追加）。"""
+
+    def errs_of(self, fn, cdir: str = "fukushi-bunkyou", first: str = "議第83号") -> list[str]:
+        d = r509_draft(cdir, first)
+        fn(d)
+        return r509_check(d, cdir)
+
+    def assertStops(self, errs: list[str], part: str) -> None:
+        self.assertTrue(any(part in e for e in errs), errs)
+
+    def test_missing(self) -> None:
+        self.assertStops(self.errs_of(lambda d: d["shinsa"]["discussion"].pop("proposal")), "討議をするかを決めた所がある議案なので")
+
+    def test_not_in_table(self) -> None:
+        # 表に proposal が無い議案（議第84号）で持つと止まる
+        def add(d: dict) -> None:
+            d["shinsa"]["discussion"]["proposal"] = {"lines": [204, 206], "statements": [], "standing": [], "result": "not_held"}
+        self.assertStops(self.errs_of(add, first="議第84号"), "表で討議をするかを決めた所（discussion.proposal）がある議案だけが持つ")
+
+    def test_old_draft_with_proposal(self) -> None:
+        # 前の会期の下書き（令和6年6月の予算決算 議第78号）に足すと止まる
+        src = ct.DRAFTS_ROOT / "reiwa6-06-teireikai" / "yosan-kessan" / "議第78号.json"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            dst = root / "reiwa6-06-teireikai" / "yosan-kessan" / "議第78号.json"
+            dst.parent.mkdir(parents=True)
+            shutil.copy(src, dst)
+            saved = ct.DRAFTS_ROOT
+            ct.DRAFTS_ROOT = root
+            try:
+                self.assertEqual(ct.check_draft(dst, quiet=True), [])
+                d = json.loads(dst.read_text(encoding="utf-8"))
+                d["shinsa"]["discussion"]["proposal"] = {"lines": [1, 2], "statements": [], "standing": [], "result": "not_held"}
+                dst.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+                errs = ct.check_draft(dst, quiet=True)
+            finally:
+                ct.DRAFTS_ROOT = saved
+        self.assertStops(errs, "proposal は、表で討議をするかを決めた所")
+
+    def test_result_against_held(self) -> None:
+        self.assertStops(self.errs_of(lambda d: d["shinsa"]["discussion"]["proposal"].update(result="not_held")), "proposal.result は表の「held」")
+
+        def flip(d: dict) -> None:
+            d["shinsa"]["discussion"]["proposal"]["result"] = "held"
+        # 認第5号（討議をしなかった）で held と書くと止まる
+        self.assertStops(self.errs_of(flip, "yosan-kessan", "認第5号"), "proposal.result は表の「not_held」")
+
+    def test_table_result_against_held(self) -> None:
+        c, b = r509_bill("fukushi-bunkyou", "議第83号")
+        tdis = copy.deepcopy(b["discussion"])
+        tdis["proposal"]["result"] = "not_held"
+        errs: list[str] = []
+        ct.check_proposal_table(tdis, b, *b["range"], errs)
+        self.assertStops(errs, "discussion.held（True）と食い違います")
+
+    def test_table_overlap(self) -> None:
+        c, b = r509_bill("fukushi-bunkyou", "議第83号")
+        for lines, what in (([118, 150], "委員間討議の範囲"), ([118, 149], "委員間討議の範囲"), ([118, 169], "採決の結果の行")):
+            tdis = copy.deepcopy(b["discussion"])
+            tdis["proposal"]["lines"] = lines
+            errs: list[str] = []
+            ct.check_proposal_table(tdis, b, *b["range"], errs)
+            self.assertStops(errs, what)
+        # 討議をしなかった議案で、委員間討議の委員長の言葉の行（line）を proposal の中に置くと止まる
+        c, b = r509_bill("yosan-kessan", "認第5号")
+        tdis = copy.deepcopy(b["discussion"])
+        tdis["line"] = 586
+        errs = []
+        ct.check_proposal_table(tdis, b, *b["range"], errs)
+        self.assertStops(errs, "委員間討議の委員長の言葉の行")
+        # 採決のあとの協議の範囲とも
+        c, b = r509_bill("sangyou-kensetsu", "議第103号")
+        tdis = copy.deepcopy(b["discussion"])
+        tdis["proposal"] = {"lines": [354, 360], "standing_lines": [354], "result": "held"}
+        errs = []
+        ct.check_proposal_table(tdis, b, *b["range"], errs)
+        self.assertStops(errs, "採決のあとの協議の範囲")
+
+    def test_member_dropped_or_twice(self) -> None:
+        self.assertStops(self.errs_of(lambda d: d["shinsa"]["discussion"]["proposal"]["statements"].pop()), "statements に入っていない ◆")
+
+        def twice(d: dict) -> None:
+            # 申出の ◆ を、やり取りにも入れる
+            d["shinsa"]["unmatched"].append({"lines": [118], "reason": "申出。"})
+        self.assertStops(self.errs_of(twice), "同じ ◆ が2回使われています")
+
+    def test_standing_text(self) -> None:
+        def change(d: dict) -> None:
+            d["shinsa"]["discussion"]["proposal"]["standing"][-1]["text"] = "起立多数です。"
+        self.assertStops(self.errs_of(change), "proposal.standing: text が 148 行と一字も同じではありません")
+
+    def test_chair_words(self) -> None:
+        lines = ct.load_lines(ct.SESSIONS[R509]["fukushi-bunkyou"]["shinsa"]["file"])
+
+        def good(d: dict) -> None:
+            sts = d["shinsa"]["discussion"]["proposal"]["statements"]
+            sts.insert(2, {"chair": True, "line": 124, "text": ct.line_body(lines[123])})
+        self.assertEqual(self.errs_of(good), [])
+
+        def standing_twice(d: dict) -> None:
+            d["shinsa"]["discussion"]["proposal"]["statements"].append({"chair": True, "line": 146, "text": ct.line_body(lines[145])})
+        self.assertStops(self.errs_of(standing_twice), "standing の行と同じ行です")
+
+        def out_of_order(d: dict) -> None:
+            d["shinsa"]["discussion"]["proposal"]["statements"].insert(0, {"chair": True, "line": 124, "text": ct.line_body(lines[123])})
+        self.assertStops(self.errs_of(out_of_order), "記録の順に")
+
+    def test_merge_carries(self) -> None:
+        # 2026-12-18（令和5年 第7段階 F）から、merge は proposal を落とさずに運ぶ。区切りを持つ議案（認第1号）は、
+        # 全体のファイルの discussion を assemble_parts がそのまま運ぶ
+        self.assertFalse(hasattr(ct, "drop_proposal"))
+        folder = ct.DRAFTS_ROOT / R509 / "yosan-kessan" / "認第1号"
+        p0 = json.loads((folder / "part00.json").read_text(encoding="utf-8"))
+        d = ct.assemble_parts(folder)
+        self.assertEqual(d["shinsa"]["discussion"]["proposal"], p0["shinsa"]["discussion"]["proposal"])
+        self.assertEqual(d["shinsa"]["discussion"]["proposal"]["result"], "not_held")
+
+    def test_overall_range_start(self) -> None:
+        _, b = r509_bill("yosan-kessan", "認第1号")
+        self.assertEqual(ct.discussion_start(b["discussion"], b["result_lines"]), 1026)
+        _, b39 = table_39()
+        self.assertEqual(ct.discussion_start(b39["discussion"], b39["result_lines"]), b39["discussion"]["range"][0])
+
+
+class AfterVote103Test(unittest.TestCase):
+    """採決のあとの協議を広げた形（令和5年9月の産業建設 議第103号。2026-12-18）：next_day 無し、conveyed、副委員長の ○。"""
+
+    def run_av(self, fn=None, tav: dict | None = None) -> list[str]:
+        c, b = r509_bill("sangyou-kensetsu", "議第103号")
+        av = r509_draft("sangyou-kensetsu", "議第103号")["shinsa"]["after_vote"]
+        if fn:
+            fn(av)
+        errs: list[str] = []
+        cn, cm = r509_checkers(errs, ct.SK5_0919["file"])
+        ct.check_after_vote(tav or b["after_vote"], av, c, ct.SK5_0919, b["result_lines"], [], errs, cn, cm, disc=b["discussion"], sh={})
+        return errs
+
+    def assertStops(self, errs: list[str], part: str) -> None:
+        self.assertTrue(any(part in e for e in errs), errs)
+
+    def test_good_without_next_day(self) -> None:
+        self.assertEqual(self.run_av(), [])
+
+    def test_vice_chair_counted(self) -> None:
+        av = r509_draft("sangyou-kensetsu", "議第103号")["shinsa"]["after_vote"]
+        self.assertIn([358], [x["lines"] for x in av["statements"]])
+        self.assertIn("西本泰輝", [x["speaker"] for x in av["statements"]])
+
+        def drop(av: dict) -> None:
+            av["statements"] = [x for x in av["statements"] if x["lines"] != [358]]
+            for i, x in enumerate(av["statements"], 1):
+                x["no"] = i
+        self.assertStops(self.run_av(drop), "副委員長の ○")
+
+    def test_next_day_not_in_table(self) -> None:
+        self.assertStops(self.run_av(lambda av: av.update(next_day={"date": "2023-09-20", "file": "x", "words": []})), "next_day は、表に翌日の言葉")
+
+    def test_conveyed(self) -> None:
+        self.assertStops(self.run_av(lambda av: av.pop("conveyed")), "conveyed")
+        self.assertStops(self.run_av(lambda av: av["conveyed"]["words"][0].update(text="理事者に申し上げます。")), "conveyed.words: text が 369 行と一字も同じではありません")
+        self.assertStops(self.run_av(lambda av: av["conveyed"].update(date="2023-09-20")), "conveyed の date・file")
+        self.assertStops(self.run_av(lambda av: av["statements"].append({"chair": True, "line": 369, "text": "理事者に申し上げます。"})), "conveyed の行と同じ行です")
+
+    def test_table_conveyed_before_decided(self) -> None:
+        _, b = r509_bill("sangyou-kensetsu", "議第103号")
+        tav = copy.deepcopy(b["after_vote"])
+        tav["conveyed_lines"] = [364]
+        self.assertStops(self.run_av(tav=tav), "決まったこと（368 行）より後の委員長の発言の中の行ではありません")
+
+    def test_conveyed_only_where_table_says(self) -> None:
+        # 令和6年3月の議第39号に conveyed を足すと止まる（next_day はそのまま要る）
+        av, irr = good_after_vote()
+        av["conveyed"] = {"date": "2024-03-21", "file": "x", "words": []}
+        self.assertTrue(any("conveyed は、表に同じ日の理事者への言葉" in e for e in run(av, irr)))
+        av, irr = good_after_vote()
+        av.pop("next_day")
+        self.assertTrue(any("next_day" in e for e in run(av, irr)))
+
+    def test_in_draft_counts(self) -> None:
+        # 下書きの中で：協議の ◆ をやり取りにも入れると2回、協議から落とすと「どこにも入っていない」
+        d = r509_draft("sangyou-kensetsu", "議第103号")
+        d["shinsa"]["unmatched"].append({"lines": [356], "reason": "要望。"})
+        self.assertTrue(any("同じ ◆ が2回" in e for e in r509_check(d, "sangyou-kensetsu")))
+        d = r509_draft("sangyou-kensetsu", "議第103号")
+        d["shinsa"].pop("after_vote")
+        errs = r509_check(d, "sangyou-kensetsu")
+        self.assertTrue(any("表では採決のあとの協議がある議案なので" in e for e in errs), errs)
+
+    def test_discussion_vice_chair(self) -> None:
+        # 委員間討議の中の副委員長の ○（333行）を statements から落とすと止まる
+        d = r509_draft("sangyou-kensetsu", "議第103号")
+        sts = [x for x in d["shinsa"]["discussion"]["statements"] if x["lines"] != [333]]
+        for i, x in enumerate(sts, 1):
+            x["no"] = i
+        d["shinsa"]["discussion"]["statements"] = sts
+        self.assertTrue(any("委員間討議の所の ◆" in e for e in r509_check(d, "sangyou-kensetsu")))
+
+
+class PoliteAruTest(unittest.TestCase):
+    """数字の確かめで、丁寧語の「ござい」を「あ」にしただけの所を通す（2026-12-18、令和5年9月の議第103号）。"""
+
+    def test_unit_and_gozai(self) -> None:
+        src = "リフトも６基ございますので、それ以上にかかる"
+        self.assertEqual(ct.NUM_TOKEN.findall("６基あるので、それ以上にかかる。"), ["６基あ"])
+        self.assertTrue(ct.polite_aru_ok("６基あ", src))
+
+    def test_no_unit_or_other_suffix_stops(self) -> None:
+        self.assertFalse(ct.polite_aru_ok("６あ", "６ございます"))
+        self.assertFalse(ct.polite_aru_ok("６基で", "６基ございます"))
+        self.assertFalse(ct.polite_aru_ok("７基あ", "６基ございます"))
 
 
 if __name__ == "__main__":

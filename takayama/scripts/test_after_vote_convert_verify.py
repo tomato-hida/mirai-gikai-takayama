@@ -74,7 +74,10 @@ class AfterVoteTest(unittest.TestCase):
 
     def test_shape(self) -> None:
         gav = self.converted()
-        self.assertEqual(set(gav), vs.CR_AFTER_VOTE_KEYS)
+        # next_day は無くてよい項目（2026-12-18）。議第39号は持ち、並びは前のまま（生成物を変えない）
+        self.assertEqual(list(gav), ["announced", "opening", "statements", "decided", "next_day"])
+        self.assertEqual(set(gav), vs.CR_AFTER_VOTE_KEYS | {"next_day"})
+        self.assertFalse(any("speaker_title" in x for x in gav["statements"]))
         members = [x for x in gav["statements"] if not x.get("chair")]
         self.assertEqual(len(members), 19)
         self.assertEqual(sum(1 for x in members if not x["speaker_is_member"]), 8)

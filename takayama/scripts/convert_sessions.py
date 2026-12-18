@@ -586,7 +586,50 @@ def chair_of(e: dict, w: str) -> list[dict]:
     return out
 
 
-AFTER_VOTE_KEYS = {"date", "file", "range", "opening", "statements", "decided", "next_day"}
+AFTER_VOTE_KEYS = {"date", "file", "range", "opening", "statements", "decided"}
+# 無くてよい項目：announced（採決の前の言葉）、next_day（翌日の言葉。令和6年3月の議第39号は持ち、令和5年9月の議第103号は持たない）、
+# conveyed（同じ日に委員長が理事者に述べた言葉。令和5年9月の議第103号。2026-12-18 追加）
+AFTER_VOTE_OPTIONAL_KEYS = {"announced", "next_day", "conveyed"}
+
+# 委員間討議の発言の話し手の肩書（副委員長の ○ の発言に speaker_title: "副委員長" を持たせる。2026-12-18、令和5年 第7段階 F）を
+# 付けない会期。前からの会期の review（委員間討議の中の副委員長の発言を「○○委員」と出している）を一字も変えないため、
+# この形を入れる前にまとめたファイルがあった会期を並べる。新しい会期は足さない。
+# 討議をするかを決めた所（proposal）と採決のあとの協議（after_vote）の発言は、どの会期でも肩書を付ける（前からの会期に副委員長の発言は無い）
+DISCUSSION_TITLE_LEGACY_SESSIONS = {
+    "reiwa5-12-teireikai",
+    "reiwa6-03-teireikai",
+    "reiwa6-06-teireikai",
+    "reiwa6-09-teireikai",
+    "reiwa6-12-teireikai",
+    "reiwa7-03-teireikai",
+    "reiwa7-06-teireikai",
+    "reiwa7-09-teireikai",
+    "reiwa7-12-teireikai",
+    "reiwa8-03-teireikai",
+    "reiwa8-06-teireikai",
+    "reiwa8-09-teireikai",
+}
+VICE_CHAIR = "副委員長"
+
+
+def member_speaker_title(f: str, lines: list[int], speaker: str, where: str) -> str | None:
+    """委員の発言の始めの行（lines）の見出しから、話し手の肩書を決める。◆（委員）は None、副委員長の ○ は「副委員長」。
+    ほかの見出し・話し手の違い・行によって肩書が違うものは止まる"""
+    segs = {x["start_line"]: x for x in load_iinkai_split(f)["segments"] if x["kind"] == "speech"}
+    titles = set()
+    for ln in lines:
+        sg = segs.get(ln)
+        if not sg or sg.get("speaker") != speaker:
+            fail(f"{where}: {ln} 行が {speaker} の発言の始めではありません")
+        if sg["marker"] == "◆":
+            titles.add(None)
+        elif sg["marker"] == "○" and sg["role"] == VICE_CHAIR:
+            titles.add(VICE_CHAIR)
+        else:
+            fail(f"{where}: {ln} 行の見出しが、委員（◆）でも副委員長の ○ でもありません")
+    if len(titles) != 1:
+        fail(f"{where}: 行によって話し手の肩書が違います")
+    return titles.pop()
 
 
 def build_after_vote(av: dict, members: set[str], where: str) -> dict:
@@ -595,9 +638,9 @@ def build_after_vote(av: dict, members: set[str], where: str) -> dict:
     発言は話し手と要約。行番号・ファイルの名前・range は落とす。announced が無い下書きは空の配列。
     話し手が委員でないもの（議会事務局長）は、記録のその行の ◎ の見出しの役職であること"""
     w = f"{where} 採決のあとの協議"
-    extra = set(av) - AFTER_VOTE_KEYS - {"announced"}
+    extra = set(av) - AFTER_VOTE_KEYS - AFTER_VOTE_OPTIONAL_KEYS
     if extra or not AFTER_VOTE_KEYS <= set(av):
-        fail(f"{w}: 項目が {'・'.join(sorted(AFTER_VOTE_KEYS))}（と announced）ではありません（今 {sorted(av)}）")
+        fail(f"{w}: 項目が {'・'.join(sorted(AFTER_VOTE_KEYS))}（と {'・'.join(sorted(AFTER_VOTE_OPTIONAL_KEYS))}）ではありません（今 {sorted(av)}）")
     segs = {s["start_line"]: s for s in load_iinkai_split(av["file"])["segments"] if s["kind"] == "speech"}
     statements = []
     for x in av["statements"]:
@@ -609,25 +652,73 @@ def build_after_vote(av: dict, members: set[str], where: str) -> dict:
         if set(x) != {"no", "lines", "speaker", "summary"}:
             fail(f"{w} 発言{x.get('no')}: 項目が no・lines・speaker・summary ではありません")
         is_member = x["speaker"] in members
+        title = None
         if not is_member:
             roles = {segs[ln]["role"] for ln in x["lines"] if ln in segs and segs[ln]["marker"] == "◎"}
             if roles != {x["speaker"]} or not all(ln in segs for ln in x["lines"]):
                 fail(f"{w} 発言{x['no']}: 話し手「{x['speaker']}」が委員でも、記録のその行の ◎ の役職でもありません")
-        statements.append({"no": x["no"], "speaker": x["speaker"], "speaker_is_member": is_member, "summary": x["summary"]})
+        else:
+            # 副委員長の ○ の発言（令和5年9月の議第103号の358行）だけ、speaker_title を持つ（委員の ◆ は持たない）
+            title = member_speaker_title(av["file"], x["lines"], x["speaker"], f"{w} 発言{x['no']}")
+        statements.append(
+            {"no": x["no"], "speaker": x["speaker"], "speaker_is_member": is_member, "summary": x["summary"], **({"speaker_title": title} if title else {})}
+        )
     ann = av.get("announced") or []
     for x in ann:
         if set(x) != {"line", "text"}:
             fail(f"{w}: announced の項目が line・text ではありません")
-    nd = av["next_day"]
-    if set(nd) != {"date", "file", "words"}:
-        fail(f"{w}: next_day の項目が date・file・words ではありません")
-    return {
+    out = {
         "announced": [x["text"] for x in ann],
         "opening": av["opening"]["text"],
         "statements": statements,
         "decided": [x["text"] for x in av["decided"]],
-        "next_day": {"date": nd["date"], "words": [{"role": x["role"], "text": x["text"]} for x in nd["words"]]},
     }
+    cv = av.get("conveyed")
+    if cv is not None:
+        # 同じ日に委員長が理事者に述べた言葉（令和5年9月の議第103号の369行。2026-12-18 追加）。日と、記録の字のまま（行番号・ファイルは落とす）
+        if set(cv) != {"date", "file", "words"} or not cv["words"] or any(set(x) != {"line", "text"} or not x["text"] for x in cv["words"]):
+            fail(f"{w}: conveyed の項目が date・file・words（[{{line, text}}]）ではありません")
+        if cv["date"] != av["date"] or cv["file"] != av["file"]:
+            fail(f"{w}: conveyed の日か記録が、協議の日と違います")
+        out["conveyed"] = {"date": cv["date"], "words": [x["text"] for x in cv["words"]]}
+    nd = av.get("next_day")
+    if nd is not None:
+        # 翌日の言葉（令和6年3月の議第39号）。無い議案（令和5年9月の議第103号）は項目を持たない
+        if set(nd) != {"date", "file", "words"}:
+            fail(f"{w}: next_day の項目が date・file・words ではありません")
+        out["next_day"] = {"date": nd["date"], "words": [{"role": x["role"], "text": x["text"]} for x in nd["words"]]}
+    return out
+
+
+PROPOSAL_KEYS = {"lines", "statements", "standing", "result"}
+PROPOSAL_RESULTS = {"held": True, "not_held": False}
+
+
+def build_proposal(pr: dict, f: str, members: set[str], held: bool, where: str) -> dict:
+    """討議をするかを決めた所（下書きの shinsa.discussion.proposal。令和5年9月の議第83号・認第1号・認第5号。2026-12-18 追加）→
+    review.discussion.proposal。委員（副委員長の ○ も）の発言は話し手と要約（副委員長は speaker_title）、委員長の言葉と起立の行
+    （起立を求めた言葉・〔賛成者起立〕・結果の言葉）は記録の字のまま。行番号は落とす。result は discussion.held と食い違わないこと"""
+    w = f"{where} 討議をするかを決めた所"
+    if set(pr) != PROPOSAL_KEYS:
+        fail(f"{w}: 項目が {'・'.join(sorted(PROPOSAL_KEYS))} ではありません（今 {sorted(pr)}）")
+    if pr["result"] not in PROPOSAL_RESULTS or PROPOSAL_RESULTS[pr["result"]] is not held:
+        fail(f"{w}: result「{pr['result']}」が、委員間討議の held（{held}）と食い違います")
+    statements = []
+    for x in pr["statements"]:
+        if x.get("chair") is True:
+            if set(x) != {"chair", "line", "text"}:
+                fail(f"{w} 委員長の言葉: 項目が chair・line・text ではありません")
+            statements.append({"chair": True, "text": x["text"]})
+            continue
+        if set(x) != {"no", "lines", "speaker", "summary"}:
+            fail(f"{w} 発言{x.get('no')}: 項目が no・lines・speaker・summary ではありません")
+        if x["speaker"] not in members:
+            fail(f"{w} 発言{x['no']}: 発言した人「{x['speaker']}」が出席者の一覧の委員にいません")
+        title = member_speaker_title(f, x["lines"], x["speaker"], f"{w} 発言{x['no']}")
+        statements.append({"no": x["no"], "speaker": x["speaker"], "summary": x["summary"], **({"speaker_title": title} if title else {})})
+    if not pr["standing"] or any(set(x) != {"line", "text"} or not x["text"] for x in pr["standing"]):
+        fail(f"{w}: standing は [{{line, text}}]（1つ以上）")
+    return {"statements": statements, "standing": [x["text"] for x in pr["standing"]], "result": pr["result"]}
 
 
 def bill_name_paren(name: str) -> str | None:
@@ -846,7 +937,13 @@ def build_committee_review(r: dict, where: str, bill_names: dict[str, str] | Non
             continue
         if x["speaker"] not in members:
             fail(f"{where} 委員間討議{x['no']}: 発言した人「{x['speaker']}」が出席者の一覧の委員にいません")
-        statements.append({"no": x["no"], "speaker": x["speaker"], "summary": x["summary"]})
+        st = {"no": x["no"], "speaker": x["speaker"], "summary": x["summary"]}
+        if r["session"] not in DISCUSSION_TITLE_LEGACY_SESSIONS:
+            # 副委員長の ○ の発言（令和5年9月の議第103号の333行）だけ speaker_title を持つ。前からの会期は付けない（review を変えない）
+            title = member_speaker_title(sh["file"], x["lines"], x["speaker"], f"{where} 委員間討議{x['no']}")
+            if title:
+                st["speaker_title"] = title
+        statements.append(st)
     review = {
         "joint_bills": list(r["bill_numbers"]),
         # 論点整理の回があって、本会議の質疑の言葉が記録に無い議案（令和7年3月の福祉文教 議第12号）は null のまま
@@ -858,6 +955,8 @@ def build_committee_review(r: dict, where: str, bill_names: dict[str, str] | Non
             "quotes": [x["text"] for x in dis["quotes"]],
             "statements": statements,
             "closing": dis["closing"]["text"] if dis.get("closing") else None,
+            # 討議をするかを起立で決めた所（令和5年9月の議第83号・認第1号・認第5号から）。無い議案は項目を持たない（前の review は変えない）
+            **({"proposal": build_proposal(dis["proposal"], sh["file"], members, bool(dis["held"]), where)} if dis.get("proposal") else {}),
         },
         "results": [x["text"] for x in sh["results"]],
         # 採決のあとの理事者の発言（令和7年3月の産業建設 議第32〜34号の shinsa.after）。役職と要約だけ（行番号は落とす）。無い議案は空
@@ -958,6 +1057,16 @@ def build_committee_review(r: dict, where: str, bill_names: dict[str, str] | Non
     search: list[str] = [review["method"]] if review.get("method") else []
     search.extend(review["ronten_sources"])
     parts = search
+    # 討議をするかを決めた所（ある議案だけ）：委員の氏名と要約・委員長の言葉を記録の順に、そのあとに起立の行の字。委員間討議の発言より前
+    rpr = review["discussion"].get("proposal")
+    if rpr:
+        for x in rpr["statements"]:
+            if x.get("chair"):
+                parts.append(x["text"])
+                continue
+            parts.append(x["speaker"])
+            parts.append(x["summary"])
+        parts.extend(rpr["standing"])
     for x in statements:
         if x.get("chair"):
             parts.append(x["text"])
@@ -981,6 +1090,8 @@ def build_committee_review(r: dict, where: str, bill_names: dict[str, str] | Non
             parts.append(x["speaker"])
             parts.append(x["summary"])
         parts.extend(rav["decided"])
+        # 同じ日に委員長が理事者に述べた言葉（ある議案だけ。令和5年9月の議第103号）
+        parts.extend((rav.get("conveyed") or {}).get("words") or [])
     labels = {p["no"]: p["label"] for p in review.get("parts") or []}
     for e in exchanges:
         if e.get("part") in labels and e.get("part_no") == 1:
@@ -1247,8 +1358,13 @@ export interface TakayamaSeedCommitteeReview {{
     discussion: {{
       held: boolean;
       quotes: string[];
-      statements: ({{ no: number; speaker: string; summary: string }} | {{ chair: true; text: string }})[];
+      statements: ({{ no: number; speaker: string; summary: string; speaker_title?: "副委員長" }} | {{ chair: true; text: string }})[];
       closing: string | null;
+      proposal?: {{
+        statements: ({{ no: number; speaker: string; summary: string; speaker_title?: "副委員長" }} | {{ chair: true; text: string }})[];
+        standing: string[];
+        result: "held" | "not_held";
+      }};
     }};
     results: string[];
     after: {{ role: string; summary: string }}[];
@@ -1271,9 +1387,10 @@ export interface TakayamaSeedCommitteeReview {{
     after_vote?: {{
       announced: string[];
       opening: string;
-      statements: ({{ no: number; speaker: string; speaker_is_member: boolean; summary: string }} | {{ chair: true; text: string }})[];
+      statements: ({{ no: number; speaker: string; speaker_is_member: boolean; summary: string; speaker_title?: "副委員長" }} | {{ chair: true; text: string }})[];
       decided: string[];
-      next_day: {{ date: string; words: {{ role: string; text: string }}[] }};
+      conveyed?: {{ date: string; words: string[] }};
+      next_day?: {{ date: string; words: {{ role: string; text: string }}[] }};
     }};
     about_bills?: {{ labels: Record<string, string>; tagged: string[][] }};
   }};

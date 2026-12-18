@@ -924,3 +924,151 @@ describe("CommitteeReviewSection のどの議案についての問いかの札",
     expect(withNumber.container.querySelector("[data-about-bills]")).toBeNull();
   });
 });
+
+describe("CommitteeReviewSection の委員間討議の申出（令和5年9月の議第83号・認第1号・認第5号。2026-12-18）", () => {
+  function withProposal(result: "held" | "not_held"): CommitteeReviewRecord {
+    const r = record(3, result === "held" ? 3 : 0);
+    r.review.discussion.quotes =
+      result === "held" ? ["それでは、これより委員間討議を行います。"] : [];
+    r.review.results = ["起立により採決します。", "起立多数です。"];
+    r.review.discussion.proposal = {
+      statements: [
+        { no: 1, speaker: "上嶋希代子", summary: "申出の要約。" },
+        { chair: true, text: "申出についての委員長の言葉。" },
+        { no: 2, speaker: "倉田博之", summary: "意見の要約。" },
+      ],
+      standing: [
+        "委員間討議をするという方の起立を求めます。",
+        "〔賛成者起立〕",
+        result === "held"
+          ? "起立多数です。よって、委員間討議を行うこととします。"
+          : "少数ですので、委員間討議を省略させていただきます。",
+      ],
+      result,
+    };
+    return r;
+  }
+
+  it("討議をした議案：質疑のあと、委員間討議の塊のすぐ上に「委員間討議の申出」と1文、記録の順の発言・委員長の言葉、終わりに「起立：」", () => {
+    const { container } = render(
+      <CommitteeReviewSection reviews={[withProposal("held")]} />
+    );
+    const text = container.textContent ?? "";
+    const order = [
+      "委員間討議：「それでは、これより委員間討議を行います。」",
+      "質疑と答弁の要約（記録の順）",
+      "委員間討議の申出",
+      "委員間討議をするかどうかを、起立で決めています。",
+      "上嶋希代子委員",
+      "申出の要約。",
+      "委員長：「申出についての委員長の言葉。」",
+      "倉田博之委員",
+      "起立：「委員間討議をするという方の起立を求めます。」〔賛成者起立〕「起立多数です。よって、委員間討議を行うこととします。」",
+      "委員間討議の発言の要約（記録の順）",
+    ];
+    const at = order.map((x) => text.indexOf(x));
+    expect(at.every((x) => x >= 0)).toBe(true);
+    expect([...at].sort((a, b) => a - b)).toEqual(at);
+    // 発言と委員長の言葉が3つ以上なので、質疑・委員間討議とは別に開け閉めする
+    const boxes = [...container.querySelectorAll("input[type=checkbox]")];
+    expect(new Set(boxes.map((b) => b.id))).toEqual(
+      new Set([
+        "committee-review-toggle-0",
+        "committee-review-proposal-toggle-0",
+        "committee-review-discussion-toggle-0",
+      ])
+    );
+  });
+
+  it("討議をしなかった議案：委員間討議の塊は出さず、まとめの行の「委員間討議：」に結果の言葉を記録の字のまま「」で", () => {
+    const { container } = render(
+      <CommitteeReviewSection reviews={[withProposal("not_held")]} />
+    );
+    expect(
+      screen.getByText(
+        "委員間討議：「少数ですので、委員間討議を省略させていただきます。」"
+      )
+    ).toBeInTheDocument();
+    expect(screen.getByText("委員間討議の申出")).toBeInTheDocument();
+    expect(container.textContent).not.toContain("委員間討議の発言の要約");
+    expect(container.textContent).not.toMatch(/行わない|却下された/);
+  });
+
+  it("持たない審査には出さない", () => {
+    const { container } = render(
+      <CommitteeReviewSection reviews={[record(3, 3)]} />
+    );
+    expect(container.textContent).not.toContain("委員間討議の申出");
+    expect(container.textContent).not.toContain("起立：");
+  });
+});
+
+describe("CommitteeReviewSection の採決のあとの協議を広げた形（令和5年9月の議第103号。2026-12-18）", () => {
+  function with103(): CommitteeReviewRecord {
+    const r = record(3, 2);
+    r.review.discussion.statements = [
+      { no: 1, speaker: "中筬博之", summary: "討議1" },
+      {
+        no: 2,
+        speaker: "西本泰輝",
+        summary: "討議2",
+        speaker_title: "副委員長",
+      },
+    ];
+    r.review.results = [
+      "異議なしと認め、本案は原案どおり可決すべきものと決しました。",
+    ];
+    r.review.after_vote = {
+      announced: [],
+      opening:
+        "要望的な意見をするということで決めたいと思いますが、よろしいですか。",
+      statements: [
+        {
+          no: 1,
+          speaker: "中筬博之",
+          speaker_is_member: true,
+          summary: "協議1",
+        },
+        {
+          no: 2,
+          speaker: "西本泰輝",
+          speaker_is_member: true,
+          summary: "協議2",
+          speaker_title: "副委員長",
+        },
+      ],
+      decided: [
+        "よろしいですか。",
+        "〔「異議なし」と呼ぶ者あり〕",
+        "さよう決します。",
+      ],
+      conveyed: { date: "2026-03-11", words: ["理事者に申し上げます。"] },
+    };
+    return r;
+  }
+
+  it("札は「採決のあとの協議」、決まったことの下に「委員長から理事者へ（同じ日）」と言葉を「」で。翌日の塊は出さない。副委員長の札", () => {
+    const { container } = render(
+      <CommitteeReviewSection reviews={[with103()]} />
+    );
+    const text = container.textContent ?? "";
+    const order = [
+      "採決のあとの協議",
+      "中筬博之委員",
+      "西本泰輝副委員長",
+      "決まったこと",
+      "「さよう決します。」",
+      "委員長から理事者へ（同じ日）",
+      "「理事者に申し上げます。」",
+      "質疑と答弁の要約（記録の順）",
+    ];
+    const at = order.map((x) => text.indexOf(x));
+    expect(at.every((x) => x >= 0)).toBe(true);
+    expect([...at].sort((a, b) => a - b)).toEqual(at);
+    expect(text).not.toContain("の委員会のはじめに");
+    expect(text).not.toContain("附帯決議");
+    // 委員間討議の中の副委員長の発言も「副委員長」
+    expect(screen.getAllByText("西本泰輝副委員長")).toHaveLength(2);
+    expect(screen.queryByText("西本泰輝委員")).toBeNull();
+  });
+});

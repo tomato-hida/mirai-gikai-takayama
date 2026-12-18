@@ -315,6 +315,9 @@ def main() -> None:
     n_rounds_reviews = 0
     n_rengou_reviews = 0
     n_after_vote_reviews = 0
+    # 討議をするかを決めた所（令和5年9月の議第83号・認第1号・認第5号。2026-12-18 追加）
+    n_proposal_reviews = 0
+    n_proposal_held = 0
     # どの議案についての問いかの札（令和5年12月の指定管理者の一括審査2つ。2026-12-18 追加）
     n_about_reviews = 0
     about_groups: dict[tuple, tuple[int, int]] = {}
@@ -364,24 +367,50 @@ def main() -> None:
                 check(all("questioner_committee" not in e for e in exs), f"{label}：連合審査会でないのに、やり取りが委員会を持っている")
             # 採決のあとの協議（令和6年3月の議第39号。2026-12-17 追加）：review 全体は上で生成物と比べている。ここでは DB の値だけで形を見る。
             # 字のまま持つものは空でなく、発言は話し手と要約（委員でない話し手は役職）、委員長の言葉は番号を持たず、
-            # 翌日の言葉の日は審査の日より後。行番号・ファイルの名前は持たない
+            # 翌日の言葉の日は審査の日より後。行番号・ファイルの名前は持たない。
+            # 2026-12-18（令和5年9月の議第103号）から：next_day は無くてよく、同じ日の理事者への言葉（conveyed）は日が審査の日のどれかで、
+            # 委員の発言は副委員長の ○ だけ speaker_title「副委員長」を持つ（委員でない話し手は持たない）
             av = rv.get("after_vote")
             if av is not None:
                 n_after_vote_reviews += 1
                 sts = av.get("statements") or []
                 mem = [x for x in sts if not x.get("chair")]
-                nd = av.get("next_day") or {}
+                nd = av.get("next_day")
+                cv = av.get("conveyed")
                 ok = (
-                    set(av) == {"announced", "opening", "statements", "decided", "next_day"}
+                    {"announced", "opening", "statements", "decided"} <= set(av) <= {"announced", "opening", "statements", "decided", "next_day", "conveyed"}
                     and bool(av.get("opening")) and bool(av.get("decided")) and all(isinstance(x, str) and x for x in av.get("announced", []) + av.get("decided", []))
                     and all(set(x) == {"chair", "text"} and x["text"] for x in sts if x.get("chair"))
-                    and all(set(x) == {"no", "speaker", "speaker_is_member", "summary"} and x["summary"] for x in mem)
+                    and all(set(x) - {"speaker_title"} == {"no", "speaker", "speaker_is_member", "summary"} and x["summary"] for x in mem)
+                    and all(x.get("speaker_title", "副委員長") == "副委員長" and (x["speaker_is_member"] or "speaker_title" not in x) for x in mem)
                     and [x["no"] for x in mem] == list(range(1, len(mem) + 1))
-                    and set(nd) == {"date", "words"} and bool(nd["words"]) and nd["date"] > max(d["shinsa_dates"])
-                    and all(set(w) == {"role", "text"} and w["text"] for w in nd["words"])
+                    and (nd is None or (set(nd) == {"date", "words"} and bool(nd["words"]) and nd["date"] > max(d["shinsa_dates"])
+                                        and all(set(w) == {"role", "text"} and w["text"] for w in nd["words"])))
+                    and (cv is None or (set(cv) == {"date", "words"} and cv["date"] in d["shinsa_dates"] and bool(cv["words"])
+                                        and all(isinstance(w, str) and w for w in cv["words"])))
                 )
                 check(ok, f"{label}：採決のあとの協議の形が違う")
                 check(not re.search(r'"(line|lines|file|range|_note)"', json.dumps(av, ensure_ascii=False)), f"{label}：採決のあとの協議に行番号かファイルの名前が残っている")
+            # 討議をするかを決めた所（令和5年9月の議第83号・認第1号・認第5号。2026-12-18 追加）：review 全体は上で生成物と比べている。
+            # ここでは DB の値だけで形を見る：発言は話し手と要約（副委員長だけ speaker_title）、委員長の言葉は番号を持たず、起立の行は空でなく、
+            # result は held・not_held で討議の held と食い違わない。行番号は持たない
+            dis = rv.get("discussion") or {}
+            pr = dis.get("proposal")
+            if pr is not None:
+                n_proposal_reviews += 1
+                n_proposal_held += pr.get("result") == "held"
+                psts = pr.get("statements") or []
+                pmem = [x for x in psts if not x.get("chair")]
+                ok = (
+                    set(pr) == {"statements", "standing", "result"}
+                    and {"held": True, "not_held": False}.get(pr.get("result")) is dis.get("held")
+                    and all(set(x) == {"chair", "text"} and x["text"] for x in psts if x.get("chair"))
+                    and all(set(x) - {"speaker_title"} == {"no", "speaker", "summary"} and x["summary"] and x.get("speaker_title", "副委員長") == "副委員長" for x in pmem)
+                    and [x["no"] for x in pmem] == list(range(1, len(pmem) + 1))
+                    and bool(pr.get("standing")) and all(isinstance(x, str) and x for x in pr["standing"])
+                )
+                check(ok, f"{label}：討議をするかを決めた所の形が違うか、result と討議の held が食い違う")
+                check(not re.search(r'"(line|lines|file|range|_note)"', json.dumps(pr, ensure_ascii=False)), f"{label}：討議をするかを決めた所に行番号かファイルの名前が残っている")
             # どの議案についての問いかの札（令和5年12月の指定管理者の一括審査2つ。2026-12-18 追加）：review 全体は上で生成物と比べている。
             # ここでは DB の値だけで、札の番号がまとまりの議案の中にあり、review の about_bills（labels・tagged）がやり取りの札とそろい、
             # 札のあるやり取りの数・名指しの問いが無い議案の数が、下書きから数えた数と同じことを見る
@@ -454,6 +483,7 @@ def main() -> None:
         "照合 OK："
         f"会期{len(sessions)}・議案{len(bills)}・中身{len(contents)}・タグ{len(tags)}・組{len(bills_tags)}、"
         f"一般質問{len(questions)}、委員会の審査{len(reviews)}（論点整理の回が2つある審査{n_rounds_reviews}・連合審査会の審査{n_rengou_reviews}・採決のあとの協議がある審査{n_after_vote_reviews}・"
+        f"討議をするかを決めた所を持つ審査{n_proposal_reviews}（討議をした{n_proposal_held}・しなかった{n_proposal_reviews - n_proposal_held}）・"
         f"どの議案についての問いかの札を持つ審査{n_about_reviews}（{len(about_groups)}まとまり。札のあるやり取り{sum(x[0] for x in about_groups.values())}・"
         f"名指しの問いが無い議案{sum(x[1] for x in about_groups.values())}。下書きから数えた数と同じ））。"
         f"原文の列は断られる。読めてはいけない表{forbidden_ok}/{len(FORBIDDEN_TABLES)}は0行か断られる。"

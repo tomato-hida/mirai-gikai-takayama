@@ -71,6 +71,10 @@ type ListRow = {
   keizoku_decision_date: string | null;
   /** どの議案についての問いかの札（review の about_bills.tagged。札がある一括審査だけ。ほかは null） */
   about_bills_tagged: string[][] | null;
+  /** 討議をするかを起立で決めた所の結果（review の discussion.proposal.result。ある議案だけ。ほかは null） */
+  proposal_result: "held" | "not_held" | null;
+  /** 採決のあとの協議の始めの言葉（review の after_vote.opening。ある議案だけ。ほかは null。有無だけに使う） */
+  after_vote_opening: string | null;
   bills: {
     id: string;
     bill_number: string;
@@ -81,7 +85,8 @@ type ListRow = {
 
 /**
  * 高山市版: 会期の委員会の審査の一覧（数の列と、やさしい版の見出しだけ）。
- * review（jsonb）と search_text は引かない（連合審査会の名前・継続審査の日・どの議案についての問いかの札の一覧だけ、review の中の値を引く）。公開中の議案だけ。
+ * review（jsonb）と search_text は引かない（連合審査会の名前・継続審査の日・どの議案についての問いかの札の一覧・
+ * 討議をするかを起立で決めた所の結果・採決のあとの協議の有無だけ、review の中の値を引く）。公開中の議案だけ。
  */
 export async function findCommitteeReviewListBySession(
   councilSessionId: string
@@ -96,6 +101,8 @@ export async function findCommitteeReviewListBySession(
        rengou_name:review->rengou->>name,
        keizoku_decision_date:review->keizoku->decision->>date,
        about_bills_tagged:review->about_bills->tagged,
+       proposal_result:review->discussion->proposal->>result,
+       after_vote_opening:review->after_vote->>opening,
        bills!inner (id, bill_number, name, bill_contents (title))`
     )
     .eq("bills.council_session_id", councilSessionId)
@@ -132,6 +139,8 @@ export async function findCommitteeReviewListBySession(
         rengouName: row.rengou_name ?? null,
         keizoku: Boolean(row.keizoku_decision_date),
         aboutBillsTagged: row.about_bills_tagged ?? null,
+        proposalResult: row.proposal_result ?? null,
+        afterVote: Boolean(row.after_vote_opening),
       },
     ];
   });

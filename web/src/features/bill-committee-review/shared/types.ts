@@ -97,9 +97,27 @@ export type CommitteeDiscussionStatement =
       no: number;
       speaker: string;
       summary: string;
+      /**
+       * 話し手の肩書（副委員長の ○ の発言だけ。令和5年9月から。2026-12-18）。委員の発言は項目が無い。
+       * 前からの会期（令和5年12月〜令和8年9月）の委員間討議は、副委員長の発言でも項目が無い
+       */
+      speaker_title?: "副委員長";
     }
   /** 委員間討議の途中や終わりの委員長の言葉（3月の予算決算 議第29・33号から。記録の文字のまま。番号は無い） */
   | { chair: true; text: string };
+
+/**
+ * 討議をするかを起立で決めた所（令和5年9月の議第83号・認第1号・認第5号から。2026-12-18）。
+ * 委員の発言は要約、委員長の言葉と起立の行（起立を求めた言葉・〔賛成者起立〕・結果の言葉）は記録の字のまま。行番号は持たない
+ */
+export type CommitteeProposal = {
+  /** 委員の発言の要約と、委員長の言葉を記録の順に */
+  statements: CommitteeDiscussionStatement[];
+  /** 起立を求めた言葉、〔賛成者起立〕、結果の言葉（記録の順。終わりが結果の言葉） */
+  standing: string[];
+  /** held は討議をした、not_held はしなかった（discussion.held と同じ） */
+  result: "held" | "not_held";
+};
 
 export type CommitteeReviewBody = {
   /** 一括審査のまとまりの議案番号（1件だけの議案は、その1件だけ） */
@@ -113,6 +131,8 @@ export type CommitteeReviewBody = {
     quotes: string[];
     statements: CommitteeDiscussionStatement[];
     closing: string | null;
+    /** 討議をするかを起立で決めた議案（令和5年9月の議第83号・認第1号・認第5号から）だけ。ほかは項目が無い */
+    proposal?: CommitteeProposal;
   };
   /** 採決の結果の委員長の言葉（起立採決は2つ） */
   results: string[];
@@ -182,8 +202,9 @@ export type CommitteeAboutBills = {
 };
 
 /**
- * 採決のあとの協議（令和6年3月の予算決算 議第39号：起立採決のあと、委員会が決議などの扱いを協議した所と、翌日の委員長の意見と市長の言葉）。
- * 委員長の言葉・決まったこと・翌日の言葉は記録の字のまま、発言は要約。行番号は持たない
+ * 採決のあとの協議（令和6年3月の予算決算 議第39号：起立採決のあと、委員会が決議などの扱いを協議した所と、翌日の委員長の意見と市長の言葉。
+ * 令和5年9月の産業建設 議第103号：採決のあと、委員会としての要望・意見を決め、同じ日に委員長が理事者に述べた所）。
+ * 委員長の言葉・決まったこと・理事者への言葉・翌日の言葉は記録の字のまま、発言は要約。行番号は持たない
  */
 export type CommitteeAfterVote = {
   /** 採決の前に、委員長が採決のあとに協議すると述べた言葉（記録の字のまま。無い議案は空） */
@@ -197,13 +218,17 @@ export type CommitteeAfterVote = {
         speaker: string;
         speaker_is_member: boolean;
         summary: string;
+        /** 話し手の肩書（副委員長の ○ の発言だけ。令和5年9月の議第103号から）。委員の発言と委員でない人は項目が無い */
+        speaker_title?: "副委員長";
       }
     | { chair: true; text: string }
   )[];
   /** 決まったこと（記録の字のまま。〔「異議なし」と呼ぶ者あり〕の行も） */
   decided: string[];
-  /** 翌日の委員会のはじめの言葉（日と、役職ごとの記録の字） */
-  next_day: { date: string; words: { role: string; text: string }[] };
+  /** 同じ日に委員長が理事者に述べた言葉（令和5年9月の議第103号から。記録の字のまま）。無い議案は項目が無い */
+  conveyed?: { date: string; words: string[] };
+  /** 翌日の委員会のはじめの言葉（日と、役職ごとの記録の字。令和6年3月の議第39号）。無い議案（議第103号）は項目が無い */
+  next_day?: { date: string; words: { role: string; text: string }[] };
 };
 
 /** DB の1行（画面に要る列だけ。search_text は取らない） */
@@ -341,10 +366,27 @@ export type CommitteeReviewView = {
     decidedHeading: string;
     /** 決まったこと：委員長の言葉は「」で、〔…〕の行は記録の字のまま */
     decidedLines: string[];
-    /** 「令和6年3月22日の委員会のはじめに」 */
-    nextDayHeading: string;
-    /** 「委員長：「…」「…」」「市長：「…」「…」」（続く同じ役職の言葉は1行に） */
+    /** 同じ日に委員長が理事者に述べた言葉がある議案（議第103号）だけ：見出し「委員長から理事者へ（同じ日）」と、言葉を「」で。ほかは null */
+    conveyed: { heading: string; lines: string[] } | null;
+    /** 翌日の言葉がある議案（議第39号）だけ：「令和6年3月22日の委員会のはじめに」。ほかは null（塊を出さない） */
+    nextDayHeading: string | null;
+    /** 「委員長：「…」「…」」「市長：「…」「…」」（続く同じ役職の言葉は1行に）。翌日の言葉が無い議案は空 */
     nextDayLines: string[];
+  } | null;
+  /**
+   * 討議をするかを起立で決めた議案（令和5年9月の議第83号・認第1号・認第5号から）だけ：委員間討議の塊のすぐ上の「委員間討議の申出」の塊。
+   * ほかは null
+   */
+  proposal: {
+    heading: string;
+    /** 見出しの下の小さい1文 */
+    note: string;
+    statements: (
+      | { no: number; speaker: string; summary: string }
+      | { chair: true; text: string }
+    )[];
+    /** 「起立：「…」〔賛成者起立〕「…」」 */
+    standingLine: string;
   } | null;
   /** 委員間討議があった議案だけ */
   discussion: {
@@ -393,6 +435,13 @@ export type CommitteeReviewListRecord = {
    * （札のあるやり取りの札を記録の順に）。ほかは null。項目が無いときは札が無いと読む
    */
   aboutBillsTagged?: string[][] | null;
+  /**
+   * 討議をするかを起立で決めた議案（令和5年9月の議第83号・認第1号・認第5号から）だけ：review の discussion.proposal.result。
+   * ほかは null。項目が無いときは、討議をするかを起立で決めていないと読む
+   */
+  proposalResult?: "held" | "not_held" | null;
+  /** 採決のあとの協議がある議案（令和6年3月の議第39号・令和5年9月の議第103号）だけ true。項目が無いときは無いと読む */
+  afterVote?: boolean;
 };
 
 /** 一覧の、委員会ごとのまとまり（画面用の形） */

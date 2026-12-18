@@ -5,9 +5,10 @@
 使い方（リポジトリ直下で。Windows の Git Bash には pdftotext が付いている）:
     pdftotext -raw -enc UTF-8 takayama/sources/ippann2609.pdf takayama/sources/ippann2609.raw.txt
     python takayama/scripts/extract_questions_pdf.py          # すべての会期
-    python takayama/scripts/extract_questions_pdf.py 12       # 令和8年12月だけ（03・06・09・12・r5-12・r6-03・r6-06・r6-09・r6-12・r7-03・r7-06・r7-09・r7-12 のどれか）
+    python takayama/scripts/extract_questions_pdf.py 12       # 令和8年12月だけ（03・06・09・12・r5-09・r5-12・r6-03・r6-06・r6-09・r6-12・r7-03・r7-06・r7-09・r7-12 のどれか）
 
 会期ごとの入力・出力は SESSIONS にある。キーは令和8年が月（03・06・09・12）、令和7年は「r7-」＋月、令和6年は「r6-」＋月、令和5年は「r5-」＋月。
+- r5-09：takayama/sources/2023ippansitsumon1.raw.txt → takayama/data/reiwa5-09-teireikai.questions.json
 - r5-12：takayama/sources/202312ippannsitumon1-1.raw.txt → takayama/data/reiwa5-12-teireikai.questions.json
 - r6-06：takayama/sources/202406ippan.raw.txt → takayama/data/reiwa6-06-teireikai.questions.json
 - r6-09：takayama/sources/202409ippan.raw.txt → takayama/data/reiwa6-09-teireikai.questions.json
@@ -25,9 +26,12 @@
 - 行の折り返しはつなぐ（改行を取るだけで、文字は足さない）
 - ページの先頭の番号（3月・9月は「- 1 -」、6月・12月は「1」）は外す。1 から続く番号であることを確かめる
 - 大項目の番号（「１．」）と小項目の番号（「①」）は外す（並び順は配列の順で持つ）。
-  大項目は、その議員の次の番号の行だけ（折り返しの行頭の「６６．１％」を大項目と取り違えないため）
+  大項目は、その議員の次の番号の行だけ（折り返しの行頭の「６６．１％」を大項目と取り違えないため）。
+  番号のあとの点が半角の「.」の大項目もある（令和5年9月の「３.インバウンドの対応について」）。
+  半角の「.」のすぐあとが数字の行は、小数として大項目にしない（「３.２％」）。組み立て直しのときは元の点に戻す
 - 小項目の下の「ア．」「イ．」「ウ．」は、親の小項目とは分けて children に持つ（番号は残す）
-- 本文に入り込んだふりがな（会期ごとの ruby_fixes）と、そのあとの空白を外す。外したことは JSON の _ruby_removed に残す
+- 本文に入り込んだふりがな（会期ごとの ruby_fixes）と、そのあとの空白を外す。外したことは JSON の _ruby_removed に残す。
+  location が「6-①」なら小項目の文、「6」なら大項目の題から外す（令和5年9月の題「クマ剥はぎ」）
 - 議員名は、順序表の「山腰 恵一」のような姓と名のあいだの空白を外す。会派名の中の空白（「無 会 派」「未 来」）も外す
 - 日付は西暦（2026-09-14）、ページは数字にする。年は会期の設定（year）から取る
 - 議席番号（seat）は、会議録 第1号がある会期（3月・6月）は出席議員の一覧から取り、通告の文字版と
@@ -63,6 +67,7 @@ SEAT_RE = re.compile(r"^[◯○]([０-９]+)番　(.+?)議員\s*$")
 # - ruby_fixes：本文に入り込んだふりがな。PDF の漢字の上にふりがなが付いていて、取り出すと本文の中に入る。
 #   extracted（取り出した文字のまま）を fixed（本文の漢字だけ）に置き換える。
 #   どちらも前後の1字を含めて、その小項目の中で1か所だけになるようにしてある（戻すときも1か所に決まる）。
+#   location は小項目なら「6-①」、大項目の題なら「6」。
 # - tsuukoku_txt：通告の文字版（議席番号を取る）。無い会期は None（seat は null）
 # - attendance_txt：会議録 第1号（出席議員の一覧から議席番号を取る）。無い会期は書かない
 # - speech_txts：一般質問の日の会議録（発言の見出しの議席番号と照らす）
@@ -454,6 +459,44 @@ SESSIONS: dict[str, dict] = {
             {"questioner": "石原正裕", "location": "3", "kind": "字の違い", "detail": "大項目の題。文字版は「壁引上げ」、PDF は「壁引き上げ」"},
         ],
     },
+    "r5-09": {
+        "year": 2023,  # 令和5年（year を書かないと日付が違う年になる）
+        "raw_txt": "2023ippansitsumon1.raw.txt",
+        "pdf": "2023ippansitsumon1.pdf",
+        "out_json": "reiwa5-09-teireikai.questions.json",
+        "source_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/018/464/2023ippansitsumon1.pdf",
+        "session_slug": "reiwa5-09-teireikai",
+        "title": "令和５年第４回高山市議会定例会 一般質問",
+        "footer_re": re.compile(r"^-\s*(\d+)\s*-$"),
+        "tsuukoku_txt": "kaigiroku/tsuukoku_092600sr_r5.txt",
+        "attendance_txt": "kaigiroku/2023-09-01_dai1gou.txt",
+        "speech_txts": [
+            "kaigiroku/2023-09-08_dai2gou.txt",
+            "kaigiroku/2023-09-11_dai3gou.txt",
+            "kaigiroku/2023-09-12_dai4gou.txt",
+        ],
+        "drafted_on": "2026-12-18",
+        # 丸山純平 3 の大項目の番号は、PDF では半角の点「３.」（文字版は「３．」）。番号は外すので JSON には出ない
+        "ruby_fixes": [
+            {"questioner": "松山篤夫", "location": "1-③", "base": "敷衍", "reading": "ふえん", "extracted": "敷衍ふ え んして", "fixed": "敷衍して"},
+            {"questioner": "松山篤夫", "location": "1-⑤", "base": "伽藍", "reading": "がらん", "extracted": "伽藍が ら ん跡", "fixed": "伽藍跡"},
+            {"questioner": "松山篤夫", "location": "6", "base": "剥", "reading": "は", "extracted": "剥はぎ", "fixed": "剥ぎ"},
+        ],
+        # 通告の PDF と文字版（tsuukoku_092600sr_r5.txt）の違い。数と順は同じ。文言は PDF のとおり
+        "notice_text_differences": [
+            {"questioner": "松山篤夫", "location": "1-①", "kind": "空白", "detail": "「円空 旅して」の空白が、PDF は半角、文字版は全角"},
+            {"questioner": "松山篤夫", "location": "1-③", "kind": "ふりがな", "detail": "文字版は「敷衍(ふえん)」と読みをかっこで付けている"},
+            {"questioner": "松山篤夫", "location": "1-⑤", "kind": "ふりがな", "detail": "文字版は「伽藍(がらん)」と読みをかっこで付けている"},
+            {"questioner": "松山篤夫", "location": "6", "kind": "ふりがな", "detail": "大項目の題。文字版は「剥(は)ぎ」と読みをかっこで付けている"},
+            {"questioner": "中村匠郎", "location": "1-②", "kind": "桁区切り", "detail": "文字版は桁区切りが半角の「,」、PDF は全角の「，」（1か所）"},
+            {"questioner": "平戸芳文", "location": "1-⑤", "kind": "桁区切り", "detail": "文字版は桁区切りが半角の「,」、PDF は全角の「，」（1か所）"},
+            {"questioner": "平戸芳文", "location": "3", "kind": "字の違い", "detail": "大項目の題。文字版は「六厩」の「厩」が私用領域の字（U+E212。外字）で、表示では欠ける。PDF は「六厩」"},
+            {"questioner": "平戸芳文", "location": "3-②", "kind": "字の違い", "detail": "文字版は「六厩」の「厩」が私用領域の字（U+E212。外字）で、表示では欠ける。PDF は「六厩」"},
+            {"questioner": "西田稔", "location": "2", "kind": "かっこ", "detail": "大項目の題。PDF は「(ＰＩＳＡ…２０１８)」と半角のかっこ、文字版は全角の「（）」"},
+            {"questioner": "岩垣和彦", "location": "1-②", "kind": "数字・空白・桁区切り", "detail": "PDF は「本年 7 月」「本年 8 月」と半角の数字で前後に半角の空白、文字版は全角の数字で空白なし。文字版は桁区切りが半角の「,」（1か所）"},
+            {"questioner": "岩垣和彦", "location": "1-④", "kind": "数字・空白・小数点", "detail": "PDF は「 7 月時点」と半角の数字で前後に半角の空白、文字版は全角の数字で空白なし。文字版は小数点が半角の「.」（2か所）"},
+        ],
+    },
     "r5-12": {
         "year": 2023,  # 令和5年（year を書かないと日付が違う年になる）
         "raw_txt": "202312ippannsitumon1-1.raw.txt",
@@ -502,6 +545,8 @@ DATE_RE = re.compile(r"^([０-９]+)月([０-９]+)日（.）\s+")
 ROW_RE = re.compile(r"^([０-９]+)．(.+?)\s*議員\s+(.+?)\s+([０-９]+)$")
 HEADER_RE = re.compile(r"^【(.+?)議員】$")
 TOPIC_RE = re.compile(r"^([０-９]+)．(.*)$")
+# 番号のあとの点が半角の大項目（令和5年9月「３.インバウンドの対応について」）。点のすぐあとが数字なら小数なので当てない（「３.２％」）
+TOPIC_HALF_RE = re.compile(r"^([０-９]+)\.(?![０-９0-9])(.*)$")
 ITEM_RE = re.compile(r"^[①-⑳](.*)$")
 SUB_RE = re.compile(r"^[ア-ン]．")
 DECIMAL_RE = re.compile(r"^[０-９0-9]+[％%]")
@@ -655,12 +700,14 @@ def parse_bodies(lines: list[str]) -> dict[str, list[dict]]:
             continue
         if not started:
             continue
-        t = TOPIC_RE.match(s)
+        t = TOPIC_RE.match(s) or TOPIC_HALF_RE.match(s)
         # 大項目は、その議員の次の番号（１．２．…）のときだけ。折り返しの行頭が「６６．１％」のような数字のこともある（3月）。
         # 次の番号と同じ「３．２％」（令和6年9月）もあるので、「．」のあとが「数字＋％」の行は大項目にしない（小数として折り返しの続き）。
         # 題が数字で始まることはある（令和7年3月「１．１５歳以上の…」）ので、数字だけでは決めない
         if t and int(t.group(1).translate(FW)) == len(bodies[name]) + 1 and not DECIMAL_RE.match(t.group(2)):
             topic = {"title": t.group(2), "items": []}
+            if t.re is TOPIC_HALF_RE:
+                topic["_sep"] = "."  # 組み立て直しで元の点に戻すため。JSON に書く前に外す
             bodies[name].append(topic)
             last = "title"
             continue
@@ -769,17 +816,19 @@ def build(key: str) -> None:
 
     order_rows = parse_order(lines, cfg["year"])
     bodies = parse_bodies(lines)
+    # 大項目の番号のあとの点（半角の「.」だったもの）。JSON には書かず、組み立て直しにだけ使う
+    seps = {(n, ti): t.pop("_sep") for n, ts in bodies.items() for ti, t in enumerate(ts, 1) if "_sep" in t}
 
-    # ふりがなを外す
+    # ふりがなを外す（location が「6-①」なら小項目の文、「6」なら大項目の題）
     for fix in ruby_fixes:
         topics = bodies.get(fix["questioner"])
         if topics is None:
             fail(f"ふりがな: 議員が見つかりません: {fix['questioner']}")
-        ti, ii = fix["location"].split("-")
-        item = topics[int(ti) - 1]["items"][CIRCLED.index(ii)]
-        if item["text"].count(fix["extracted"]) != 1:
+        ti, _, ii = fix["location"].partition("-")
+        target, field = (topics[int(ti) - 1]["items"][CIRCLED.index(ii)], "text") if ii else (topics[int(ti) - 1], "title")
+        if target[field].count(fix["extracted"]) != 1:
             fail(f"ふりがな: {fix['questioner']} {fix['location']} に「{fix['extracted']}」が1つだけありません")
-        item["text"] = item["text"].replace(fix["extracted"], fix["fixed"])
+        target[field] = target[field].replace(fix["extracted"], fix["fixed"])
 
     # 順序表と本文を突き合わせる
     if [r["name"] for r in order_rows] != list(bodies):
@@ -829,7 +878,13 @@ def build(key: str) -> None:
     rebuilt_parts = []
     for q in questions:
         for ti, t in enumerate(q["topics"], 1):
-            rebuilt_parts.append(f"{fw_number(ti)}．{t['title']}")
+            title = t["title"]
+            for fix in reversed(ruby_fixes):
+                if fix["questioner"] == q["name"] and fix["location"] == str(ti):
+                    if title.count(fix["fixed"]) != 1:
+                        fail(f"ふりがなを戻せません: {fix['questioner']} {fix['location']}")
+                    title = title.replace(fix["fixed"], fix["extracted"])
+            rebuilt_parts.append(f"{fw_number(ti)}{seps.get((q['name'], ti), '．')}{title}")
             for ii, item in enumerate(t["items"]):
                 text = item["text"]
                 for fix in reversed(ruby_fixes):

@@ -3,6 +3,9 @@ import {
   ABOUT_BILLS_READING_LINE,
   type AiReadersSessionEntrance,
   aboutBillsLine,
+  afterVoteReadingLine,
+  PROPOSAL_READING_LINE,
+  proposalLine,
   buildAiReadersDocument,
   committeeReviewCountsLine,
   SESSION_ENTRANCES_HEADING,
@@ -112,7 +115,8 @@ describe("委員会の審査の読み方", () => {
       "入っていないもの",
       "人に伝えるとき",
     ]);
-    expect(doc.sections[2].lines).toHaveLength(26);
+    // 採決のあとの協議の行は、そういう議案がある会期があるときだけ（2026-12-18）。ここは会期ごとの入口が空なので出ない
+    expect(doc.sections[2].lines).toHaveLength(25);
     // 連合審査会の読み方（令和6年12月の議第100号）と、継続審査とするかの採決の読み方
     expect(doc.sections[2].lines).toContain(
       "・2つの委員会の連合審査会で説明と質疑が行われた議案（令和6年12月の議第100号）は、連合審査会の質疑を、付託された委員会の審査の欄に載せ、問いをした委員の名前のそばに、その委員の委員会を書いています。付託された委員会では質疑は無く、委員間討議と採決が行われました。論点は、2つの委員会の論点整理から、委員会ごとに分けて載せています。"
@@ -176,8 +180,7 @@ describe("委員会の審査の読み方", () => {
       "・継続審査とするかの採決が行われた議案は、その採決の結果を「継続審査とするかの採決」として、議案の結果とは分けて載せています。",
       // 閉会中の継続審査の行（2026-12-16。令和6年9月の議第97・98号）
       "・閉会中の継続審査になった議案は、上程された会期に載せています（委員会の審査の日と本会議の採決の日が、次の会期のものでも）。",
-      // 採決のあとの協議の行（2026-12-17。令和6年3月の議第39号）
-      "・採決のあとに、委員会が決議などの扱いを協議した記録がある議案は、その協議の発言の要約と、決まったことの言葉を、委員会の審査の欄に載せています（いまは、令和6年3月の議第39号）。",
+      // 採決のあとの協議の行（2026-12-17。令和6年3月の議第39号）は、2026-12-18 から、そういう議案があるときだけ（下のテスト）
       "・委員間討議は、委員の発言の要約です。発言した委員が言ったことだけを書いています。賛成、反対は、委員が自分でそう言ったときだけ書いています。",
       // 別の日の委員会での答弁の訂正の行（2026-12-13）は、節の終わり
       "・審査のあと、別の日の委員会で答弁が訂正されたときは、もとのやり取りに、その日の答弁として足し、上に「○年○月○日の委員会での答弁」と書いています。もとの答弁の要約は、訂正の前の記録のままです。",
@@ -491,5 +494,97 @@ describe("どの議案についての問いかの札の1行（2026-12-18、令�
     const md = doc([base, { ...base, committeeReviewAboutBills: null }]);
     expect(md).not.toContain("議案の札");
     expect(md).not.toContain(ABOUT_BILLS_READING_LINE);
+  });
+});
+
+describe("討議をするかを起立で決めた議案の1行と、採決のあとの協議の行（2026-12-18、令和5年 第7段階）", () => {
+  const r509: AiReadersSessionEntrance = {
+    name: "令和5年第4回定例会（9月定例会）",
+    slug: "reiwa5-09-teireikai",
+    billCount: 37,
+    questionerCount: 16,
+    committeeReviewBillCount: 25,
+    committeeReviewExchangeCount: 527,
+    committeeReviewZeroQuestionBillCount: 1,
+    committeeReviewPointCount: 11,
+    committeeReviewMissingPointCount: 4,
+    committeeReviewNoRontenBillCount: 12,
+    committeeReviewProposal: { billCount: 3, heldCount: 1, notHeldCount: 2 },
+    committeeReviewAfterVoteBills: ["議第103号"],
+  };
+  const r603: AiReadersSessionEntrance = {
+    name: "令和6年第1回定例会（3月定例会）",
+    slug: "reiwa6-03-teireikai",
+    billCount: 62,
+    questionerCount: 18,
+    committeeReviewBillCount: 40,
+    committeeReviewExchangeCount: 900,
+    committeeReviewZeroQuestionBillCount: 0,
+    committeeReviewPointCount: 0,
+    committeeReviewMissingPointCount: 0,
+    committeeReviewNoRontenBillCount: 0,
+    committeeReviewAfterVoteBills: ["議第39号"],
+  };
+  const doc = (entrances: AiReadersSessionEntrance[]) =>
+    buildAiReadersDocument({
+      sessionNames: [],
+      lastUpdated: null,
+      committeeReviewCount: 65,
+      webUrl: PROD_URL,
+      sessionEntrances: entrances,
+    });
+  const reading = (entrances: AiReadersSessionEntrance[]) =>
+    doc(entrances).sections.find((s) => s.heading === "委員会の審査の読み方")
+      ?.lines ?? [];
+
+  it("討議をするかを起立で決めた議案がある会期だけ、委員会の審査の行の下に1行（指示書の字のまま）", () => {
+    expect(proposalLine(r509)).toBe(
+      "　　委員間討議の申出があり、討議をするかどうかを起立で決めた議案：3（討議をした1、しなかった2）"
+    );
+    const md = toAiReadersMarkdown(doc([r603, r509]));
+    const lines = md.split("\n");
+    const i = lines.findIndex((x) => x.startsWith("　委員会の審査（議案25件"));
+    // 委員会の審査の行、集計の1行、討議をするかの1行の順
+    expect(lines[i + 2]).toBe(proposalLine(r509));
+    expect(md.split("討議をするかどうかを起立で決めた議案：")).toHaveLength(2);
+  });
+
+  it("読み方の節に、委員間討議の委員長の言葉の行のすぐあとに1行。持つ会期が無ければ何も足さない", () => {
+    const withProposal = reading([r603, r509]);
+    const i = withProposal.indexOf(PROPOSAL_READING_LINE);
+    expect(i).toBeGreaterThan(0);
+    expect(withProposal[i - 1]).toBe(
+      "・委員間討議の所に「委員長：」とあるのも、討議の途中や終わりに、委員長が言った言葉です。記録の文字のままです。"
+    );
+    expect(PROPOSAL_READING_LINE).toBe(
+      "・委員間討議の申出があり、討議をするかどうかを起立で決めた議案（会期ごとの入口に数があります）は、委員間討議の所のすぐ上に「委員間討議の申出」として、申出から決まるまでのやり取りを記録の順に並べています。委員の発言は要約で、委員長の言葉と起立の結果は記録の字のままです。"
+    );
+    const without = { ...r509, committeeReviewProposal: null };
+    expect(proposalLine(without)).toBeNull();
+    expect(reading([r603, without])).not.toContain(PROPOSAL_READING_LINE);
+    expect(toAiReadersMarkdown(doc([r603, without]))).not.toContain(
+      "起立で決めた"
+    );
+  });
+
+  it("採決のあとの協議の行は、一覧の行から議案を並べる（新しい会期から）。附帯決議の字を使わない", () => {
+    const line = afterVoteReadingLine([r603, r509]);
+    expect(line).toBe(
+      "・採決のあとに、委員会が決議や、委員会としての要望・意見の扱いを協議した記録がある議案は、その協議の発言の要約と、決まったことの言葉を、委員会の審査の欄に載せています（いまは、令和6年3月の議第39号、令和5年9月の議第103号）。委員長が同じ日に理事者に述べた言葉や、翌日の委員会のはじめの言葉があるときは、それも記録の字のまま載せています。"
+    );
+    expect(line).not.toContain("附帯決議");
+    const lines = reading([r603, r509]);
+    // 閉会中の継続審査の行のあと、委員間討議の発言の要約の行の前
+    const i = lines.indexOf(line as string);
+    expect(lines[i - 1]).toMatch(/^・閉会中の継続審査になった議案は/);
+    expect(lines[i + 1]).toMatch(/^・委員間討議は、委員の発言の要約です。/);
+    // 議第39号だけの会期の並び（9月の委員会の審査が入る前）
+    expect(afterVoteReadingLine([r603])).toContain(
+      "（いまは、令和6年3月の議第39号）。"
+    );
+    // そういう議案が無ければ行を出さない
+    expect(
+      afterVoteReadingLine([{ ...r603, committeeReviewAfterVoteBills: [] }])
+    ).toBeNull();
   });
 });

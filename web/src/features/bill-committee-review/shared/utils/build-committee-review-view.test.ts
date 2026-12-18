@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { CommitteeExchange, CommitteeReviewRecord } from "../types";
 import {
   AFTER_VOTE_BADGE,
+  AFTER_VOTE_CONVEYED_HEADING,
   AFTER_VOTE_DECIDED_HEADING,
   buildCommitteeReviewView,
   CHAIR_AFTER_HEADING,
@@ -14,6 +15,8 @@ import {
   NO_QUESTIONER,
   NO_RONTEN_NOTE,
   PARTS_NOTE,
+  PROPOSAL_HEADING,
+  PROPOSAL_NOTE,
   RONTEN_SOURCES_HEADING,
   rontenRoundLabel,
 } from "./build-committee-review-view";
@@ -1429,5 +1432,229 @@ describe("buildCommitteeReviewView のどの議案についての問いかの札
       "委員間討議：「本案について、委員間討議の申出はありませんか。」〔「なし」と呼ぶ者あり〕"
     );
     expect(v.summaryLines.join("")).not.toContain("省略");
+  });
+});
+
+describe("討議をするかを起立で決めた所（令和5年9月の議第83号・認第1号・認第5号。2026-12-18）", () => {
+  const statements = [
+    { no: 1, speaker: "坂下美千代", summary: "申出の要約。" },
+    { chair: true as const, text: "委員長の言葉。" },
+    {
+      no: 2,
+      speaker: "西本泰輝",
+      summary: "副委員長の要約。",
+      speaker_title: "副委員長" as const,
+    },
+  ];
+  const held = record(
+    {},
+    {
+      discussion: {
+        held: true,
+        quotes: ["それでは、これより委員間討議を行います。"],
+        statements: [{ no: 1, speaker: "倉田博之", summary: "討議の要約。" }],
+        closing: "御意見は尽きたようですので、委員間討議を終了します。",
+        proposal: {
+          statements,
+          standing: [
+            "賛成の方の起立を求めます。",
+            "〔賛成者起立〕",
+            "起立多数です。よって、委員間討議を行います。",
+          ],
+          result: "held",
+        },
+      },
+    }
+  );
+  const notHeld = (result: string) =>
+    record(
+      {},
+      {
+        discussion: {
+          held: false,
+          quotes: [],
+          statements: [],
+          closing: null,
+          proposal: {
+            statements,
+            standing: ["起立を求めます。", "〔賛成者起立〕", result],
+            result: "not_held",
+          },
+        },
+      }
+    );
+
+  it("塊：見出し「委員間討議の申出」と1文、記録の順の発言（副委員長は「副委員長」）と委員長の言葉、終わりに「起立：」", () => {
+    const v = buildCommitteeReviewView(held);
+    expect(PROPOSAL_HEADING).toBe("委員間討議の申出");
+    expect(PROPOSAL_NOTE).toBe(
+      "委員間討議をするかどうかを、起立で決めています。"
+    );
+    expect(v.proposal).toEqual({
+      heading: "委員間討議の申出",
+      note: "委員間討議をするかどうかを、起立で決めています。",
+      statements: [
+        { no: 1, speaker: "坂下美千代委員", summary: "申出の要約。" },
+        { chair: true, text: "委員長：「委員長の言葉。」" },
+        { no: 2, speaker: "西本泰輝副委員長", summary: "副委員長の要約。" },
+      ],
+      standingLine:
+        "起立：「賛成の方の起立を求めます。」〔賛成者起立〕「起立多数です。よって、委員間討議を行います。」",
+    });
+  });
+
+  it("討議をした議案（議第83号）：まとめの行は「委員間討議：」の始めの言葉のまま。委員間討議の塊も出る", () => {
+    const v = buildCommitteeReviewView(held);
+    expect(v.summaryLines).toContain(
+      "委員間討議：「それでは、これより委員間討議を行います。」"
+    );
+    expect(v.discussion?.statements).toEqual([
+      { no: 1, speaker: "倉田博之委員", summary: "討議の要約。" },
+    ]);
+  });
+
+  it("討議をしなかった議案（認第1号・認第5号）：まとめの行の「委員間討議：」に結果の言葉を記録の字のまま「」で。委員間討議の塊は出さない", () => {
+    for (const words of [
+      "賛成が少数でありますので、この論点での委員間討議は却下をさせていただきますので、お願いいたします。",
+      "少数ですので、委員間討議を省略させていただきます。",
+    ]) {
+      const v = buildCommitteeReviewView(notHeld(words));
+      const lines = v.summaryLines.filter((x) => x.startsWith("委員間討議："));
+      expect(lines).toEqual([`委員間討議：「${words}」`]);
+      expect(v.discussion).toBeNull();
+      expect(v.proposal?.standingLine).toBe(
+        `起立：「起立を求めます。」〔賛成者起立〕「${words}」`
+      );
+      expect(v.summaryLines.join("")).not.toMatch(/行わない|却下された/);
+    }
+  });
+
+  it("区切りのある議案（認第1号）も、全体の欄（まとめの行）に出る", () => {
+    const v = buildCommitteeReviewView(
+      record(
+        { ronten_date: null, shinsa_dates: ["2023-09-20", "2023-09-21"] },
+        {
+          ...notHeld("少数です。").review,
+          has_ronten: false,
+          ronten_sources: [],
+          honkaigi_shitsugi: null,
+          points: [],
+          method: "款ごとに審査します。",
+          parts: [
+            {
+              no: 1,
+              label: "歳入",
+              date: "2023-09-20",
+              explainers: [],
+              exchange_count: 0,
+              questioners: [],
+              no_question: "質疑はありませんか。",
+            },
+          ],
+          exchanges: [],
+        }
+      )
+    );
+    expect(v.partRows).not.toBeNull();
+    expect(v.summaryLines).toContain("委員間討議：「少数です。」");
+    expect(v.proposal?.heading).toBe("委員間討議の申出");
+  });
+
+  it("持たない審査は proposal が null で、ほかは前のまま", () => {
+    const a = buildCommitteeReviewView(record());
+    expect(a.proposal).toBeNull();
+    const { proposal: _, ...rest } = held.review.discussion;
+    const b = buildCommitteeReviewView(
+      record({}, { ...held.review, discussion: rest })
+    );
+    const c = buildCommitteeReviewView(held);
+    expect(b.proposal).toBeNull();
+    expect({ ...c, proposal: null }).toEqual(b);
+  });
+});
+
+describe("採決のあとの協議を広げた形（令和5年9月の議第103号。2026-12-18）", () => {
+  const after_vote = {
+    announced: ["採決した後にその話を進めたいと思います。"],
+    opening:
+      "要望的な意見をするということで決めたいと思いますが、よろしいですか。",
+    statements: [
+      {
+        no: 1,
+        speaker: "中筬博之",
+        speaker_is_member: true,
+        summary: "要約1。",
+      },
+      {
+        no: 2,
+        speaker: "西本泰輝",
+        speaker_is_member: true,
+        summary: "要約2。",
+        speaker_title: "副委員長" as const,
+      },
+    ],
+    decided: [
+      "よろしいですか。",
+      "〔「異議なし」と呼ぶ者あり〕",
+      "さよう決します。",
+    ],
+    conveyed: {
+      date: "2023-09-19",
+      words: ["理事者に申し上げます。お願いしたいと思います。"],
+    },
+  };
+
+  it("札は「採決のあとの協議」のまま。副委員長の札は「副委員長」。決まったことの下に「委員長から理事者へ（同じ日）」と言葉を「」で。翌日の塊は出さない", () => {
+    const v = buildCommitteeReviewView(
+      record({ shinsa_dates: ["2023-09-19"] }, { after_vote })
+    );
+    const av = v.afterVote;
+    expect(av?.badge).toBe("採決のあとの協議");
+    expect(av?.statements).toEqual([
+      { no: 1, speaker: "中筬博之委員", summary: "要約1。" },
+      { no: 2, speaker: "西本泰輝副委員長", summary: "要約2。" },
+    ]);
+    expect(AFTER_VOTE_CONVEYED_HEADING).toBe("委員長から理事者へ（同じ日）");
+    expect(av?.conveyed).toEqual({
+      heading: "委員長から理事者へ（同じ日）",
+      lines: ["「理事者に申し上げます。お願いしたいと思います。」"],
+    });
+    expect(av?.nextDayHeading).toBeNull();
+    expect(av?.nextDayLines).toEqual([]);
+    expect(JSON.stringify(v)).not.toContain("附帯決議");
+  });
+
+  it("委員間討議の中の副委員長の発言も「副委員長」", () => {
+    const v = buildCommitteeReviewView(
+      record(
+        {},
+        {
+          discussion: {
+            held: true,
+            quotes: ["委員間討議を行います。"],
+            statements: [
+              { no: 1, speaker: "中筬博之", summary: "討議1。" },
+              {
+                no: 2,
+                speaker: "西本泰輝",
+                summary: "討議2。",
+                speaker_title: "副委員長",
+              },
+            ],
+            closing: null,
+          },
+        }
+      )
+    );
+    expect(v.discussion?.statements).toEqual([
+      { no: 1, speaker: "中筬博之委員", summary: "討議1。" },
+      { no: 2, speaker: "西本泰輝副委員長", summary: "討議2。" },
+    ]);
+  });
+
+  it("理事者への言葉が無い議案（議第39号）は conveyed が null", () => {
+    const { conveyed: _, ...rest } = after_vote;
+    const v = buildCommitteeReviewView(record({}, { after_vote: rest }));
+    expect(v.afterVote?.conveyed).toBeNull();
   });
 });

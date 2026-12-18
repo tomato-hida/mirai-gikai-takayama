@@ -4,6 +4,8 @@ import { siteConfig } from "@/config/site.config";
 import { getCommitteeReviewListBySession } from "@/features/bill-committee-review/server/loaders/get-committee-review-list-by-session";
 import {
   aboutBillsSessionCounts,
+  afterVoteBillNumbers,
+  proposalSessionCounts,
   totalCommitteeReviewCounts,
 } from "@/features/bill-committee-review/shared/utils/build-committee-review-list";
 import { getGeneralQuestionsBySession } from "@/features/general-questions/server/loaders/get-general-questions-by-session";
@@ -50,6 +52,10 @@ async function loadSessionEntrances(): Promise<AiReadersSessionEntrance[]> {
         committeeReviewNoRontenBillCount: review.noRontenBillCount,
         // どの議案についての問いかの札がある一括審査（令和5年12月の指定管理者の2つ）がある会期だけ。ほかは null
         committeeReviewAboutBills: aboutBillsSessionCounts(reviewRecords),
+        // 討議をするかを起立で決めた議案（令和5年9月の議第83号・認第1号・認第5号から）がある会期だけ。ほかは null
+        committeeReviewProposal: proposalSessionCounts(reviewRecords),
+        // 採決のあとの協議がある議案（令和6年3月の議第39号・令和5年9月の議第103号）の番号。無い会期は空
+        committeeReviewAfterVoteBills: afterVoteBillNumbers(reviewRecords),
       };
     })
   );

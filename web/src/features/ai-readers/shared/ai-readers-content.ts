@@ -33,6 +33,17 @@ export type AiReadersSessionEntrance = {
     billCount: number;
     unnamedBillCount: number;
   } | null;
+  /**
+   * 討議をするかを起立で決めた議案の数（2026-12-18、令和5年 第7段階。proposalSessionCounts）。
+   * そういう議案が無い会期は null か項目なし（行を出さない。0とも出さない）
+   */
+  committeeReviewProposal?: {
+    billCount: number;
+    heldCount: number;
+    notHeldCount: number;
+  } | null;
+  /** 採決のあとの協議がある議案の番号（2026-12-18。afterVoteBillNumbers）。無い会期は空か項目なし */
+  committeeReviewAfterVoteBills?: string[];
 };
 
 export type AiReadersDynamic = {
@@ -105,6 +116,8 @@ function sessionEntranceSections(
       if (counts) lines.push(counts);
       const about = aboutBillsLine(e);
       if (about) lines.push(about);
+      const proposal = proposalLine(e);
+      if (proposal) lines.push(proposal);
     }
   }
   lines.push(
@@ -156,6 +169,53 @@ export function aboutBillsLine(
   return `　　一括審査のうち、問いごとに議案の札を付けたもの：${a.groupCount}まとまり（${a.billCount}議案）。そのうち、名指しの問いが記録に見当たらない議案：${a.unnamedBillCount}。`;
 }
 
+/**
+ * 会期ごとの入口の、討議をするかを起立で決めた議案の1行（2026-12-18、令和5年 第7段階）。文言は指示書のとおり。
+ * そういう議案がある会期だけ（無い会期は null。0とも出さない）。数は会期ごとの委員会の審査の一覧の行から数える
+ */
+export function proposalLine(
+  e: Pick<AiReadersSessionEntrance, "committeeReviewProposal">
+): string | null {
+  const p = e.committeeReviewProposal;
+  if (!p || p.billCount <= 0) return null;
+  return `　　委員間討議の申出があり、討議をするかどうかを起立で決めた議案：${p.billCount}（討議をした${p.heldCount}、しなかった${p.notHeldCount}）`;
+}
+
+/** 「委員会の審査の読み方」の、討議をするかを起立で決めた所の説明（そういう議案がある会期があるときだけ出す） */
+export const PROPOSAL_READING_LINE =
+  "・委員間討議の申出があり、討議をするかどうかを起立で決めた議案（会期ごとの入口に数があります）は、委員間討議の所のすぐ上に「委員間討議の申出」として、申出から決まるまでのやり取りを記録の順に並べています。委員の発言は要約で、委員長の言葉と起立の結果は記録の字のままです。";
+
+/** "reiwa6-03-teireikai" → "令和6年3月"（形が違う slug は null） */
+function sessionMonthOf(slug: string): string | null {
+  const m = /^reiwa(\d+)-(\d{2})-/.exec(slug);
+  return m ? `令和${Number(m[1])}年${Number(m[2])}月` : null;
+}
+
+/**
+ * 「委員会の審査の読み方」の、採決のあとの協議の行（2026-12-17。2026-12-18 に2件に合う言い方にした）。
+ * かっこの中の議案は、会期ごとの入口の数と同じ一覧の行から並べる（新しい会期から。会期の中は議案番号の順）。
+ * そういう議案が無ければ null（行を出さない）
+ */
+export function afterVoteReadingLine(
+  entrances: Pick<
+    AiReadersSessionEntrance,
+    "name" | "slug" | "committeeReviewAfterVoteBills"
+  >[]
+): string | null {
+  const named = entrances.flatMap((e) => {
+    const bills = e.committeeReviewAfterVoteBills ?? [];
+    return bills.length > 0
+      ? [`${sessionMonthOf(e.slug) ?? e.name}の${bills.join("・")}`]
+      : [];
+  });
+  if (named.length === 0) return null;
+  return (
+    "・採決のあとに、委員会が決議や、委員会としての要望・意見の扱いを協議した記録がある議案は、その協議の発言の要約と、決まったことの言葉を、委員会の審査の欄に載せています" +
+    `（いまは、${named.join("、")}）。` +
+    "委員長が同じ日に理事者に述べた言葉や、翌日の委員会のはじめの言葉があるときは、それも記録の字のまま載せています。"
+  );
+}
+
 /** 「委員会の審査の読み方」の、どの議案についての問いかの札の説明（札がある会期があるときだけ出す） */
 export const ABOUT_BILLS_READING_LINE =
   "・一括して審査された議案の一部（会期ごとの入口に数があります）は、問いごとに「どの議案についての問いか」の札を付けています。札を付けたのはこのサイトで、よりどころは記録の字（問いか答弁に出る議案番号か施設の名前）です。札の無い問いが、その議案に関わらないという意味ではありません。";
@@ -164,7 +224,9 @@ export const ABOUT_BILLS_READING_LINE =
 function committeeReviewSections(
   count: number,
   totalBillCount: number,
-  hasAboutBills = false
+  hasAboutBills = false,
+  hasProposal = false,
+  afterVoteLine: string | null = null
 ): AiReadersSection[] {
   if (count <= 0) return [];
   return [
@@ -180,6 +242,8 @@ function committeeReviewSections(
         "・予算決算特別委員会と、自治基本条例等及び総合計画に関する特別委員会は、論点整理の回の記録が見当たらないので、論点は載せていません。質疑を記録の順に並べています。",
         "・質疑の所に「委員長（問いの前に）」「委員長（問いの途中で）」とあるのは、質疑の途中で、委員長が委員に言った言葉です。記録の文字のままです。",
         "・委員間討議の所に「委員長：」とあるのも、討議の途中や終わりに、委員長が言った言葉です。記録の文字のままです。",
+        // 討議をするかを起立で決めた議案がある会期があるときだけ（2026-12-18）。無ければ前のまま
+        ...(hasProposal ? [PROPOSAL_READING_LINE] : []),
         "・予算決算特別委員会の当初予算（令和8年3月の議第28号、令和7年3月の議第40号）は、委員長が審査の初めに述べた方法のとおり、款ごとに区切って質疑が行われました。区切りの名前は委員長の言葉のままで、区切りごとに、質疑を記録の順に並べています。",
         "・区切りの表の「説明した人」は、その区切りの初めに説明した理事者の役職です。説明の中身は要約していません。",
         "・答弁を待たせて、あとで答えたときは、記録の順のまま、答えが出た所のやり取りに置いています。そのため、問いとは別の話の答弁が並ぶことがあります。どの問いへの答えかは、その答弁の初めに書いています。前の答弁を、あとで訂正・補足したときも同じです。",
@@ -196,7 +260,8 @@ function committeeReviewSections(
         "・2つの委員会の連合審査会で説明と質疑が行われた議案（令和6年12月の議第100号）は、連合審査会の質疑を、付託された委員会の審査の欄に載せ、問いをした委員の名前のそばに、その委員の委員会を書いています。付託された委員会では質疑は無く、委員間討議と採決が行われました。論点は、2つの委員会の論点整理から、委員会ごとに分けて載せています。",
         "・継続審査とするかの採決が行われた議案は、その採決の結果を「継続審査とするかの採決」として、議案の結果とは分けて載せています。",
         "・閉会中の継続審査になった議案は、上程された会期に載せています（委員会の審査の日と本会議の採決の日が、次の会期のものでも）。",
-        "・採決のあとに、委員会が決議などの扱いを協議した記録がある議案は、その協議の発言の要約と、決まったことの言葉を、委員会の審査の欄に載せています（いまは、令和6年3月の議第39号）。",
+        // 採決のあとの協議がある議案があるときだけ。かっこの中の議案は一覧の行から並べる（2026-12-18）
+        ...(afterVoteLine ? [afterVoteLine] : []),
         "・委員間討議は、委員の発言の要約です。発言した委員が言ったことだけを書いています。賛成、反対は、委員が自分でそう言ったときだけ書いています。",
         "・審査のあと、別の日の委員会で答弁が訂正されたときは、もとのやり取りに、その日の答弁として足し、上に「○年○月○日の委員会での答弁」と書いています。もとの答弁の要約は、訂正の前の記録のままです。",
       ],
@@ -241,7 +306,9 @@ export function buildAiReadersDocument(
       ...committeeReviewSections(
         dynamic.committeeReviewCount,
         totalBillCount(dynamic.sessionEntrances),
-        dynamic.sessionEntrances.some((e) => aboutBillsLine(e) !== null)
+        dynamic.sessionEntrances.some((e) => aboutBillsLine(e) !== null),
+        dynamic.sessionEntrances.some((e) => proposalLine(e) !== null),
+        afterVoteReadingLine(dynamic.sessionEntrances)
       ),
       {
         heading: "令和7年以前の会期について",

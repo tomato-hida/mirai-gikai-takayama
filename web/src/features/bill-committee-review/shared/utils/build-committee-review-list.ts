@@ -249,6 +249,43 @@ export function aboutBillsSessionCounts(
   };
 }
 
+/** 討議をするかを起立で決めた議案の、会期ごとの数（会期ごとの入口の1行。2026-12-18、令和5年 第7段階） */
+export type ProposalSessionCounts = {
+  /** 討議をするかを起立で決めた議案の数（1件ずつ） */
+  billCount: number;
+  /** そのうち、討議をした議案 */
+  heldCount: number;
+  /** そのうち、討議をしなかった議案 */
+  notHeldCount: number;
+};
+
+/**
+ * 会期の一覧の行から、討議をするかを起立で決めた議案の数を数える。そういう議案が無い会期は null（行を出さない。0とも出さない）
+ */
+export function proposalSessionCounts(
+  records: readonly CommitteeReviewListRecord[]
+): ProposalSessionCounts | null {
+  const rows = records.filter(
+    (r) => r.proposalResult === "held" || r.proposalResult === "not_held"
+  );
+  if (rows.length === 0) return null;
+  const heldCount = rows.filter((r) => r.proposalResult === "held").length;
+  return {
+    billCount: rows.length,
+    heldCount,
+    notHeldCount: rows.length - heldCount,
+  };
+}
+
+/** 会期の一覧の行から、採決のあとの協議がある議案の番号（議案番号の順。重ねない） */
+export function afterVoteBillNumbers(
+  records: readonly CommitteeReviewListRecord[]
+): string[] {
+  return [
+    ...new Set(records.filter((r) => r.afterVote).map((r) => r.billNumber)),
+  ].sort(compareBillNumber);
+}
+
 /** 行の論点整理と審査の日（閉会中の継続審査の議案の行に出す）：「論点整理：令和6年10月11日　審査：令和6年10月18日」 */
 function datesLine(r: CommitteeReviewListRecord): string {
   const parts: string[] = [];
