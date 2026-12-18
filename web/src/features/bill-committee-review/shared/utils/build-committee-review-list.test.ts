@@ -580,3 +580,51 @@ describe("討議をするかを起立で決めた議案と、採決のあとの�
     expect(afterVoteBillNumbers([rec({})])).toEqual([]);
   });
 });
+
+describe("請願の審査の行（2026-12-18、令和5年 第11段階）", () => {
+  it("請願の審査の行だけ、種類の札と結果を持つ。会期の数は請願の審査がある会期だけ", async () => {
+    const m = await import("./build-committee-review-list");
+    const counts = m.petitionListCounts("不採択", [
+      { answers: [{ role: "請願者（参考人）" }] },
+      { answers: [{ role: "紹介議員" }] },
+      { answers: [{ role: "請願者（参考人）" }] },
+    ]);
+    expect(counts).toEqual({
+      result: "不採択",
+      hearingPetitionerCount: 2,
+      hearingIntroducerCount: 1,
+    });
+    const rec = {
+      billId: "p",
+      billNumber: "請願第1号",
+      title: "請願",
+      committeeName: "福祉文教委員会",
+      committeeOrder: 2,
+      rontenDate: "2023-06-06",
+      shinsaDates: ["2023-06-16"],
+      exchangeCount: 12,
+      pointCount: 0,
+      noQuestionPointCount: 0,
+      untouchedCount: 0,
+      jointKey: null,
+      discussionStatementCount: 8,
+      partCount: 0,
+      rengouName: null,
+      keizoku: false,
+    };
+    const groups = m.buildCommitteeReviewList([{ ...rec, petition: counts }]);
+    expect(groups[0].rows[0].petition).toEqual({
+      label: "請願の審査",
+      result: "結果：不採択",
+    });
+    expect(groups[0].rows[0].exchangeLabel).toBe("12問");
+    const plain = m.buildCommitteeReviewList([rec]);
+    expect("petition" in plain[0].rows[0]).toBe(false);
+    expect(m.petitionSessionCounts([{ ...rec, petition: counts }])).toEqual({
+      reviewCount: 1,
+      hearingExchangeCount: 3,
+      questionCount: 12,
+    });
+    expect(m.petitionSessionCounts([rec])).toBeNull();
+  });
+});

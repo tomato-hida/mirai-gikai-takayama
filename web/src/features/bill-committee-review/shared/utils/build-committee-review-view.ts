@@ -1,12 +1,19 @@
-import type {
-  CommitteeAboutBills,
-  CommitteeExchangeGroup,
-  CommitteePartRow,
-  CommitteePointGroup,
-  CommitteePointRow,
-  CommitteeRontenRound,
-  CommitteeReviewRecord,
-  CommitteeReviewView,
+import {
+  type CommitteeAboutBills,
+  type CommitteeAnswer,
+  type CommitteeExchangeGroup,
+  type CommitteeExchangeView,
+  type CommitteePartRow,
+  type CommitteePetition,
+  type CommitteePetitionUnanswered,
+  type CommitteePetitionView,
+  type CommitteePointGroup,
+  type CommitteePointRow,
+  type CommitteeReviewRecord,
+  type CommitteeReviewView,
+  type CommitteeRontenRound,
+  INTRODUCER_ROLE,
+  PETITIONER_ROLE,
 } from "../types";
 
 /** 欄の注記（4文）。文言は指示書のとおり */
@@ -98,6 +105,210 @@ export const AFTER_VOTE_CONVEYED_HEADING = "委員長から理事者へ（同じ
 /** 討議をするかを起立で決めた所（令和5年9月の議第83号・認第1号・認第5号から）の塊の見出しと、その下の1文。文言は指示書のとおり */
 export const PROPOSAL_HEADING = "委員間討議の申出";
 export const PROPOSAL_NOTE = "委員間討議をするかどうかを、起立で決めています。";
+
+/**
+ * 請願の審査（令和5年6月の請願第1号。2026-12-18、令和5年 第11段階）の塊の見出しと、参考人招致の回の下の2文。
+ * 文言は指示書のとおり（こちらの説明は、参考人招致の2文だけ）
+ */
+export const PETITION_HEARING_NOTE =
+  "請願者を参考人として招き、説明を聞いて、質疑をした回です。請願者の氏名は載せていません。";
+export const PETITION_VOTE_HEADING = "採決";
+export const PETITION_HEARING_UNANSWERED_HEADING = "答えの無い発言";
+export const PETITION_UNANSWERED_HEADING = "答えの無い問い";
+export const PETITION_EXPLANATION_LABEL = `${PETITIONER_ROLE}の説明の要約`;
+
+export function petitionRontenHeading(date: string): string {
+  return `論点整理（${formatReiwaDate(date)}）`;
+}
+export function petitionHearingHeading(date: string): string {
+  return `参考人招致（${formatReiwaDate(date)}）`;
+}
+export function petitionSecondRontenHeading(date: string): string {
+  return `2回目の論点整理（${formatReiwaDate(date)}）`;
+}
+export function petitionQuestioningHeading(date: string): string {
+  return `${INTRODUCER_ROLE}への質疑（${formatReiwaDate(date)}）`;
+}
+
+/**
+ * 日付を並べる（同じ年と月は2つ目から省く）：["2023-06-06", "2023-06-14"] → 「令和5年6月6日・14日」。
+ * 年が同じで月が違えば年だけ省く（「令和5年6月30日・7月3日」）
+ */
+export function joinReiwaDates(dates: string[]): string {
+  let prev: RegExpExecArray | null = null;
+  return dates
+    .map((d) => {
+      const full = formatReiwaDate(d);
+      const m = /^(令和\d+年)(\d+月)(\d+日)$/.exec(full);
+      let out = full;
+      if (m && prev) {
+        if (m[1] === prev[1] && m[2] === prev[2]) out = m[3];
+        else if (m[1] === prev[1]) out = `${m[2]}${m[3]}`;
+      }
+      prev = m;
+      return out;
+    })
+    .join("・");
+}
+
+/** 答えの無い発言・問いの話し手の札（委員は「益田大輔委員」、請願者は「請願者（参考人）」） */
+function unansweredLabel(x: CommitteePetitionUnanswered): string {
+  return x.speaker_is_member ? `${x.speaker}委員` : x.speaker;
+}
+
+/** 請願の審査の答え（請願者・紹介議員）の画面の形。紹介議員は名前の札を付ける（「坂下美千代委員」） */
+function petitionAnswerView(
+  a: CommitteeAnswer
+): CommitteeExchangeView["answers"][number] {
+  return {
+    role: a.role,
+    summary: a.summary,
+    dateNote: null,
+    petition: true,
+    name: a.speaker ? `${a.speaker}委員` : "",
+  };
+}
+
+/**
+ * 請願の審査の、頭のまとめの行（委員会の名前の次から）：
+ * 「論点整理：2回（令和5年6月6日・14日）」「参考人招致：令和5年6月14日（請願者への問い 14、紹介議員への問い 1）」
+ * 「審査：令和5年6月16日」「質疑：12問（答えたのは紹介議員）」「委員間討議：あり」「結果：不採択」。
+ * 理事者への質疑の行は作らない（答えた人の札で分かる）
+ */
+export function petitionSummaryLines(
+  record: CommitteeReviewRecord,
+  pt: CommitteePetition
+): string[] {
+  const r = record.review;
+  const lines: string[] = [];
+  const rounds = r.ronten_rounds ?? [];
+  if (rounds.length > 0) {
+    lines.push(
+      `論点整理：${rounds.length}回（${joinReiwaDates(rounds.map((x) => x.date))}）`
+    );
+  } else if (record.ronten_date) {
+    lines.push(`論点整理：${formatReiwaDate(record.ronten_date)}`);
+  }
+  const toPetitioner = pt.hearing.exchanges.filter((e) =>
+    e.answers.some((a) => a.role === PETITIONER_ROLE)
+  ).length;
+  const toIntroducer = pt.hearing.exchanges.filter((e) =>
+    e.answers.some((a) => a.role === INTRODUCER_ROLE)
+  ).length;
+  lines.push(
+    `参考人招致：${formatReiwaDate(pt.hearing.date)}（請願者への問い ${toPetitioner}、紹介議員への問い ${toIntroducer}）`
+  );
+  if (record.shinsa_dates.length > 0) {
+    lines.push(`審査：${record.shinsa_dates.map(formatReiwaDate).join("、")}`);
+  }
+  const roles = [
+    ...new Set(r.exchanges.flatMap((e) => e.answers.map((a) => a.role))),
+  ];
+  const count = r.exchanges.length + pt.unanswered.length;
+  lines.push(
+    `質疑：${count}問${roles.length > 0 ? `（答えたのは${roles.join("・")}）` : ""}`
+  );
+  if (r.discussion.held) {
+    lines.push("委員間討議：あり");
+  } else if (r.discussion.quotes.length > 0) {
+    lines.push(`委員間討議：${discussionQuotedJoin(r.discussion.quotes)}`);
+  }
+  lines.push(`結果：${pt.result}`);
+  return lines;
+}
+
+/** 請願の審査の塊（記録の日の順）。委員長の言葉は記録の字のまま「」で、〔…〕の行は字のまま */
+function buildPetitionView(
+  record: CommitteeReviewRecord,
+  pt: CommitteePetition,
+  exchanges: CommitteeExchangeView[]
+): CommitteePetitionView {
+  const r = record.review;
+  const rounds = r.ronten_rounds ?? [];
+  const first = rounds[0] ?? null;
+  const second = rounds[1] ?? null;
+  const hearingExchanges: CommitteeExchangeView[] = pt.hearing.exchanges.map(
+    (e) => ({
+      key: e.no,
+      no: e.no,
+      questioner: `${e.questioner}${e.questioner_title}`,
+      questionerCommittee: null,
+      aboutBills: null,
+      pointLabels: [],
+      question: e.question,
+      answers: e.answers.map(petitionAnswerView),
+      untouched: null,
+      chairBefore: [],
+      chairDuring: [],
+      chairBeforeAnswer: [],
+      chairBetween: [],
+      chairAfter: [],
+    })
+  );
+  const shinsaDate = record.shinsa_dates[record.shinsa_dates.length - 1] ?? "";
+  return {
+    ronten: first
+      ? {
+          heading: petitionRontenHeading(first.date),
+          sources: first.sources.map((x) => `「${x}」`),
+        }
+      : record.ronten_date
+        ? {
+            heading: petitionRontenHeading(record.ronten_date),
+            sources: r.ronten_sources.map((x) => `「${x}」`),
+          }
+        : null,
+    hearing: {
+      heading: petitionHearingHeading(pt.hearing.date),
+      note: PETITION_HEARING_NOTE,
+      openingLine: `委員長：${quotedJoin(pt.hearing.opening)}`,
+      explanation: {
+        label: PETITION_EXPLANATION_LABEL,
+        summary: pt.hearing.explanation.summary,
+      },
+      exchangesLabel: `問いと答えの要約（記録の順）　${hearingExchanges.length}`,
+      exchanges: hearingExchanges,
+      unanswered:
+        pt.hearing.unanswered.length > 0
+          ? {
+              heading: PETITION_HEARING_UNANSWERED_HEADING,
+              speakers: pt.hearing.unanswered.map(unansweredLabel),
+            }
+          : null,
+      closingLine: `委員長：${quotedJoin(pt.hearing.closing)}`,
+    },
+    secondRonten: second
+      ? {
+          heading: petitionSecondRontenHeading(second.date),
+          sources: second.sources.map((x) => `「${x}」`),
+          statements: pt.ronten_more_statements.map((x) => ({
+            no: x.no,
+            speaker: `${x.speaker}委員`,
+            summary: x.summary,
+          })),
+        }
+      : null,
+    questioning: {
+      heading: petitionQuestioningHeading(shinsaDate),
+      openingLine: `委員長：${quotedJoin(pt.opening)}`,
+      exchangesLabel: `質疑と答えの要約（記録の順）　${exchanges.length + pt.unanswered.length}問`,
+      exchanges,
+      unanswered:
+        pt.unanswered.length > 0
+          ? {
+              heading: PETITION_UNANSWERED_HEADING,
+              speakers: pt.unanswered.map(unansweredLabel),
+            }
+          : null,
+      closeLine: `委員長：「${pt.close}」`,
+    },
+    vote: {
+      heading: PETITION_VOTE_HEADING,
+      badge: pt.result,
+      lines: r.results.map((x) => (x.startsWith("〔") ? x : `「${x}」`)),
+    },
+  };
+}
 
 /** 委員の発言の話し手の札：「水野千惠子委員」。副委員長の ○ の発言（speaker_title）は「西本泰輝副委員長」 */
 function memberLabel(x: { speaker: string; speaker_title?: string }): string {
@@ -283,13 +494,17 @@ export function buildCommitteeReviewView(
       ? billNumber
       : null;
   const summaryLines: string[] = [record.committee_name];
+  // 請願の審査（令和5年6月の請願第1号）だけ、頭のまとめの行を請願の形にする。ほかの審査は前のまま
+  const pt = r.petition ?? null;
   // 論点整理の回が2つある一括審査（令和7年6月の議第63・68・69号）だけ、回ごとの日と議案を並べる
   const rounds =
     r.ronten_rounds && r.ronten_rounds.length > 0 ? r.ronten_rounds : null;
   // 別の委員会の論点整理の回がある議案（議第100号）は、同じ日の回を1つにまとめ、委員会を並べる：
   // 「論点整理：令和6年12月5日（産業建設委員会・総務環境委員会）」
   const roundsByCommittee = rounds?.some((x) => x.committee) ?? false;
-  if (rounds && roundsByCommittee) {
+  if (pt) {
+    summaryLines.push(...petitionSummaryLines(record, pt));
+  } else if (rounds && roundsByCommittee) {
     const byDate = new Map<string, string[]>();
     for (const x of rounds) {
       const list = byDate.get(x.date) ?? [];
@@ -304,7 +519,7 @@ export function buildCommitteeReviewView(
   } else if (record.ronten_date) {
     summaryLines.push(`論点整理：${formatReiwaDate(record.ronten_date)}`);
   }
-  if (record.shinsa_dates.length > 0) {
+  if (!pt && record.shinsa_dates.length > 0) {
     summaryLines.push(
       `審査：${record.shinsa_dates.map(formatReiwaDate).join("、")}`
     );
@@ -318,7 +533,9 @@ export function buildCommitteeReviewView(
   // 回ごとに本会議の質疑の言葉が違う議案（令和6年12月の議第106号・議第100号）は、回ごとに1行
   const roundHonkaigi =
     rounds?.some((x) => x.honkaigi_shitsugi !== undefined) ?? false;
-  if (rounds && roundHonkaigi) {
+  if (pt) {
+    // 請願の審査：本会議の質疑の行は出さない（請願は紹介議員の補足説明で、本会議の質疑の言葉が無い）
+  } else if (rounds && roundHonkaigi) {
     // 同じ日の論点整理の回が2つ以上あるとき（令和5年12月の議第106〜108号。3つとも12月6日）だけ、回の議案番号を添える
     const roundLabel = (x: CommitteeRontenRound): string => {
       const name = rontenRoundName(x);
@@ -345,7 +562,9 @@ export function buildCommitteeReviewView(
     );
   }
   const proposal = r.discussion.proposal ?? null;
-  if (r.discussion.quotes.length > 0) {
+  if (pt) {
+    // 請願の審査：委員間討議と結果の行は petitionSummaryLines が出した。採決の言葉は「採決」の塊に記録の字のまま
+  } else if (r.discussion.quotes.length > 0) {
     summaryLines.push(
       `委員間討議：${discussionQuotedJoin(r.discussion.quotes)}`
     );
@@ -356,7 +575,7 @@ export function buildCommitteeReviewView(
       `委員間討議：「${proposal.standing[proposal.standing.length - 1]}」`
     );
   }
-  if (r.results.length > 0) {
+  if (!pt && r.results.length > 0) {
     if (r.result_kinds && r.result_kinds.length === r.results.length) {
       // 議案の結果でない採決（議第100号の継続審査の採決）がある議案：記録の順のまま、続く同じ種類の行を1行にまとめ、
       // 議案の結果でない採決には見出し（「継続審査とするかの採決」）を付ける。議案の結果は「結果」
@@ -441,11 +660,18 @@ export function buildCommitteeReviewView(
             ? ["論点のほか"]
             : [],
     question: e.question_is_quote ? `「${e.question}」` : e.question,
-    answers: e.answers.map((a) => ({
-      role: a.role,
-      summary: a.summary,
-      dateNote: a.date ? `${formatReiwaDate(a.date)}の委員会での答弁` : null,
-    })),
+    // 請願の審査の答え（紹介議員）は、種類と名前の札（理事者の答弁と見分ける）。ほかの答弁は前のまま
+    answers: e.answers.map((a) =>
+      pt
+        ? petitionAnswerView(a)
+        : {
+            role: a.role,
+            summary: a.summary,
+            dateNote: a.date
+              ? `${formatReiwaDate(a.date)}の委員会での答弁`
+              : null,
+          }
+    ),
     untouched: e.untouched
       ? {
           asked: `問い：${quoted(e.untouched.asked)}`,
@@ -708,6 +934,7 @@ export function buildCommitteeReviewView(
         : null,
     afterVote,
     proposal: proposalView,
+    petition: pt ? buildPetitionView(record, pt, exchanges) : null,
     discussion,
     sourceText: `出典：高山市議会 ${sourceRecords}。高山市議会の会議録検索システムで読めます。`,
   };

@@ -30,6 +30,7 @@
 令和6年第1回定例会（3月、reiwa6-03-teireikai。2026-12-17。総務環境・福祉文教・産業建設・予算決算特別委員会の46件。表と論点は Claude Code が記録から作った）。
 令和5年第5回定例会（12月、reiwa5-12-teireikai。2026-12-18。総務環境・福祉文教・産業建設・予算決算特別委員会の21のまとまり・69件。表と論点は Claude Code が記録から作った）。
 令和5年第4回定例会（9月、reiwa5-09-teireikai。2026-12-18。総務環境・福祉文教・産業建設・予算決算特別委員会の21のまとまり・25件。認第1号は区切り12。表と論点は Claude Code が記録から作った）。
+令和5年第3回定例会（6月、reiwa5-06-teireikai。2026-12-18。総務環境・福祉文教・産業建設・予算決算特別委員会の8件（議第54〜60・80号）。福祉文教の請願第1号は、下の「請願の審査の形」で足した。表と論点は Claude Code が記録から作った）。
 check は、下書きの置き場所 takayama/committee/drafts/<会期>/<委員会>/ から会期と委員会を決める。
 下書きは、まとまりごとに1つ。ファイル名は議案番号を「・」でつないだもの（「議第17号・議第18号.json」）。
 令和5年12月（reiwa5-12-teireikai）からの会期は、番号が続いていて3件以上のまとまりだけ、始めと終わりを「〜」でつなぐ（「議第136号〜議第162号.json」。
@@ -41,6 +42,10 @@ check は、下書きの置き場所 takayama/committee/drafts/<会期>/<委員�
 check が確かめること:
 - bill_numbers が表と同じ（空は誤り）。ファイル名が file_key（上の決まり。前からの会期は bill_numbers を「・」でつないだもの）。置き場所が委員会のフォルダ
 - question_lines は ◆ の開始行（副委員長の ○ も可。数の照合は ◆ だけ）、answers の lines は ◎ の開始行で、議案の範囲の中にある。questioner・role が見出しと一致する
+  （表の議案の chair_question_lines にある行だけは、委員長の ○ の問いとして question_lines に置ける。2026-12-18、令和5年6月の議第55号 262行。
+  その行はやり取りの問いか unmatched にちょうど1回入り、chair には入れない。表に無い委員長の ○ は前のとおり問いにできない）
+  merge は、その行を問いに持つやり取りに chair_question: true の印を付けて運ぶ（令和5年 第11段階 F。変換はこの印のあるやり取りだけ
+  尋ねた人の肩書「委員長」を通す。印は review に入れない）
 - 範囲の ◆ がすべて exchanges・unmatched・委員間討議の statements のどれかにちょうど1回、
   ◎ がすべて explanation か answers にちょうど1回。委員間討議の所の ◆ は statements だけに入る
 - 要約（問い・答弁・委員間討議の発言）の「数字とその直後の2文字」が、もとの発言の原文にある。要約の中の「」の中も原文にある
@@ -210,6 +215,28 @@ check が確かめること:
   表の conveyed_lines（同じ日に委員長が理事者に述べた言葉。決まったことより後の、協議の範囲の中の委員長の発言の中の行）があれば、下書きは
   conveyed（{date, file, words: [{line, text}]}。協議と同じ日、記録の行と一字も同じ）を持つ。statements の委員の発言に副委員長の ○ も入る
   （範囲の ◆・◎・副委員長の ○ がちょうど1回ずつ）
+- 請願の審査の形（shinsa.petition。2026-12-18 追加。令和5年6月の福祉文教 請願第1号。表の議案に petition があるものだけが持つ。
+  ほかの下書きが持てば誤り、表にあるのに持たなくても誤り）：{introducers, opening, close, result, hearing, ronten_more_statements}。
+  introducers は表と同じ（紹介議員の氏名。この委員会の委員）。審査の日のやり取りの答えに、その委員の ◆（委員間討議の所でないもの）を
+  入れてよく、role は「紹介議員（氏名委員）」（introducer_role）。その ◆ は範囲の ◆ の数えに入る。印の無い議案の答えは、これまでどおり ◎ だけ。
+  opening は表の opening_lines の行の中の文（行の頭か「。」のすぐあとから「。」まで）を記録の順に、どの行からも1文以上。
+  close は表の close_line の {line, text}：text は行の字のまま、または行の中の「○（委員長の見出し）　」のあとの字（157行は
+  〔「なし」と呼ぶ者あり〕と委員長の見出しが1行で、切り分けでは other の所。切り分けは変えない）。最後のやり取りより後、委員間討議の範囲より前。
+  result は表と同じで PETITION_RESULTS（採択・不採択）のどれか。results の最後の行の字と合う。
+  hearing（参考人招致の回）は {date, file, range, opening, explanation, exchanges, unmatched, greetings, closing}：date・file・range が表の hearing と同じ、
+  opening・closing は表の行と一字も同じ、explanation は {lines（表の explanation_lines。◎ 参考人）, speaker（「請願者（参考人）」）, summary（1〜8文）}、
+  exchanges は {no, questioner, question_lines, question_summary, answers: [{lines, role, summary}]}（問いは ◆、答えは ◎ 参考人（role「請願者（参考人）」）か
+  紹介議員の ◆（role は紹介議員の書き方）。問い1〜2文・答え1〜4文、数字・「」・氏名の確かめ、記録の順）、unmatched は {lines, speaker, reason}
+  （◆ は委員の氏名、◎ は「請願者（参考人）」）、greetings は {lines, speaker}（2026-12-18 第11段階 追加。問いでも答えでもない挨拶だけの発言。
+  発言の字が GREETING_MAX 字以下で「ありがとう」を含むものだけ。数えない・画面に出さない。speaker の決まりは unmatched と同じ）。
+  範囲の ◆・◎ がこの4つのどこかにちょうど1回ずつ。
+  ronten_more_statements は表の ronten_more_statements の範囲（2回目の論点整理の回）の ◆ の {no, lines, speaker, summary}（1〜3文）を記録の順にちょうど1回ずつ。
+  merge は shinsa.petition を下書きのまま運ぶ（2026-12-18、令和5年 第11段階 F。それまでは落としていた。変換・照合・画面は
+  convert_sessions.py の build_petition・verify_seed.py の verify_petition。挨拶の欄 greetings は、変換は読み飛ばし、照合は数えにだけ使う）
+- 下書きに出さない氏名（委員会の表の hidden_names。2026-12-18 追加。令和5年6月の福祉文教。請願者・医師・病院長）：氏名そのものは表に書かず、
+  記録の行の中の字の位置（spots: {file, line, at, len, who}）と切り分けの名簿の group（roster: {file, group, who}）で指す。check が実行時に記録から
+  字を取り出し（漢字2〜4字でなければ、記録の字の位置がずれたとみて誤り）、その委員会のどの下書きのどの欄（要約・注記・字のままの欄・キー）にも無いことを確かめる。
+  知らせる文には氏名を出さない（「欄: 請願者の氏名（または氏）が入っています」）
 """
 
 from __future__ import annotations
@@ -246,6 +273,8 @@ COMMITTEE_ROOT = REPO_ROOT / "takayama" / "committee"
 #   ronten_more: 一括審査で論点整理の回が2つあるとき（令和7年6月の議第63・68・69号）の、もう1つの回。
 #               [{date, file, bill_numbers, honkaigi_line, source_lines, point_nos}]。points はどちらの回の論点も通しの番号で並べ、
 #               point_nos がこの回の論点。下書きは ronten.more に {date, file, bill_numbers, honkaigi_shitsugi, sources, point_nos} を持つ
+#   petition: 請願の審査の形（2026-12-18 追加。令和5年6月の請願第1号）。{introducers, opening_lines, close_line, result, hearing, ronten_more_statements}
+#   委員会の hidden_names: 下書きに出さない氏名の、記録の中の位置（2026-12-18 追加。令和5年6月の福祉文教）
 # 会期ごとに持つ（SESSIONS）。下書きの置き場所 drafts/<会期>/<委員会>/ から会期を決める
 YK_0316 = {"date": "2026-03-16", "file": "2026-03-16_yosan-kessan_shinsa.txt"}
 YK_0317 = {"date": "2026-03-17", "file": "2026-03-17_yosan-kessan_shinsa.txt"}
@@ -4168,6 +4197,243 @@ COMMITTEES_R5_0909 = {
 }
 
 
+# 令和5年第3回定例会（6月、reiwa5-06-teireikai）。2026-12-18。表と論点は Claude Code が記録から作った（指示書 令和5年 第10段階の C、
+# 委員会の下調べ_令和5年6月.md）。範囲は「を議題とします」の行から「審査を終了します」の行まで。一括審査は無い（どれも1件ずつ）。
+# 論点は委員長のまとめの文から、論点の事柄の部分を記録の字のまま「、」と「。」の切れ目で切り出す（令和5年9月と同じ切り方）。
+# 論点整理の回で論点の中身が記録に無い議案（産業建設 議第58号）は、論点が0（points は空。source_lines は委員長のまとめの言葉の行）。
+# 討議をするかを起立で決めた所（総務環境 議第55号。討議はしなかった）は、表の discussion.proposal。
+# 委員長の問い（総務環境 議第55号の262行。副委員長が進行している間の、委員長の ○ の問い）は、表の chair_question_lines（下の check の「委員長の問い」）。
+# 議案に入れない所：総務環境 6月15日の所管事務（360〜612行。その中の委員間討議も）、福祉文教 6月14日の108行から（委員会運営と「その他」）、
+# 6月16日の198行から、産業建設 6月19日の133行から（秘密会 137〜143行を含む）、予算決算の互選（6月20日 83〜98行）、論点整理の回の委員会運営。
+# 福祉文教の請願第1号（6月14日の参考人招致と2回目の論点整理、6月16日 108〜193行）は、新しい形と一緒に別に足す（福祉文教の bills の終わりに1件）
+FB5_0606_RONTEN = {"date": "2023-06-06", "file": "2023-06-06_fukushi-bunkyou_ronten.txt"}
+FB5_0616 = {"date": "2023-06-16", "file": "2023-06-16_fukushi-bunkyou_shinsa.txt"}
+COMMITTEES_R5_0606 = {
+    # 総務環境：論点整理は6月6日、審査は6月15日（委員長 車戸明良、副委員長 西田稔。欠席なし）。審査の記録の順は 54、55、57（54行「レジュメの順」）。
+    # 6月15日の出席の欄：（議長）水門義昭・（副議長）榎隆司・福祉文教委員長 沼津光夫・産業建設委員長 渡辺甚一（14〜17行。委員ではない。発言なし）、
+    # 傍聴議員 中村匠郎・山腰恵一・中筬博之・小井戸真人（18〜21行。発言なし）。
+    # 6月6日は3つとも意見が休憩中（25〜26・43〜44・63〜64行）で、委員長のまとめに論点が並ぶ（28行、46〜48行、67〜70行）。
+    # 議案の外の所管事務（6月15日 360〜612行。協議事項1の中の委員間討議 498〜511行を含む）は入れない。
+    # 議第55号は、討議をするかを起立で決めて行わなかった（proposal）。採決も起立（283〜286行）。ほかは異議なし
+    "soumu-kankyou": {
+        "name": "総務環境委員会",
+        "ronten": {"date": "2023-06-06", "file": "2023-06-06_soumu-kankyou_ronten.txt"},
+        "shinsa": {"date": "2023-06-15", "file": "2023-06-15_soumu-kankyou_shinsa.txt"},
+        "bills": [
+            {
+                # 6月6日 20〜37行。本会議の質疑の言葉は22行。まとめは28行（「背景、それから現状はどうだったのかということ、そして今、
+                # 改正される中で、判断基準はどのように捉えているか、この３点が主立った点」）。「それから」「そして今、」は切れ目の言葉。
+                # 審査 55〜123行（57行から総務部長の説明）。討議は申出なし・省略（116〜118行）
+                "bill_numbers": ["議第54号"],
+                "range": [55, 123],
+                "honkaigi_line": 22,
+                "source_lines": [28],
+                "points": [
+                    "背景",
+                    "現状はどうだったのか",
+                    "改正される中で、判断基準はどのように捉えているか",
+                ],
+                "discussion": {"held": False, "line": 118},
+                "result_lines": [122],
+            },
+            {
+                # 6月6日 38〜58行。本会議の質疑の言葉は40行。まとめは46〜48行（1 個人市民税、2 森林環境税、3 軽自動車税）。
+                # 46行：「まず、１番の」は前置き、「を中心に論点を絞っていただいて審査する」は言い終わり。
+                # 47行：「２番目については、資料の２番目、」は前置き。「ということ、そして、」「と、そして」は切れ目。
+                # 「徴収方法のシステムなんかはしっかりできているのか」と「どういうふうにシステムで行うのか」は同じ事柄なので1つにした。
+                # 「周知がされているか、特に…周知はできているか」は、「特に」で同じ周知の事柄を言い足しているので1つにした。
+                # 48行：「次に、３番目の」は前置き、「ほかの面々についても、」「それから」「最後に、」は切れ目。
+                # 「このこと自体の周知が…どのように周知をするか」は1つ（周知の事柄）。
+                # 審査 128〜287行（130行から財務部長の説明）。質疑 163〜268行。
+                # 委員長の問い 262行（261行 ○西田稔副委員長「委員長、交代します。」で副委員長が進行し、262行 ○車戸明良委員長が問い、
+                # 263〜264行 ◎財務部長、265行 ○西田稔副委員長「委員長、交代します。」で委員長が進行に戻る）。261・265行は副委員長の進行の言葉で、
+                # chair の形（委員長の ○ の行）では持てない（下書きの doubts に）。
+                # 討議をするか（proposal）：申出の270行（◆上嶋委員。「討議を求める」言葉は無く、委員長が「上嶋委員の論点」として扱った）から、
+                # 起立の結果を告げた279行まで。271〜272行 委員長、273行 ◆伊東委員、274行 委員長、275〜276行 ◆岩垣委員、
+                # 277行「…委員間討議を行うことに賛成の委員の御起立をお願いします。」（「意義がある」は記録の字のまま）、278行〔賛成者起立〕、
+                # 279行「賛成少数ですので、委員間討議は行わないというふうに決しました。」。起立の前に異議を尋ねる段は無い。
+                # 討議はしなかったので、委員間討議の委員長の言葉の行（line）は None（言葉は proposal.standing にある）。
+                # 採決は起立（281行で諮り、282〔「異議あり」と呼ぶ者あり〕、283行「起立によって採決をします。」、286行「起立多数です。…」）
+                "bill_numbers": ["議第55号"],
+                "range": [128, 287],
+                "honkaigi_line": 40,
+                "source_lines": [46, 47, 48],
+                "points": [
+                    "個人市民税の課税については、その背景",
+                    "森林環境税の関係は、背景と目的",
+                    "実質的１人当たり１,０００円というふうになっていますが、この実態はどのようなふうになるか",
+                    "徴収方法のシステムなんかはしっかりできているのかということ、どういうふうにシステムで行うのか",
+                    "周知がされているか、特に森林環境税に対しての活用方法とか住民理解などの税を取ることの反面、そういうことの周知はできているか",
+                    "軽自動車税の関係は、キックボード等というふうに出てきますが、これの事業者と購入者の確認とかはしっかりできていて、どのようにして課税をするのか",
+                    "ほかの車種とか、そういうものも対象になっていると想定しているのかどうか",
+                    "ナンバープレートはどのように配付してどのような方法で行われるのか",
+                    "このこと自体の周知が、市民は理解しているのかということで、周知方法をどうやってやるのか、それは事業者についてでも利用者についででもどのように周知をするか",
+                ],
+                "chair_question_lines": [262],
+                "discussion": {"held": False, "line": None, "proposal": {"lines": [270, 279], "standing_lines": [277, 278, 279], "result": "not_held"}},
+                "result_lines": [283, 286],
+            },
+            {
+                # 6月6日 59〜77行。本会議の質疑の言葉は60行の終わりの部分（「本案は、…ものでありますが、本会議におけます質疑はありませんでした。」の1行）。
+                # まとめは67〜70行。67行「まず最初に、」は前置き。68行は2つの文で、文ごとに分けた。69行「特に少し出ましたが、」は前置き。
+                # 70行「そして、今出ましたこの案件についての」は前置き、「ということのこれらの点が…」は言い終わり。
+                # 審査 292〜351行（294行から消防長の説明）。討議は申出を尋ね〔「なし」と呼ぶ者あり〕のあと「省略」の言葉なしに採決（345〜347行）
+                "bill_numbers": ["議第57号"],
+                "range": [292, 351],
+                "honkaigi_line": 60,
+                "source_lines": [67, 68, 69, 70],
+                "points": [
+                    "車種の機能とか、そういう部分について",
+                    "納車期限が決まっているけれども、それは大丈夫なのか",
+                    "もし納車が遅れた場合は、どのような対応になるのか",
+                    "更新計画についてはどのような考えを持ってみえる、どういう状況なのか",
+                    "旧車両の取扱いというものはどのようになされているのか",
+                    "応札状況、そのような状況は、近年を含めてどのような状況で今推移しているか",
+                ],
+                "discussion": {"held": False, "lines": [345, 346]},
+                "result_lines": [350],
+            },
+        ],
+    },
+    # 福祉文教：論点整理は6月6日（議第56号・請願第1号）と6月14日（請願第1号の2回目。参考人招致の回）、審査は6月16日
+    # （委員長 沼津光夫、副委員長 水野千惠子。榎隆司（副議長）は委員。欠席なし）。審査の記録の順は 56、請願1（41行「レジュメの順」）。
+    # 6月16日の出席の欄：傍聴議員 中筬博之・上嶋希代子（14〜15行。発言なし）。
+    # 6月6日の58〜66行（委員会運営・視察の相談）、6月16日の198行から（所管事務・その他）は入れない。
+    # 議第56号：採決は異議なし。請願第1号は、請願の審査の形（petition）で bills の終わりに足した（2026-12-18）
+    "fukushi-bunkyou": {
+        "name": "福祉文教委員会",
+        "ronten": FB5_0606_RONTEN,
+        "shinsa": FB5_0616,
+        "bills": [
+            {
+                # 6月6日 20〜37行。本会議の質疑の言葉は22行。意見は休憩中（25〜26行）。まとめは28〜29行。
+                # 28行：「１つは」は前置き、「ということ、それから、」は切れ目、「現状についても一緒に現地を見ながらちょっと検討したい」は
+                # 1つ目と同じ現状の事柄の言い足しとみて、論点に分けなかった（迷った。下書きの doubts に）。「それから、今後の利用というような
+                # お話もちょっとございましたので」から「今後の利用」。29行「今の施設廃止後の利用とか活用」。
+                # 28行「次の論点整理として質問していただきたい」・29行「いろいろを質疑」は記録の字のまま。
+                # 36行「現地調査のことでございますけれども、後でちょっとその日程については協議」（現地調査の記録は無い）。
+                # 審査 42〜103行（44行から市民保健部長の説明）。討議は申出なし・省略（96〜98行）
+                "bill_numbers": ["議第56号"],
+                "range": [42, 103],
+                "honkaigi_line": 22,
+                "source_lines": [28, 29],
+                "points": [
+                    "現状についてを現地調査を含めて現地を確認していきたい",
+                    "今後の利用",
+                    "今の施設廃止後の利用とか活用",
+                ],
+                "discussion": {"held": False, "line": 98},
+                "result_lines": [102],
+            },
+            {
+                # 請願第1号（請願の審査の形。2026-12-18 追加。表の petition がある議案だけが shinsa.petition を持てる）。
+                # 論点整理は6月6日 38〜57行（参考人招致を決めた回。◆0。休憩 41〜43行で意見は記録に無い）と、6月14日 93〜107行（2回目。ronten_more）。
+                # 論点は0（論点の項目は記録に無い。令和5年9月と同じ持ち方）。6月6日の本会議の質疑の言葉は無い（39行は紹介議員の補足説明の言葉）。
+                # 6月6日の sources は委員長の言葉 45・49・50・53・54・56行。47行は請願者の氏名が出るので持たない（表の hidden_names）。
+                # 6月14日の sources は 94・97・101・102・105・106行（委員長の言葉）。98〜100行の委員の発言は petition.ronten_more_statements（要約）。
+                # 6月14日 108行から（委員会運営と「その他」）は入れない（下書きの doubts）。
+                # 審査は6月16日 108〜193行。理事者の説明・◎は無い。答えるのは紹介議員（坂下美千代委員。見出しは ◆）。
+                # 質疑の終わり 157行は〔「なし」と呼ぶ者あり〕と委員長の見出しが1行（切り分けでは other の所。切り分けは変えず、表の close_line で指す）。
+                # 委員間討議は、坂下委員の申出（159行）、異議を尋ねて決めた（164〜166行。起立ではない。proposal は使わない）。範囲 159〜187行。
+                # 158行（申出を尋ねた言葉）は切り分けの other の所だが、行の字は委員長の言葉。
+                # 採決は 190行（採択すべきものと決するに賛成の委員の起立）・191行〔賛成者起立〕・192行（起立が少数…不採択とすべきものと決しました）
+                "bill_numbers": ["請願第1号"],
+                "range": [108, 193],
+                "honkaigi_line": None,
+                "source_lines": [45, 49, 50, 53, 54, 56],
+                "points": [],
+                "ronten_more": [
+                    {"date": "2023-06-14", "file": "2023-06-14_fukushi-bunkyou_sankounin.txt", "bill_numbers": ["請願第1号"],
+                     "honkaigi_line": None, "source_lines": [94, 97, 101, 102, 105, 106], "point_nos": []},
+                ],
+                "discussion": {"held": True, "quote_lines": [158, 164, 166, 167], "range": [159, 187], "closing_line": 187},
+                "result_lines": [190, 191, 192],
+                "petition": {
+                    # 紹介議員（この委員会の委員）。審査の日の ◆ のうち、この人の発言を答えとして数える
+                    "introducers": ["坂下美千代"],
+                    # 審査の日の始めの委員長の言葉（109〜110行。行の中の文ごと。109行の請願者の氏名を含む文は持たない）
+                    "opening_lines": [109, 110],
+                    "close_line": 157,
+                    "result": "不採択",
+                    # 参考人招致の回（6月14日 20〜89行）。22〜23行・86行は請願者の氏名が出るので持たない
+                    "hearing": {
+                        "shinsa": {"date": "2023-06-14", "file": "2023-06-14_fukushi-bunkyou_sankounin.txt"},
+                        "range": [20, 89],
+                        "witness_role": "参考人",
+                        "opening_lines": [20, 21, 24, 25],
+                        "explanation_lines": [26],
+                        "closing_lines": [85, 89],
+                    },
+                    # 2回目の論点整理の回の委員の発言（6月14日 93〜107行の ◆。98〜100行）
+                    "ronten_more_statements": {"shinsa": {"date": "2023-06-14", "file": "2023-06-14_fukushi-bunkyou_sankounin.txt"}, "range": [93, 107]},
+                },
+            },
+        ],
+        # 下書きに出さない氏名（請願者・医師・病院長。2026-12-18 追加）。氏名そのものは表に書かず、記録の行の中の字の位置
+        # （file・line・at（行の頭から数えた字の位置、0から）・len）と、切り分けの roster の group で指す。check が実行時に記録から字を取り出し、
+        # この委員会の下書きのどの欄（こちらが書く欄も、字のままの欄も）にも無いことを確かめる
+        "hidden_names": {
+            "roster": [{"file": "2023-06-14_fukushi-bunkyou_sankounin.txt", "group": "参考人", "who": "請願者"}],
+            "spots": [
+                {"file": "2023-06-06_fukushi-bunkyou_ronten.txt", "line": 47, "at": 30, "len": 3, "who": "請願者"},
+                {"file": "2023-06-14_fukushi-bunkyou_sankounin.txt", "line": 22, "at": 11, "len": 3, "who": "請願者"},
+                {"file": "2023-06-14_fukushi-bunkyou_sankounin.txt", "line": 55, "at": 52, "len": 2, "who": "請願者"},
+                {"file": "2023-06-14_fukushi-bunkyou_sankounin.txt", "line": 29, "at": 114, "len": 2, "who": "医師"},
+                {"file": "2023-06-14_fukushi-bunkyou_sankounin.txt", "line": 41, "at": 32, "len": 2, "who": "医師"},
+                {"file": "2023-06-14_fukushi-bunkyou_sankounin.txt", "line": 75, "at": 59, "len": 2, "who": "医師"},
+                {"file": "2023-06-16_fukushi-bunkyou_shinsa.txt", "line": 109, "at": 113, "len": 3, "who": "請願者"},
+                {"file": "2023-06-16_fukushi-bunkyou_shinsa.txt", "line": 111, "at": 43, "len": 2, "who": "病院長"},
+                {"file": "2023-06-16_fukushi-bunkyou_shinsa.txt", "line": 139, "at": 40, "len": 2, "who": "請願者"},
+                {"file": "2023-06-16_fukushi-bunkyou_shinsa.txt", "line": 139, "at": 64, "len": 2, "who": "医師"},
+                {"file": "2023-06-16_fukushi-bunkyou_shinsa.txt", "line": 150, "at": 69, "len": 2, "who": "請願者"},
+            ],
+        },
+    },
+    # 産業建設：論点整理は6月6日、審査は6月19日（委員長 渡辺甚一、副委員長 西本泰輝。水門義昭（議長）は委員。欠席なし）。
+    # 6月19日の出席の欄：傍聴議員 坂下美千代・上嶋希代子（14〜15行。発言なし）。
+    # 6月6日は議第58号の論点の中身が記録に無い（意見は休憩中 24〜25行。27〜32行は現地調査と地元の意見の聴取を決めた言葉）。論点は0。
+    # 現地調査と地元の意見の聴取そのものは記録に無い（6月19日 42行「去る１４日に現地調査を行いましたので」）。
+    # 6月6日 36〜41行（委員会運営）、6月19日 133行から（秘密会 137〜143行を含む報告事項・所管事務）は入れない。採決は異議なし
+    "sangyou-kensetsu": {
+        "name": "産業建設委員会",
+        "ronten": {"date": "2023-06-06", "file": "2023-06-06_sangyou-kensetsu_ronten.txt"},
+        "shinsa": {"date": "2023-06-19", "file": "2023-06-19_sangyou-kensetsu_shinsa.txt"},
+        "bills": [
+            {
+                # 6月6日 20〜35行。本会議の質疑の言葉は21行の終わりの文（「本案は、…ものであり、本会議における質疑はありませんでした。」の1行）。
+                # 委員長のまとめの言葉は27行（現地調査に行くことの決定）と30行（現地の人たちの意見の聴取）。論点の項目は無い。
+                # 審査 41〜132行（42行「去る１４日に現地調査を行いましたので、それを踏まえて審査をお願いしたいと思います。」、44行から建設部長の説明）。
+                # 討議は申出なし・省略（125〜127行）。129行「ただいま議案となっています」は記録の字のまま
+                "bill_numbers": ["議第58号"],
+                "range": [41, 132],
+                "honkaigi_line": 21,
+                "source_lines": [27, 30],
+                "points": [],
+                "discussion": {"held": False, "line": 127},
+                "result_lines": [131],
+            },
+        ],
+    },
+    # 予算決算特別委員会（6月20日）。論点整理の回が無い（ronten は None）。委員は全議員（24人。欠席なし、傍聴議員の欄なし）。
+    # 委員長は水門義昭（議長）、副委員長は榎隆司（互選で指名）。互選（83〜98行。83・86行の見出しは「議長」）は範囲の外。
+    # 審査の記録の順は 59、80、60（どれも1件ずつ。審査の方法の区切りは無い）。採決はどれも異議なし。
+    # 議第80号の238〜245行（◆倉田委員。不登校特例教室の問いに、委員長が「それは先ほどの議案のほうになりまして」（240行）と止め、
+    # 243・245行で取り下げた）は unmatched。議第60号は質疑0問で、申出を尋ねずに「委員間討議は省略」（286行）
+    "yosan-kessan": {
+        "name": "予算決算特別委員会",
+        "ronten": None,
+        "shinsa": {"date": "2023-06-20", "file": "2023-06-20_yosan-kessan_shinsa.txt"},
+        "bills": [
+            # 178行「御質疑は尽きたようでありますので」の前に〔なし〕の行が無い（記録の字のまま）
+            {"bill_numbers": ["議第59号"], "range": [99, 186], "points": [], "discussion": {"held": False, "line": 181}, "result_lines": [185]},
+            {"bill_numbers": ["議第80号"], "range": [187, 256], "points": [], "discussion": {"held": False, "line": 251}, "result_lines": [255]},
+            # 質疑0問（283行で質疑を求め、284〔「なし」〕、285行で終結）。申出を尋ねずに「本件についての委員間討議は省略させていただきます。」（286行）
+            {"bill_numbers": ["議第60号"], "range": [261, 291], "points": [], "discussion": {"held": False, "line": 286}, "result_lines": [290], "no_question_line": 285},
+        ],
+    },
+}
+
+
 SESSIONS = {
     "reiwa8-03-teireikai": COMMITTEES_0303,
     "reiwa8-06-teireikai": COMMITTEES_0306,
@@ -4182,6 +4448,7 @@ SESSIONS = {
     "reiwa6-03-teireikai": COMMITTEES_R6_0303,
     "reiwa5-12-teireikai": COMMITTEES_R5_1212,
     "reiwa5-09-teireikai": COMMITTEES_R5_0909,
+    "reiwa5-06-teireikai": COMMITTEES_R5_0606,
 }
 
 # 数字の直後の2文字には「。」も含める（「１件。」が「１件でございます」で通らないように）。
@@ -4204,8 +4471,9 @@ QUOTE_ANY = re.compile(r"「([^「」]+)」")
 # untouched は「はい・いいえ」を求めた問いだけ（2026-12-06 決定。数字・時期・理由を尋ねた問いは入れない）
 UNTOUCHED_KINDS = ("はい・いいえ",)
 def is_question(s: dict | None) -> bool:
-    """質疑として扱える発言：委員の ◆ と、副委員長の ○（産業建設3月の議第5号・議第12号に副委員長の質疑がある）。"""
-    return bool(s) and (s["marker"] == "◆" or (s["marker"] == "○" and s["role"] == "副委員長"))
+    """質疑として扱える発言：委員の ◆ と、副委員長の ○（産業建設3月の議第5号・議第12号に副委員長の質疑がある）。
+    表の chair_question_lines の委員長の ○（check_draft が chair_question の印を付けたもの。2026-12-18、令和5年6月の議第55号の262行）も"""
+    return bool(s) and (s["marker"] == "◆" or (s["marker"] == "○" and s["role"] == "副委員長") or s.get("chair_question") is True)
 
 
 HONORIFIC = r"(委員長|副委員長|委員|議員|議長|さん|君|氏)"
@@ -4306,6 +4574,12 @@ def note_fields(d: dict) -> list[tuple[str, str]]:
     for i, u in enumerate(sh.get("unmatched") or []):
         if isinstance(u, dict) and isinstance(u.get("reason"), str):
             out.append((f"unmatched[{i}].reason", u["reason"]))
+    # 請願の審査の形の参考人招致の回の unmatched の reason（2026-12-18 追加）
+    pt = sh.get("petition") if isinstance(sh.get("petition"), dict) else {}
+    hr = pt.get("hearing") if isinstance(pt.get("hearing"), dict) else {}
+    for i, u in enumerate(hr.get("unmatched") or [] if isinstance(hr.get("unmatched"), list) else []):
+        if isinstance(u, dict) and isinstance(u.get("reason"), str):
+            out.append((f"petition.hearing.unmatched[{i}].reason", u["reason"]))
     return out
 
 
@@ -4485,6 +4759,17 @@ def cmd_show(bill: str, session: str | None = None, part_no: int | None = None) 
         if a <= s["start_line"] <= z:
             print(f"\n[{s['start_line']}-{s['end_line']}] {s['marker']} {s['heading']}（{s['role']}）")
             print(s["text"].replace("\r\n", "\n"))
+    pt = b.get("petition")
+    if pt:
+        # 請願の審査の形（2026-12-18 追加）：参考人招致の回と、2回目の論点整理の回の範囲の発言
+        print(f"\n## 請願の審査の形: 紹介議員 {pt['introducers']} / 始めの言葉 {pt['opening_lines']}行 / 質疑の終わり {pt['close_line']}行 / 結果 {pt['result']}")
+        for title, sh_, (ha, hz) in (("参考人招致の回", pt["hearing"]["shinsa"], pt["hearing"]["range"]),
+                                     ("2回目の論点整理の回", pt["ronten_more_statements"]["shinsa"], pt["ronten_more_statements"]["range"])):
+            print(f"\n## {title} {sh_['date']} {sh_['file']} 範囲 {ha}〜{hz}")
+            for s in speeches(load_split(sh_["file"])):
+                if ha <= s["start_line"] <= hz:
+                    print(f"\n[{s['start_line']}-{s['end_line']}] {s['marker']} {s['heading']}（{s['role']}）")
+                    print(s["text"].replace("\r\n", "\n"))
 
 
 def show_parts(b: dict, part_no: int | None) -> None:
@@ -5134,6 +5419,383 @@ def check_proposal(dp, tdis: dict, held, d_sp: dict, d_split: dict, d_lines: lis
     return used
 
 
+# ===== 請願の審査の形（shinsa.petition。2026-12-18 追加。令和5年6月の福祉文教 請願第1号） =====
+# 採決の結果の印（表の petition.result・下書きの shinsa.petition.result）。これまでの議案（原案可決・認定など）は印を持たない
+PETITION_RESULTS = ("採択", "不採択")
+# 下書きの話し手の書き方
+GREETING_MAX = 20  # 挨拶の欄（hearing.greetings）に入れてよい発言の字数の上限（見出しを除く本文）
+WITNESS_SPEAKER = "請願者（参考人）"
+NAME_CHARS = re.compile(r"[\u4e00-\u9fff々ヶ]{2,4}")
+
+
+def introducer_role(speaker: str) -> str:
+    """紹介議員の答えの話し手の書き方（「紹介議員（坂下美千代委員）」）。"""
+    return f"紹介議員（{speaker}委員）"
+
+
+# 公開用の写し（記録の原文の氏名を「●」に置きかえたもの。public_redact.py）の中で流したとき、hidden_names の確かめを飛ばした
+# 委員会の名前（2026-12-18）。照合の道具は、ここが空でなければ「飛ばした」と1行出す
+HIDDEN_REDACTED: set[str] = set()
+REDACTED_NAME = re.compile(r"[●　]+")
+
+
+def hidden_names(c: dict) -> tuple[dict[str, set[str]], list[str]]:
+    """委員会の表の hidden_names（下書きに出さない氏名）を、記録から取り出す。氏名そのものは表に無い。
+    返すのは {who: 字の集まり} と、表の誤り（記録の字の位置がずれているなど）。誤りの文に氏名は入れない。
+    取り出した字がどれも「●」だけのときは、公開用の写し（置きかえ済み）とみて、確かめを飛ばす（空を返し、HIDDEN_REDACTED に入れる）。
+    一部だけ「●」のときは誤り"""
+    hn = c.get("hidden_names")
+    out: dict[str, set[str]] = collections.defaultdict(set)
+    errs: list[str] = []
+    redacted = 0
+    if not hn:
+        return {}, []
+    for r in hn.get("roster") or []:
+        ps = [p for p in load_split(r["file"])["roster"] if p["group"] == r["group"]]
+        if not ps:
+            errs.append(f"表の hidden_names.roster: {r['file']} の roster に group「{r['group']}」がありません")
+        for p in ps:
+            if REDACTED_NAME.fullmatch(p["name"]):
+                redacted += 1
+                continue
+            out[r["who"]].add(p["name"].replace("　", ""))
+            if "　" in p["name"]:
+                out[r["who"]].add(p["name"].split("　")[0])
+    for sp_ in hn.get("spots") or []:
+        ls = load_lines(sp_["file"])
+        ln, at, n = sp_["line"], sp_["at"], sp_["len"]
+        w = sp_.get("who")
+        if not (1 <= ln <= len(ls)) or at < 0 or at + n > len(ls[ln - 1]):
+            errs.append(f"表の hidden_names.spots: {sp_['file']} {ln}行 {at}字目から {n}字が行の外です")
+            continue
+        s = ls[ln - 1][at:at + n]
+        if REDACTED_NAME.fullmatch(s):
+            redacted += 1
+            continue
+        if not NAME_CHARS.fullmatch(s):
+            errs.append(f"表の hidden_names.spots: {sp_['file']} {ln}行 {at}字目から {n}字が名前の字（漢字2〜4字）ではありません（記録の字の位置がずれた可能性）")
+            continue
+        out[w].add(s)
+    # 同じ人（who）の字は、いちばん短いもの（氏）から始まる
+    for w, ss in out.items():
+        short = min(ss, key=len)
+        if any(not x.startswith(short[:2]) for x in ss):
+            errs.append(f"表の hidden_names: 「{w}」の字が、記録の場所によって違います（位置のずれの可能性）")
+    if redacted:
+        if out:
+            errs.append(f"表の hidden_names: 記録の一部だけが「●」に置きかえてあります（{redacted} か所）")
+            return dict(out), errs
+        HIDDEN_REDACTED.add(c.get("name", "?"))
+        return {}, errs
+    return dict(out), errs
+
+
+def hidden_redacted_note() -> str:
+    """公開用の写しの中で流して、hidden_names の確かめを飛ばしたときの1行（飛ばしていなければ空）。"""
+    if not HIDDEN_REDACTED:
+        return ""
+    return f"出さない氏名：公開用の写し（記録の氏名は「●」に置きかえ済み）なので、確かめを飛ばした（{'・'.join(sorted(HIDDEN_REDACTED))}）"
+
+
+def hidden_name_hits(d, hidden: dict[str, set[str]], path: str = "") -> list[str]:
+    """下書きのすべての欄（文字・キー）から、出さない氏名を探す。返すのは「欄: 誰の氏名」（氏名そのものは返さない）。"""
+    hits: list[str] = []
+    if isinstance(d, dict):
+        for k, v in d.items():
+            hits += hidden_name_hits(k, hidden, f"{path}.{k}(キー)" if path else f"{k}(キー)")
+            hits += hidden_name_hits(v, hidden, f"{path}.{k}" if path else str(k))
+    elif isinstance(d, list):
+        for i, v in enumerate(d):
+            hits += hidden_name_hits(v, hidden, f"{path}[{i}]")
+    elif isinstance(d, str):
+        for who, ss in sorted(hidden.items()):
+            if any(s in d for s in ss):
+                hits.append(f"{path}: {who}の氏名（または氏）が入っています")
+    return hits
+
+
+def is_sentence_of(txt, body: str) -> bool:
+    """txt が body の中の1つ以上の文（行の頭か「。」のすぐあとから始まり「。」で終わる）か。"""
+    if not isinstance(txt, str) or not txt.endswith("。"):
+        return False
+    i = body.find(txt)
+    while i >= 0:
+        if i == 0 or body[i - 1] == "。":
+            return True
+        i = body.find(txt, i + 1)
+    return False
+
+
+def check_petition(tp: dict, b: dict, dp, sh: dict, s_split: dict, s_lines: list[str], errs: list[str], check_numbers, check_names) -> dict:
+    """下書きの shinsa.petition（請願の審査の形）。表の petition がある議案だけ（check_draft から呼ぶ）。
+    返すのは数の一覧（check の出力用）"""
+    W = "shinsa.petition"
+    info: dict = {}
+    keys = {"introducers", "opening", "close", "result", "hearing", "ronten_more_statements"}
+    if not isinstance(dp, dict):
+        errs.append(f"表では請願の審査の議案なので、{W}（{'・'.join(sorted(keys))}）を入れる")
+        return info
+    if set(dp) != keys:
+        errs.append(f"{W} が持つのは {'・'.join(sorted(keys))}（今 {sorted(dp)}）")
+    if dp.get("introducers") != tp["introducers"]:
+        errs.append(f"{W}.introducers は表の {tp['introducers']}（今 {dp.get('introducers')!r}）")
+    # 結果の印
+    res = dp.get("result")
+    if res not in PETITION_RESULTS or res != tp["result"]:
+        errs.append(f"{W}.result は表の「{tp['result']}」（{'・'.join(PETITION_RESULTS)} のどれか。今 {res!r}）")
+    last = (sh.get("results") or [{}])[-1] if isinstance(sh.get("results"), list) and sh.get("results") else {}
+    lt = last.get("text") if isinstance(last, dict) else None
+    if isinstance(lt, str) and res in PETITION_RESULTS:
+        ok = ("不採択" in lt) if res == "不採択" else ("採択" in lt and "不採択" not in lt)
+        if not ok:
+            errs.append(f"{W}.result「{res}」が、採決の結果の行（{last.get('line')}行）の字と合いません")
+    # 審査の日の始めの委員長の言葉（行の中の文）
+    op = dp.get("opening")
+    if not isinstance(op, list) or not op:
+        errs.append(f"{W}.opening は {{line, text}} の配列（表の opening_lines {tp['opening_lines']} の行の中の文）")
+        op = []
+    seen = []
+    for v in op:
+        if not isinstance(v, dict) or set(v) != {"line", "text"}:
+            errs.append(f"{W}.opening: {{line, text}} だけを持つ（今 {v!r}）")
+            continue
+        ln = v["line"]
+        if ln not in tp["opening_lines"]:
+            errs.append(f"{W}.opening: {ln} 行は表の opening_lines {tp['opening_lines']} にありません")
+            continue
+        if not is_sentence_of(v["text"], line_body(s_lines[ln - 1])):
+            errs.append(f"{W}.opening {ln}行: text がその行の中の文（行の頭か「。」のすぐあとから「。」まで）ではありません")
+        if (ln, v["text"]) in seen:
+            errs.append(f"{W}.opening {ln}行: 同じ文が2回あります")
+        elif seen and (ln < seen[-1][0] or (ln == seen[-1][0] and line_body(s_lines[ln - 1]).find(v["text"]) < line_body(s_lines[ln - 1]).find(seen[-1][1]))):
+            errs.append(f"{W}.opening は記録の順に")
+        seen.append((ln, v["text"]))
+    if {x for x, _ in seen} != set(tp["opening_lines"]) and op:
+        errs.append(f"{W}.opening は表の opening_lines {tp['opening_lines']} のどの行からも1文以上")
+    # 質疑の終わりの委員長の言葉（〔「なし」と呼ぶ者あり〕と委員長の見出しが1行の所も受ける）
+    cl = dp.get("close")
+    chair_heads = {s["heading"] for s in speeches(s_split) if s["marker"] == "○" and s["role"] == "委員長"}
+    if not isinstance(cl, dict) or set(cl) != {"line", "text"} or cl.get("line") != tp["close_line"]:
+        errs.append(f"{W}.close は {{line, text}}（line は表の close_line {tp['close_line']}）")
+    else:
+        raw = s_lines[cl["line"] - 1]
+        t = cl.get("text")
+        if not (isinstance(t, str) and t and (t == line_body(raw) or any(raw.endswith("○" + h + "　" + t) for h in chair_heads))):
+            errs.append(f"{W}.close: text が {cl['line']} 行の委員長の言葉（行の字のまま、または行の中の「○委員長の見出し　」のあとの字）と一字も同じではありません")
+        q_last = max([x for e in sh.get("exchanges") or [] for x in (e.get("question_lines") or []) + [y for an in e.get("answers") or [] for y in an.get("lines") or []]] + [x for u in sh.get("unmatched") or [] for x in u.get("lines") or []] or [0])
+        if not (q_last < cl["line"] < b["discussion"].get("range", [10**9])[0]):
+            errs.append(f"{W}.close: {cl['line']} 行は、最後のやり取り（{q_last} 行）より後で、委員間討議の範囲より前にする")
+    # 参考人招致の回
+    th = tp["hearing"]
+    hd = dp.get("hearing")
+    hkeys = {"date", "file", "range", "opening", "explanation", "exchanges", "unmatched", "greetings", "closing"}
+    if not isinstance(hd, dict):
+        errs.append(f"{W}.hearing（{'・'.join(sorted(hkeys))}）を入れる")
+        hd = {}
+    elif set(hd) != hkeys:
+        errs.append(f"{W}.hearing が持つのは {'・'.join(sorted(hkeys))}（今 {sorted(hd)}）")
+    for k, want in (("date", th["shinsa"]["date"]), ("file", th["shinsa"]["file"]), ("range", th["range"])):
+        if hd and hd.get(k) != want:
+            errs.append(f"{W}.hearing.{k} は {want}（今 {hd.get(k)!r}）")
+    h_lines = load_lines(th["shinsa"]["file"])
+    h_split = load_split(th["shinsa"]["file"])
+    ha, hz = th["range"]
+    hsp = {s["start_line"]: s for s in speeches(h_split) if ha <= s["start_line"] <= hz}
+    check_line_texts(f"{W}.hearing.opening", hd.get("opening"), th["opening_lines"], h_lines, errs)
+    check_line_texts(f"{W}.hearing.closing", hd.get("closing"), th["closing_lines"], h_lines, errs)
+    for k in ("opening", "closing"):
+        for v in hd.get(k) or []:
+            if isinstance(v, dict) and set(v) != {"line", "text"}:
+                errs.append(f"{W}.hearing.{k} {v.get('line')}行: 持つのは line・text だけ")
+    intro = set(tp["introducers"])
+    witness = th["witness_role"]
+    used: list[int] = []
+
+    def who_of(s: dict) -> str | None:
+        """答える人の書き方：請願者（参考人）か紹介議員。どちらでもなければ None"""
+        if s["marker"] == "◎" and s["role"] == witness:
+            return WITNESS_SPEAKER
+        if s["marker"] == "◆" and s["speaker"] in intro:
+            return introducer_role(s["speaker"])
+        return None
+
+    ex = hd.get("explanation")
+    if not isinstance(ex, dict) or set(ex) != {"lines", "speaker", "summary"}:
+        errs.append(f"{W}.hearing.explanation は {{lines, speaker, summary}}")
+    else:
+        if ex["lines"] != th["explanation_lines"]:
+            errs.append(f"{W}.hearing.explanation.lines は表の {th['explanation_lines']}（今 {ex['lines']!r}）")
+        src = ""
+        for ln in ex["lines"] if isinstance(ex["lines"], list) else []:
+            s = hsp.get(ln)
+            if not s or s["marker"] != "◎" or s["role"] != witness:
+                errs.append(f"{W}.hearing.explanation: {ln} 行は範囲の中の ◎（{witness}）の開始行ではありません")
+                continue
+            src += speech_body(s)
+            used.append(ln)
+        if ex["speaker"] != WITNESS_SPEAKER:
+            errs.append(f"{W}.hearing.explanation.speaker は「{WITNESS_SPEAKER}」")
+        summ = ex["summary"] or ""
+        n = count_sentences(summ)
+        info["説明の要約の文"] = n
+        if not (1 <= n <= 8) or not ends_ok(summ):
+            errs.append(f"{W}.hearing.explanation: 要約は1〜8文（今 {n} 文）で「。」で終わる")
+        check_numbers(f"{W}.hearing.explanation", summ, src)
+        check_names(f"{W}.hearing.explanation", summ)
+    hex_ = hd.get("exchanges")
+    if not isinstance(hex_, list):
+        errs.append(f"{W}.hearing.exchanges は配列")
+        hex_ = []
+    if [e.get("no") if isinstance(e, dict) else None for e in hex_] != list(range(1, len(hex_) + 1)):
+        errs.append(f"{W}.hearing.exchanges の no は 1 から順に")
+    n_intro = 0
+    order: list[int] = []
+    for e in hex_:
+        if not isinstance(e, dict):
+            continue
+        w = f"{W}.hearing やり取り{e.get('no')}"
+        if set(e) != {"no", "questioner", "question_lines", "question_summary", "answers"}:
+            errs.append(f"{w}: 持つのは no・questioner・question_lines・question_summary・answers（今 {sorted(e)}）")
+        q_src, q_who = "", set()
+        for ln in e.get("question_lines") or []:
+            s = hsp.get(ln)
+            if not s or s["marker"] != "◆":
+                errs.append(f"{w}: question_lines {ln} は範囲の中の ◆ の開始行ではありません")
+                continue
+            q_who.add(s["speaker"])
+            q_src += speech_body(s)
+            used.append(ln)
+            order.append(ln)
+        if not e.get("question_lines"):
+            errs.append(f"{w}: question_lines がありません")
+        if q_who and q_who != {e.get("questioner")}:
+            errs.append(f"{w}: questioner「{e.get('questioner')}」が見出しの氏名 {sorted(q_who)} と違います")
+        qs = e.get("question_summary") or ""
+        n = count_sentences(qs)
+        if not (1 <= n <= 2) or not ends_ok(qs):
+            errs.append(f"{w}: 問いの要約は1〜2文（今 {n} 文）で「。」で終わる")
+        check_numbers(w + " 問い", qs, q_src)
+        check_names(w + " 問い", qs)
+        if not e.get("answers"):
+            errs.append(f"{w}: answers がありません")
+        for ai, an in enumerate(e.get("answers") or [], 1):
+            wa = f"{w} 答え{ai}"
+            if not isinstance(an, dict) or set(an) != {"lines", "role", "summary"} or not an.get("lines"):
+                errs.append(f"{wa}: lines（空でない）・role・summary だけを持つ")
+                continue
+            a_src, a_who = "", set()
+            for ln in an["lines"]:
+                s = hsp.get(ln)
+                who = who_of(s) if s else None
+                if who is None:
+                    errs.append(f"{wa}: {ln} 行は範囲の中の、請願者（◎ {witness}）か紹介議員（◆ {sorted(intro)}）の発言の開始行ではありません")
+                    continue
+                if min(e.get("question_lines") or [0]) > ln:
+                    errs.append(f"{wa}: {ln} 行は問いより前です")
+                a_who.add(who)
+                a_src += speech_body(s)
+                used.append(ln)
+                order.append(ln)
+                if who != WITNESS_SPEAKER:
+                    n_intro += 1
+            if a_who and a_who != {an.get("role")}:
+                errs.append(f"{wa}: role「{an.get('role')}」が {sorted(a_who)} と違います")
+            summ = an.get("summary") or ""
+            n = count_sentences(summ)
+            if not (1 <= n <= 4) or not ends_ok(summ):
+                errs.append(f"{wa}: 答えの要約は1〜4文（今 {n} 文）で「。」で終わる")
+            check_numbers(wa, summ, a_src)
+            check_names(wa, summ)
+    if order != sorted(order):
+        errs.append(f"{W}.hearing.exchanges は記録の順に")
+    hum = hd.get("unmatched")
+    if not isinstance(hum, list):
+        errs.append(f"{W}.hearing.unmatched は配列（無ければ空）")
+        hum = []
+    for u in hum:
+        if not isinstance(u, dict) or set(u) != {"lines", "speaker", "reason"} or not u.get("lines") or not u.get("reason"):
+            errs.append(f"{W}.hearing.unmatched: lines（空でない）・speaker・reason だけを持つ（今 {u!r}）")
+            continue
+        for ln in u["lines"]:
+            s = hsp.get(ln)
+            if not s or s["marker"] not in ("◆", "◎"):
+                errs.append(f"{W}.hearing.unmatched {ln}: 範囲の中の ◆・◎ の開始行ではありません")
+                continue
+            want = WITNESS_SPEAKER if s["marker"] == "◎" and s["role"] == witness else (s["speaker"] if s["marker"] == "◆" else None)
+            if want is None or u["speaker"] != want:
+                errs.append(f"{W}.hearing.unmatched {ln}: speaker は「{want}」（今 {u['speaker']!r}）")
+            used.append(ln)
+    hgr = hd.get("greetings")
+    if not isinstance(hgr, list):
+        errs.append(f"{W}.hearing.greetings は配列（無ければ空）")
+        hgr = []
+    for g in hgr:
+        if not isinstance(g, dict) or set(g) != {"lines", "speaker"} or not g.get("lines"):
+            errs.append(f"{W}.hearing.greetings: lines（空でない）・speaker だけを持つ（今 {g!r}）")
+            continue
+        for ln in g["lines"]:
+            s = hsp.get(ln)
+            if not s or s["marker"] not in ("◆", "◎"):
+                errs.append(f"{W}.hearing.greetings {ln}: 範囲の中の ◆・◎ の開始行ではありません")
+                continue
+            want = WITNESS_SPEAKER if s["marker"] == "◎" and s["role"] == witness else (s["speaker"] if s["marker"] == "◆" else None)
+            if want is None or g["speaker"] != want:
+                errs.append(f"{W}.hearing.greetings {ln}: speaker は「{want}」（今 {g['speaker']!r}）")
+            body = speech_body(s)
+            if len(body) > GREETING_MAX or "ありがとう" not in body:
+                errs.append(f"{W}.hearing.greetings {ln}: 挨拶だけの発言（{GREETING_MAX} 字以下で「ありがとう」を含む）ではありません（{len(body)} 字）")
+            used.append(ln)
+    want_all = sorted(ln for ln, s in hsp.items() if s["marker"] in ("◆", "◎"))
+    dup = sorted({x for x in used if used.count(x) > 1})
+    if dup:
+        errs.append(f"{W}.hearing: 同じ発言が2回使われています: {dup}")
+    miss = sorted(set(want_all) - set(used))
+    if miss:
+        errs.append(f"{W}.hearing: どこにも入っていない ◆・◎: {miss}")
+    info["参考人招致"] = f"範囲 {ha}〜{hz} / ◆ {sum(1 for s in hsp.values() if s['marker'] == '◆')} ◎ {sum(1 for s in hsp.values() if s['marker'] == '◎')} / やり取り {len(hex_)}（紹介議員の答え {n_intro}） / unmatched {len(hum)} / 挨拶 {len(hgr)}"
+    # 2回目の論点整理の回の委員の発言
+    tr = tp["ronten_more_statements"]
+    if not any(m["date"] == tr["shinsa"]["date"] and m["file"] == tr["shinsa"]["file"] for m in b.get("ronten_more") or []):
+        errs.append("表の petition.ronten_more_statements の日は、表の ronten_more の回のどれか")
+    r_split = load_split(tr["shinsa"]["file"])
+    ra, rz = tr["range"]
+    rsp = {s["start_line"]: s for s in speeches(r_split) if ra <= s["start_line"] <= rz}
+    rs = dp.get("ronten_more_statements")
+    if not isinstance(rs, list):
+        errs.append(f"{W}.ronten_more_statements は {{no, lines, speaker, summary}} の配列")
+        rs = []
+    if [x.get("no") if isinstance(x, dict) else None for x in rs] != list(range(1, len(rs) + 1)):
+        errs.append(f"{W}.ronten_more_statements の no は 1 から順に")
+    r_used: list[int] = []
+    for st in rs:
+        if not isinstance(st, dict) or set(st) != {"no", "lines", "speaker", "summary"}:
+            errs.append(f"{W}.ronten_more_statements: no・lines・speaker・summary だけを持つ")
+            continue
+        w = f"{W}.ronten_more_statements 発言{st['no']}"
+        src, who = "", set()
+        for ln in st["lines"] or []:
+            s = rsp.get(ln)
+            if not is_question(s):
+                errs.append(f"{w}: {ln} 行は範囲 {ra}〜{rz} の ◆ の開始行ではありません")
+                continue
+            who.add(s["speaker"])
+            src += speech_body(s)
+            r_used.append(ln)
+        if who and who != {st["speaker"]}:
+            errs.append(f"{w}: speaker「{st['speaker']}」が見出しの氏名 {sorted(who)} と違います")
+        summ = st["summary"] or ""
+        n = count_sentences(summ)
+        if not (1 <= n <= 3) or not ends_ok(summ):
+            errs.append(f"{w}: 要約は1〜3文（今 {n} 文）で「。」で終わる")
+        check_numbers(w, summ, src)
+        check_names(w, summ)
+    want_r = sorted(ln for ln, s in rsp.items() if is_question(s))
+    if r_used != want_r:
+        errs.append(f"{W}.ronten_more_statements: 範囲の ◆ {want_r} が記録の順にちょうど1回ずつ入っていません（今 {r_used}）")
+    info["2回目の論点整理の委員の発言"] = len(rs)
+    return info
+
+
 def check_draft(path: Path, quiet: bool = False) -> list[str]:
     errs: list[str] = []
     d = json.loads(path.read_text(encoding="utf-8"))
@@ -5237,6 +5899,11 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
         pat_splits = [r_split, *[load_split(m["file"]) for m in MORE], s_split, *rg_extra]
     else:
         pat_splits = [s_split, *rg_extra]
+    # 請願の審査の形（表の petition。2026-12-18 追加）。参考人招致の回の記録の名簿も、氏名の確かめに使う
+    PET = b.get("petition") if part is None and not overall else None
+    PET_INTRO = set(PET["introducers"]) if PET else set()
+    if PET:
+        pat_splits.append(load_split(PET["hearing"]["shinsa"]["file"]))
     names, surnames, roles = name_patterns(*pat_splits)
     role_alt = "|".join(sorted((re.escape(r) for r in roles), key=len, reverse=True))
 
@@ -5335,6 +6002,15 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
         errs.append(f"shinsa.range は {b['range']}")
     a, z = b["range"]
     sp = {s["start_line"]: s for s in speeches(s_split) if a <= s["start_line"] <= z}
+    # 委員長の問い（表の chair_question_lines。2026-12-18 追加。令和5年6月の総務環境 議第55号の262行：副委員長が進行している間に、
+    # 委員長が ○ の見出しのまま問いをした）：その行の委員長の ○ に chair_question の印を付けて、質疑として扱う（is_question）。
+    # 表に無い議案は何も変わらない。印の行は、やり取りの問いか unmatched にちょうど1回入る（下で確かめる）
+    CQ = list(b.get("chair_question_lines") or []) if part is None and not overall else []
+    for ln in CQ:
+        s = sp.get(ln)
+        if not s or s["marker"] != "○" or s["role"] != "委員長":
+            errs.append(f"表の chair_question_lines の {ln} 行は、議案の範囲の中の委員長の ○ の開始行ではありません")
+    sp = {ln: ({**s, "chair_question": True} if ln in CQ else s) for ln, s in sp.items()}
     all_q = sorted(ln for ln, s in sp.items() if s["marker"] == "◆")
     all_a = sorted(ln for ln, s in sp.items() if s["marker"] == "◎")
     tdis = b["discussion"]
@@ -5587,15 +6263,17 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
             a_roles = set()
             for ln in an.get("lines") or []:
                 s = sp.get(ln) if o_sp is None else o_sp.get(ln)
-                if not s or s["marker"] != "◎":
-                    errs.append(f"{wa}: lines {ln} は範囲の中の ◎ の開始行ではありません")
+                # 紹介議員の答え（表の petition.introducers の委員の ◆。2026-12-18 追加。請願の審査の議案だけ）
+                by_intro = o_sp is None and bool(s) and s["marker"] == "◆" and s["speaker"] in PET_INTRO and ln not in q_dis
+                if not s or (s["marker"] != "◎" and not by_intro):
+                    errs.append(f"{wa}: lines {ln} は範囲の中の ◎ の開始行ではありません" + ("（紹介議員の ◆ も可）" if PET_INTRO else ""))
                     continue
                 if part is not None and ln <= part["open_line"]:
                     errs.append(f"{wa}: {ln} 行は質疑を始める行（{part['open_line']}）より前。answers に入れてよいのは後の ◎ だけ")
-                a_roles.add(s["role"])
+                a_roles.add(introducer_role(s["speaker"]) if by_intro else s["role"])
                 a_src += speech_body(s)
                 if o_sp is None:
-                    used_a.append(ln)
+                    (used_q if by_intro else used_a).append(ln)
             if len(a_roles) > 1:
                 errs.append(f"{wa}: 1つの answers に複数の役職 {a_roles}。人ごとに分ける")
             if a_roles and a_roles != {an.get("role")}:
@@ -5645,6 +6323,8 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
             if not s or s["marker"] != "○" or s["role"] != "委員長":
                 errs.append(f"{w} chair: {ln} は範囲の中の委員長の ○ の開始行ではありません")
                 continue
+            if s.get("chair_question"):
+                errs.append(f"{w} chair: {ln} 行は表の委員長の問い（chair_question_lines）。chair でなく問いに入れる")
             if c_.get("text") != speech_body(s):
                 errs.append(f"{w} chair: text が {ln} 行の委員長の発言の本文と一字も同じではありません")
             extra = set(c_) - {"line", "text", "position"}
@@ -5963,6 +6643,13 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
             if extra:
                 errs.append(f"shinsa.results {v.get('line')}行: 持ってよいのは line・text・bill_result・kind だけ（今 {sorted(extra)}）")
 
+    # 請願の審査の形（shinsa.petition。2026-12-18 追加。令和5年6月の福祉文教 請願第1号）：表の petition がある議案だけが持つ
+    pet_info: dict = {}
+    if PET:
+        pet_info = check_petition(PET, b, sh.get("petition"), sh, s_split, s_lines, errs, check_numbers, check_names)
+    elif "petition" in sh:
+        errs.append("shinsa.petition は、表で請願の審査の形（petition）がある議案だけが持つ")
+
     # 採決のあとの委員長の言葉（shinsa.chair_after、[{line, text}]。2026-12-16 追加。令和6年9月の議第97・98号の205・206行、
     # 議第91号の928行、認第1号の1134行（全体のファイル）：委員長が理事者に申し添えた言葉）。表の chair_after_lines と同じ行で、
     # text はその行と一字も同じ。行は採決の結果の行より後で、委員長の発言の中。進行だけの言葉（「審査を終了します」）は入れない。
@@ -6069,6 +6756,10 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
         miss = sorted(set(alls) - set(used))
         if miss:
             errs.append(f"{where}どこにも入っていない {kind}: {miss}")
+    # 委員長の問い（表の chair_question_lines）：やり取りの問いか unmatched に、ちょうど1回
+    for ln in CQ:
+        if used_q.count(ln) != 1:
+            errs.append(f"委員長の問い（表の chair_question_lines）の {ln} 行が、やり取りの問いか unmatched にちょうど1回入っていません（今 {used_q.count(ln)} 回）")
     # 別の日の記録の答弁（表の議案の late_sources）：表の行が、どれもちょうど1回 source_date の答弁に入っている
     # 1つの発言で2つのやり取りの答弁を訂正したとき（12月17日の39行）は、表の uses（その行を使う答弁の数）だけ使う
     want_other = collections.Counter((x["shinsa"]["file"], ln) for x in b.get("late_sources") or [] for ln in x["lines"] for _ in range(x.get("uses", 1)))
@@ -6129,6 +6820,12 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
     # 議員の氏名はよい。氏名は出さず、名簿の役職で知らせる
     for where, text in note_fields(d):
         errs.extend(f"{where}: {m}" for m in official_name_hits(text, *pat_splits))
+    # 下書きに出さない氏名（委員会の表の hidden_names。2026-12-18 追加。請願者・医師・病院長）：記録から字を取り出し、
+    # 下書きのすべての欄（要約・注記・字のままの欄・キー）に無いことを確かめる。知らせる文に氏名は入れない
+    hidden, h_errs = hidden_names(c)
+    errs.extend(h_errs)
+    if hidden:
+        errs.extend(hidden_name_hits(d, hidden))
 
     if overall:
         ov = d.get("overall")
@@ -6223,6 +6920,10 @@ def check_draft(path: Path, quiet: bool = False) -> list[str]:
             sts = [s for s in sts_all if not s.get("chair")]
             chs = [s for s in sts_all if s.get("chair")]
             print(f"  委員間討議: 発言 {len(sts)}（{'・'.join(dict.fromkeys(s.get('speaker') for s in sts))}）" + (f" / 委員長の言葉 {len(chs)}（{'・'.join(str(s.get('line')) for s in chs)}行）" if chs else ""))
+        if PET:
+            n_intro = sum(1 for e in exchanges for an in e.get("answers") or [] if str(an.get("role", "")).startswith("紹介議員"))
+            print(f"  請願の審査の形: 紹介議員の答え {n_intro} / 理事者の答弁（◎） {len(all_a)} / 結果 {(sh.get('petition') or {}).get('result')}"
+                  + "".join(f" / {k} {v}" for k, v in pet_info.items()))
         print(f"  untouched {sum(len(e['untouched']) if isinstance(e.get('untouched'), list) else 1 for e in exchanges if e.get('untouched'))} / doubts {len(d.get('doubts') or [])} / irregular {len(d.get('irregular') or [])}")
     return errs
 
@@ -6234,6 +6935,8 @@ def cmd_check(path: str) -> None:
         for e in errs:
             print("  - " + e)
         sys.exit(1)
+    if hidden_redacted_note():
+        print("  " + hidden_redacted_note())
     print("OK")
 
 
@@ -6380,6 +7083,8 @@ def cmd_check_bill(bill: str, session: str | None = None) -> None:
         for e in errs:
             print("  - " + e)
         sys.exit(1)
+    if hidden_redacted_note():
+        print("  " + hidden_redacted_note())
     print("OK")
 
 
@@ -6396,6 +7101,18 @@ def carry_about_bills(exchanges: list) -> None:
             ab = e.pop("about_bills")
             if isinstance(ab, dict) and ab.get("bills"):
                 e["about_bills"] = {"bills": list(ab["bills"]), "clue": ab["clue"]}
+
+
+def mark_chair_questions(d: dict, committees: dict) -> None:
+    """merge で、表の議案の chair_question_lines（委員長の問いの行）を問いに持つやり取りに chair_question: true を付ける（その場で書き替える）。
+    表に chair_question_lines が無い議案（前からの会期のすべて）は何も変えない"""
+    b = next((x for c in committees.values() if c["name"] == d.get("committee") for x in c["bills"] if x["bill_numbers"] == d.get("bill_numbers")), None)
+    cq = set((b or {}).get("chair_question_lines") or [])
+    if not cq:
+        return
+    for e in (d.get("shinsa") or {}).get("exchanges") or []:
+        if isinstance(e, dict) and set(e.get("question_lines") or []) & cq:
+            e["chair_question"] = True
 
 
 def cmd_merge(session: str, out: Path | None = None) -> None:
@@ -6417,6 +7134,13 @@ def cmd_merge(session: str, out: Path | None = None) -> None:
         # {bills, clue} の形で運ぶ（clue は照合で使う。画面には出さない）。札の無いもの（項目なし・null・bills が空）は項目を落とす。
         # この項目を持つのは表で about_bills_allowed のまとまりだけ（check で止める）なので、前からの会期のまとめたファイルは変わらない
         carry_about_bills((d.get("shinsa") or {}).get("exchanges") or [])
+        # 請願の審査の形（shinsa.petition。2026-12-18 追加）は、下書きのまま運ぶ（令和5年 第11段階 F。行番号は照合で使い、変換で落とす。
+        # 挨拶の欄 hearing.greetings も運ぶ：変換は読み飛ばし、照合は ◆・◎ の「ちょうど1回」の数えにだけ使う）。
+        # この項目を持つのは表で petition のある議案だけ（check で止める）なので、前からの会期のまとめたファイルは変わらない
+        # 委員長の問い（表の chair_question_lines。令和5年6月の議第55号の262行）：その行を問いに持つやり取りに chair_question: true の印を
+        # 付けて運ぶ（変換は、この印のあるやり取りだけ尋ねた人の肩書「委員長」を通す。印は review に入れない）。
+        # 表に chair_question_lines のある議案だけが持つので、前からの会期のまとめたファイルは変わらない
+        mark_chair_questions(d, COMMITTEES)
         # 討議をするかを決めた所（discussion.proposal。2026-12-18 追加）は、下書きのまま運ぶ（令和5年 第7段階 F。行番号は照合で使い、変換で落とす）。
         # この項目を持つのは表で proposal のある議案だけ（check で止める）なので、前からの会期のまとめたファイルは変わらない
         reviews.append(d)

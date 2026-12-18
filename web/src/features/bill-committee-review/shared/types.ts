@@ -42,8 +42,11 @@ export type CommitteeRontenRound = {
 export type CommitteeExchange = {
   no: number;
   questioner: string;
-  /** 記録の見出しの肩書（委員・副委員長） */
-  questioner_title: "委員" | "副委員長";
+  /**
+   * 記録の見出しの肩書（委員・副委員長）。委員長は、副委員長が進行している間に委員長が問いをした所だけ
+   * （令和5年6月の総務環境 議第55号の262行。2026-12-18）
+   */
+  questioner_title: "委員" | "副委員長" | "委員長";
   points: number[];
   question: string;
   question_is_quote: boolean;
@@ -51,7 +54,7 @@ export type CommitteeExchange = {
    * date は、審査の日と別の日の委員会での答弁だけが持つ（"2025-12-17"。令和7年12月の議第111号：
    * 審査のあとの委員会で答弁を訂正した）。ほかの答弁は項目が無い
    */
-  answers: { role: string; summary: string; date?: string }[];
+  answers: CommitteeAnswer[];
   untouched: { asked: string[]; answered: string[] } | null;
   /**
    * 質疑の途中の委員長の言葉（9月から。記録の文字のまま）。無いやり取りは項目が無い。
@@ -75,6 +78,66 @@ export type CommitteeExchange = {
    * 問いか答弁に議案番号か施設の名前が出ているやり取りだけが持つ。札の無いやり取りと、ほかの審査は項目が無い
    */
   about_bills?: string[];
+};
+
+/**
+ * 答弁。role は理事者の役職。請願の審査（令和5年6月の請願第1号。2026-12-18）だけ、role は答えた人の種類
+ * （「請願者（参考人）」「紹介議員」）で、紹介議員は speaker（議員の氏名）を持つ。請願者は名前を持たない
+ */
+export type CommitteeAnswer = {
+  role: string;
+  summary: string;
+  date?: string;
+  speaker?: string;
+};
+
+/** 請願の審査の、答えた人の種類（話し手の札） */
+export const PETITIONER_ROLE = "請願者（参考人）";
+export const INTRODUCER_ROLE = "紹介議員";
+
+/** 答えの無い発言・問い（請願の審査だけ）。委員は氏名、請願者は「請願者（参考人）」 */
+export type CommitteePetitionUnanswered = {
+  speaker: string;
+  speaker_is_member: boolean;
+};
+
+/**
+ * 請願の審査（令和5年6月の福祉文教 請願第1号。2026-12-18、令和5年 第11段階）。答えるのは理事者でなく、
+ * 紹介議員と、参考人として招かれた請願者。委員長の言葉は記録の字のまま、説明・問い・答え・委員の発言は要約。行番号は持たない
+ */
+export type CommitteePetition = {
+  /** 委員会の採決の結果（「採択」「不採択」） */
+  result: string;
+  /** 紹介議員の氏名（この委員会の委員） */
+  introducers: string[];
+  /** 参考人招致の回 */
+  hearing: {
+    date: string;
+    /** 始めの委員長の言葉（記録の字のまま。請願者の氏名が出る行は持たない） */
+    opening: string[];
+    /** 請願者の説明の要約 */
+    explanation: { role: string; summary: string };
+    /** 委員の問いと、請願者・紹介議員の答え（記録の順）。質疑の数（exchange_count）には入れない */
+    exchanges: {
+      no: number;
+      questioner: string;
+      questioner_title: "委員" | "副委員長";
+      question: string;
+      answers: CommitteeAnswer[];
+    }[];
+    /** 答えの無い発言（話し手だけ） */
+    unanswered: CommitteePetitionUnanswered[];
+    /** 終わりの委員長の言葉（記録の字のまま） */
+    closing: string[];
+  };
+  /** 2回目の論点整理の回の、委員の発言の要約（委員長の言葉は ronten_rounds の2つ目の回） */
+  ronten_more_statements: { no: number; speaker: string; summary: string }[];
+  /** 審査の日の、始めの委員長の言葉（記録の字のまま。行の中の文） */
+  opening: string[];
+  /** 審査の日の、答えの無い問い（話し手だけ）。質疑の数（exchange_count）に入る */
+  unanswered: CommitteePetitionUnanswered[];
+  /** 質疑を終える委員長の言葉（記録の字のまま） */
+  close: string;
 };
 
 /** 審査の区切り（3月の議第28号。委員長が述べた審査の方法のとおり、款ごとの区切り） */
@@ -193,6 +256,8 @@ export type CommitteeReviewBody = {
    * tagged は、札のあるやり取りの札を記録の順に並べたもの（議案ごとの数を数えるため）
    */
   about_bills?: CommitteeAboutBills;
+  /** 請願の審査（令和5年6月の請願第1号。2026-12-18）だけ。ほかは項目が無い */
+  petition?: CommitteePetition;
 };
 
 /** どの議案についての問いかの札（review の about_bills） */
@@ -275,8 +340,17 @@ export type CommitteeExchangeView = {
   aboutBills: { label: string; self: boolean } | null;
   pointLabels: string[];
   question: string;
-  /** dateNote は、別の日の委員会での答弁だけ（「令和7年12月17日の委員会での答弁」）。ほかは null */
-  answers: { role: string; summary: string; dateNote: string | null }[];
+  /**
+   * dateNote は、別の日の委員会での答弁だけ（「令和7年12月17日の委員会での答弁」）。ほかは null。
+   * 請願の審査の答え（請願者・紹介議員）だけ petition: true と、紹介議員の名前の札 name（「坂下美千代委員」。請願者は空）
+   */
+  answers: {
+    role: string;
+    summary: string;
+    dateNote: string | null;
+    petition?: true;
+    name?: string;
+  }[];
   untouched: { asked: string; answered: string } | null;
   /** 問いの要約の上に出す委員長の言葉（「委員長（問いの前に）：「…」」） */
   chairBefore: string[];
@@ -388,6 +462,8 @@ export type CommitteeReviewView = {
     /** 「起立：「…」〔賛成者起立〕「…」」 */
     standingLine: string;
   } | null;
+  /** 請願の審査（令和5年6月の請願第1号）だけ：塊を記録の日の順に。ほかは null（画面は前のまま） */
+  petition: CommitteePetitionView | null;
   /** 委員間討議があった議案だけ */
   discussion: {
     label: string;
@@ -399,6 +475,48 @@ export type CommitteeReviewView = {
     closing: string | null;
   } | null;
   sourceText: string;
+};
+
+/** 委員長の言葉や委員の発言の行（請願の審査の塊の中） */
+export type CommitteePetitionStatementView =
+  | { no: number; speaker: string; summary: string }
+  | { chair: true; text: string };
+
+/** 請願の審査の画面の形（塊は記録の日の順） */
+export type CommitteePetitionView = {
+  /** 「論点整理（令和5年6月6日）」と委員長の言葉（「」で） */
+  ronten: { heading: string; sources: string[] } | null;
+  /** 参考人招致の回 */
+  hearing: {
+    heading: string;
+    /** 見出しの下の小さい2文 */
+    note: string;
+    /** 「委員長：「…」「…」」 */
+    openingLine: string;
+    explanation: { label: string; summary: string };
+    exchangesLabel: string;
+    exchanges: CommitteeExchangeView[];
+    /** 答えの無い発言（見出しと話し手の札）。無ければ null */
+    unanswered: { heading: string; speakers: string[] } | null;
+    closingLine: string;
+  };
+  /** 2回目の論点整理の回：委員長の言葉（「」で）と、委員の発言の要約 */
+  secondRonten: {
+    heading: string;
+    sources: string[];
+    statements: { no: number; speaker: string; summary: string }[];
+  } | null;
+  /** 紹介議員への質疑（審査の日） */
+  questioning: {
+    heading: string;
+    openingLine: string;
+    exchangesLabel: string;
+    exchanges: CommitteeExchangeView[];
+    unanswered: { heading: string; speakers: string[] } | null;
+    closeLine: string;
+  };
+  /** 採決：見出し、結果の札、記録の行（委員長の言葉は「」で、〔…〕の行は字のまま） */
+  vote: { heading: string; badge: string; lines: string[] };
 };
 
 /** 一覧（/sessions/<slug>/committee-reviews）の1行。数の列と見出しだけ（review は引かない） */
@@ -442,6 +560,16 @@ export type CommitteeReviewListRecord = {
   proposalResult?: "held" | "not_held" | null;
   /** 採決のあとの協議がある議案（令和6年3月の議第39号・令和5年9月の議第103号）だけ true。項目が無いときは無いと読む */
   afterVote?: boolean;
+  /**
+   * 請願の審査（令和5年6月の請願第1号。2026-12-18）だけ：委員会の採決の結果（review の petition.result）と、
+   * 参考人招致のやり取りの数（請願者への問い・紹介議員への問い。review の petition.hearing.exchanges から数える）。
+   * ほかは null。項目が無いときは請願の審査でないと読む
+   */
+  petition?: {
+    result: string;
+    hearingPetitionerCount: number;
+    hearingIntroducerCount: number;
+  } | null;
 };
 
 /** 一覧の、委員会ごとのまとまり（画面用の形） */
@@ -465,6 +593,8 @@ export type CommitteeReviewListGroup = {
     rengou: boolean;
     /** 閉会中の継続審査の議案の行だけ：その行の論点整理と審査の日（「論点整理：令和6年10月11日　審査：令和6年10月18日」）。ほかは null */
     keizokuDates: string | null;
+    /** 請願の審査の行だけ：種類の札（「請願の審査」）と結果（「結果：不採択」）。ほかの行は項目が無い */
+    petition?: { label: string; result: string };
     exchangeLabel: string;
     pointLabel: string;
     untouchedLabel: string;

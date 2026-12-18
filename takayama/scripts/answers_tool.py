@@ -155,6 +155,16 @@ SESSIONS = {
             "2024-03-12": "2024-03-12_dai4gou",
         },
     },
+    "reiwa5-06-teireikai": {
+        "label": "令和5年第3回定例会",
+        "drafted_on": "2026-12-18",
+        "drafts": DRAFTS_ROOT / "reiwa5-06-teireikai",
+        "date_file": {
+            "2023-06-08": "2023-06-08_dai2gou",
+            "2023-06-09": "2023-06-09_dai3gou",
+            "2023-06-12": "2023-06-12_dai4gou",
+        },
+    },
     "reiwa5-09-teireikai": {
         "label": "令和5年第4回定例会",
         "drafted_on": "2026-12-18",

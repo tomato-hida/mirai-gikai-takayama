@@ -19,12 +19,14 @@
    写しの中身を入れて、git add -A する
 3. 入れたあとに確かめる：追っているファイルの名前の集合が写しと同じ／.pdf が0／シンボリックリンクが0／
    .env が0／中身（blob）が作業用のコミットの同じファイルと同じ（改行が変わっていないこと）。
+   ただし public_redact.py の表 REDACT のファイル（記録の原文で、市の外の個人の氏名を「●」に置きかえるもの。2026-12-18）は、
+   作業用の blob を置きかえたものと同じこと。あわせて、そのファイルに、取り出した氏名の字が0であること（氏名は出力に出さない）。
    1つでも違えば、コミットせずに止まる（入れかけた状態は、そのまま残す。戻すときは --repo で git reset --hard）
 4. 変わった所が無ければ「変わりなし」と出して終わる。あれば、コミットする。
    題は「作業用 <短いハッシュ> の写し（<日付>）」。作者は --repo の git の設定のもの
 5. 終わりに、入れた数、足した・消した・変えたファイルの数を出す
 
-標準ライブラリと git だけで書いてある。
+標準ライブラリと git と、同じフォルダの public_redact.py（とそれが読む committee_tool.py）だけで書いてある。
 """
 
 from __future__ import annotations
@@ -37,6 +39,9 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path, PurePosixPath
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import public_redact  # noqa: E402
 
 WORK_ROOT = Path(__file__).resolve().parents[2]
 EXPORT = WORK_ROOT / "takayama" / "scripts" / "export_public.py"
@@ -171,6 +176,20 @@ def main() -> None:
     for n in sorted(names - want)[:20]:
         errors.append(f"写しに無いファイル: {n}")
     tree = work_tree(commit)
+    # 氏名を置きかえるファイル：作業用の blob を置きかえたものが、入れたものと同じこと。氏名の字が0であること
+    forms = public_redact.name_forms()
+    for n in public_redact.REDACT:
+        if n not in tracked:
+            errors.append(f"氏名を置きかえるファイルが入っていません: {n}")
+            continue
+        blob = run(WORK_ROOT, "show", f"{commit}:{n}").stdout
+        new, _l, _h, errs = public_redact.redact(n, blob, forms)
+        errors.extend(errs)
+        tree[n] = blob_sha1(new)
+        left = public_redact.remaining(repo.joinpath(*PurePosixPath(n).parts).read_bytes(), forms)
+        if left:
+            errors.append(f"氏名の字が残っています: {n}（{sum(left.values())} か所）")
+    print(f"氏名を置きかえたファイル {len(public_redact.REDACT)} 個：入れたものは作業用の blob を置きかえたものと同じ、氏名の字は0" if not errors else "")
     for n, (mode, sha) in sorted(tracked.items()):
         base = n.rsplit("/", 1)[-1]
         if n.lower().endswith(".pdf"):

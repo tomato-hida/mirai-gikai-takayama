@@ -9,6 +9,7 @@ import { toSafeExternalUrl } from "@/lib/utils/safe-url";
 import type {
   CommitteeExchangeView,
   CommitteePartRow,
+  CommitteePetitionView,
   CommitteePointRow,
   CommitteeReviewRecord,
 } from "../../shared/types";
@@ -115,6 +116,7 @@ export function CommitteeReviewSection({
           discussionToggleId={`committee-review-discussion-toggle-${i}`}
           afterVoteToggleId={`committee-review-after-vote-toggle-${i}`}
           proposalToggleId={`committee-review-proposal-toggle-${i}`}
+          petitionToggleId={`committee-review-petition-toggle-${i}`}
         />
       ))}
     </>
@@ -128,6 +130,7 @@ function CommitteeReview({
   discussionToggleId,
   afterVoteToggleId,
   proposalToggleId,
+  petitionToggleId,
 }: {
   view: ReturnType<typeof buildCommitteeReviewView>;
   anchorId?: string;
@@ -135,6 +138,8 @@ function CommitteeReview({
   discussionToggleId: string;
   afterVoteToggleId: string;
   proposalToggleId: string;
+  /** 請願の審査の塊の開け閉めの id の頭（請願の審査だけ使う） */
+  petitionToggleId: string;
 }) {
   const minutesSearchUrl = toSafeExternalUrl(
     siteConfig.councilMinutesSearchUrl
@@ -184,256 +189,22 @@ function CommitteeReview({
           ))}
         </div>
 
-        {/* 論点整理の回が2つある一括審査は、回ごとに分けて、頭に日と議案を書く */}
-        {view.rontenSourceGroups ? (
-          <div className="text-sm leading-relaxed">
-            <p className="font-semibold">{RONTEN_SOURCES_HEADING}</p>
-            <div className="mt-1 space-y-3">
-              {view.rontenSourceGroups.map((g) => (
-                <div key={g.heading}>
-                  <p className="font-semibold">{g.heading}</p>
-                  <div className="mt-1 space-y-1">
-                    {g.sources.map((x) => (
-                      <p key={x}>{x}</p>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+        {/* 請願の審査（令和5年6月の請願第1号）だけ：塊を記録の日の順に（論点整理・参考人招致・2回目の論点整理・紹介議員への質疑・委員間討議・採決）。
+            ほかの審査は前のまま（同じ HTML） */}
+        {view.petition ? (
+          <PetitionBlocks
+            petition={view.petition}
+            discussion={view.discussion}
+            toggleId={petitionToggleId}
+            discussionToggleId={discussionToggleId}
+          />
         ) : (
-          view.rontenSources.length > 0 && (
-            <div className="text-sm leading-relaxed">
-              <p className="font-semibold">{RONTEN_SOURCES_HEADING}</p>
-              <div className="mt-1 space-y-1">
-                {view.rontenSources.map((x) => (
-                  <p key={x}>{x}</p>
-                ))}
-              </div>
-            </div>
-          )
-        )}
-
-        {/* 論点が無い議案は、論点の表を出さない */}
-        {view.hasPoints && (
-          <table className="w-full table-fixed border-collapse text-sm max-sm:block">
-            {/* 論点整理の回が2つある一括審査だけ、「論点整理の回」の列を足す（ほかの表は変えない） */}
-            {view.hasPointRounds ? (
-              <colgroup className="max-sm:hidden">
-                <col className="w-[36%]" />
-                <col className="w-[26%]" />
-                <col className="w-[12%]" />
-                <col className="w-[26%]" />
-              </colgroup>
-            ) : (
-              <colgroup className="max-sm:hidden">
-                <col className="w-[52%]" />
-                <col className="w-[20%]" />
-                <col className="w-[28%]" />
-              </colgroup>
-            )}
-            <thead className="max-sm:hidden">
-              <tr className="bg-gray-50 text-left">
-                <th className="border border-gray-300 px-2 py-2 font-semibold">
-                  委員会が決めた論点
-                </th>
-                {view.hasPointRounds && (
-                  <th className="border border-gray-300 px-2 py-2 font-semibold">
-                    {POINT_ROUND_HEADING}
-                  </th>
-                )}
-                <th className="border border-gray-300 px-2 py-2 font-semibold">
-                  質疑
-                </th>
-                <th className="border border-gray-300 px-2 py-2 font-semibold">
-                  尋ねた委員
-                </th>
-              </tr>
-            </thead>
-            <tbody className="max-sm:block max-sm:space-y-2">
-              {/* 別の委員会の論点整理の回がある議案（議第100号）は、委員会ごとに見出しの行を入れる（番号は通し） */}
-              {view.pointGroups
-                ? view.pointGroups.map((g) => (
-                    <Fragment key={g.heading}>
-                      <tr className="max-sm:block">
-                        <th
-                          scope="rowgroup"
-                          colSpan={view.hasPointRounds ? 4 : 3}
-                          className="border border-gray-300 bg-gray-50 px-2 py-2 text-left font-semibold max-sm:block max-sm:border-0 max-sm:bg-transparent max-sm:px-0 max-sm:pt-2"
-                        >
-                          {g.heading}
-                        </th>
-                      </tr>
-                      {g.points.map((p) => (
-                        <PointRow
-                          key={p.label}
-                          p={p}
-                          hasRound={view.hasPointRounds}
-                        />
-                      ))}
-                    </Fragment>
-                  ))
-                : view.points.map((p) => (
-                    <PointRow
-                      key={p.label}
-                      p={p}
-                      hasRound={view.hasPointRounds}
-                    />
-                  ))}
-              {view.other && (
-                <tr className={ROW}>
-                  <td className={CELL}>論点のほかの質疑</td>
-                  {view.hasPointRounds && <td className={CELL_WHO} />}
-                  <td className={CELL_COUNT} data-label="質疑：">
-                    {view.other.countLabel}
-                  </td>
-                  <td className={CELL_WHO} data-label="尋ねた委員：">
-                    {view.other.questioners}
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        )}
-
-        {view.methodLine && (
-          <p className="text-sm leading-relaxed">{view.methodLine}</p>
-        )}
-
-        {/* 区切りを持つ議案だけ：審査の区切りの表 */}
-        {view.partRows && <PartTable rows={view.partRows} />}
-
-        {/*
-          質疑の一覧は、はじめから全部描く（閉じた <details> の中は、画面の文字を読む型の AI に届かないため）。
-          問いが多いときは、閉じた状態で高さを抑えてはみ出した分を隠す（文字は描かれたまま）
-        */}
-        {/* 区切りを持つ議案は、質疑を区切りごとに分けて、区切りごとに畳む */}
-        {view.exchangeGroups ? (
-          <div className="rounded-lg border border-gray-300">
-            <p className="px-4 py-3 text-sm font-semibold">
-              {view.exchangesLabel}
-            </p>
-            <div className="flex flex-col gap-4 border-t border-gray-300 px-3 py-4 pc:px-5">
-              {view.exchangeGroups.map((g) => (
-                <ClampedBlock
-                  key={g.no}
-                  label={g.heading}
-                  labelId={g.anchorId}
-                  toggleId={`${toggleId}-part-${g.no}`}
-                  collapsible={g.exchanges.length >= CLAMP_MIN_EXCHANGES}
-                  bodyClassName={EXCHANGES}
-                  clampClassName={PART_CLAMP}
-                >
-                  {/* 質疑が無い区切りは、質疑が0問の議案と同じ2行 */}
-                  {g.noQuestionLines && (
-                    <div className="space-y-1 text-sm leading-relaxed">
-                      {g.noQuestionLines.map((line) => (
-                        <p key={line}>{line}</p>
-                      ))}
-                    </div>
-                  )}
-                  {g.exchanges.map((e) => (
-                    <ExchangeItem key={e.key} e={e} />
-                  ))}
-                </ClampedBlock>
-              ))}
-            </div>
-          </div>
-        ) : (
-          <ClampedBlock
-            label={view.exchangesLabel}
+          <StandardBlocks
+            view={view}
             toggleId={toggleId}
-            collapsible={view.exchanges.length >= CLAMP_MIN_EXCHANGES}
-            bodyClassName={EXCHANGES}
-            intro={
-              // どの議案についての問いかの札がある一括審査だけ：見出しのすぐ下に説明と数（畳んでいても見える）
-              view.aboutBillsIntro && (
-                <AboutBillsIntro intro={view.aboutBillsIntro} />
-              )
-            }
-          >
-            {/* 質疑が0問の議案は、2行だけ（畳まない） */}
-            {view.noQuestionLines && (
-              <div className="space-y-1 text-sm leading-relaxed">
-                {view.noQuestionLines.map((line) => (
-                  <p key={line}>{line}</p>
-                ))}
-              </div>
-            )}
-            {view.exchanges.map((e) => (
-              <ExchangeItem key={e.key} e={e} />
-            ))}
-          </ClampedBlock>
-        )}
-
-        {/* 討議をするかを起立で決めた議案（令和5年9月の議第83号・認第1号・認第5号から）だけ：委員間討議の塊のすぐ上に「委員間討議の申出」 */}
-        {view.proposal && (
-          <ClampedBlock
-            label={view.proposal.heading}
-            toggleId={proposalToggleId}
-            collapsible={view.proposal.statements.length >= CLAMP_MIN_EXCHANGES}
-            bodyClassName={STATEMENTS}
-            intro={
-              <p className="-mt-2 px-4 pb-3 text-xs leading-relaxed text-mirai-text-secondary">
-                {view.proposal.note}
-              </p>
-            }
-          >
-            {view.proposal.statements.map((x, i) =>
-              // 委員長の言葉は、委員間討議の中の委員長の言葉と同じ見た目（記録の文字のまま。強めない）
-              "chair" in x ? (
-                // biome-ignore lint/suspicious/noArrayIndexKey: 記録の順のまま並べるだけで、並びは変わらない
-                <p key={`c-${i}`} className="text-sm leading-relaxed">
-                  {x.text}
-                </p>
-              ) : (
-                <div key={`s-${x.no}`} className="text-sm leading-relaxed">
-                  <p className="font-semibold">
-                    <span className="mr-2">{x.no}</span>
-                    <span>{x.speaker}</span>
-                  </p>
-                  <p className="mt-1">{x.summary}</p>
-                </div>
-              )
-            )}
-            <p className="text-sm leading-relaxed">
-              {view.proposal.standingLine}
-            </p>
-          </ClampedBlock>
-        )}
-
-        {/* 委員間討議（討議があった議案だけ）。吹き出しは使わず、ただの行 */}
-        {view.discussion && (
-          <ClampedBlock
-            label={view.discussion.label}
-            toggleId={discussionToggleId}
-            collapsible={
-              view.discussion.statements.length >= CLAMP_MIN_EXCHANGES
-            }
-            bodyClassName={STATEMENTS}
-          >
-            {view.discussion.statements.map((x) =>
-              // 討議の途中や終わりの委員長の言葉（記録の文字のまま。ほかの本文と同じ字で、強めない）
-              "chair" in x ? (
-                <p key={x.text} className="text-sm leading-relaxed">
-                  {x.text}
-                </p>
-              ) : (
-                <div key={x.no} className="text-sm leading-relaxed">
-                  <p className="font-semibold">
-                    <span className="mr-2">{x.no}</span>
-                    <span>{x.speaker}</span>
-                  </p>
-                  <p className="mt-1">{x.summary}</p>
-                </div>
-              )
-            )}
-            {view.discussion.closing && (
-              <p className="text-sm leading-relaxed">
-                {view.discussion.closing}
-              </p>
-            )}
-          </ClampedBlock>
+            discussionToggleId={discussionToggleId}
+            proposalToggleId={proposalToggleId}
+          />
         )}
 
         <div>
@@ -455,6 +226,452 @@ function CommitteeReview({
         </div>
       </div>
     </section>
+  );
+}
+
+/** 請願の審査でない審査の、論点・質疑・委員間討議の塊（前からの形のまま） */
+function StandardBlocks({
+  view,
+  toggleId,
+  discussionToggleId,
+  proposalToggleId,
+}: {
+  view: ReturnType<typeof buildCommitteeReviewView>;
+  toggleId: string;
+  discussionToggleId: string;
+  proposalToggleId: string;
+}) {
+  return (
+    <>
+      {/* 論点整理の回が2つある一括審査は、回ごとに分けて、頭に日と議案を書く */}
+      {view.rontenSourceGroups ? (
+        <div className="text-sm leading-relaxed">
+          <p className="font-semibold">{RONTEN_SOURCES_HEADING}</p>
+          <div className="mt-1 space-y-3">
+            {view.rontenSourceGroups.map((g) => (
+              <div key={g.heading}>
+                <p className="font-semibold">{g.heading}</p>
+                <div className="mt-1 space-y-1">
+                  {g.sources.map((x) => (
+                    <p key={x}>{x}</p>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : (
+        view.rontenSources.length > 0 && (
+          <div className="text-sm leading-relaxed">
+            <p className="font-semibold">{RONTEN_SOURCES_HEADING}</p>
+            <div className="mt-1 space-y-1">
+              {view.rontenSources.map((x) => (
+                <p key={x}>{x}</p>
+              ))}
+            </div>
+          </div>
+        )
+      )}
+
+      {/* 論点が無い議案は、論点の表を出さない */}
+      {view.hasPoints && (
+        <table className="w-full table-fixed border-collapse text-sm max-sm:block">
+          {/* 論点整理の回が2つある一括審査だけ、「論点整理の回」の列を足す（ほかの表は変えない） */}
+          {view.hasPointRounds ? (
+            <colgroup className="max-sm:hidden">
+              <col className="w-[36%]" />
+              <col className="w-[26%]" />
+              <col className="w-[12%]" />
+              <col className="w-[26%]" />
+            </colgroup>
+          ) : (
+            <colgroup className="max-sm:hidden">
+              <col className="w-[52%]" />
+              <col className="w-[20%]" />
+              <col className="w-[28%]" />
+            </colgroup>
+          )}
+          <thead className="max-sm:hidden">
+            <tr className="bg-gray-50 text-left">
+              <th className="border border-gray-300 px-2 py-2 font-semibold">
+                委員会が決めた論点
+              </th>
+              {view.hasPointRounds && (
+                <th className="border border-gray-300 px-2 py-2 font-semibold">
+                  {POINT_ROUND_HEADING}
+                </th>
+              )}
+              <th className="border border-gray-300 px-2 py-2 font-semibold">
+                質疑
+              </th>
+              <th className="border border-gray-300 px-2 py-2 font-semibold">
+                尋ねた委員
+              </th>
+            </tr>
+          </thead>
+          <tbody className="max-sm:block max-sm:space-y-2">
+            {/* 別の委員会の論点整理の回がある議案（議第100号）は、委員会ごとに見出しの行を入れる（番号は通し） */}
+            {view.pointGroups
+              ? view.pointGroups.map((g) => (
+                  <Fragment key={g.heading}>
+                    <tr className="max-sm:block">
+                      <th
+                        scope="rowgroup"
+                        colSpan={view.hasPointRounds ? 4 : 3}
+                        className="border border-gray-300 bg-gray-50 px-2 py-2 text-left font-semibold max-sm:block max-sm:border-0 max-sm:bg-transparent max-sm:px-0 max-sm:pt-2"
+                      >
+                        {g.heading}
+                      </th>
+                    </tr>
+                    {g.points.map((p) => (
+                      <PointRow
+                        key={p.label}
+                        p={p}
+                        hasRound={view.hasPointRounds}
+                      />
+                    ))}
+                  </Fragment>
+                ))
+              : view.points.map((p) => (
+                  <PointRow
+                    key={p.label}
+                    p={p}
+                    hasRound={view.hasPointRounds}
+                  />
+                ))}
+            {view.other && (
+              <tr className={ROW}>
+                <td className={CELL}>論点のほかの質疑</td>
+                {view.hasPointRounds && <td className={CELL_WHO} />}
+                <td className={CELL_COUNT} data-label="質疑：">
+                  {view.other.countLabel}
+                </td>
+                <td className={CELL_WHO} data-label="尋ねた委員：">
+                  {view.other.questioners}
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      )}
+
+      {view.methodLine && (
+        <p className="text-sm leading-relaxed">{view.methodLine}</p>
+      )}
+
+      {/* 区切りを持つ議案だけ：審査の区切りの表 */}
+      {view.partRows && <PartTable rows={view.partRows} />}
+
+      {/*
+          質疑の一覧は、はじめから全部描く（閉じた <details> の中は、画面の文字を読む型の AI に届かないため）。
+          問いが多いときは、閉じた状態で高さを抑えてはみ出した分を隠す（文字は描かれたまま）
+        */}
+      {/* 区切りを持つ議案は、質疑を区切りごとに分けて、区切りごとに畳む */}
+      {view.exchangeGroups ? (
+        <div className="rounded-lg border border-gray-300">
+          <p className="px-4 py-3 text-sm font-semibold">
+            {view.exchangesLabel}
+          </p>
+          <div className="flex flex-col gap-4 border-t border-gray-300 px-3 py-4 pc:px-5">
+            {view.exchangeGroups.map((g) => (
+              <ClampedBlock
+                key={g.no}
+                label={g.heading}
+                labelId={g.anchorId}
+                toggleId={`${toggleId}-part-${g.no}`}
+                collapsible={g.exchanges.length >= CLAMP_MIN_EXCHANGES}
+                bodyClassName={EXCHANGES}
+                clampClassName={PART_CLAMP}
+              >
+                {/* 質疑が無い区切りは、質疑が0問の議案と同じ2行 */}
+                {g.noQuestionLines && (
+                  <div className="space-y-1 text-sm leading-relaxed">
+                    {g.noQuestionLines.map((line) => (
+                      <p key={line}>{line}</p>
+                    ))}
+                  </div>
+                )}
+                {g.exchanges.map((e) => (
+                  <ExchangeItem key={e.key} e={e} />
+                ))}
+              </ClampedBlock>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <ClampedBlock
+          label={view.exchangesLabel}
+          toggleId={toggleId}
+          collapsible={view.exchanges.length >= CLAMP_MIN_EXCHANGES}
+          bodyClassName={EXCHANGES}
+          intro={
+            // どの議案についての問いかの札がある一括審査だけ：見出しのすぐ下に説明と数（畳んでいても見える）
+            view.aboutBillsIntro && (
+              <AboutBillsIntro intro={view.aboutBillsIntro} />
+            )
+          }
+        >
+          {/* 質疑が0問の議案は、2行だけ（畳まない） */}
+          {view.noQuestionLines && (
+            <div className="space-y-1 text-sm leading-relaxed">
+              {view.noQuestionLines.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+            </div>
+          )}
+          {view.exchanges.map((e) => (
+            <ExchangeItem key={e.key} e={e} />
+          ))}
+        </ClampedBlock>
+      )}
+
+      {/* 討議をするかを起立で決めた議案（令和5年9月の議第83号・認第1号・認第5号から）だけ：委員間討議の塊のすぐ上に「委員間討議の申出」 */}
+      {view.proposal && (
+        <ClampedBlock
+          label={view.proposal.heading}
+          toggleId={proposalToggleId}
+          collapsible={view.proposal.statements.length >= CLAMP_MIN_EXCHANGES}
+          bodyClassName={STATEMENTS}
+          intro={
+            <p className="-mt-2 px-4 pb-3 text-xs leading-relaxed text-mirai-text-secondary">
+              {view.proposal.note}
+            </p>
+          }
+        >
+          {view.proposal.statements.map((x, i) =>
+            // 委員長の言葉は、委員間討議の中の委員長の言葉と同じ見た目（記録の文字のまま。強めない）
+            "chair" in x ? (
+              // biome-ignore lint/suspicious/noArrayIndexKey: 記録の順のまま並べるだけで、並びは変わらない
+              <p key={`c-${i}`} className="text-sm leading-relaxed">
+                {x.text}
+              </p>
+            ) : (
+              <div key={`s-${x.no}`} className="text-sm leading-relaxed">
+                <p className="font-semibold">
+                  <span className="mr-2">{x.no}</span>
+                  <span>{x.speaker}</span>
+                </p>
+                <p className="mt-1">{x.summary}</p>
+              </div>
+            )
+          )}
+          <p className="text-sm leading-relaxed">
+            {view.proposal.standingLine}
+          </p>
+        </ClampedBlock>
+      )}
+
+      {/* 委員間討議（討議があった議案だけ）。吹き出しは使わず、ただの行 */}
+      {view.discussion && (
+        <DiscussionBlock
+          discussion={view.discussion}
+          toggleId={discussionToggleId}
+        />
+      )}
+    </>
+  );
+}
+
+/** 委員間討議の塊（討議があった議案だけ）。吹き出しは使わず、ただの行 */
+function DiscussionBlock({
+  discussion,
+  toggleId,
+}: {
+  discussion: NonNullable<
+    ReturnType<typeof buildCommitteeReviewView>["discussion"]
+  >;
+  toggleId: string;
+}) {
+  return (
+    <ClampedBlock
+      label={discussion.label}
+      toggleId={toggleId}
+      collapsible={discussion.statements.length >= CLAMP_MIN_EXCHANGES}
+      bodyClassName={STATEMENTS}
+    >
+      {discussion.statements.map((x) =>
+        // 討議の途中や終わりの委員長の言葉（記録の文字のまま。ほかの本文と同じ字で、強めない）
+        "chair" in x ? (
+          <p key={x.text} className="text-sm leading-relaxed">
+            {x.text}
+          </p>
+        ) : (
+          <div key={x.no} className="text-sm leading-relaxed">
+            <p className="font-semibold">
+              <span className="mr-2">{x.no}</span>
+              <span>{x.speaker}</span>
+            </p>
+            <p className="mt-1">{x.summary}</p>
+          </div>
+        )
+      )}
+      {discussion.closing && (
+        <p className="text-sm leading-relaxed">{discussion.closing}</p>
+      )}
+    </ClampedBlock>
+  );
+}
+
+/**
+ * 請願の審査（令和5年6月の請願第1号。2026-12-18、令和5年 第11段階）の塊。記録の日の順に、論点整理・参考人招致・
+ * 2回目の論点整理・紹介議員への質疑・委員間討議・採決。委員長の言葉は記録の字のまま「」で、説明・問い・答え・委員の発言は要約。
+ * 現地調査の塊は作らない（記録が無い。審査の日の委員長の言葉の中に字のまま出る）
+ */
+function PetitionBlocks({
+  petition,
+  discussion,
+  toggleId,
+  discussionToggleId,
+}: {
+  petition: CommitteePetitionView;
+  discussion: ReturnType<typeof buildCommitteeReviewView>["discussion"];
+  toggleId: string;
+  discussionToggleId: string;
+}) {
+  const h = petition.hearing;
+  const q = petition.questioning;
+  return (
+    <>
+      {petition.ronten && (
+        <div className="text-sm leading-relaxed">
+          <p className="font-semibold">{petition.ronten.heading}</p>
+          <div className="mt-1 space-y-1">
+            {petition.ronten.sources.map((x) => (
+              <p key={x}>{x}</p>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <ClampedBlock
+        label={h.heading}
+        toggleId={`${toggleId}-hearing`}
+        collapsible
+        bodyClassName={EXCHANGES}
+        intro={
+          <p className="-mt-2 px-4 pb-3 text-xs leading-relaxed text-mirai-text-secondary">
+            {h.note}
+          </p>
+        }
+      >
+        <p className="text-sm leading-relaxed">{h.openingLine}</p>
+        {/* 請願者の説明の要約は、長いので畳む（閉じた高さ 240px） */}
+        <ClampedBlock
+          label={h.explanation.label}
+          toggleId={`${toggleId}-explanation`}
+          collapsible
+          bodyClassName={STATEMENTS}
+          clampClassName={PART_CLAMP}
+        >
+          <p className="text-sm leading-relaxed">{h.explanation.summary}</p>
+        </ClampedBlock>
+        <p className="text-sm font-semibold">{h.exchangesLabel}</p>
+        {h.exchanges.map((e) => (
+          <ExchangeItem key={`h-${e.key}`} e={e} />
+        ))}
+        {h.unanswered && <UnansweredList unanswered={h.unanswered} />}
+        <p className="text-sm leading-relaxed">{h.closingLine}</p>
+      </ClampedBlock>
+
+      {petition.secondRonten && (
+        <ClampedBlock
+          label={petition.secondRonten.heading}
+          toggleId={`${toggleId}-ronten2`}
+          collapsible={
+            petition.secondRonten.statements.length >= CLAMP_MIN_EXCHANGES
+          }
+          bodyClassName={STATEMENTS}
+        >
+          <div className="space-y-1 text-sm leading-relaxed">
+            {petition.secondRonten.sources.map((x) => (
+              <p key={x}>{`委員長：${x}`}</p>
+            ))}
+          </div>
+          {petition.secondRonten.statements.map((x) => (
+            <div key={x.no} className="text-sm leading-relaxed">
+              <p className="font-semibold">
+                <span className="mr-2">{x.no}</span>
+                <span>{x.speaker}</span>
+              </p>
+              <p className="mt-1">{x.summary}</p>
+            </div>
+          ))}
+        </ClampedBlock>
+      )}
+
+      <ClampedBlock
+        label={q.heading}
+        toggleId={`${toggleId}-questioning`}
+        collapsible={q.exchanges.length >= CLAMP_MIN_EXCHANGES}
+        bodyClassName={EXCHANGES}
+      >
+        <p className="text-sm leading-relaxed">{q.openingLine}</p>
+        <p className="text-sm font-semibold">{q.exchangesLabel}</p>
+        {q.exchanges.map((e) => (
+          <ExchangeItem key={`q-${e.key}`} e={e} />
+        ))}
+        {q.unanswered && <UnansweredList unanswered={q.unanswered} />}
+        <p className="text-sm leading-relaxed">{q.closeLine}</p>
+      </ClampedBlock>
+
+      {discussion && (
+        <DiscussionBlock
+          discussion={discussion}
+          toggleId={discussionToggleId}
+        />
+      )}
+
+      {/* 採決：記録の行を字のまま（委員長の言葉は「」で、〔…〕の行は字のまま）。結果の札は委員会の採決の結果の字 */}
+      <div className="text-sm leading-relaxed">
+        <p className="font-semibold">
+          <span>{petition.vote.heading}</span>
+          <span className="ml-2 inline-block rounded border border-gray-300 px-1.5 text-xs font-normal text-mirai-text-secondary">
+            {petition.vote.badge}
+          </span>
+        </p>
+        <div className="mt-1 space-y-1">
+          {petition.vote.lines.map((line, i) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: 記録の順のまま並べるだけで、並びは変わらない
+            <p key={i}>{line}</p>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+}
+
+/** 同じ字が何度か並ぶ列に、字と何度目かの key を付ける（「益田大輔委員#2」） */
+function withOccurrenceKeys(
+  labels: string[]
+): { key: string; label: string }[] {
+  const seen = new Map<string, number>();
+  return labels.map((label) => {
+    const n = (seen.get(label) ?? 0) + 1;
+    seen.set(label, n);
+    return { key: `${label}#${n}`, label };
+  });
+}
+
+/** 答えの無い発言・問い（請願の審査だけ）：見出しと、話し手の札を並べる */
+function UnansweredList({
+  unanswered,
+}: {
+  unanswered: { heading: string; speakers: string[] };
+}) {
+  return (
+    <div className="text-sm leading-relaxed">
+      <p className="font-semibold">{unanswered.heading}</p>
+      <ul className="mt-1 flex flex-wrap gap-2">
+        {withOccurrenceKeys(unanswered.speakers).map(({ key, label }) => (
+          <li
+            key={key}
+            className="rounded-full border border-gray-300 px-2 py-0.5 text-xs"
+          >
+            {label}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -643,7 +860,17 @@ function ExchangeItem({ e }: { e: CommitteeExchangeView }) {
               {a.dateNote}
             </p>
           )}
-          <ChatBubbleAnswer text={a.summary} role={a.role} name="" />
+          {/* 請願の審査の答え（請願者・紹介議員）は、理事者の答弁と見分ける形（枠の札と点線の吹き出し） */}
+          {a.petition ? (
+            <ChatBubbleAnswer
+              text={a.summary}
+              role={a.role}
+              name={a.name ?? ""}
+              tone="petition"
+            />
+          ) : (
+            <ChatBubbleAnswer text={a.summary} role={a.role} name="" />
+          )}
           {/* 2つの答弁のあいだの委員長の言葉（令和7年9月の認第1号から。記録の文字のまま、強めない） */}
           {e.chairBetween
             .filter((c) => c.afterAnswer === k + 1)

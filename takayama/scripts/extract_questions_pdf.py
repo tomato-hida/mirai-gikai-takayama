@@ -5,9 +5,10 @@
 使い方（リポジトリ直下で。Windows の Git Bash には pdftotext が付いている）:
     pdftotext -raw -enc UTF-8 takayama/sources/ippann2609.pdf takayama/sources/ippann2609.raw.txt
     python takayama/scripts/extract_questions_pdf.py          # すべての会期
-    python takayama/scripts/extract_questions_pdf.py 12       # 令和8年12月だけ（03・06・09・12・r5-09・r5-12・r6-03・r6-06・r6-09・r6-12・r7-03・r7-06・r7-09・r7-12 のどれか）
+    python takayama/scripts/extract_questions_pdf.py 12       # 令和8年12月だけ（03・06・09・12・r5-06・r5-09・r5-12・r6-03・r6-06・r6-09・r6-12・r7-03・r7-06・r7-09・r7-12 のどれか）
 
 会期ごとの入力・出力は SESSIONS にある。キーは令和8年が月（03・06・09・12）、令和7年は「r7-」＋月、令和6年は「r6-」＋月、令和5年は「r5-」＋月。
+- r5-06：takayama/sources/202306sitsumon.raw.txt → takayama/data/reiwa5-06-teireikai.questions.json
 - r5-09：takayama/sources/2023ippansitsumon1.raw.txt → takayama/data/reiwa5-09-teireikai.questions.json
 - r5-12：takayama/sources/202312ippannsitumon1-1.raw.txt → takayama/data/reiwa5-12-teireikai.questions.json
 - r6-06：takayama/sources/202406ippan.raw.txt → takayama/data/reiwa6-06-teireikai.questions.json
@@ -457,6 +458,35 @@ SESSIONS: dict[str, dict] = {
             {"questioner": "車戸明良", "location": "2-②", "kind": "字の違い", "detail": "文字版は「予想されるなか」、PDF は「予想される中」"},
             {"questioner": "平戸芳文", "location": "2-②", "kind": "読点", "detail": "文字版は「益々広がるなか、市として」と読点があり、PDF には無い"},
             {"questioner": "石原正裕", "location": "3", "kind": "字の違い", "detail": "大項目の題。文字版は「壁引上げ」、PDF は「壁引き上げ」"},
+        ],
+    },
+    "r5-06": {
+        "year": 2023,  # 令和5年（year を書かないと日付が違う年になる）
+        "raw_txt": "202306sitsumon.raw.txt",
+        "pdf": "202306sitsumon.pdf",
+        "out_json": "reiwa5-06-teireikai.questions.json",
+        "source_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/018/181/202306sitsumon.pdf",
+        "session_slug": "reiwa5-06-teireikai",
+        "title": "令和５年第３回高山市議会定例会 一般質問",
+        "footer_re": re.compile(r"^-\s*(\d+)\s*-$"),
+        "tsuukoku_txt": "kaigiroku/tsuukoku_062200sr.txt",
+        "attendance_txt": "kaigiroku/2023-06-01_dai1gou.txt",
+        "speech_txts": [
+            "kaigiroku/2023-06-08_dai2gou.txt",
+            "kaigiroku/2023-06-09_dai3gou.txt",
+            "kaigiroku/2023-06-12_dai4gou.txt",
+        ],
+        "drafted_on": "2026-12-18",
+        "ruby_fixes": [
+            {"questioner": "倉田博之", "location": "2-④", "base": "朧", "reading": "おぼろ", "extracted": "朧おぼろげ", "fixed": "朧げ"},
+        ],
+        "notice_text_differences": [
+            {"questioner": "倉田博之", "location": "2-④", "kind": "読みのかっこ", "detail": "文字版は「朧(おぼろ)げ」と読みのかっこ。PDF のふりがなは ruby_fixes で外した"},
+            {"questioner": "片野晶子", "location": "2-②", "kind": "小数点", "detail": "文字版は小数点が半角の「.」"},
+            {"questioner": "松山篤夫", "location": "8-①", "kind": "字の違い", "detail": "PDF は「メッセ―ジ」（U+2015 の線）、文字版は「メッセージ」（長音）"},
+            {"questioner": "西本泰輝", "location": "1-①", "kind": "小数点・桁区切り", "detail": "文字版は桁区切りの「,」と小数点の「.」が半角"},
+            {"questioner": "西本泰輝", "location": "1-⑤", "kind": "数字・桁区切り", "detail": "PDF は「令和 3 年」と半角の数字と空白、文字版は全角の「令和３年」。文字版は桁区切りの「,」が半角（3か所）"},
+            {"questioner": "西本泰輝", "location": "2-①", "kind": "空白", "detail": "丸数字のあとの空白の位置が、PDF と文字版で違う"},
         ],
     },
     "r5-09": {

@@ -16,6 +16,10 @@ DB の中身を、匿名の鍵（anon）で読んで、生成物と照らす（�
 3. 一般質問ごと：id（生成物の UUID v5）・議員名・会派・議席番号・日・順番・要約・題と小項目と答弁の要約（topics）・
    search_text・出典が一字も同じ
 4. 委員会の審査ごと：review の中身、数の列、search_text、日付が同じ
+   （請願の審査（令和5年6月の請願第1号。2026-12-18）は、DB の値だけで形と数を見る：答えた人の種類は請願者（参考人）・紹介議員、
+   質疑の数は審査の日のやり取りと答えの無い問いの和で、参考人招致のやり取りは入れない。委員長の問いは表の chair_question_lines の議案だけ）
+4b. 下書きに出さない氏名（委員会の表の hidden_names。請願者・医師・病院長）が、その会期の議案・議案の中身・一般質問・委員会の審査の
+   DB の行のどこにも無い（氏名は committee_tool.py の hidden_names と同じに、記録の位置から実行時に取り出す。ここにも書かない）
 5. 一般質問の原文の列（raw_text・answer_raw_text）を名指しで読むと、断られる
 6. 読めてはいけない表（プレビューの札、インタビューなど）が、0行か、断られる
 7. 書き込み（足す）を1つの表に試し、断られる。
@@ -320,6 +324,10 @@ def main() -> None:
     n_proposal_held = 0
     # どの議案についての問いかの札（令和5年12月の指定管理者の一括審査2つ。2026-12-18 追加）
     n_about_reviews = 0
+    # 請願の審査（令和5年6月の請願第1号）と委員長の問い（令和5年6月の議第55号。2026-12-18 追加）
+    n_petition_reviews = 0
+    n_petition_hearing = 0
+    n_chair_questions = 0
     about_groups: dict[tuple, tuple[int, int]] = {}
     r_fields = [
         "joint_key", "ronten_date", "shinsa_dates", "review", "search_text", "exchange_count", "point_count",
@@ -433,10 +441,76 @@ def main() -> None:
                     unnamed = [n for n in jb if not any(n in x for x in ex_tags)]
                     check(unnamed == [n for n in jb if not any(n in x for x in d_about)], f"{label}：名指しの問いが無い議案が、下書きから数えたものと違う")
                     about_groups[(k[0], k[2], tuple(jb))] = (len(ex_tags), len(unnamed))
+            # 請願の審査（令和5年6月の請願第1号。2026-12-18 追加）：review 全体は上で生成物と比べている。ここでは DB の値だけで形と数を見る。
+            # 答えた人の種類は請願者（参考人）・紹介議員だけ（紹介議員は氏名を持ち、紹介議員の一覧にいる。請願者は名前を持たない）、
+            # 質疑の数（exchange_count）は審査の日のやり取りと答えの無い問いの和（参考人招致のやり取りは入れない）、結果は採決の最後の行の字にある。
+            # 請願の審査でない議案の答弁に、この2つの種類は出ない。行番号・ファイルの名前は持たない
+            pt = rv.get("petition")
+            pkinds = ("請願者（参考人）", "紹介議員")
+            if pt is not None:
+                n_petition_reviews += 1
+                hr = pt.get("hearing") or {}
+                n_petition_hearing += len(hr.get("exchanges") or [])
+                intro = pt.get("introducers") or []
+
+                def ans_ok(a: dict) -> bool:
+                    if a.get("role") == "請願者（参考人）":
+                        return set(a) == {"role", "summary"} and bool(a["summary"])
+                    return a.get("role") == "紹介議員" and set(a) == {"role", "speaker", "summary"} and a["speaker"] in intro and bool(a["summary"])
+
+                ok = (
+                    set(pt) == {"result", "introducers", "hearing", "ronten_more_statements", "opening", "unanswered", "close"}
+                    and pt.get("result") in ("採択", "不採択") and pt["result"] in (rv.get("results") or [""])[-1]
+                    and set(hr) == {"date", "opening", "explanation", "exchanges", "unanswered", "closing"}
+                    and hr.get("explanation", {}).get("role") == "請願者（参考人）"
+                    and all(ans_ok(a) for e in hr.get("exchanges") or [] for a in e.get("answers") or [])
+                    and all(ans_ok(a) and a["role"] == "紹介議員" for e in exs for a in e.get("answers") or [])
+                    and d["exchange_count"] == len(exs) + len(pt.get("unanswered") or [])
+                    and bool(pt.get("opening")) and bool(pt.get("close")) and bool(hr.get("opening")) and bool(hr.get("closing"))
+                )
+                check(ok, f"{label}：請願の審査の形か、答えた人の種類か、質疑の数が違う")
+                check(not re.search(r'"(line|lines|file|range|_note|reason|greetings)"', json.dumps(pt, ensure_ascii=False)), f"{label}：請願の審査に行番号・ファイルの名前・注記・挨拶の欄が残っている")
+            else:
+                check(all(a.get("role") not in pkinds and "speaker" not in a for e in exs for a in e.get("answers") or []), f"{label}：請願の審査でないのに、答えた人が請願者・紹介議員になっている")
+            # 委員長の問い（令和5年6月の議第55号の262行。2026-12-18 追加）：尋ねた人の肩書「委員長」は、表に chair_question_lines のある議案だけ
+            cqs = [e for e in exs if e.get("questioner_title") == "委員長"]
+            if cqs:
+                n_chair_questions += len(cqs)
+                tb = vs.table_bill(k[0], k[2], rv.get("joint_bills") or [])
+                check(bool((tb or {}).get("chair_question_lines")), f"{label}：表に委員長の問い（chair_question_lines）が無い議案で、尋ねた人の肩書が委員長になっている")
             # 議案の結果でない採決の印（議第100号の継続審査の採決）：results と同じ数で、議案の結果（null）が1つ以上
             kinds = rv.get("result_kinds")
             if kinds is not None:
                 check(len(kinds) == len(rv.get("results", [])) and any(x is None for x in kinds) and any(kinds), f"{label}：議案の結果でない採決の印の数か形が違う")
+
+    # ---- 4b. 下書きに出さない氏名（委員会の表の hidden_names）----
+    # 当たるのは hidden_names を持つ委員会の会期の分だけ（ほかの会期の、同じ氏の別の話で止まらないように）。知らせる文に氏名を出さない
+    hidden_sessions = []
+    hidden_rows = 0
+    session_id_by_slug = {v: k for k, v in slug_by_session.items()}
+    for slug, cs_ in vs.ct.SESSIONS.items():
+        words: dict[str, set[str]] = {}
+        for c in cs_.values():
+            got, errs = vs.ct.hidden_names(c)
+            for e in errs:
+                check(False, f"出さない氏名 {slug}：{e}")
+            for who, ws in got.items():
+                words.setdefault(who, set()).update(ws)
+        if not words:
+            continue
+        sid = session_id_by_slug.get(slug)
+        s_bills = [b for b in bills if b["council_session_id"] == sid]
+        s_bill_ids = {b["id"] for b in s_bills}
+        rows = s_bills + [c for c in contents if c["bill_id"] in s_bill_ids] + [q for q in questions if q["council_session_id"] == sid]
+        rows += [r for r in reviews if r["bill_id"] in s_bill_ids]
+        check(bool(s_bills), f"出さない氏名 {slug}：その会期の議案が DB に無い")
+        for row in rows:
+            text = json.dumps(row, ensure_ascii=False)
+            for who, ws in words.items():
+                if any(w in text for w in ws):
+                    check(False, f"出さない氏名 {slug}（{row.get('bill_number') or row.get('questioner_name') or row.get('id')}）：{who}の氏名（または氏）が入っている")
+        hidden_sessions.append(slug)
+        hidden_rows += len(rows)
 
     # ---- 5. 原文の列は断られる ----
     for column in ("raw_text", "answer_raw_text"):
@@ -479,13 +553,17 @@ def main() -> None:
         if len(errors) > 50:
             print(f"  …ほか {len(errors) - 50}件")
         sys.exit(1)
+    hidden_line = (f"{vs.ct.hidden_redacted_note()}。" if vs.ct.hidden_redacted_note()
+                   else f"出さない氏名は{'・'.join(hidden_sessions) or '（当たる会期なし）'}の{hidden_rows}行に無い。")
     print(
         "照合 OK："
         f"会期{len(sessions)}・議案{len(bills)}・中身{len(contents)}・タグ{len(tags)}・組{len(bills_tags)}、"
         f"一般質問{len(questions)}、委員会の審査{len(reviews)}（論点整理の回が2つある審査{n_rounds_reviews}・連合審査会の審査{n_rengou_reviews}・採決のあとの協議がある審査{n_after_vote_reviews}・"
         f"討議をするかを決めた所を持つ審査{n_proposal_reviews}（討議をした{n_proposal_held}・しなかった{n_proposal_reviews - n_proposal_held}）・"
         f"どの議案についての問いかの札を持つ審査{n_about_reviews}（{len(about_groups)}まとまり。札のあるやり取り{sum(x[0] for x in about_groups.values())}・"
-        f"名指しの問いが無い議案{sum(x[1] for x in about_groups.values())}。下書きから数えた数と同じ））。"
+        f"名指しの問いが無い議案{sum(x[1] for x in about_groups.values())}。下書きから数えた数と同じ）・"
+        f"請願の審査{n_petition_reviews}（参考人招致のやり取り{n_petition_hearing}。質疑の数に入れない）・委員長の問い{n_chair_questions}）。"
+        f"{hidden_line}"
         f"原文の列は断られる。読めてはいけない表{forbidden_ok}/{len(FORBIDDEN_TABLES)}は0行か断られる。"
         f"書き込みは断られる（{write_refused}）"
     )

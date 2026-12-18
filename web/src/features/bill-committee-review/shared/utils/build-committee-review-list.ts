@@ -1,6 +1,8 @@
-import type {
-  CommitteeReviewListGroup,
-  CommitteeReviewListRecord,
+import {
+  type CommitteeReviewListGroup,
+  type CommitteeReviewListRecord,
+  INTRODUCER_ROLE,
+  PETITIONER_ROLE,
 } from "../types";
 import { formatReiwaDate } from "./build-committee-review-view";
 
@@ -50,6 +52,12 @@ export const JOINT_LABEL = "一括審査";
 export const DISCUSSION_LABEL = "委員間討議あり";
 /** 連合審査会で説明と質疑をした議案（令和6年12月の議第100号）の、見出しの下に出す言葉 */
 export const RENGOU_LABEL = "連合審査会";
+
+/** 請願の審査（令和5年6月の請願第1号。2026-12-18）の行の、種類の札と結果の頭の字 */
+export const PETITION_LABEL = "請願の審査";
+export function petitionResultLabel(result: string): string {
+  return `結果：${result}`;
+}
 
 /** 閉会中の継続審査になった議案の行の札 */
 export const KEIZOKU_LABEL = "閉会中の継続審査";
@@ -153,6 +161,16 @@ export function buildCommitteeReviewList(
           discussion: r.discussionStatementCount > 0,
           rengou: g.some((x) => Boolean(x.rengouName)),
           keizokuDates: r.keizoku ? datesLine(r) : null,
+          // 請願の審査の行だけ：種類の札と、委員会の採決の結果（「不採択」）。質疑の数は exchange_count（審査の日の問い）。
+          // ほかの行は項目を持たない（前の一覧の行のまま）
+          ...(r.petition
+            ? {
+                petition: {
+                  label: PETITION_LABEL,
+                  result: petitionResultLabel(r.petition.result),
+                },
+              }
+            : {}),
           exchangeLabel: `${r.exchangeCount}問`,
           pointLabel: pointLabel(r),
           untouchedLabel:
@@ -274,6 +292,54 @@ export function proposalSessionCounts(
     billCount: rows.length,
     heldCount,
     notHeldCount: rows.length - heldCount,
+  };
+}
+
+/** 請願の審査の、会期ごとの数（会期ごとの入口の1行。2026-12-18、令和5年 第11段階） */
+export type PetitionSessionCounts = {
+  /** 請願の審査の数（議案1件ずつ） */
+  reviewCount: number;
+  /** 参考人招致のやり取りの数（請願者への問いと紹介議員への問いの和。質疑の数には入れない） */
+  hearingExchangeCount: number;
+  /** 紹介議員への質疑の数（審査の日の問い。一覧の「○問」と同じ exchange_count） */
+  questionCount: number;
+};
+
+/**
+ * 一覧の行の、請願の審査の数（DB の review の petition.result と petition.hearing.exchanges から）。
+ * 参考人招致のやり取りを、答えた人の種類（請願者・紹介議員）で数える
+ */
+export function petitionListCounts(
+  result: string,
+  hearingExchanges: readonly { answers: readonly { role: string }[] }[]
+): NonNullable<CommitteeReviewListRecord["petition"]> {
+  return {
+    result,
+    hearingPetitionerCount: hearingExchanges.filter((e) =>
+      e.answers.some((a) => a.role === PETITIONER_ROLE)
+    ).length,
+    hearingIntroducerCount: hearingExchanges.filter((e) =>
+      e.answers.some((a) => a.role === INTRODUCER_ROLE)
+    ).length,
+  };
+}
+
+/** 会期の一覧の行から、請願の審査の数を数える。請願の審査が無い会期は null（行を出さない。0とも出さない） */
+export function petitionSessionCounts(
+  records: readonly CommitteeReviewListRecord[]
+): PetitionSessionCounts | null {
+  const rows = records.filter((r) => r.petition);
+  if (rows.length === 0) return null;
+  return {
+    reviewCount: rows.length,
+    hearingExchangeCount: rows.reduce(
+      (n, r) =>
+        n +
+        (r.petition?.hearingPetitionerCount ?? 0) +
+        (r.petition?.hearingIntroducerCount ?? 0),
+      0
+    ),
+    questionCount: rows.reduce((n, r) => n + r.exchangeCount, 0),
   };
 }
 

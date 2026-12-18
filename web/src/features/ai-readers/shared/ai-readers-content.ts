@@ -44,6 +44,15 @@ export type AiReadersSessionEntrance = {
   } | null;
   /** 採決のあとの協議がある議案の番号（2026-12-18。afterVoteBillNumbers）。無い会期は空か項目なし */
   committeeReviewAfterVoteBills?: string[];
+  /**
+   * 請願の審査の数（2026-12-18、令和5年 第11段階。petitionSessionCounts）。請願の審査が無い会期は null か項目なし
+   * （行を出さない。0とも出さない）
+   */
+  committeeReviewPetition?: {
+    reviewCount: number;
+    hearingExchangeCount: number;
+    questionCount: number;
+  } | null;
 };
 
 export type AiReadersDynamic = {
@@ -118,6 +127,8 @@ function sessionEntranceSections(
       if (about) lines.push(about);
       const proposal = proposalLine(e);
       if (proposal) lines.push(proposal);
+      const petition = petitionLine(e);
+      if (petition) lines.push(petition);
     }
   }
   lines.push(
@@ -181,6 +192,22 @@ export function proposalLine(
   return `　　委員間討議の申出があり、討議をするかどうかを起立で決めた議案：${p.billCount}（討議をした${p.heldCount}、しなかった${p.notHeldCount}）`;
 }
 
+/**
+ * 会期ごとの入口の、請願の審査の1行（2026-12-18、令和5年 第11段階）。文言は指示書のとおり。
+ * 請願の審査がある会期だけ（無い会期は null。0とも出さない）。数は会期ごとの委員会の審査の一覧の行から数える
+ */
+export function petitionLine(
+  e: Pick<AiReadersSessionEntrance, "committeeReviewPetition">
+): string | null {
+  const p = e.committeeReviewPetition;
+  if (!p || p.reviewCount <= 0) return null;
+  return `　　請願の審査：${p.reviewCount}（参考人招致のやり取り ${p.hearingExchangeCount}、紹介議員への質疑 ${p.questionCount}問）`;
+}
+
+/** 「委員会の審査の読み方」の、請願の審査の説明（請願の審査がある会期があるときだけ出す。3文） */
+export const PETITION_READING_LINE =
+  "・請願の審査（会期ごとの入口に数があります）では、問いに答えるのは理事者でなく、紹介議員（委員会の委員）と、参考人として招かれた請願者です。請願者の説明と答えは要約で、請願者の氏名は載せていません。委員会の採決は「採択に賛成の起立」、本会議の採決は「委員長報告に賛成の起立」を求めるもので、向きが違うことがあるので、どちらも記録の字のまま載せています。";
+
 /** 「委員会の審査の読み方」の、討議をするかを起立で決めた所の説明（そういう議案がある会期があるときだけ出す） */
 export const PROPOSAL_READING_LINE =
   "・委員間討議の申出があり、討議をするかどうかを起立で決めた議案（会期ごとの入口に数があります）は、委員間討議の所のすぐ上に「委員間討議の申出」として、申出から決まるまでのやり取りを記録の順に並べています。委員の発言は要約で、委員長の言葉と起立の結果は記録の字のままです。";
@@ -226,7 +253,8 @@ function committeeReviewSections(
   totalBillCount: number,
   hasAboutBills = false,
   hasProposal = false,
-  afterVoteLine: string | null = null
+  afterVoteLine: string | null = null,
+  hasPetition = false
 ): AiReadersSection[] {
   if (count <= 0) return [];
   return [
@@ -262,6 +290,8 @@ function committeeReviewSections(
         "・閉会中の継続審査になった議案は、上程された会期に載せています（委員会の審査の日と本会議の採決の日が、次の会期のものでも）。",
         // 採決のあとの協議がある議案があるときだけ。かっこの中の議案は一覧の行から並べる（2026-12-18）
         ...(afterVoteLine ? [afterVoteLine] : []),
+        // 請願の審査がある会期があるときだけ（2026-12-18、令和5年 第11段階）。無ければ前のまま
+        ...(hasPetition ? [PETITION_READING_LINE] : []),
         "・委員間討議は、委員の発言の要約です。発言した委員が言ったことだけを書いています。賛成、反対は、委員が自分でそう言ったときだけ書いています。",
         "・審査のあと、別の日の委員会で答弁が訂正されたときは、もとのやり取りに、その日の答弁として足し、上に「○年○月○日の委員会での答弁」と書いています。もとの答弁の要約は、訂正の前の記録のままです。",
       ],
@@ -308,7 +338,8 @@ export function buildAiReadersDocument(
         totalBillCount(dynamic.sessionEntrances),
         dynamic.sessionEntrances.some((e) => aboutBillsLine(e) !== null),
         dynamic.sessionEntrances.some((e) => proposalLine(e) !== null),
-        afterVoteReadingLine(dynamic.sessionEntrances)
+        afterVoteReadingLine(dynamic.sessionEntrances),
+        dynamic.sessionEntrances.some((e) => petitionLine(e) !== null)
       ),
       {
         heading: "令和7年以前の会期について",

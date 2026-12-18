@@ -5,6 +5,7 @@ import { getCommitteeReviewListBySession } from "@/features/bill-committee-revie
 import {
   aboutBillsSessionCounts,
   afterVoteBillNumbers,
+  petitionSessionCounts,
   proposalSessionCounts,
   totalCommitteeReviewCounts,
 } from "@/features/bill-committee-review/shared/utils/build-committee-review-list";
@@ -56,6 +57,8 @@ async function loadSessionEntrances(): Promise<AiReadersSessionEntrance[]> {
         committeeReviewProposal: proposalSessionCounts(reviewRecords),
         // 採決のあとの協議がある議案（令和6年3月の議第39号・令和5年9月の議第103号）の番号。無い会期は空
         committeeReviewAfterVoteBills: afterVoteBillNumbers(reviewRecords),
+        // 請願の審査（令和5年6月の請願第1号）がある会期だけ。ほかは null
+        committeeReviewPetition: petitionSessionCounts(reviewRecords),
       };
     })
   );

@@ -4,10 +4,12 @@ import {
   type AiReadersSessionEntrance,
   aboutBillsLine,
   afterVoteReadingLine,
-  PROPOSAL_READING_LINE,
-  proposalLine,
   buildAiReadersDocument,
   committeeReviewCountsLine,
+  PETITION_READING_LINE,
+  PROPOSAL_READING_LINE,
+  petitionLine,
+  proposalLine,
   SESSION_ENTRANCES_HEADING,
   splitLineByUrl,
   toAiReadersMarkdown,
@@ -586,5 +588,54 @@ describe("討議をするかを起立で決めた議案の1行と、採決のあ
     expect(
       afterVoteReadingLine([{ ...r603, committeeReviewAfterVoteBills: [] }])
     ).toBeNull();
+  });
+});
+
+describe("請願の審査の1行と読み方（2026-12-18、令和5年 第11段階）", () => {
+  const r506: AiReadersSessionEntrance = {
+    name: "令和5年第3回定例会（6月定例会）",
+    slug: "reiwa5-06-teireikai",
+    billCount: 30,
+    questionerCount: 16,
+    committeeReviewBillCount: 9,
+    committeeReviewExchangeCount: 87,
+    committeeReviewZeroQuestionBillCount: 1,
+    committeeReviewPointCount: 0,
+    committeeReviewMissingPointCount: 0,
+    committeeReviewNoRontenBillCount: 0,
+    committeeReviewPetition: {
+      reviewCount: 1,
+      hearingExchangeCount: 15,
+      questionCount: 12,
+    },
+  };
+  const plain: AiReadersSessionEntrance = {
+    ...r506,
+    slug: "reiwa5-09-teireikai",
+    committeeReviewPetition: null,
+  };
+  const doc = (entrances: AiReadersSessionEntrance[]) =>
+    buildAiReadersDocument({
+      sessionNames: [],
+      lastUpdated: null,
+      committeeReviewCount: 9,
+      webUrl: PROD_URL,
+      sessionEntrances: entrances,
+    });
+
+  it("請願の審査がある会期だけ1行（指示書の字のまま）。読み方の節にも1つ", () => {
+    expect(petitionLine(r506)).toBe(
+      "　　請願の審査：1（参考人招致のやり取り 15、紹介議員への質疑 12問）"
+    );
+    const md = toAiReadersMarkdown(doc([plain, r506]));
+    expect(md.split("請願の審査：")).toHaveLength(2);
+    expect(md).toContain(PETITION_READING_LINE);
+  });
+
+  it("請願の審査が無い会期には何も足さない（0とも出さない）", () => {
+    expect(petitionLine(plain)).toBeNull();
+    expect(petitionLine({})).toBeNull();
+    const md = toAiReadersMarkdown(doc([plain]));
+    expect(md).not.toContain("請願の審査");
   });
 });

@@ -703,7 +703,7 @@ class FileNameRuleTest(unittest.TestCase):
             for c in ct.SESSIONS[s].values():
                 for b in c["bills"]:
                     self.assertEqual(ct.file_key(b["bill_numbers"], s), "・".join(b["bill_numbers"]))
-        self.assertEqual(ct.JOINED_NAME_SESSIONS, set(ct.SESSIONS) - {R5, "reiwa5-09-teireikai"})
+        self.assertEqual(ct.JOINED_NAME_SESSIONS, set(ct.SESSIONS) - {R5, "reiwa5-09-teireikai", "reiwa5-06-teireikai"})
 
     def test_old_drafts_names(self) -> None:
         # 前からの会期の下書きのファイル名・区切りのフォルダ名に「〜」は無い（新しい会期は「〜」の形を使う）
@@ -864,8 +864,8 @@ class R5SessionTableTest(unittest.TestCase):
 R509 = "reiwa5-09-teireikai"
 
 
-def r509_bill(cdir: str, first: str) -> tuple[dict, dict]:
-    c = ct.SESSIONS[R509][cdir]
+def r509_bill(cdir: str, first: str, session: str = R509) -> tuple[dict, dict]:
+    c = ct.SESSIONS[session][cdir]
     return c, next(b for b in c["bills"] if b["bill_numbers"][0] == first)
 
 
@@ -898,9 +898,11 @@ def r509_statements(split: dict, x0: int, x1: int, with_answers: bool = False) -
     return out
 
 
-def r509_draft(cdir: str, first: str) -> dict:
-    """記録から組み立てた、決まりどおりの小さな下書き（要約は決まり文句）。区切りでない議案だけ。"""
-    c, b = r509_bill(cdir, first)
+def r509_draft(cdir: str, first: str, session: str = R509) -> dict:
+    """記録から組み立てた、決まりどおりの小さな下書き（要約は決まり文句）。区切りでない議案だけ。
+    表の chair_question_lines（令和5年6月の議第55号）の委員長の ○ も問いにする。"""
+    c, b = r509_bill(cdir, first, session)
+    cq = set(b.get("chair_question_lines") or ())
     sh = b.get("shinsa", c["shinsa"])
     lines, split = ct.load_lines(sh["file"]), ct.load_split(sh["file"])
     a, z = b["range"]
@@ -919,7 +921,7 @@ def r509_draft(cdir: str, first: str) -> dict:
         ln = s["start_line"]
         if not (a <= ln < stop):
             continue
-        if ct.is_question(s):
+        if ct.is_question(s) or ln in cq:
             if cur is not None and not cur["answers"]:
                 exchanges.pop()
                 unmatched.append({"lines": cur["question_lines"], "reason": "答弁の無い発言。"})
@@ -966,14 +968,15 @@ def r509_draft(cdir: str, first: str) -> dict:
             "announced": [r509_lb(lines, ln) for ln in tav["announced_lines"]],
             "conveyed": {"date": sh["date"], "file": sh["file"], "words": [r509_lb(lines, ln) for ln in tav["conveyed_lines"]]},
         }
-    return {"session": R509, "bill_numbers": b["bill_numbers"], "committee": c["name"], "ronten": ronten, "shinsa": shd, "doubts": [], "irregular": []}
+    return {"session": session, "bill_numbers": b["bill_numbers"], "committee": c["name"], "ronten": ronten, "shinsa": shd, "doubts": [], "irregular": []}
 
 
 def r509_check(d: dict, cdir: str) -> list[str]:
-    """下書きを一時のフォルダに置いて check_draft にかける。"""
+    """下書きを一時のフォルダに置いて check_draft にかける（会期は下書きの session）。"""
+    s = d["session"]
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
-        dst = root / R509 / cdir / (ct.file_key(d["bill_numbers"], R509) + ".json")
+        dst = root / s / cdir / (ct.file_key(d["bill_numbers"], s) + ".json")
         dst.parent.mkdir(parents=True)
         dst.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
         saved = ct.DRAFTS_ROOT
@@ -1013,7 +1016,7 @@ class R509SessionTableTest(unittest.TestCase):
 
     def test_new_shapes_only_marked(self) -> None:
         got = [(k, b["bill_numbers"][0]) for s, cs in ct.SESSIONS.items() for k, c in cs.items() for b in c["bills"] if "proposal" in b["discussion"]]
-        self.assertEqual(got, [("fukushi-bunkyou", "議第83号"), ("yosan-kessan", "認第1号"), ("yosan-kessan", "認第5号")])
+        self.assertEqual(got, [("fukushi-bunkyou", "議第83号"), ("yosan-kessan", "認第1号"), ("yosan-kessan", "認第5号"), ("soumu-kankyou", "議第55号")])
         got = [(s, b["bill_numbers"][0]) for s, cs in ct.SESSIONS.items() for c in cs.values() for b in c["bills"] if "after_vote" in b]
         self.assertEqual(got, [("reiwa6-03-teireikai", "議第39号"), (R509, "議第103号")])
 
@@ -1242,3 +1245,108 @@ class PoliteAruTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+R506 = "reiwa5-06-teireikai"
+
+
+class R506SessionTableTest(unittest.TestCase):
+    """令和5年6月定例会の表：4委員会・8件（福祉文教の請願第1号はあとで足す）、論点が委員長のまとめの行にそのままある。"""
+
+    def test_count(self) -> None:
+        cs = ct.SESSIONS[R506]
+        self.assertEqual(list(cs), ["soumu-kankyou", "fukushi-bunkyou", "sangyou-kensetsu", "yosan-kessan"])
+        gi = [[b["bill_numbers"][0] for b in c["bills"] if b["bill_numbers"][0].startswith("議第")] for c in cs.values()]
+        self.assertEqual([len(x) for x in gi], [3, 1, 1, 3])
+        self.assertEqual(gi[3], ["議第59号", "議第80号", "議第60号"])
+        _, b = r509_bill("sangyou-kensetsu", "議第58号", R506)
+        self.assertEqual(b["points"], [])
+
+    def test_points_in_sources(self) -> None:
+        for c in ct.SESSIONS[R506].values():
+            for b in c["bills"]:
+                rt = b.get("ronten", c["ronten"])
+                if rt is None:
+                    self.assertEqual(b["points"], [])
+                    continue
+                r = ct.load_lines(rt["file"])
+                srcs = [ct.line_body(r[ln - 1]) for ln in b["source_lines"]]
+                for p in b["points"]:
+                    self.assertTrue(any(p in s for s in srcs), (b["bill_numbers"], p))
+
+    def test_chair_question_only_marked(self) -> None:
+        got = [(s, b["bill_numbers"][0], b["chair_question_lines"]) for s, cs in ct.SESSIONS.items() for c in cs.values() for b in c["bills"]
+               if "chair_question_lines" in b]
+        self.assertEqual(got, [(R506, "議第55号", [262])])
+
+    def test_generated_drafts_pass(self) -> None:
+        for cdir, first in (("soumu-kankyou", "議第55号"), ("fukushi-bunkyou", "議第56号"), ("sangyou-kensetsu", "議第58号"),
+                            ("yosan-kessan", "議第80号"), ("yosan-kessan", "議第60号")):
+            d = r509_draft(cdir, first, R506)
+            if first == "議第60号":
+                self.assertEqual(d["shinsa"]["exchanges"], [])
+                d["shinsa"]["no_question"] = r509_lb(ct.load_lines(d["shinsa"]["file"]), 285)
+            self.assertEqual(r509_check(d, cdir), [], first)
+
+    def test_real_drafts_pass(self) -> None:
+        paths = sorted((ct.DRAFTS_ROOT / R506).rglob("*.json"))
+        self.assertGreaterEqual(len(paths), 8)
+        for p in paths:
+            self.assertEqual(ct.check_draft(p, quiet=True), [], p.name)
+
+
+class ChairQuestionTest(unittest.TestCase):
+    """委員長の問い（表の chair_question_lines。2026-12-18 追加。令和5年6月の議第55号 262行）。"""
+
+    def errs_of(self, fn) -> list[str]:
+        d = r509_draft("soumu-kankyou", "議第55号", R506)
+        fn(d)
+        return r509_check(d, "soumu-kankyou")
+
+    def assertStops(self, errs: list[str], part: str) -> None:
+        self.assertTrue(any(part in e for e in errs), errs)
+
+    def test_question_is_262(self) -> None:
+        d = r509_draft("soumu-kankyou", "議第55号", R506)
+        e = next(x for x in d["shinsa"]["exchanges"] if x["question_lines"] == [262])
+        self.assertEqual(e["questioner"], "車戸明良")
+        self.assertEqual(e["answers"][0]["lines"], [263])
+
+    def test_dropped(self) -> None:
+        def drop(d: dict) -> None:
+            d["shinsa"]["exchanges"] = [x for x in d["shinsa"]["exchanges"] if x["question_lines"] != [262]]
+        self.assertStops(self.errs_of(drop), "委員長の問い（表の chair_question_lines）の 262 行")
+
+    def test_in_unmatched_ok(self) -> None:
+        def move(d: dict) -> None:
+            ex = d["shinsa"]["exchanges"]
+            i = next(i for i, x in enumerate(ex) if x["question_lines"] == [262])
+            x = ex.pop(i)
+            d["shinsa"]["unmatched"].append({"lines": [262], "reason": "試し。"})
+            ex[-1]["answers"].append(x["answers"][0])
+        errs = self.errs_of(move)
+        self.assertFalse(any("chair_question_lines" in e for e in errs), errs)
+
+    def test_as_chair(self) -> None:
+        def put(d: dict) -> None:
+            ex = d["shinsa"]["exchanges"]
+            ex[0]["chair"] = [{"line": 262, "text": ct.speech_body(next(s for s in ct.speeches(ct.load_split(d["shinsa"]["file"])) if s["start_line"] == 262))}]
+        self.assertStops(self.errs_of(put), "chair: 262 行は表の委員長の問い")
+
+    def test_table_line_not_chair(self) -> None:
+        # 表の chair_question_lines が委員長の ○ でない行（◆ 254行）を指すと止まる
+        c, b = r509_bill("soumu-kankyou", "議第55号", R506)
+        saved = b["chair_question_lines"]
+        b["chair_question_lines"] = [254]
+        try:
+            d = r509_draft("soumu-kankyou", "議第55号", R506)
+            errs = r509_check(d, "soumu-kankyou")
+        finally:
+            b["chair_question_lines"] = saved
+        self.assertStops(errs, "表の chair_question_lines の 254 行は")
+
+    def test_unmarked_chair_not_question(self) -> None:
+        # 表に無い委員長の ○（議第54号の115行：質疑を終えて委員間討議の申出を尋ねた言葉）は問いにできない
+        d = r509_draft("soumu-kankyou", "議第54号", R506)
+        d["shinsa"]["unmatched"].append({"lines": [115], "reason": "試し。"})
+        self.assertTrue(r509_check(d, "soumu-kankyou"))

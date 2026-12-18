@@ -92,6 +92,15 @@ export function CommitteeReviewList({ groups }: CommitteeReviewListProps) {
                         <span className="block">{r.keizokuDates}</span>
                       </span>
                     )}
+                    {/* 請願の審査（令和5年6月の請願第1号）だけ：種類の札と、委員会の採決の結果 */}
+                    {r.petition && (
+                      <span className="mt-1 block text-xs text-mirai-text-secondary">
+                        <span className="mr-2 inline-block rounded border border-gray-300 px-1.5">
+                          {r.petition.label}
+                        </span>
+                        <span>{r.petition.result}</span>
+                      </span>
+                    )}
                     {/* 連合審査会で説明と質疑をした議案（議第100号）だけ */}
                     {r.rengou && (
                       <span className="mt-1 block text-xs text-mirai-text-secondary">

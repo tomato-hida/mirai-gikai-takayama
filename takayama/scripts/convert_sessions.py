@@ -22,6 +22,8 @@
 - 委員会の審査は `takayama/committee/*.committee.json`（committee_tool.py merge でまとめたもの）から
   bill_committee_reviews を作る（議案ごとに1行。一括審査はまとまりの議案それぞれに同じ review と数の行、joint_key で束ねる）。
   行番号・unmatched・doubts・irregular・point_clue・答弁の late の印は落とす。詳しくは convert_committee_reviews を見る。
+  請願の審査（shinsa.petition。令和5年6月の請願第1号）は review.petition に（答えの無い問い（unmatched）は話し手だけ運ぶ）、
+  委員長の問い（merge が付ける chair_question の印）は尋ねた人の肩書「委員長」にする（2026-12-18、令和5年 第11段階）。
 - 議案と一般質問の id（詳細ページの URL `/bills/<id>`・`/questions/<id>` に出る）は、中身から決まる UUID v5 にする
   （`pnpm seed` で入れ直しても URL が変わらないように）。名前は、議案が「bill:<会期の slug>:<議案番号>」、
   一般質問が「general_question:<会期の slug>:<通告の順番>」。通告の順番は、その会期の質問を
@@ -438,7 +440,9 @@ COMMITTEE_ORDER_OTHER = 9
 def committee_counts(review: dict) -> dict:
     """review から一覧とカードの札に使う数を数える（verify_seed.py も同じ数え方で確かめる）。"""
     return {
-        "exchange_count": len(review["exchanges"]),
+        # 請願の審査（令和5年6月の請願第1号）は、審査の日の答えの無い問い（petition.unanswered）も質疑の数に入れる。
+        # 参考人招致のやり取り（petition.hearing.exchanges）は入れない（別の数。画面と「AI で読む方へ」は review から数える）
+        "exchange_count": len(review["exchanges"]) + len((review.get("petition") or {}).get("unanswered") or []),
         "point_count": len(review["points"]),
         "no_question_point_count": sum(1 for p in review["points"] if p["count"] == 0),
         "untouched_count": sum(1 for e in review["exchanges"] if e["untouched"] is not None),
@@ -467,6 +471,10 @@ def load_iinkai_split(f: str) -> dict:
 
 
 QUESTIONER_TITLES = ("委員", "副委員長")
+# 委員長の問い（令和5年6月の総務環境 議第55号の262行。2026-12-18、令和5年 第11段階 F）：まとめたファイルのやり取りに
+# chair_question: true の印（merge が表の chair_question_lines から付けたもの）があるときだけ、尋ねた人の肩書「委員長」を通す。
+# 印の無いやり取りで尋ねた人が委員長なら、これまでどおり止まる
+CHAIR_TITLE = "委員長"
 
 
 def exchange_file(review: dict, e: dict) -> str:
@@ -493,9 +501,13 @@ def questioner_title(review: dict, e: dict, where: str) -> str:
         if sg["speaker"] != e["questioner"]:
             fail(f"{where}: {ln} 行の発言の人が尋ねた人「{e['questioner']}」と違います")
         titles.add(sg["role"])
-    if len(titles) != 1 or next(iter(titles)) not in QUESTIONER_TITLES:
-        fail(f"{where}: 尋ねた人の肩書が {sorted(titles)}（委員・副委員長のどちらか1つのはず）")
-    return titles.pop()
+    allowed = QUESTIONER_TITLES + ((CHAIR_TITLE,) if e.get("chair_question") is True else ())
+    if len(titles) != 1 or next(iter(titles)) not in allowed:
+        fail(f"{where}: 尋ねた人の肩書が {sorted(titles)}（委員・副委員長のどちらか1つのはず。委員長は表の chair_question_lines の問いだけ）")
+    title = titles.pop()
+    if e.get("chair_question") is True and title != CHAIR_TITLE:
+        fail(f"{where}: chair_question の印があるのに、問いの見出しが委員長ではありません（{title}）")
+    return title
 
 
 def committee_members(review: dict) -> set[str]:
@@ -721,6 +733,155 @@ def build_proposal(pr: dict, f: str, members: set[str], held: bool, where: str) 
     return {"statements": statements, "standing": [x["text"] for x in pr["standing"]], "result": pr["result"]}
 
 
+# 請願の審査（まとめたファイルの shinsa.petition。令和5年6月の福祉文教 請願第1号。2026-12-18、令和5年 第11段階 F）
+PETITION_KEYS = {"introducers", "opening", "close", "result", "hearing", "ronten_more_statements"}
+PETITION_HEARING_KEYS = {"date", "file", "range", "opening", "explanation", "exchanges", "unmatched", "greetings", "closing"}
+PETITION_RESULTS = ("採択", "不採択")
+# 答えた人の種類（話し手の札）。請願者には名前を付けない。紹介議員には議員の氏名（speaker）を付ける
+PETITIONER = "請願者（参考人）"
+INTRODUCER = "紹介議員"
+# 下書きの紹介議員の答えの role（「紹介議員（坂下美千代委員）」）。種類と氏名に分けて運ぶ
+INTRODUCER_ROLE = re.compile(r"紹介議員（(.+)委員）")
+# 請願者の発言の見出しの役職（記録の ◎ の見出し）
+WITNESS_ROLE = "参考人"
+
+
+def speech_starts(f: str) -> dict[int, dict]:
+    return {x["start_line"]: x for x in load_iinkai_split(f)["segments"] if x["kind"] == "speech"}
+
+
+def petition_answer(a: dict, f: str, introducers: list[str], w: str) -> dict:
+    """請願の審査の答え（下書きの {lines, role, summary}）→ {role, summary}（請願者）か {role: "紹介議員", speaker, summary}（紹介議員）。
+    行は記録のその種類の発言の始め（請願者は ◎ 参考人、紹介議員は表の紹介議員の ◆）。請願者の氏名は運ばない"""
+    if set(a) != {"lines", "role", "summary"} or not a["summary"]:
+        fail(f"{w} 答え: 項目が lines・role・summary ではありません")
+    segs = speech_starts(f)
+    if a["role"] == PETITIONER:
+        if not all(ln in segs and segs[ln]["marker"] == "◎" and segs[ln]["role"] == WITNESS_ROLE for ln in a["lines"]):
+            fail(f"{w} 答え: 行が請願者（◎ {WITNESS_ROLE}）の発言の始めではありません")
+        return {"role": PETITIONER, "summary": a["summary"]}
+    m = INTRODUCER_ROLE.fullmatch(a["role"])
+    if not m or m.group(1) not in introducers:
+        fail(f"{w} 答え: 話し手「{a['role']}」が請願者（参考人）でも紹介議員でもありません")
+    name = m.group(1)
+    if not all(ln in segs and segs[ln]["marker"] == "◆" and segs[ln]["speaker"] == name for ln in a["lines"]):
+        fail(f"{w} 答え: 行が紹介議員（{name}）の ◆ の発言の始めではありません")
+    return {"role": INTRODUCER, "speaker": name, "summary": a["summary"]}
+
+
+def petition_unanswered(xs: list[dict], f: str, members: set[str], w: str) -> list[dict]:
+    """答えの無い発言・問い（下書きの unmatched {lines, speaker?, reason}）→ [{speaker, speaker_is_member}]。
+    話し手は記録の見出しから決める（委員の ◆ は氏名、請願者の ◎ は「請願者（参考人）」。氏名は運ばない）。reason（こちらの注記）は落とす"""
+    segs = speech_starts(f)
+    out = []
+    for x in xs:
+        sg = [segs.get(ln) for ln in x["lines"]]
+        if not sg or not all(sg):
+            fail(f"{w} 答えの無い発言 {x['lines']}: 行が発言の始めではありません")
+        if all(y["marker"] == "◆" for y in sg) and len({y["speaker"] for y in sg}) == 1 and sg[0]["speaker"] in members:
+            sp, is_member = sg[0]["speaker"], True
+        elif all(y["marker"] == "◎" and y["role"] == WITNESS_ROLE for y in sg):
+            sp, is_member = PETITIONER, False
+        else:
+            fail(f"{w} 答えの無い発言 {x['lines']}: 委員の ◆ でも請願者の ◎ でもありません")
+        if x.get("speaker") is not None and x["speaker"] != sp:
+            fail(f"{w} 答えの無い発言 {x['lines']}: speaker「{x['speaker']}」が記録の見出しと違います")
+        out.append({"speaker": sp, "speaker_is_member": is_member})
+    return out
+
+
+def petition_result_in(result: str, line: str) -> bool:
+    """採決の最後の行に結果の字があるか。「採択」は「不採択」の中の字でなく、それだけで（不採択の行を採択と読まない）。"""
+    return bool(result) and result in line.replace("不採択", "") if result == "採択" else bool(result) and result in line
+
+
+def build_petition(sh: dict, members: set[str], where: str) -> dict:
+    """請願の審査（下書きの shinsa.petition と shinsa.unmatched）→ review.petition。
+    字のままの欄（委員長の言葉）は字だけ、要約は話し手と要約。行番号・ファイル・range・reason・挨拶の欄（greetings）は落とす。
+    参考人招致のやり取りは、審査の日の質疑（review.exchanges）とは別に持つ（質疑の数に入れない）。
+    審査の日の答えの無い問い（shinsa.unmatched）は unanswered（質疑の数に入れる）"""
+    w = f"{where} 請願の審査"
+    pt = sh["petition"]
+    if set(pt) != PETITION_KEYS:
+        fail(f"{w}: 項目が {'・'.join(sorted(PETITION_KEYS))} ではありません（今 {sorted(pt)}）")
+    if pt["result"] not in PETITION_RESULTS:
+        fail(f"{w}: result「{pt['result']}」が {'・'.join(PETITION_RESULTS)} のどれでもありません")
+    intro = list(pt["introducers"])
+    if not intro or any(x not in members for x in intro):
+        fail(f"{w}: 紹介議員が出席者の一覧の委員にいません")
+    hr = pt["hearing"]
+    if set(hr) != PETITION_HEARING_KEYS:
+        fail(f"{w} 参考人招致: 項目が {'・'.join(sorted(PETITION_HEARING_KEYS))} ではありません（今 {sorted(hr)}）")
+    hf = hr["file"]
+    if not hf.startswith(hr["date"] + "_"):
+        fail(f"{w} 参考人招致: 記録のファイルの日が {hr['date']} ではありません")
+    ex = hr["explanation"]
+    if set(ex) != {"lines", "speaker", "summary"} or ex["speaker"] != PETITIONER or not ex["summary"]:
+        fail(f"{w} 参考人招致の説明: 項目か話し手が違います")
+    hsegs = speech_starts(hf)
+    if not all(ln in hsegs and hsegs[ln]["marker"] == "◎" and hsegs[ln]["role"] == WITNESS_ROLE for ln in ex["lines"]):
+        fail(f"{w} 参考人招致の説明: 行が請願者（◎ {WITNESS_ROLE}）の発言の始めではありません")
+    hex_ = []
+    for e in hr["exchanges"]:
+        we = f"{w} 参考人招致のやり取り{e.get('no')}"
+        if set(e) != {"no", "questioner", "question_lines", "question_summary", "answers"} or not e["question_summary"] or not e["answers"]:
+            fail(f"{we}: 項目が no・questioner・question_lines・question_summary・answers ではないか、空です")
+        if e["questioner"] not in members:
+            fail(f"{we}: 尋ねた人「{e['questioner']}」が出席者の一覧の委員にいません")
+        titles = set()
+        for ln in e["question_lines"]:
+            sg = hsegs.get(ln)
+            if not sg or sg["speaker"] != e["questioner"]:
+                fail(f"{we}: {ln} 行が尋ねた人の発言の始めではありません")
+            titles.add(sg["role"])
+        if len(titles) != 1 or next(iter(titles)) not in QUESTIONER_TITLES:
+            fail(f"{we}: 尋ねた人の肩書が {sorted(titles)}（委員・副委員長のどちらか1つのはず）")
+        hex_.append(
+            {
+                "no": e["no"],
+                "questioner": e["questioner"],
+                "questioner_title": titles.pop(),
+                "question": e["question_summary"],
+                "answers": [petition_answer(a, hf, intro, we) for a in e["answers"]],
+            }
+        )
+    if [x["no"] for x in hex_] != list(range(1, len(hex_) + 1)):
+        fail(f"{w} 参考人招致のやり取り: no が1から順ではありません")
+    for key in ("opening", "closing"):
+        if not hr[key] or any(set(x) != {"line", "text"} or not x["text"] for x in hr[key]):
+            fail(f"{w} 参考人招致の {key}: [{{line, text}}]（1つ以上）ではありません")
+    for x in hr["greetings"]:
+        # 挨拶の欄（数えない・画面に出さない）。形だけ確かめて落とす
+        if set(x) != {"lines", "speaker"}:
+            fail(f"{w} 参考人招致の挨拶の欄: 項目が lines・speaker ではありません")
+    rms = []
+    for x in pt["ronten_more_statements"]:
+        if set(x) != {"no", "lines", "speaker", "summary"} or x["speaker"] not in members or not x["summary"]:
+            fail(f"{w} 2回目の論点整理の発言{x.get('no')}: 項目が違うか、話し手が委員ではありません")
+        rms.append({"no": x["no"], "speaker": x["speaker"], "summary": x["summary"]})
+    if not pt["opening"] or any(set(x) != {"line", "text"} or not x["text"] for x in pt["opening"]):
+        fail(f"{w} 審査の日の始めの言葉: [{{line, text}}]（1つ以上）ではありません")
+    cl = pt["close"]
+    if set(cl) != {"line", "text"} or not cl["text"]:
+        fail(f"{w} 質疑の終わりの言葉: {{line, text}} ではありません")
+    return {
+        "result": pt["result"],
+        "introducers": intro,
+        "hearing": {
+            "date": hr["date"],
+            "opening": [x["text"] for x in hr["opening"]],
+            "explanation": {"role": PETITIONER, "summary": ex["summary"]},
+            "exchanges": hex_,
+            "unanswered": petition_unanswered(hr["unmatched"], hf, members, f"{w} 参考人招致"),
+            "closing": [x["text"] for x in hr["closing"]],
+        },
+        "ronten_more_statements": rms,
+        "opening": [x["text"] for x in pt["opening"]],
+        "unanswered": petition_unanswered(sh.get("unmatched") or [], sh["file"], members, f"{w} 審査の日"),
+        "close": cl["text"],
+    }
+
+
 def bill_name_paren(name: str) -> str | None:
     """件名の終わりのかっこの中（「指定管理者の指定について（飛騨たかね工房　ほか2施設）」→「飛騨たかね工房　ほか2施設」。
     かっこの中のかっこはそのまま：「…について（パスカル清見（道の駅付帯施設））」→「パスカル清見（道の駅付帯施設）」）。無ければ None"""
@@ -862,6 +1023,8 @@ def build_committee_review(r: dict, where: str, bill_names: dict[str, str] | Non
         fail(f"{where}: 別の委員会の論点整理の回が無いのに、論点が committee を持っています")
 
     about_tags, about_bills = build_about_bills(r, where, bill_names)
+    # 請願の審査（令和5年6月の請願第1号）だけ：答えは紹介議員（種類と氏名に分ける）。ほかの議案の答弁は前のまま
+    petition_intro = list(sh["petition"]["introducers"]) if sh.get("petition") else None
     exchanges = []
     for e, about_tag in zip(exchanges_src, about_tags):
         w = f"{where} {'区切り' + str(e['part']) + ' ' if 'part' in e else ''}やり取り{e['no']}"
@@ -897,7 +1060,9 @@ def build_committee_review(r: dict, where: str, bill_names: dict[str, str] | Non
             # 同じ日の記録の、議案の範囲の外の答弁（令和6年3月の産業建設 議第6号の421行。source_file がやり取りの記録と同じ）は
             # date を持たない（要約の頭に日付を付けない。2026-12-17 追加）
             "answers": [
-                {
+                petition_answer(a, exchange_file(r, e), petition_intro, w)
+                if petition_intro is not None
+                else {
                     "role": a["role"],
                     "summary": a["summary"],
                     **({"date": a["source_date"]} if a.get("source_date") and a.get("source_file") != exchange_file(r, e) else {}),
@@ -1018,6 +1183,14 @@ def build_committee_review(r: dict, where: str, bill_names: dict[str, str] | Non
     if about_bills:
         # どの議案についての問いかの札がある一括審査（令和5年12月の指定管理者の2つ）だけ。ほかの審査の review は変えない
         review["about_bills"] = about_bills
+    if sh.get("petition"):
+        # 請願の審査（令和5年6月の請願第1号。2026-12-18）だけ。ほかの審査の review は変えない（項目を足さない）
+        if sh.get("explanation") is not None:
+            fail(f"{where}: 請願の審査の shinsa.explanation は null のはず（理事者の説明が無い）")
+        rpt = build_petition(sh, members, where)
+        if not rpt["result"] or not petition_result_in(rpt["result"], sh["results"][-1]["text"]):
+            fail(f"{where}: 請願の審査の result「{rpt['result']}」が、採決の最後の行の字にありません")
+        review["petition"] = rpt
     nq = sh.get("no_question")
     if nq:
         # 質疑が0問の議案だけ、委員長の言葉（「質疑はないようですので」）を持つ（行番号は落とす）。3月の分は持たない
@@ -1057,6 +1230,21 @@ def build_committee_review(r: dict, where: str, bill_names: dict[str, str] | Non
     search: list[str] = [review["method"]] if review.get("method") else []
     search.extend(review["ronten_sources"])
     parts = search
+    # 請願の審査（ある議案だけ）：参考人招致の委員長の言葉、請願者の説明の要約、やり取り（尋ねた委員・問い・答えた人の種類（紹介議員は氏名も）・要約）、
+    # 終わりの委員長の言葉、2回目の論点整理の委員の発言（氏名と要約）、審査の日の始めの委員長の言葉の順。質疑を終える言葉は、やり取りのあと
+    rpt = review.get("petition")
+    if rpt:
+        hr = rpt["hearing"]
+        parts.extend(hr["opening"])
+        parts.extend([hr["explanation"]["role"], hr["explanation"]["summary"]])
+        for e in hr["exchanges"]:
+            parts.extend([e["questioner"], e["question"]])
+            for a in e["answers"]:
+                parts.extend([a["role"], *([a["speaker"]] if "speaker" in a else []), a["summary"]])
+        parts.extend(hr["closing"])
+        for x in rpt["ronten_more_statements"]:
+            parts.extend([x["speaker"], x["summary"]])
+        parts.extend(rpt["opening"])
     # 討議をするかを決めた所（ある議案だけ）：委員の氏名と要約・委員長の言葉を記録の順に、そのあとに起立の行の字。委員間討議の発言より前
     rpr = review["discussion"].get("proposal")
     if rpr:
@@ -1102,7 +1290,12 @@ def build_committee_review(r: dict, where: str, bill_names: dict[str, str] | Non
         parts.append(e["question"])
         for a in e["answers"]:
             parts.append(a["role"])
+            # 紹介議員の答え（請願の審査だけ）は、種類のあとに氏名
+            if "speaker" in a:
+                parts.append(a["speaker"])
             parts.append(a["summary"])
+    if rpt:
+        parts.append(rpt["close"])
     return review, "\n".join(parts)
 
 
@@ -1321,11 +1514,11 @@ export interface TakayamaSeedCommitteePoint {{
 export interface TakayamaSeedCommitteeExchange {{
   no: number;
   questioner: string;
-  questioner_title: "委員" | "副委員長";
+  questioner_title: "委員" | "副委員長" | "委員長";
   points: number[];
   question: string;
   question_is_quote: boolean;
-  answers: {{ role: string; summary: string; date?: string }}[];
+  answers: {{ role: string; summary: string; date?: string; speaker?: string }}[];
   untouched: {{ asked: string[]; answered: string[] }} | null;
   chair?: {{ position: "before" | "during" | "after" | "before_answer" | "between"; after_answer?: number; text: string }}[];
   part?: number;
@@ -1393,6 +1586,28 @@ export interface TakayamaSeedCommitteeReview {{
       next_day?: {{ date: string; words: {{ role: string; text: string }}[] }};
     }};
     about_bills?: {{ labels: Record<string, string>; tagged: string[][] }};
+    petition?: {{
+      result: "採択" | "不採択";
+      introducers: string[];
+      hearing: {{
+        date: string;
+        opening: string[];
+        explanation: {{ role: "請願者（参考人）"; summary: string }};
+        exchanges: {{
+          no: number;
+          questioner: string;
+          questioner_title: "委員" | "副委員長";
+          question: string;
+          answers: ({{ role: "請願者（参考人）"; summary: string }} | {{ role: "紹介議員"; speaker: string; summary: string }})[];
+        }}[];
+        unanswered: {{ speaker: string; speaker_is_member: boolean }}[];
+        closing: string[];
+      }};
+      ronten_more_statements: {{ no: number; speaker: string; summary: string }}[];
+      opening: string[];
+      unanswered: {{ speaker: string; speaker_is_member: boolean }}[];
+      close: string;
+    }};
   }};
   search_text: string;
   exchange_count: number;

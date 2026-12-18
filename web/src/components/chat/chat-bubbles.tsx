@@ -1,4 +1,4 @@
-import { MessageCircle, User } from "lucide-react";
+import { MessageCircle, User, Users } from "lucide-react";
 import type { ReactNode } from "react";
 
 /**
@@ -48,11 +48,37 @@ export function ChatBubbleAnswer({
   text,
   role,
   name,
+  tone,
 }: {
   text: string;
   role: string;
   name: string;
+  /**
+   * 高山市版: 請願の審査の答え（請願者・紹介議員。2026-12-18）だけ "petition"。理事者の答弁と見分けるため、
+   * 札を枠で囲み、吹き出しを点線の枠にして、絵を変える。渡さないときは、もとの形と同じ HTML
+   */
+  tone?: "petition";
 }) {
+  if (tone === "petition") {
+    return (
+      <div className="flex items-end gap-2" data-answer-tone="petition">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-dashed border-mirai-text-secondary bg-white">
+          <Users className="h-4 w-4 text-mirai-text-secondary" />
+        </div>
+        <div className="max-w-[75%]">
+          <p className="mb-1 text-xs text-mirai-text">
+            <span className="inline-block rounded-full border border-mirai-text-secondary px-2 py-0.5 font-semibold">
+              {role}
+              {name ? `　${name}` : ""}
+            </span>
+          </p>
+          <div className="rounded-2xl rounded-bl-sm border border-dashed border-mirai-text-secondary bg-white px-4 py-3">
+            <p className="text-sm leading-relaxed text-mirai-text">{text}</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="flex items-end gap-2">
       <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-mirai-surface-muted border border-border">

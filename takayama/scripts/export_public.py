@@ -5,7 +5,8 @@
 
 - 作業用のリポジトリの1つのコミット（付けなければ HEAD）の中身を `git archive` で取り出し、
   `takayama/public-export.exclude`（そのコミットの中のもの）に当たるものを除いて、--out に書き出す。
-  公開用だけの差し替えファイルは持たない。公開用は「作業用のコミット − 一覧に当たるもの」だけで作る。
+  公開用は「作業用のコミット − 一覧に当たるもの」で作る。差し替えは1つだけ：記録の原文のうち public_redact.py の表 REDACT の
+  ファイルは、市の外の個人（請願者・参考人など）の氏名の字を「●」に置きかえて書き出す（2026-12-18。作業用は原文のまま）。
 - --exclude を付けると、コミットの中の一覧の代わりに、そのファイルを読む（一覧の直しを、コミットする前に試すとき）。
 - 標準ライブラリと git だけで書いてある。
 
@@ -20,7 +21,8 @@
 - .env という名前のファイル（.env.local なども。.env.example などの見本はよい）
 - 一覧のどの行にも、当たるファイルが1つ以上あること（当たらない行は、一覧が古い印）
 - 書き出したファイルの名前の集合が、「git ls-tree -r の名前 − 外したもの」と同じこと
-- 書き出したファイルの中身が、git の blob と同じこと
+- 書き出したファイルの中身が、git の blob と同じこと（表 REDACT のファイルだけは、blob を置きかえたものと同じこと）
+- 表 REDACT のファイルが、どれも書き出されていて、取り出した氏名の字が0であること（氏名は出力に出さない）
 
 一覧（public-export.exclude）の読み方：
 - 1行に1つ。# で始まる行と空の行は読み飛ばす。
@@ -42,6 +44,9 @@ import subprocess
 import sys
 import tarfile
 from pathlib import Path, PurePosixPath
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import public_redact  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 EXCLUDE_PATH = "takayama/public-export.exclude"
@@ -206,7 +211,38 @@ def is_env_file(name: str) -> bool:
     return not (name.endswith(".example") or name.endswith(".sample"))
 
 
-def check_after(out: Path, tree: dict, rules, excluded: dict, errors: list[str]) -> None:
+def redact_out(commit: str, out: Path, written: dict, errors: list[str]) -> tuple[dict, dict]:
+    """表 REDACT のファイルを、書き出したもので置きかえる。返すのは（置きかえたあとの中身、ファイルごとの {行, 回数}）。
+    氏名は、作業用の原文（作業中の変更が無いことは check_before で確かめた）から取り出す。--commit が HEAD と違って、
+    その記録の中身が作業用の手元と違うときは止める（取り出す位置がずれるので）"""
+    expected: dict[str, bytes] = {}
+    counts: dict[str, tuple[int, int]] = {}
+    forms = public_redact.name_forms()
+    for path in public_redact.REDACT:
+        if path not in written:
+            errors.append(f"氏名を置きかえるファイルが書き出されていません: {path}")
+            continue
+        blob = git("show", f"{commit}:{path}", binary=True)
+        if blob != Path(REPO_ROOT, *PurePosixPath(path).parts).read_bytes():
+            errors.append(f"氏名を置きかえるファイルが、もとのコミットと手元とで違います: {path}")
+            continue
+        new, n_lines, n_hits, errs = public_redact.redact(path, blob, forms)
+        errors.extend(errs)
+        dest = Path(out, *PurePosixPath(path).parts)
+        dest.write_bytes(new)
+        expected[path] = new
+        counts[path] = (n_lines, n_hits)
+    # 書き出したものの中の、置きかえた8ファイルに、取り出した氏名の字が残っていないこと（もう一度、ディスクから読んで）
+    for path in public_redact.REDACT:
+        dest = Path(out, *PurePosixPath(path).parts)
+        if dest.exists():
+            left = public_redact.remaining(dest.read_bytes(), forms)
+            if left:
+                errors.append(f"置きかえたあとに氏名の字が残っています: {path}（{sum(left.values())} か所）")
+    return expected, counts
+
+
+def check_after(out: Path, tree: dict, rules, excluded: dict, errors: list[str], redacted: dict | None = None) -> None:
     on_disk: set[str] = set()
     for dirpath, dirnames, filenames in os.walk(out):
         for d in dirnames:
@@ -247,6 +283,10 @@ def check_after(out: Path, tree: dict, rules, excluded: dict, errors: list[str])
     for n in sorted(expected & on_disk):
         mode, sha = tree[n]
         data = Path(out, *PurePosixPath(n).parts).read_bytes()
+        if redacted is not None and n in public_redact.REDACT:
+            if n in redacted and data != redacted[n]:
+                errors.append(f"中身が、blob を置きかえたものと違います: {n}")
+            continue
         if blob_sha1(data) != sha:
             errors.append(f"中身が git の blob と違います: {n}")
 
@@ -265,7 +305,8 @@ def main() -> None:
     tree = ls_tree(commit)
 
     written, excluded, errors = export(commit, out, rules)
-    check_after(out, tree, rules, excluded, errors)
+    redacted, counts = redact_out(commit, out, written, errors)
+    check_after(out, tree, rules, excluded, errors, redacted)
 
     print(f"もとのコミット: {commit}")
     print(f"一覧: {args.exclude or EXCLUDE_PATH + '（コミットの中のもの）'}")
@@ -277,13 +318,16 @@ def main() -> None:
     for line, _ in rules:
         items = excluded[line]
         print(f"  {line}: {len(items):,} 個・{sum(s for _, s in items):,} バイト")
+    print(f"氏名を●に置きかえた: {len(counts)} ファイル・{sum(a for a, _ in counts.values())} 行・{sum(b for _, b in counts.values())} か所（残った氏名の字 0 を確かめた）")
+    for path, (a, b) in counts.items():
+        print(f"  {path}: {a} 行・{b} か所")
 
     if errors:
         print(f"\n確かめで {len(errors)} 件の問題がありました（書き出したものは消していません）:", file=sys.stderr)
         for e in errors:
             print(f"  - {e}", file=sys.stderr)
         sys.exit(1)
-    print("確かめ: OK（PDF・シンボリックリンク・.env なし、一覧の行はどれも当たった、名前と中身は git と同じ）")
+    print("確かめ: OK（PDF・シンボリックリンク・.env なし、一覧の行はどれも当たった、名前と中身は git と同じ。置きかえた記録は、blob を置きかえたものと同じで、氏名の字は0）")
 
 
 if __name__ == "__main__":

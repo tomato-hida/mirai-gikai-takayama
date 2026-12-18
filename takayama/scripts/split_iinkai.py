@@ -73,6 +73,11 @@
   市長からあとが出席議員の欄に入る）。指した行から、その欄として読む。指した行が一覧の続きの行でないとき、
   その行で欄が変わらないとき（もう同じ欄のとき）は止まる。この表に無いファイルは、これまでと同じ
 
+参考人（2026-12-18、令和5年6月14日の福祉文教委員会。請願第1号の参考人招致）:
+- 出席者の一覧に「参考人」の欄がある（「参考人　…氏名君」。役職の列は無い）。この欄の人の役職は「参考人」とする。
+  見出しは「◎氏＋参考人」で、理事者と同じく氏＋役職として一覧に当てる（記号は ◎、type は "answer"）。
+  一覧に参考人の欄が無いファイルは、これまでと同じ
+
 行番号は 1 から数える（CRLF を1つの改行として数える）。標準ライブラリだけで動く。
 """
 
@@ -244,6 +249,18 @@ FILES = [
     "2023-09-20_yosan-kessan_shinsa.txt",
     "2023-09-21_yosan-kessan_shinsa.txt",
     "2023-09-22_yosan-kessan_shinsa.txt",
+    # 令和5年第3回定例会（6月）総務環境委員会
+    "2023-06-06_soumu-kankyou_ronten.txt",
+    "2023-06-15_soumu-kankyou_shinsa.txt",
+    # 令和5年第3回定例会（6月）福祉文教委員会（14日は請願第1号の参考人招致と論点整理。出席者の一覧に参考人の欄がある）
+    "2023-06-06_fukushi-bunkyou_ronten.txt",
+    "2023-06-14_fukushi-bunkyou_sankounin.txt",
+    "2023-06-16_fukushi-bunkyou_shinsa.txt",
+    # 令和5年第3回定例会（6月）産業建設委員会
+    "2023-06-06_sangyou-kensetsu_ronten.txt",
+    "2023-06-19_sangyou-kensetsu_shinsa.txt",
+    # 令和5年第3回定例会（6月）予算決算特別委員会（互選と議第59・80・60号）
+    "2023-06-20_yosan-kessan_shinsa.txt",
 ]
 
 # 行の頭に全角の空白が無いが、前の発言の続きとして扱う行（記録のファイル → 行番号。1 から数える）
@@ -305,7 +322,7 @@ ROSTER_GROUP_LINES: dict[str, dict[int, str]] = {
 HEAD_RE = re.compile(r"^([○◆◎])([^　\s]+)　")
 CONT_RE = re.compile(r"^　(?!　)\S")
 # 出席者の一覧の行：「出席議員　…委員長　…西本泰輝君」「　…　榎　隆司君」
-ROSTER_GROUP_RE = re.compile(r"^(出席議員|理事者|事務局)　+(.*)$")
+ROSTER_GROUP_RE = re.compile(r"^(出席議員|理事者|参考人|事務局)　+(.*)$")
 ROSTER_CONT_RE = re.compile(r"^　{5,}(.*)$")
 # 役職と氏名のあいだは全角の空白2つ以上。氏名の中の空白（「榎　隆司」）は1つ
 ROSTER_ITEM_RE = re.compile(r"^(?:(\S+)　{2,})?(\S+(?:　\S+)?)君$")
@@ -331,6 +348,9 @@ def read_roster(lines: list[str], name: str = "") -> list[dict]:
         g = ROSTER_GROUP_RE.match(line)
         if g:
             group, body = g.group(1), g.group(2)
+            if group == "参考人":
+                # 参考人の欄には役職の列が無い。役職は「参考人」（令和5年6月14日の福祉文教）
+                role = "参考人"
         elif group and ROSTER_CONT_RE.match(line):
             body = ROSTER_CONT_RE.match(line).group(1)
             if i + 1 in group_lines:
@@ -403,7 +423,7 @@ def resolve_heading(heading: str, marker: str, roster: list[dict]) -> dict:
     if len(hits) != 1:
         fail(f"見出し「{heading}」が出席者の一覧の {len(hits)} 人に当たります")
     p, role = hits[0]
-    expected = {"○": ("出席議員",), "◆": ("出席議員",), "◎": ("理事者", "事務局")}[marker]
+    expected = {"○": ("出席議員",), "◆": ("出席議員",), "◎": ("理事者", "事務局", "参考人")}[marker]
     if p["group"] not in expected:
         fail(f"見出し「{marker}{heading}」の人が {p['group']} の欄にいます")
     return {"role": role, "speaker": p["name_plain"], "roster_line": p["line"]}

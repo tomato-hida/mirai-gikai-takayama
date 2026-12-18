@@ -5,6 +5,7 @@ import type {
   CommitteeReviewListRecord,
   CommitteeReviewRecord,
 } from "../../shared/types";
+import { petitionListCounts } from "../../shared/utils/build-committee-review-list";
 
 /** 表がまだ無い（マイグレーション前）ときは、空として扱う */
 function isMissingTableError(error: { code?: string | null }): boolean {
@@ -75,6 +76,10 @@ type ListRow = {
   proposal_result: "held" | "not_held" | null;
   /** 採決のあとの協議の始めの言葉（review の after_vote.opening。ある議案だけ。ほかは null。有無だけに使う） */
   after_vote_opening: string | null;
+  /** 請願の審査の結果（review の petition.result。請願の審査だけ。ほかは null） */
+  petition_result: string | null;
+  /** 参考人招致のやり取り（review の petition.hearing.exchanges。請願の審査だけ。答えた人の種類を数えるのに使う） */
+  petition_hearing_exchanges: { answers: { role: string }[] }[] | null;
   bills: {
     id: string;
     bill_number: string;
@@ -86,7 +91,8 @@ type ListRow = {
 /**
  * 高山市版: 会期の委員会の審査の一覧（数の列と、やさしい版の見出しだけ）。
  * review（jsonb）と search_text は引かない（連合審査会の名前・継続審査の日・どの議案についての問いかの札の一覧・
- * 討議をするかを起立で決めた所の結果・採決のあとの協議の有無だけ、review の中の値を引く）。公開中の議案だけ。
+ * 討議をするかを起立で決めた所の結果・採決のあとの協議の有無・請願の審査の結果と参考人招致のやり取りだけ、review の中の値を引く）。
+ * 公開中の議案だけ。
  */
 export async function findCommitteeReviewListBySession(
   councilSessionId: string
@@ -103,6 +109,8 @@ export async function findCommitteeReviewListBySession(
        about_bills_tagged:review->about_bills->tagged,
        proposal_result:review->discussion->proposal->>result,
        after_vote_opening:review->after_vote->>opening,
+       petition_result:review->petition->>result,
+       petition_hearing_exchanges:review->petition->hearing->exchanges,
        bills!inner (id, bill_number, name, bill_contents (title))`
     )
     .eq("bills.council_session_id", councilSessionId)
@@ -141,6 +149,12 @@ export async function findCommitteeReviewListBySession(
         aboutBillsTagged: row.about_bills_tagged ?? null,
         proposalResult: row.proposal_result ?? null,
         afterVote: Boolean(row.after_vote_opening),
+        petition: row.petition_result
+          ? petitionListCounts(
+              row.petition_result,
+              row.petition_hearing_exchanges ?? []
+            )
+          : null,
       },
     ];
   });
