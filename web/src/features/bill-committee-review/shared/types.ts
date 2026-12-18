@@ -70,6 +70,11 @@ export type CommitteeExchange = {
   part_no?: number;
   /** 連合審査会の議案（令和6年12月の議第100号）だけ：問いをした委員の委員会 */
   questioner_committee?: string;
+  /**
+   * どの議案についての問いかの札（令和5年12月の指定管理者の一括審査2つ。2026-12-18）。議案番号の配列（まとまりの順）。
+   * 問いか答弁に議案番号か施設の名前が出ているやり取りだけが持つ。札の無いやり取りと、ほかの審査は項目が無い
+   */
+  about_bills?: string[];
 };
 
 /** 審査の区切り（3月の議第28号。委員長が述べた審査の方法のとおり、款ごとの区切り） */
@@ -162,6 +167,18 @@ export type CommitteeReviewBody = {
   chair_after?: string[];
   /** 採決のあとの協議（令和6年3月の議第39号から。ある議案だけ） */
   after_vote?: CommitteeAfterVote;
+  /**
+   * どの議案についての問いかの札がある一括審査（令和5年12月の指定管理者の2つ。2026-12-18）だけ。
+   * labels は、まとまりの議案それぞれの件名のかっこの中（「飛騨たかね工房　ほか2施設」。まとまりの順）、
+   * tagged は、札のあるやり取りの札を記録の順に並べたもの（議案ごとの数を数えるため）
+   */
+  about_bills?: CommitteeAboutBills;
+};
+
+/** どの議案についての問いかの札（review の about_bills） */
+export type CommitteeAboutBills = {
+  labels: Record<string, string>;
+  tagged: string[][];
 };
 
 /**
@@ -226,6 +243,11 @@ export type CommitteeExchangeView = {
   questioner: string;
   /** 連合審査会の議案だけ：問いをした委員の委員会の札（「産業建設委員会」）。ほかは null */
   questionerCommittee: string | null;
+  /**
+   * どの議案についての問いかの札（札がある一括審査の、札のあるやり取りだけ）。ほかは null。
+   * self は、いま見ている議案についての問い（目立つ色）。ほかの議案についての問いは控えめな色
+   */
+  aboutBills: { label: string; self: boolean } | null;
   pointLabels: string[];
   question: string;
   /** dateNote は、別の日の委員会での答弁だけ（「令和7年12月17日の委員会での答弁」）。ほかは null */
@@ -288,6 +310,11 @@ export type CommitteeReviewView = {
   pointGroups: CommitteePointGroup[] | null;
   other: { countLabel: string; questioners: string } | null;
   exchangesLabel: string;
+  /**
+   * どの議案についての問いかの札がある一括審査だけ：質疑の欄の頭の短い説明と、その議案についての問いの数の1行
+   * （数の行は、いま見ている議案が分かるときだけ）。ほかは null
+   */
+  aboutBillsIntro: { note: string; countLine: string | null } | null;
   exchanges: CommitteeExchangeView[];
   /** 区切りを持つ議案だけ：「委員長が述べた審査の方法：「…」」 */
   methodLine: string | null;
@@ -361,6 +388,11 @@ export type CommitteeReviewListRecord = {
    * 委員会の見出しの日には入れず、行に出す。項目が無いときは継続審査でないと読む
    */
   keizoku?: boolean;
+  /**
+   * どの議案についての問いかの札がある一括審査（令和5年12月の指定管理者の2つ）だけ：review の about_bills.tagged
+   * （札のあるやり取りの札を記録の順に）。ほかは null。項目が無いときは札が無いと読む
+   */
+  aboutBillsTagged?: string[][] | null;
 };
 
 /** 一覧の、委員会ごとのまとまり（画面用の形） */

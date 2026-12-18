@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+  ABOUT_BILLS_READING_LINE,
   type AiReadersSessionEntrance,
+  aboutBillsLine,
   buildAiReadersDocument,
   committeeReviewCountsLine,
   SESSION_ENTRANCES_HEADING,
@@ -434,5 +436,60 @@ describe("splitLineByUrl", () => {
     expect(splitLineByUrl("・URL の無い行")).toEqual([
       { text: "・URL の無い行", isUrl: false },
     ]);
+  });
+});
+
+describe("どの議案についての問いかの札の1行（2026-12-18、令和5年 第3段階）", () => {
+  const base: AiReadersSessionEntrance = {
+    name: "令和5年第5回定例会（12月定例会）",
+    slug: "reiwa5-12-teireikai",
+    billCount: 72,
+    questionerCount: 16,
+    committeeReviewBillCount: 69,
+    committeeReviewExchangeCount: 256,
+    committeeReviewZeroQuestionBillCount: 3,
+    committeeReviewPointCount: 84,
+    committeeReviewMissingPointCount: 25,
+    committeeReviewNoRontenBillCount: 6,
+  };
+  const doc = (entrances: AiReadersSessionEntrance[]) =>
+    toAiReadersMarkdown(
+      buildAiReadersDocument({
+        sessionNames: ["令和5年第5回定例会（12月定例会）"],
+        lastUpdated: null,
+        committeeReviewCount: 69,
+        webUrl: PROD_URL,
+        sessionEntrances: entrances,
+      })
+    );
+
+  it("札がある会期だけ、委員会の審査の行の下に1行。読み方の節にも札の意味", () => {
+    const e = {
+      ...base,
+      committeeReviewAboutBills: {
+        groupCount: 2,
+        billCount: 47,
+        unnamedBillCount: 24,
+      },
+    };
+    expect(aboutBillsLine(e)).toBe(
+      "　　一括審査のうち、問いごとに議案の札を付けたもの：2まとまり（47議案）。そのうち、名指しの問いが記録に見当たらない議案：24。"
+    );
+    const md = doc([e]);
+    expect(md).toContain(aboutBillsLine(e) as string);
+    expect(md).toContain(ABOUT_BILLS_READING_LINE);
+    const lines = md.split("\n");
+    const i = lines.findIndex((x) => x.startsWith("　委員会の審査（議案69件"));
+    expect(lines[i + 2]).toBe(aboutBillsLine(e));
+  });
+
+  it("札が無い会期（項目なし・null）には何も足さない（0とも出さない）", () => {
+    expect(aboutBillsLine(base)).toBeNull();
+    expect(
+      aboutBillsLine({ ...base, committeeReviewAboutBills: null })
+    ).toBeNull();
+    const md = doc([base, { ...base, committeeReviewAboutBills: null }]);
+    expect(md).not.toContain("議案の札");
+    expect(md).not.toContain(ABOUT_BILLS_READING_LINE);
   });
 });

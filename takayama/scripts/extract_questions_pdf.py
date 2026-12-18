@@ -5,9 +5,10 @@
 使い方（リポジトリ直下で。Windows の Git Bash には pdftotext が付いている）:
     pdftotext -raw -enc UTF-8 takayama/sources/ippann2609.pdf takayama/sources/ippann2609.raw.txt
     python takayama/scripts/extract_questions_pdf.py          # すべての会期
-    python takayama/scripts/extract_questions_pdf.py 12       # 令和8年12月だけ（03・06・09・12・r6-06・r6-09・r6-12・r7-03・r7-06・r7-09・r7-12 のどれか）
+    python takayama/scripts/extract_questions_pdf.py 12       # 令和8年12月だけ（03・06・09・12・r5-12・r6-03・r6-06・r6-09・r6-12・r7-03・r7-06・r7-09・r7-12 のどれか）
 
-会期ごとの入力・出力は SESSIONS にある。キーは令和8年が月（03・06・09・12）、令和7年は「r7-」＋月、令和6年は「r6-」＋月。
+会期ごとの入力・出力は SESSIONS にある。キーは令和8年が月（03・06・09・12）、令和7年は「r7-」＋月、令和6年は「r6-」＋月、令和5年は「r5-」＋月。
+- r5-12：takayama/sources/202312ippannsitumon1-1.raw.txt → takayama/data/reiwa5-12-teireikai.questions.json
 - r6-06：takayama/sources/202406ippan.raw.txt → takayama/data/reiwa6-06-teireikai.questions.json
 - r6-09：takayama/sources/202409ippan.raw.txt → takayama/data/reiwa6-09-teireikai.questions.json
 - r6-12：takayama/sources/ippan2412-2.raw.txt → takayama/data/reiwa6-12-teireikai.questions.json
@@ -37,6 +38,11 @@
 最後に、外した番号・ふりがなを戻して組み立て直した文字が、PDF から取り出した文字と
 一字も違わないことを確かめる（違えば終了コード 1）。
 
+通告の文字版がある会期は、そのあと、取り出した文（ふりがなを外したあと）と文字版を小項目ごとに比べて、
+違う所を出す（止めない）。全角・半角（NFKC でそろう字）と空白の違いは数えない。PDF の文字の側にも
+ふりがなが入っているので、上の一致の確かめではふりがなの混ざりが見つからない。この比べで見つける。
+notice_text_differences に書いていない場所の違いには「（書き留めていない）」を付ける。
+
 標準ライブラリだけで動く。
 """
 
@@ -45,6 +51,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -92,6 +99,8 @@ SESSIONS: dict[str, dict] = {
             {"questioner": "倉田博之", "location": "1-③", "kind": "字の違い", "detail": "文字版は「飛騨市」、PDF は「飛驒市」（1か所）"},
             {"questioner": "車戸明良", "location": "議員名", "kind": "字の有無", "detail": "文字版は「◯２２番　車　明良議員」と「戸」が全角の空白になっている。PDF・会議録は「車戸」"},
             {"questioner": "車戸明良", "location": "1-②", "kind": "字の有無", "detail": "文字版は「産品を創出しす」と「ま」が無い。PDF は「産品を創出します」"},
+            {"questioner": "中筬博之", "location": "3", "kind": "字の違い", "detail": "大項目の題。文字版は「リフィル処方箋について統的酒造り」の」と、題のあとにほかの文の切れ端が付いている。PDF は「リフィル処方箋について」"},
+            {"questioner": "片野晶子", "location": "2", "kind": "字の違い", "detail": "大項目の題。文字版は「ＩＣＴ教育の検証と方針につい」で終わり「て」が無い。PDF は「…方針について」"},
         ],
     },
     "06": {
@@ -252,6 +261,7 @@ SESSIONS: dict[str, dict] = {
             {"questioner": "榎隆司", "location": "2（大項目の題）", "kind": "字の違い", "detail": "文字版は「飛騨民俗村」、PDF は「飛驒民俗村」（驒）"},
             {"questioner": "益田大輔", "location": "1-⑤", "kind": "中黒", "detail": "文字版は全角の「・」（医療・介護）、PDF は半角の「･」"},
             {"questioner": "倉田博之", "location": "2-②", "kind": "空白", "detail": "PDF は「② 広島市長は」と番号のあとに半角の空白があり、文字版には無い"},
+            {"questioner": "榎隆司", "location": "2", "kind": "字の違い", "detail": "大項目の題。PDF は「飛驒民俗村」、文字版は「飛騨民俗村」"},
         ],
     },
     "r7-12": {
@@ -442,6 +452,39 @@ SESSIONS: dict[str, dict] = {
             {"questioner": "車戸明良", "location": "2-②", "kind": "字の違い", "detail": "文字版は「予想されるなか」、PDF は「予想される中」"},
             {"questioner": "平戸芳文", "location": "2-②", "kind": "読点", "detail": "文字版は「益々広がるなか、市として」と読点があり、PDF には無い"},
             {"questioner": "石原正裕", "location": "3", "kind": "字の違い", "detail": "大項目の題。文字版は「壁引上げ」、PDF は「壁引き上げ」"},
+        ],
+    },
+    "r5-12": {
+        "year": 2023,  # 令和5年（year を書かないと日付が違う年になる）
+        "raw_txt": "202312ippannsitumon1-1.raw.txt",
+        "pdf": "202312ippannsitumon1-1.pdf",
+        "out_json": "reiwa5-12-teireikai.questions.json",
+        "source_url": "https://www.city.takayama.lg.jp/_res/projects/default_project/_page_/001/018/806/202312ippannsitumon1-1.pdf",
+        "session_slug": "reiwa5-12-teireikai",
+        "title": "令和５年第５回高山市議会定例会 一般質問",
+        "footer_re": re.compile(r"^-\s*(\d+)\s*-$"),
+        "tsuukoku_txt": "kaigiroku/tsuukoku_122100sr.txt",
+        "attendance_txt": "kaigiroku/2023-12-01_dai1gou.txt",
+        "speech_txts": [
+            "kaigiroku/2023-12-08_dai2gou.txt",
+            "kaigiroku/2023-12-11_dai3gou.txt",
+            "kaigiroku/2023-12-12_dai4gou.txt",
+        ],
+        "drafted_on": "2026-12-18",
+        "ruby_fixes": [
+            {"questioner": "松山篤夫", "location": "3-①", "base": "笙", "reading": "しょう", "extracted": "笙しょうや", "fixed": "笙や"},
+            {"questioner": "松山篤夫", "location": "3-①", "base": "篳篥", "reading": "ひちりき", "extracted": "篳篥ひちりきな", "fixed": "篳篥な"},
+            {"questioner": "水野千惠子", "location": "2-①", "base": "有楽町", "reading": "うらまち", "extracted": "有楽町う ら ま ちに", "fixed": "有楽町に"},
+        ],
+        # 松山篤夫 4-① の文の中の「ア）〜カ）」は小項目の文のまま（「ア．」の形ではないので children にしない）
+        # 通告の PDF と文字版（tsuukoku_122100sr.txt）の違い。数と順は同じ。文言は PDF のとおり
+        "notice_text_differences": [
+            {"questioner": "松山篤夫", "location": "3-①", "kind": "ふりがな", "detail": "文字版は「笙(しょう)」「篳篥(ひちりき)」と読みをかっこで付けている。PDF は「東儀氏は 笙や」と「笙」の前に半角の空白があり、文字版には無い"},
+            {"questioner": "松山篤夫", "location": "4-①", "kind": "空白", "detail": "「イ）」〜「カ）」の前の空白が、PDF は半角、文字版は全角（5か所）"},
+            {"questioner": "松山篤夫", "location": "5-①", "kind": "空白", "detail": "「ユーモア メガソーラー」の空白が、PDF は半角、文字版は全角"},
+            {"questioner": "平戸芳文", "location": "1-②", "kind": "空白", "detail": "「をもち いつまでも」の空白が、PDF は半角、文字版は全角"},
+            {"questioner": "水野千惠子", "location": "2-①", "kind": "ふりがな", "detail": "文字版は「有楽町(うらまち)」と読みをかっこで付けている"},
+            {"questioner": "倉田博之", "location": "2-⑦", "kind": "空白", "detail": "PDF は「株式会社 結」と半角の空白があり、文字版には無い"},
         ],
     },
 }
@@ -646,6 +689,77 @@ def parse_bodies(lines: list[str]) -> dict[str, list[dict]]:
     return bodies
 
 
+def notice_norm(s: str) -> str:
+    """文字版と比べるための形：互換の字をそろえ（NFKC。全角・半角の数字や記号が同じになる）、空白を外す"""
+    return re.sub(r"\s", "", unicodedata.normalize("NFKC", s))
+
+
+def read_notice_topics(path: Path) -> dict[str, list[dict]]:
+    """通告の文字版（◯５番　坂下美千代議員 / １．題 / 　①小項目）から、議員ごとの大項目・小項目の文を読む。
+    ふりがなのタグ（<RUBY><RB>趨勢</RB><RP>(</RP><RT>すうせい</RT>…）は、読みを外して漢字だけにする"""
+    text = path.read_text(encoding="utf-8").replace("\r", "")
+    text = re.sub(r"<RP>.*?</RP>|<RT>.*?</RT>", "", text, flags=re.S)
+    text = re.sub(r"\s*<[^>]+>\s*", "", text)
+    topics: dict[str, list[dict]] = {}
+    cur = None
+    for line in text.split("\n"):
+        m = SEAT_RE.match(line)
+        if m:
+            cur = m.group(2)
+            topics[cur] = []
+            continue
+        if cur is None or not line.strip():
+            continue
+        m = TOPIC_RE.match(line)
+        if m and int(m.group(1).translate(FW)) == len(topics[cur]) + 1:
+            topics[cur].append({"title": m.group(2), "items": []})
+            continue
+        m = ITEM_RE.match(line.lstrip("　 "))
+        if m and topics[cur]:
+            topics[cur][-1]["items"].append(m.group(1))
+            continue
+        if topics[cur]:
+            if topics[cur][-1]["items"]:
+                topics[cur][-1]["items"][-1] += line
+            else:
+                topics[cur][-1]["title"] += line
+    return topics
+
+
+def compare_notice_text(questions: list[dict], cfg: dict) -> list[str]:
+    """取り出した文（ふりがなを外したあと）と通告の文字版を、小項目ごとに比べる（確かめるだけ。止めない）。
+    全角・半角と空白の違いは数えない。残った違いは、ふりがなの混ざりか、文字版との字の違い。
+    notice_text_differences に書いていない場所の違いは「書き留めていない」として出す"""
+    notice = read_notice_topics(SOURCES_DIR / cfg["tsuukoku_txt"])
+    for alias, real in cfg.get("tsuukoku_name_aliases", {}).items():
+        if alias in notice:
+            notice[real] = notice.pop(alias)
+    listed = {(d["questioner"], d["location"]) for d in cfg["notice_text_differences"]}
+    out: list[str] = []
+    for q in questions:
+        nt = notice.get(q["name"])
+        if nt is None:
+            out.append(f"{q['name']}：文字版に見つからない")
+            continue
+        if [len(t["items"]) for t in q["topics"]] != [len(t["items"]) for t in nt]:
+            out.append(f"{q['name']}：大項目・小項目の数が文字版と違う")
+            continue
+        for ti, (a, b) in enumerate(zip(q["topics"], nt), 1):
+            places = []
+            if notice_norm(a["title"]) != notice_norm(b["title"]):
+                places.append((str(ti), a["title"], b["title"]))
+            for ii, (x, y) in enumerate(zip(a["items"], b["items"])):
+                xt = x["text"] + "".join(x["children"])
+                if notice_norm(xt) != notice_norm(y):
+                    places.append((f"{ti}-{CIRCLED[ii]}", xt, y))
+            for loc, x, y in places:
+                mark = "" if any(n == q["name"] and (l == loc or l.startswith(loc.split("-")[0] + "-") and "〜" in l) for n, l in listed) else "（書き留めていない）"
+                xs, ys = notice_norm(x), notice_norm(y)
+                k = next((i for i in range(min(len(xs), len(ys))) if xs[i] != ys[i]), min(len(xs), len(ys)))
+                out.append(f"{q['name']} {loc}{mark}：PDF「{xs[max(0, k - 6):k + 10]}」 / 文字版「{ys[max(0, k - 6):k + 10]}」")
+    return out
+
+
 def build(key: str) -> None:
     cfg = SESSIONS[key]
     raw_txt = SOURCES_DIR / cfg["raw_txt"]
@@ -783,6 +897,11 @@ def build(key: str) -> None:
     print(f"  議員 {len(questions)} 人 / 大項目 {n_topics} / 小項目 {n_items} / ア・イ・ウ {n_children}")
     print(f"  ふりがなを外した: {len(ruby_fixes)} 件")
     print(f"  PDF の文字と一致（番号とふりがなを戻して比較、{len(source)} 字）")
+    if cfg["tsuukoku_txt"]:
+        diffs = compare_notice_text(questions, cfg)
+        print(f"  通告の文字版と比べた（全角・半角と空白は数えない）: 違う所 {len(diffs)}")
+        for d in diffs:
+            print(f"    {d}")
 
 
 def main() -> None:

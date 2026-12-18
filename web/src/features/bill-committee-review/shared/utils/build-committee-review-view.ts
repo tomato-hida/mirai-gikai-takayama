@@ -1,4 +1,5 @@
 import type {
+  CommitteeAboutBills,
   CommitteeExchangeGroup,
   CommitteePartRow,
   CommitteePointGroup,
@@ -174,11 +175,101 @@ function quotedJoin(list: string[]): string {
   return list.map((q) => `「${q}」`).join("");
 }
 
-/** DB の review を、欄の部品に渡す形にする */
+/**
+ * 委員間討議の委員長の言葉の行。〔「なし」と呼ぶ者あり〕のような〔…〕の行は「」に入れず、記録の字のまま
+ * （「省略」の言葉が無く、申出を尋ねた行と「なし」の行を持つ議案。令和5年12月の議第105・111・115号。2026-12-18）。
+ * 〔…〕の行が無い議案は quotedJoin と同じ
+ */
+function discussionQuotedJoin(list: string[]): string {
+  return list.map((q) => (q.startsWith("〔") ? q : `「${q}」`)).join("");
+}
+
+/**
+ * どの議案についての問いかの札（令和5年12月の指定管理者の一括審査2つ。2026-12-18）。
+ * いま見ている議案についての問いは「この議案（議第145号）についての問い」（目立つ色）、
+ * ほかの議案についての問いは「議第143号（飛騨たかね工房　ほか2施設）についての問い」（控えめな色。かっこの中は件名のかっこの中）。
+ * 2つにまたがる問いは、番号を「と」で並べる（まとまりの順）
+ */
+export function aboutBillsTag(
+  bills: string[],
+  labels: Record<string, string>,
+  currentBill: string | null
+): { label: string; self: boolean } {
+  const self = currentBill !== null && bills.includes(currentBill);
+  const names = bills.map((n) =>
+    n === currentBill
+      ? `この議案（${n}）`
+      : labels[n]
+        ? `${n}（${labels[n]}）`
+        : n
+  );
+  return { label: `${names.join("と")}についての問い`, self };
+}
+
+/** 一括審査の議案の呼び方：続き番号なら「議第136号から議第162号まで」、そうでなければ「、」でつなぐ */
+function jointBillsRange(bills: string[]): string {
+  const m = bills.map((b) => /^(\D+)(\d+)号$/.exec(b));
+  const consecutive =
+    bills.length >= 3 &&
+    m.every(
+      (x, i) =>
+        x !== null &&
+        x[1] === m[0]?.[1] &&
+        Number(x[2]) === Number(m[0]?.[2]) + i
+    );
+  return consecutive
+    ? `${bills[0]}から${bills[bills.length - 1]}まで`
+    : bills.join("、");
+}
+
+/** どの議案についての問いかの札がある一括審査の、質疑の欄の頭の説明。件数と番号はまとまりから */
+export function aboutBillsNote(jointBills: string[]): string {
+  return (
+    `この質疑は、${jointBillsRange(jointBills)}の${jointBills.length}件を一括して審査したものです。` +
+    "問いか答弁に議案番号か施設の名前が出ているものにだけ、どの議案についての問いかの札を付けています。" +
+    "札の無い問いは、全体についての問いか、どの議案についての問いかが記録の字から決まらない問いです。"
+  );
+}
+
+/**
+ * 説明の下の数の1行：「この議案についての問い：14（一括審査の質疑57のうち）」。
+ * 0のときは「この議案を名指しした問いは、記録に見当たりません（27件を一括した質疑57は、下に並べています）」
+ */
+export function aboutBillsCountLine(
+  count: number,
+  total: number,
+  billCount: number
+): string {
+  return count > 0
+    ? `この議案についての問い：${count}（一括審査の質疑${total}のうち）`
+    : `この議案を名指しした問いは、記録に見当たりません（${billCount}件を一括した質疑${total}は、下に並べています）`;
+}
+
+/** 札の一覧から、議案ごとの「その議案についての問い」の数（2つにまたがる問いは、どちらにも数える） */
+export function aboutBillsCount(
+  about: CommitteeAboutBills,
+  billNumber: string
+): number {
+  return about.tagged.filter((x) => x.includes(billNumber)).length;
+}
+
+/**
+ * DB の review を、欄の部品に渡す形にする。
+ * billNumber は、いま見ている議案の番号（どの議案についての問いかの札がある一括審査で、「この議案」の札と数に使う。
+ * ほかの審査では使わない）
+ */
 export function buildCommitteeReviewView(
-  record: CommitteeReviewRecord
+  record: CommitteeReviewRecord,
+  billNumber: string | null = null
 ): CommitteeReviewView {
   const r = record.review;
+  // どの議案についての問いかの札（令和5年12月の指定管理者の一括審査2つ）。札が無い審査は null で、画面は前のまま
+  const about =
+    r.about_bills && r.joint_bills.length > 1 ? r.about_bills : null;
+  const currentBill =
+    about && billNumber && r.joint_bills.includes(billNumber)
+      ? billNumber
+      : null;
   const summaryLines: string[] = [record.committee_name];
   // 論点整理の回が2つある一括審査（令和7年6月の議第63・68・69号）だけ、回ごとの日と議案を並べる
   const rounds =
@@ -216,11 +307,17 @@ export function buildCommitteeReviewView(
   const roundHonkaigi =
     rounds?.some((x) => x.honkaigi_shitsugi !== undefined) ?? false;
   if (rounds && roundHonkaigi) {
+    // 同じ日の論点整理の回が2つ以上あるとき（令和5年12月の議第106〜108号。3つとも12月6日）だけ、回の議案番号を添える
+    const roundLabel = (x: CommitteeRontenRound): string => {
+      const name = rontenRoundName(x);
+      const same = rounds.filter((y) => rontenRoundName(y) === name).length;
+      return same > 1 ? `${name}・${x.bills.join("・")}` : name;
+    };
     for (const x of rounds) {
       summaryLines.push(
         x.honkaigi_shitsugi
-          ? `本会議の質疑（${rontenRoundName(x)}）：「${x.honkaigi_shitsugi}」`
-          : `本会議の質疑（${rontenRoundName(x)}）：論点整理の回の記録に、本会議の質疑についての言葉はありません。`
+          ? `本会議の質疑（${roundLabel(x)}）：「${x.honkaigi_shitsugi}」`
+          : `本会議の質疑（${roundLabel(x)}）：論点整理の回の記録に、本会議の質疑についての言葉はありません。`
       );
     }
   } else if (r.honkaigi_shitsugi) {
@@ -236,7 +333,9 @@ export function buildCommitteeReviewView(
     );
   }
   if (r.discussion.quotes.length > 0) {
-    summaryLines.push(`委員間討議：${quotedJoin(r.discussion.quotes)}`);
+    summaryLines.push(
+      `委員間討議：${discussionQuotedJoin(r.discussion.quotes)}`
+    );
   }
   if (r.results.length > 0) {
     if (r.result_kinds && r.result_kinds.length === r.results.length) {
@@ -309,6 +408,10 @@ export function buildCommitteeReviewView(
     questioner: `${e.questioner}${e.questioner_title}`,
     // 連合審査会の議案（議第100号）だけ：問いをした委員の委員会の札
     questionerCommittee: e.questioner_committee ?? null,
+    aboutBills:
+      about && e.about_bills && e.about_bills.length > 0
+        ? aboutBillsTag(e.about_bills, about.labels, currentBill)
+        : null,
     // 論点が無い議案は「論点のほか」も無いので、札を付けない。論点整理の回が無い委員会も付けない
     pointLabels:
       r.has_ronten === false
@@ -530,6 +633,18 @@ export function buildCommitteeReviewView(
     pointGroups,
     other,
     exchangesLabel: `質疑と答弁の要約（記録の順）　${r.exchanges.length}問`,
+    aboutBillsIntro: about
+      ? {
+          note: aboutBillsNote(r.joint_bills),
+          countLine: currentBill
+            ? aboutBillsCountLine(
+                aboutBillsCount(about, currentBill),
+                r.exchanges.length,
+                r.joint_bills.length
+              )
+            : null,
+        }
+      : null,
     exchanges,
     methodLine:
       parts && r.method ? `委員長が述べた審査の方法：「${r.method}」` : null,

@@ -37,6 +37,8 @@ from datetime import datetime
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import verify_seed as vs  # noqa: E402  下書きを数え直す道具（drafts_of・about_bills_of）だけを使う
 GENERATED = REPO_ROOT / "packages" / "seed" / "main" / "takayama-data.generated.ts"
 BEGIN_MARK = "/* BEGIN_JSON */"
 END_MARK = "/* END_JSON */"
@@ -313,6 +315,9 @@ def main() -> None:
     n_rounds_reviews = 0
     n_rengou_reviews = 0
     n_after_vote_reviews = 0
+    # どの議案についての問いかの札（令和5年12月の指定管理者の一括審査2つ。2026-12-18 追加）
+    n_about_reviews = 0
+    about_groups: dict[tuple, tuple[int, int]] = {}
     r_fields = [
         "joint_key", "ronten_date", "shinsa_dates", "review", "search_text", "exchange_count", "point_count",
         "no_question_point_count", "untouched_count", "discussion_statement_count", "part_count", "committee_order",
@@ -339,7 +344,7 @@ def main() -> None:
                 same_ok = all(rd.get("bills") == jb for rd in rounds)
                 check(split_ok or same_ok, f"{label}：回の議案が一括審査の議案と違う")
                 check(all(1 <= p.get("round", 0) <= len(rounds) for p in rv.get("points", [])), f"{label}：論点の回の番号が回の数の外")
-                check(len({(rd.get("date"), rd.get("committee")) for rd in rounds}) == len(rounds), f"{label}：論点整理の回の日（と委員会）が重なっている")
+                check(len({(rd.get("date"), rd.get("committee"), tuple(rd.get("bills") or [])) for rd in rounds}) == len(rounds), f"{label}：論点整理の回の日・委員会・議案が重なっている")
                 # 別の委員会の論点整理の回（議第100号）：回と論点の委員会がそろっている
                 if any("committee" in rd for rd in rounds):
                     check(all(rd.get("committee") for rd in rounds) and rounds[0]["committee"] == k[2], f"{label}：論点整理の回の委員会が欠けているか、1つ目の回が審査の委員会でない")
@@ -377,6 +382,28 @@ def main() -> None:
                 )
                 check(ok, f"{label}：採決のあとの協議の形が違う")
                 check(not re.search(r'"(line|lines|file|range|_note)"', json.dumps(av, ensure_ascii=False)), f"{label}：採決のあとの協議に行番号かファイルの名前が残っている")
+            # どの議案についての問いかの札（令和5年12月の指定管理者の一括審査2つ。2026-12-18 追加）：review 全体は上で生成物と比べている。
+            # ここでは DB の値だけで、札の番号がまとまりの議案の中にあり、review の about_bills（labels・tagged）がやり取りの札とそろい、
+            # 札のあるやり取りの数・名指しの問いが無い議案の数が、下書きから数えた数と同じことを見る
+            ab = rv.get("about_bills")
+            ex_tags = [e["about_bills"] for e in exs if "about_bills" in e]
+            if ab is not None or ex_tags:
+                n_about_reviews += 1
+                jb = rv.get("joint_bills", [])
+                ok = (
+                    isinstance(ab, dict) and set(ab) == {"labels", "tagged"} and len(jb) > 1
+                    and list((ab.get("labels") or {}).keys()) == jb and all(isinstance(v, str) and v for v in ab["labels"].values())
+                    and ab.get("tagged") == ex_tags and bool(ex_tags)
+                    and all(isinstance(x, list) and x and x == [n for n in jb if n in x] and len(set(x)) == len(x) for x in ex_tags)
+                )
+                check(ok, f"{label}：どの議案についての問いかの札の形が違うか、札の番号がまとまりの議案の外にある")
+                drs = [x for x in vs.drafts_of(k[0]) if x.get("committee") == k[2] and list(x.get("bill_numbers") or []) == jb]
+                d_about = [vs.about_bills_of(e) for e in drs[0]["shinsa"].get("exchanges") or []] if len(drs) == 1 else None
+                check(d_about is not None and [x for x in d_about if x] == ex_tags, f"{label}：札のあるやり取りが、下書きから数えたものと違う")
+                if d_about is not None:
+                    unnamed = [n for n in jb if not any(n in x for x in ex_tags)]
+                    check(unnamed == [n for n in jb if not any(n in x for x in d_about)], f"{label}：名指しの問いが無い議案が、下書きから数えたものと違う")
+                    about_groups[(k[0], k[2], tuple(jb))] = (len(ex_tags), len(unnamed))
             # 議案の結果でない採決の印（議第100号の継続審査の採決）：results と同じ数で、議案の結果（null）が1つ以上
             kinds = rv.get("result_kinds")
             if kinds is not None:
@@ -426,7 +453,9 @@ def main() -> None:
     print(
         "照合 OK："
         f"会期{len(sessions)}・議案{len(bills)}・中身{len(contents)}・タグ{len(tags)}・組{len(bills_tags)}、"
-        f"一般質問{len(questions)}、委員会の審査{len(reviews)}（論点整理の回が2つある審査{n_rounds_reviews}・連合審査会の審査{n_rengou_reviews}・採決のあとの協議がある審査{n_after_vote_reviews}）。"
+        f"一般質問{len(questions)}、委員会の審査{len(reviews)}（論点整理の回が2つある審査{n_rounds_reviews}・連合審査会の審査{n_rengou_reviews}・採決のあとの協議がある審査{n_after_vote_reviews}・"
+        f"どの議案についての問いかの札を持つ審査{n_about_reviews}（{len(about_groups)}まとまり。札のあるやり取り{sum(x[0] for x in about_groups.values())}・"
+        f"名指しの問いが無い議案{sum(x[1] for x in about_groups.values())}。下書きから数えた数と同じ））。"
         f"原文の列は断られる。読めてはいけない表{forbidden_ok}/{len(FORBIDDEN_TABLES)}は0行か断られる。"
         f"書き込みは断られる（{write_refused}）"
     )

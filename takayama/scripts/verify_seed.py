@@ -642,6 +642,121 @@ CR_UNTOUCHED_KEYS = {"asked", "answered"}
 CR_PART_REVIEW_KEYS = {"method", "parts"}
 CR_PART_KEYS = {"no", "label", "date", "explainers", "exchange_count", "questioners"}
 CR_PART_EXCHANGE_KEYS = {"part", "part_no"}
+# どの議案についての問いか（令和5年12月の指定管理者の一括審査2つ。まとめたファイルのやり取りの about_bills {bills, clue}。2026-12-18 追加）：
+# 札のあるやり取りだけ about_bills（議案番号の配列）を持ち、その審査の review は about_bills {labels, tagged} を持つ
+CR_ABOUT_BILLS_KEYS = {"labels", "tagged"}
+CR_QUOTE_REF = re.compile(r"「([^「」]+)」（(\d+(?:[・、]\d+)*)行）")
+DRAFTS_DIR = REPO_ROOT / "takayama" / "committee" / "drafts"
+_drafts_cache: dict[str, list[dict]] = {}
+
+
+def drafts_of(slug: str) -> list[dict]:
+    """会期の委員会の下書き（takayama/committee/drafts/<会期>/ の下の *.json。区切りの下書きも含む）"""
+    if slug not in _drafts_cache:
+        out = []
+        for f in sorted((DRAFTS_DIR / slug).rglob("*.json")):
+            try:
+                d = json.loads(f.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if isinstance(d, dict) and d.get("bill_numbers") and isinstance(d.get("shinsa"), dict):
+                out.append(d)
+        _drafts_cache[slug] = out
+    return _drafts_cache[slug]
+
+
+def about_bills_of(e: dict) -> list[str]:
+    """下書き・まとめたファイルのやり取りの札（札の無いものは空。下書きは項目なし・null・bills が空のどれでもよい）"""
+    ab = e.get("about_bills")
+    return list(ab.get("bills") or []) if isinstance(ab, dict) else []
+
+
+def bill_paren(name: str) -> str | None:
+    """件名の「…について（ここ）」の、かっこの中（かっこの中のかっこはそのまま）。convert_sessions.py とは別にここで組む"""
+    m = re.fullmatch(r"[^（）]*（(.*)）", name)
+    if not m:
+        return None
+    inner = m.group(1)
+    return inner if inner.count("（") == inner.count("）") else None
+
+
+about_bills_totals = {"reviews": 0, "groups": 0, "tagged": 0, "unnamed": 0, "bills": 0}
+
+
+_record_lines_cache: dict[str, list[str]] = {}
+
+
+def record_lines_of(f: str) -> list[str]:
+    """委員会の記録の行（改行の前の \\r は残す。1行目が [0]）"""
+    if f not in _record_lines_cache:
+        _record_lines_cache[f] = (IINKAI_DIR / f).read_text(encoding="utf-8").split("\n")
+    return _record_lines_cache[f]
+
+
+def verify_about_bills_exchange(w: str, se: dict, ge: dict, nums: list[str], segs: dict, rec_lines) -> None:
+    """やり取りの札（まとめたファイルの about_bills {bills, clue} と、生成物のやり取りの about_bills）。
+    まとめたファイルは札のあるものだけ {bills（1つ以上）, clue} を持つ（merge が札の無いものを落とす）。札はまとまりの議案の中に、
+    まとまりの順で重ならずにある。clue の「」の中は記録のその行にそのままあり、その行はこのやり取りの問いか答弁（同じ日の記録）の発言の中。
+    segs は記録の発言（開始行 → {start_line, end_line}）、rec_lines は記録の行を返す関数"""
+    if "about_bills" not in se:
+        check("about_bills" not in ge, f"{w}: まとめたファイルに札が無いのに about_bills があります")
+        return
+    sab = se["about_bills"]
+    ok_shape = isinstance(sab, dict) and set(sab) == {"bills", "clue"} and bool(sab.get("bills")) and bool(sab.get("clue"))
+    check(ok_shape, f"{w}: まとめたファイルの about_bills が {{bills（1つ以上）, clue}} の形ではありません")
+    sb = about_bills_of(se)
+    check(len(nums) > 1 and set(sb) <= set(nums) and len(set(sb)) == len(sb) and sb == [n for n in nums if n in sb],
+          f"{w}: 札 {sb} が、まとまりの議案の中に、まとまりの順で重ならずにありません")
+    check(ge.get("about_bills") == sb, f"{w}: 札が生成物とまとめたファイルとで違います（生成 {ge.get('about_bills')} / まとめ {sb}）")
+    refs = CR_QUOTE_REF.findall(sab.get("clue") or "") if ok_shape else []
+    check(bool(refs), f"{w}: 札のよりどころ（clue）が「…」（○行）の形ではありません")
+    if not refs:
+        return
+    lines = rec_lines()
+    starts = list(se.get("question_lines") or []) + [x for a in se.get("answers") or [] if not a.get("source_file") for x in a.get("lines") or []]
+    spans = [(segs[ln]["start_line"], segs[ln]["end_line"]) for ln in starts if ln in segs]
+    for q, ln_s in refs:
+        lns = [int(x) for x in re.split(r"[・、]", ln_s)]
+        check(any(1 <= n <= len(lines) and q in lines[n - 1] for n in lns), f"{w}: 札のよりどころ「{q[:20]}」が記録の {ln_s} 行にありません")
+        check(all(any(a <= n <= z for a, z in spans) for n in lns), f"{w}: 札のよりどころの {ln_s} 行が、このやり取りの問いか答弁の発言の中にありません")
+
+
+def verify_about_bills_review(label: str, slug: str, r: dict, rv: dict, bill_number: str, bill_name_of: dict) -> str | None:
+    """審査の review の about_bills {labels, tagged}（札のあるやり取りがある一括審査だけ）。labels は、まとまりの議案それぞれの
+    件名のかっこの中（まとまりの順）、tagged は札のあるやり取りの札を記録の順に。札のあるやり取りと、名指しの問いが無い議案は、
+    下書き（takayama/committee/drafts/）から数えたものと同じ。まとまりの最初の議案のときだけ、数の行を返す（ほかは None）"""
+    nums = list(r["bill_numbers"])
+    src_ex = r["shinsa"]["exchanges"]
+    s_about = [about_bills_of(se) for se in src_ex]
+    if not any(s_about):
+        check("about_bills" not in rv, f"{label}: 札のあるやり取りが無いのに review に about_bills があります")
+        return None
+    gab = rv.get("about_bills") or {}
+    check(isinstance(gab, dict) and set(gab) == CR_ABOUT_BILLS_KEYS, f"{label}: review の about_bills の項目が違います")
+    want_labels = {n: bill_paren(bill_name_of.get((slug, n), "")) for n in nums}
+    check(all(want_labels.values()), f"{label}: 件名のかっこの中が取れない議案があります {[n for n, v in want_labels.items() if not v]}")
+    check(gab.get("labels") == want_labels and list((gab.get("labels") or {}).keys()) == nums, f"{label}: 札の議案の名前（件名のかっこの中）が違います")
+    check(gab.get("tagged") == [x for x in s_about if x], f"{label}: review の about_bills.tagged が、やり取りの札を記録の順に並べたものと違います")
+    drs = [d for d in drafts_of(slug) if d.get("committee") == r["committee"] and list(d.get("bill_numbers") or []) == nums]
+    check(len(drs) == 1, f"{label}: 札を数え直す下書きが1つに決まりません（{len(drs)}）")
+    d_about = [about_bills_of(e) for e in drs[0]["shinsa"].get("exchanges") or []] if len(drs) == 1 else []
+    d_tagged = [x for x in d_about if x]
+    d_unnamed = [n for n in nums if not any(n in x for x in d_about)]
+    g_tagged = gab.get("tagged") or []
+    g_unnamed = [n for n in nums if not any(n in x for x in g_tagged)]
+    check(len(d_about) == len(src_ex) and d_tagged == g_tagged, f"{label}: 札のあるやり取りの数か札が、下書きから数えたものと違います（生成 {len(g_tagged)} / 下書き {len(d_tagged)}）")
+    check(g_unnamed == d_unnamed, f"{label}: 名指しの問いが無い議案が、下書きから数えたものと違います（生成 {len(g_unnamed)} / 下書き {len(d_unnamed)}）")
+    about_bills_totals["reviews"] += 1
+    if bill_number != nums[0]:
+        return None
+    about_bills_totals["groups"] += 1
+    about_bills_totals["bills"] += len(nums)
+    about_bills_totals["tagged"] += len(d_tagged)
+    about_bills_totals["unnamed"] += len(d_unnamed)
+    return (
+        f"    {nums[0]}〜{nums[-1]}（{len(nums)}件）: 札のあるやり取り {len(d_tagged)} / 札の無いやり取り {len(src_ex) - len(d_tagged)}"
+        f"（2つ以上の議案 {sum(1 for x in d_tagged if len(x) > 1)}） / 名指しの問いが無い議案 {len(d_unnamed)}（下書きから数えた数と同じ）"
+    )
 # 採決のあとの協議（令和6年3月の議第39号。まとめたファイルの shinsa.after_vote。2026-12-17 追加）
 CR_AFTER_VOTE_KEYS = {"announced", "opening", "statements", "decided", "next_day"}
 CR_AFTER_VOTE_STATEMENT_KEYS = {"no", "speaker", "speaker_is_member", "summary"}
@@ -791,6 +906,7 @@ def verify_committee_reviews(gen: dict) -> str:
     """委員会の審査の照合。期待する値は、まとめたファイル（*.committee.json）からここで別に組み立てる。"""
     gen_rs = gen.get("committeeReviews", [])
     bill_keys = {(b["session_slug"], b["bill_number"]) for b in gen["bills"]}
+    bill_name_of = {(b["session_slug"], b["bill_number"]): b["name"] for b in gen["bills"]}
     by_key = {}
     for g in gen_rs:
         k = (g.get("session_slug"), g.get("bill_number"), g.get("committee_name"))
@@ -884,6 +1000,9 @@ def verify_committee_reviews(gen: dict) -> str:
             sav = r["shinsa"].get("after_vote")
             if sav:
                 want_rkeys = want_rkeys | {"after_vote"}
+            s_about = [about_bills_of(se) for se in r["shinsa"]["exchanges"]]
+            if any(s_about):
+                want_rkeys = want_rkeys | {"about_bills"}
             sres = r["shinsa"]["results"]
             if any(x.get("bill_result") is False for x in sres):
                 want_rkeys = want_rkeys | {"result_kinds"}
@@ -932,7 +1051,8 @@ def verify_committee_reviews(gen: dict) -> str:
                 if len(set(hs)) != 1:
                     for wr_, h in zip(want_rounds, hs):
                         wr_["honkaigi_shitsugi"] = h
-                check(len({(x["date"], x.get("committee")) for x in want_rounds}) == len(want_rounds), f"{label}: 論点整理の回の日（と委員会）が重なっています")
+                # 同じ日の回は、委員会か議案が違えばよい（令和5年12月の総務環境 議第106〜108号。2026-12-18）
+                check(len({(x["date"], x.get("committee"), tuple(x["bills"])) for x in want_rounds}) == len(want_rounds), f"{label}: 論点整理の回の日・委員会・議案が重なっています")
                 grounds = rv.get("ronten_rounds")
                 check(isinstance(grounds, list) and len(grounds) == len(want_rounds), f"{label}: 論点整理の回の数が違います")
                 for i, (wr, gr) in enumerate(zip(want_rounds, grounds or []), start=1):
@@ -1109,7 +1229,11 @@ def verify_committee_reviews(gen: dict) -> str:
                 # 質疑の途中の委員長の言葉（9月から）：まとめたファイルに chair があるやり取りだけ、chair を持つ
                 sch = se.get("chair") or []
                 want_keys = CR_EXCHANGE_KEYS | ({"chair"} if sch else set()) | (CR_PART_EXCHANGE_KEYS if sparts else set()) | ({"questioner_committee"} if srg else set())
+                if s_about[i_ex]:
+                    want_keys = want_keys | {"about_bills"}
                 check(set(ge) == want_keys, f"{w}: 項目が違います {sorted(set(ge) ^ want_keys)}")
+                ab_file = part_file[se["part"]] if sparts else r["shinsa"]["file"]
+                verify_about_bills_exchange(w, se, ge, nums, segs, lambda f=ab_file: record_lines_of(f))
                 if srg:
                     in_roster = [c for c, names in committee_roster.items() if se["questioner"] in names]
                     check(ge.get("questioner_committee") == se.get("questioner_committee"), f"{w}: questioner_committee がまとめたファイルと違います")
@@ -1226,6 +1350,9 @@ def verify_committee_reviews(gen: dict) -> str:
                 else:
                     check(gu is None, f"{w}: まとめたファイルに無い untouched があります")
 
+            ab_line = verify_about_bills_review(label, slug, r, rv, bill_number, bill_name_of)
+            if ab_line:
+                count_lines.append(ab_line)
             gpts = rv.get("points") or []
             spts = srt["points"] if srt else []
             check(len(gpts) == len(spts), f"{label}: 論点の数が違います")
@@ -1379,6 +1506,8 @@ def verify_committee_reviews(gen: dict) -> str:
     return (
         f"  委員会の審査 {n_reviews} 件 / やり取り {n_ex} / 答弁の要約 {n_ans}。"
         f"文はまとめたファイルと一字も違わず、数と尋ねた委員は数えたものと同じ。理事者・事務局の氏名 0（一覧 {n_staff} 人で確かめた）\n"
+        f"  どの議案についての問いかの札：札を持つ審査 {about_bills_totals['reviews']}（一括審査 {about_bills_totals['groups']} まとまり・{about_bills_totals['bills']} 件）"
+        f" / 札のあるやり取り {about_bills_totals['tagged']} / 名指しの問いが無い議案 {about_bills_totals['unnamed']}。札の番号はまとまりの議案の中、数は下書きから数えた数と同じ\n"
         + "\n".join(count_lines)
     )
 

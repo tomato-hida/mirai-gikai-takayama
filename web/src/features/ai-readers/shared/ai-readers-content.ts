@@ -24,6 +24,15 @@ export type AiReadersSessionEntrance = {
   committeeReviewPointCount: number;
   committeeReviewMissingPointCount: number;
   committeeReviewNoRontenBillCount: number;
+  /**
+   * どの議案についての問いかの札がある一括審査の数（2026-12-18、令和5年 第3段階。aboutBillsSessionCounts）。
+   * 札がある一括審査が無い会期は null か項目なし（行を出さない。0とも出さない）
+   */
+  committeeReviewAboutBills?: {
+    groupCount: number;
+    billCount: number;
+    unnamedBillCount: number;
+  } | null;
 };
 
 export type AiReadersDynamic = {
@@ -94,6 +103,8 @@ function sessionEntranceSections(
       );
       const counts = committeeReviewCountsLine(e);
       if (counts) lines.push(counts);
+      const about = aboutBillsLine(e);
+      if (about) lines.push(about);
     }
   }
   lines.push(
@@ -133,10 +144,27 @@ export function committeeReviewCountsLine(
   return parts.length > 0 ? `　　${parts.join("")}` : null;
 }
 
+/**
+ * 会期ごとの入口の、どの議案についての問いかの札の1行（2026-12-18、令和5年 第3段階）。
+ * 札がある一括審査がある会期だけ（無い会期は null。0とも出さない）
+ */
+export function aboutBillsLine(
+  e: Pick<AiReadersSessionEntrance, "committeeReviewAboutBills">
+): string | null {
+  const a = e.committeeReviewAboutBills;
+  if (!a || a.groupCount <= 0) return null;
+  return `　　一括審査のうち、問いごとに議案の札を付けたもの：${a.groupCount}まとまり（${a.billCount}議案）。そのうち、名指しの問いが記録に見当たらない議案：${a.unnamedBillCount}。`;
+}
+
+/** 「委員会の審査の読み方」の、どの議案についての問いかの札の説明（札がある会期があるときだけ出す） */
+export const ABOUT_BILLS_READING_LINE =
+  "・一括して審査された議案の一部（会期ごとの入口に数があります）は、問いごとに「どの議案についての問いか」の札を付けています。札を付けたのはこのサイトで、よりどころは記録の字（問いか答弁に出る議案番号か施設の名前）です。札の無い問いが、その議案に関わらないという意味ではありません。";
+
 /** 「委員会の審査の読み方」。委員会の審査がある議案が0件なら節ごと出さない */
 function committeeReviewSections(
   count: number,
-  totalBillCount: number
+  totalBillCount: number,
+  hasAboutBills = false
 ): AiReadersSection[] {
   if (count <= 0) return [];
   return [
@@ -162,6 +190,8 @@ function committeeReviewSections(
         "・記録で伏せ字になっている所は、そう書いています。中身は書いていません。",
         "・上のメニューの「委員会」は、この欄がある議案の一覧です。質疑の数は、委員の問いと、それへの答弁の組を1問と数えています。",
         "・一括して審査された議案は、同じ論点と質疑を、それぞれの議案のページに出しています。質疑の数（○問）は、まとまりで1回だけ数えています。議案の数（○件）は1件ずつ数えています。",
+        // どの議案についての問いかの札がある会期があるときだけ（2026-12-18）。無ければ前のまま
+        ...(hasAboutBills ? [ABOUT_BILLS_READING_LINE] : []),
         "・一括して審査された議案で、論点整理が議案によって別の日に行われたときは、委員長のまとめを日ごとに載せ、論点の表に、どの日の論点かを書いています。",
         "・2つの委員会の連合審査会で説明と質疑が行われた議案（令和6年12月の議第100号）は、連合審査会の質疑を、付託された委員会の審査の欄に載せ、問いをした委員の名前のそばに、その委員の委員会を書いています。付託された委員会では質疑は無く、委員間討議と採決が行われました。論点は、2つの委員会の論点整理から、委員会ごとに分けて載せています。",
         "・継続審査とするかの採決が行われた議案は、その採決の結果を「継続審査とするかの採決」として、議案の結果とは分けて載せています。",
@@ -210,7 +240,8 @@ export function buildAiReadersDocument(
       },
       ...committeeReviewSections(
         dynamic.committeeReviewCount,
-        totalBillCount(dynamic.sessionEntrances)
+        totalBillCount(dynamic.sessionEntrances),
+        dynamic.sessionEntrances.some((e) => aboutBillsLine(e) !== null)
       ),
       {
         heading: "令和7年以前の会期について",

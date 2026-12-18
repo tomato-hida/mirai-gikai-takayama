@@ -66,7 +66,10 @@ export async function BillDetailLayout({
           </div>
 
           {/* 高山市版: 委員会の審査（版で変わらない。無い議案では出さない） */}
-          <CommitteeReviewSection reviews={committeeReviews} />
+          <CommitteeReviewSection
+            reviews={committeeReviews}
+            billNumber={bill.bill_number}
+          />
 
           <BillContent bill={bill} />
         </BillDetailClient>
@@ -131,7 +134,10 @@ export async function BillDetailLayout({
           </div>
 
           {/* 高山市版: 委員会の審査（版で変わらない。無い議案では出さない） */}
-          <CommitteeReviewSection reviews={committeeReviews} />
+          <CommitteeReviewSection
+            reviews={committeeReviews}
+            billNumber={bill.bill_number}
+          />
 
           <BillContent bill={bill} />
         </Container>

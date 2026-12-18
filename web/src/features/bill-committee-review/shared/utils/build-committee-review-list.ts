@@ -218,6 +218,37 @@ export function totalCommitteeReviewCounts(
   };
 }
 
+/** どの議案についての問いかの札がある一括審査の、会期ごとの数（会期ごとの入口の1行。2026-12-18） */
+export type AboutBillsSessionCounts = {
+  /** 札がある一括審査のまとまりの数（委員会と joint_key で1回） */
+  groupCount: number;
+  /** そのまとまりの議案の数（1件ずつ） */
+  billCount: number;
+  /** そのうち、その議案を名指しした問い（札）が1つも無い議案の数 */
+  unnamedBillCount: number;
+};
+
+/**
+ * 会期の一覧の行から、どの議案についての問いかの札がある一括審査の数を数える。
+ * 札がある一括審査が無い会期は null（0とは出さない。札を付けていないことと、名指しの問いが無いことを取り違えさせないため）
+ */
+export function aboutBillsSessionCounts(
+  records: readonly CommitteeReviewListRecord[]
+): AboutBillsSessionCounts | null {
+  const rows = records.filter(
+    (r) => Array.isArray(r.aboutBillsTagged) && r.jointKey !== null
+  );
+  if (rows.length === 0) return null;
+  const groups = new Set(rows.map((r) => `${r.committeeName}:${r.jointKey}`));
+  return {
+    groupCount: groups.size,
+    billCount: rows.length,
+    unnamedBillCount: rows.filter(
+      (r) => !(r.aboutBillsTagged ?? []).some((x) => x.includes(r.billNumber))
+    ).length,
+  };
+}
+
 /** 行の論点整理と審査の日（閉会中の継続審査の議案の行に出す）：「論点整理：令和6年10月11日　審査：令和6年10月18日」 */
 function datesLine(r: CommitteeReviewListRecord): string {
   const parts: string[] = [];

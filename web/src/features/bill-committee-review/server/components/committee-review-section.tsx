@@ -54,11 +54,42 @@ const EXCHANGES_CLAMP =
   "after:bg-linear-to-t after:from-white after:to-transparent peer-checked:after:hidden";
 // 区切りを持つ議案（3月の議第28号）：区切りごとに畳み、閉じた高さは 240px（案B）
 const PART_CLAMP = EXCHANGES_CLAMP.replace("max-h-[600px]", "max-h-[240px]");
+// どの議案についての問いかの札（令和5年12月の指定管理者の一括審査2つ）：この議案についての問いは目立つ色（塗り）、
+// ほかの議案についての問いは控えめな色（枠線）
+// 狭い幅で2行に折れても詰まって見えないように、角の丸い四角（inline-block・行の間を少しあける）。議案番号の途中では折らない
+const ABOUT_BILLS_SELF =
+  "inline-block rounded-md bg-primary px-2 py-0.5 leading-snug font-semibold text-primary-foreground";
+const ABOUT_BILLS_OTHER =
+  "inline-block rounded-md border border-gray-300 px-2 py-0.5 leading-snug text-mirai-text-secondary";
+
+/** 札の文の中の議案番号（「議第145号」）を、途中で折らない */
+function AboutBillsLabel({ label }: { label: string }) {
+  const parts = label.split(/(議第[0-9０-９]+号)/);
+  return (
+    <>
+      {parts.map((p, i) =>
+        /^議第[0-9０-９]+号$/.test(p) ? (
+          // biome-ignore lint/suspicious/noArrayIndexKey: 文を切っただけの並びで、変わらない
+          <span key={i} className="whitespace-nowrap">
+            {p}
+          </span>
+        ) : (
+          p
+        )
+      )}
+    </>
+  );
+}
 // 区切りの表：幅の狭い画面（sm 未満）では1つの区切りを1つの箱に積む。審査の日と質疑の数は途中で折らない
 const PART_CELL_NOWRAP = `${CELL_COUNT} whitespace-nowrap`;
 
 interface CommitteeReviewSectionProps {
   reviews: CommitteeReviewRecord[];
+  /**
+   * いま見ている議案の番号。どの議案についての問いかの札がある一括審査（令和5年12月の指定管理者の2つ）で、
+   * 「この議案」の札と数に使う。ほかの審査の画面は変わらない
+   */
+  billNumber?: string | null;
 }
 
 /**
@@ -68,6 +99,7 @@ interface CommitteeReviewSectionProps {
  */
 export function CommitteeReviewSection({
   reviews,
+  billNumber = null,
 }: CommitteeReviewSectionProps) {
   if (reviews.length === 0) {
     return null;
@@ -77,7 +109,7 @@ export function CommitteeReviewSection({
       {reviews.map((record, i) => (
         <CommitteeReview
           key={record.committee_name}
-          view={buildCommitteeReviewView(record)}
+          view={buildCommitteeReviewView(record, billNumber)}
           anchorId={i === 0 ? COMMITTEE_REVIEW_ANCHOR : undefined}
           toggleId={`committee-review-toggle-${i}`}
           discussionToggleId={`committee-review-discussion-toggle-${i}`}
@@ -114,8 +146,9 @@ function CommitteeReview({
       <h2 className="text-[22px] font-bold mb-4">委員会の審査</h2>
       <div className="bg-white rounded-lg border p-5 pc:p-6 space-y-6 break-words">
         <ul className="space-y-1 text-sm leading-relaxed">
-          {view.summaryLines.map((line) => (
-            <li key={line}>{line}</li>
+          {view.summaryLines.map((line, i) => (
+            // 同じ日の論点整理が3回ある一括審査（令和5年12月 議第106〜108号）では、同じ文の行が並ぶので、何行目かも鍵に入れる
+            <li key={`${i}:${line}`}>{line}</li>
           ))}
         </ul>
 
@@ -309,6 +342,12 @@ function CommitteeReview({
             toggleId={toggleId}
             collapsible={view.exchanges.length >= CLAMP_MIN_EXCHANGES}
             bodyClassName={EXCHANGES}
+            intro={
+              // どの議案についての問いかの札がある一括審査だけ：見出しのすぐ下に説明と数（畳んでいても見える）
+              view.aboutBillsIntro && (
+                <AboutBillsIntro intro={view.aboutBillsIntro} />
+              )
+            }
           >
             {/* 質疑が0問の議案は、2行だけ（畳まない） */}
             {view.noQuestionLines && (
@@ -518,6 +557,17 @@ function ExchangeItem({ e }: { e: CommitteeExchangeView }) {
                 {l}
               </span>
             ))}
+            {/* どの議案についての問いかの札（令和5年12月の指定管理者の一括審査2つ）。この議案のものは目立つ色、ほかは控えめな色 */}
+            {e.aboutBills && (
+              <span
+                className={
+                  e.aboutBills.self ? ABOUT_BILLS_SELF : ABOUT_BILLS_OTHER
+                }
+                data-about-bills={e.aboutBills.self ? "self" : "other"}
+              >
+                <AboutBillsLabel label={e.aboutBills.label} />
+              </span>
+            )}
           </>
         }
       />
@@ -564,6 +614,22 @@ function ExchangeItem({ e }: { e: CommitteeExchangeView }) {
           {line}
         </p>
       ))}
+    </div>
+  );
+}
+
+/** どの議案についての問いかの札がある一括審査の、質疑の欄の頭の説明と数の1行 */
+function AboutBillsIntro({
+  intro,
+}: {
+  intro: NonNullable<
+    ReturnType<typeof buildCommitteeReviewView>["aboutBillsIntro"]
+  >;
+}) {
+  return (
+    <div className="space-y-1 border-t border-gray-300 px-4 py-3 text-sm leading-relaxed">
+      <p className="text-xs text-mirai-text-secondary">{intro.note}</p>
+      {intro.countLine && <p className="font-semibold">{intro.countLine}</p>}
     </div>
   );
 }
@@ -643,9 +709,12 @@ function ClampedBlock({
   collapsible,
   bodyClassName,
   clampClassName = EXCHANGES_CLAMP,
+  intro,
   children,
 }: {
   label: string;
+  /** 見出しのすぐ下に、畳まずに出すもの（どの議案についての問いかの札がある一括審査の説明と数） */
+  intro?: ReactNode;
   /** 見出しの前の小さい札（採決のあとの協議だけ） */
   badge?: string;
   /** 見出しの id（区切りの表から飛ぶ先）。飛んだ先で固定のヘッダーに隠れないように scroll-mt を付ける */
@@ -676,6 +745,7 @@ function ClampedBlock({
       ) : (
         <p className="px-4 py-3 text-sm font-semibold">{label}</p>
       )}
+      {intro}
       {collapsible && (
         <input type="checkbox" id={toggleId} className="peer sr-only" />
       )}

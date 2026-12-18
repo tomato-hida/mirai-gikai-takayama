@@ -630,8 +630,59 @@ def build_after_vote(av: dict, members: set[str], where: str) -> dict:
     }
 
 
-def build_committee_review(r: dict, where: str) -> tuple[dict, str]:
-    """下書き1件 → 画面に出す形（review）と、検索だけに使う文（search_text）。"""
+def bill_name_paren(name: str) -> str | None:
+    """件名の終わりのかっこの中（「指定管理者の指定について（飛騨たかね工房　ほか2施設）」→「飛騨たかね工房　ほか2施設」。
+    かっこの中のかっこはそのまま：「…について（パスカル清見（道の駅付帯施設））」→「パスカル清見（道の駅付帯施設）」）。無ければ None"""
+    i = name.find("（")
+    if i < 0 or not name.endswith("）"):
+        return None
+    inner = name[i + 1 : -1]
+    depth = 0
+    for ch in inner:
+        depth += {"（": 1, "）": -1}.get(ch, 0)
+        if depth < 0:
+            return None
+    return inner if inner and depth == 0 else None
+
+
+def build_about_bills(r: dict, where: str, bill_names: dict[str, str] | None) -> tuple[list[list[str] | None], dict | None]:
+    """どの議案についての問いか（まとめたファイルのやり取りの about_bills。令和5年12月の指定管理者の一括審査2つ。2026-12-18 追加）。
+    やり取りごとの札（議案番号の配列。札の無いやり取りは None）と、review の about_bills（札が1つも無ければ None）を返す。
+    review の about_bills は {labels: {議案番号: 件名のかっこの中}（まとまりの議案の順）, tagged: [札のあるやり取りの札を記録の順に]}。
+    labels は、ほかの議案についての問いの札（「議第143号（飛騨たかね工房　ほか2施設）についての問い」）に使う。
+    tagged は、画面の側で議案ごとの数を数えるため（会期ごとの入口。review の中の1つの値だけを引く）。clue は落とす"""
+    nums = list(r["bill_numbers"])
+    tags: list[list[str] | None] = []
+    for e in r["shinsa"]["exchanges"]:
+        w = f"{where} やり取り{e.get('no')}"
+        if "about_bills" not in e:
+            tags.append(None)
+            continue
+        ab = e["about_bills"]
+        # merge は札の無いもの（null・bills が空）を落とすので、まとめたファイルの項目は {bills（1つ以上）, clue} だけ
+        if not isinstance(ab, dict) or set(ab) != {"bills", "clue"} or not ab["bills"] or not ab["clue"]:
+            fail(f"{w}: about_bills は {{bills（1つ以上）, clue}} の形だけ（今 {ab!r}）")
+        bills = list(ab["bills"])
+        if len(nums) < 2:
+            fail(f"{w}: about_bills は一括審査のまとまりだけが持てます")
+        if not set(bills) <= set(nums) or len(set(bills)) != len(bills) or bills != [n for n in nums if n in bills]:
+            fail(f"{w}: about_bills の議案 {bills} が、まとまりの議案の中に、まとまりの順で重ならずにありません")
+        tags.append(bills)
+    if not any(tags):
+        return tags, None
+    labels: dict[str, str] = {}
+    for n in nums:
+        name = (bill_names or {}).get(n)
+        paren = bill_name_paren(name) if name else None
+        if not paren:
+            fail(f"{where}: about_bills の札に使う、{n} の件名のかっこの中がありません（件名 {name!r}）")
+        labels[n] = paren
+    return tags, {"labels": labels, "tagged": [x for x in tags if x]}
+
+
+def build_committee_review(r: dict, where: str, bill_names: dict[str, str] | None = None) -> tuple[dict, str]:
+    """下書き1件 → 画面に出す形（review）と、検索だけに使う文（search_text）。
+    bill_names は、この会期の議案番号 → 件名（どの議案についての問いかの札がある一括審査だけが使う）。"""
     sh = r["shinsa"]
     exchanges_src = sh["exchanges"]
     members = committee_members(r)
@@ -701,8 +752,9 @@ def build_committee_review(r: dict, where: str) -> tuple[dict, str]:
         if per_round_honkaigi:
             for rd, h in zip(rounds, hs):
                 rd["honkaigi_shitsugi"] = h
-        if len({(x["date"], x.get("committee")) for x in rounds}) != len(rounds):
-            fail(f"{where}: 論点整理の回の日が重なっています")
+        # 同じ日の回は、委員会か議案が違えばよい（令和5年12月の総務環境 議第106〜108号：12月6日に1件ずつ3回。2026-12-18）
+        if len({(x["date"], x.get("committee"), tuple(x["bills"])) for x in rounds}) != len(rounds):
+            fail(f"{where}: 論点整理の回の日・委員会・議案が重なっています")
         nos = {p["no"] for p in points}
         if not set(round_of) <= nos:
             fail(f"{where}: ronten.more の point_nos に、論点に無い番号があります")
@@ -718,8 +770,9 @@ def build_committee_review(r: dict, where: str) -> tuple[dict, str]:
     elif any("committee" in x for x in (rt["points"] if rt else [])):
         fail(f"{where}: 別の委員会の論点整理の回が無いのに、論点が committee を持っています")
 
+    about_tags, about_bills = build_about_bills(r, where, bill_names)
     exchanges = []
-    for e in exchanges_src:
+    for e, about_tag in zip(exchanges_src, about_tags):
         w = f"{where} {'区切り' + str(e['part']) + ' ' if 'part' in e else ''}やり取り{e['no']}"
         if e.get("question_quote"):
             question, is_quote = e["question_quote"], True
@@ -776,6 +829,9 @@ def build_committee_review(r: dict, where: str) -> tuple[dict, str]:
         if chair:
             # 質疑の途中の委員長の言葉（9月から）。無いやり取りは項目を持たない（3月・6月の review は変えない）
             ex["chair"] = chair
+        if about_tag:
+            # どの議案についての問いか（令和5年12月の指定管理者の一括審査2つ）の札。札の無いやり取りと、ほかの審査は項目を持たない
+            ex["about_bills"] = about_tag
         exchanges.append(ex)
 
     dis = sh["discussion"]
@@ -860,6 +916,9 @@ def build_committee_review(r: dict, where: str) -> tuple[dict, str]:
         # 論点が無い議案は「論点のほか」も無いので other を持たない
         review["other"] = {"count": len(others), "questioners": questioners_of(others)}
     review["exchanges"] = exchanges
+    if about_bills:
+        # どの議案についての問いかの札がある一括審査（令和5年12月の指定管理者の2つ）だけ。ほかの審査の review は変えない
+        review["about_bills"] = about_bills
     nq = sh.get("no_question")
     if nq:
         # 質疑が0問の議案だけ、委員長の言葉（「質疑はないようですので」）を持つ（行番号は落とす）。3月の分は持たない
@@ -936,8 +995,9 @@ def build_committee_review(r: dict, where: str) -> tuple[dict, str]:
     return review, "\n".join(parts)
 
 
-def convert_committee_reviews(bill_keys: set[tuple[str, str]]) -> list[dict]:
-    """takayama/committee/*.committee.json → bill_committee_reviews の行（会期の slug と議案番号が鍵）。"""
+def convert_committee_reviews(bill_keys: set[tuple[str, str]] | dict[tuple[str, str], str]) -> list[dict]:
+    """takayama/committee/*.committee.json → bill_committee_reviews の行（会期の slug と議案番号が鍵）。
+    bill_keys は (会期の slug, 議案番号) の組。dict（組 → 件名）なら、どの議案についての問いかの札に件名のかっこの中を使う"""
     out: list[dict] = []
     seen: set[tuple[str, str, str]] = set()
     for path in sorted(COMMITTEE_DIR.glob(f"*{COMMITTEE_SUFFIX}")):
@@ -950,7 +1010,8 @@ def convert_committee_reviews(bill_keys: set[tuple[str, str]]) -> list[dict]:
                 fail(f"{where}: bill_numbers が空です")
             if r.get("session") != slug:
                 fail(f"{where}: session が {slug} ではありません")
-            review, search_text = build_committee_review(r, where)
+            names = {n: bill_keys[(slug, n)] for n in nums if (slug, n) in bill_keys} if isinstance(bill_keys, dict) else None
+            review, search_text = build_committee_review(r, where, names)
             # 一括審査は、まとまりの議案それぞれに同じ review と同じ数の行を作る。1件だけの議案は joint_key が null
             joint_key = "・".join(nums) if len(nums) > 1 else None
             for n in nums:
@@ -1022,7 +1083,7 @@ def main() -> None:
     for path in sorted(DATA_DIR.glob(f"*{QUESTIONS_SUFFIX}")):
         general_questions.extend(convert_questions(path, {s["slug"] for s in sessions}))
 
-    committee_reviews = convert_committee_reviews({(b["session_slug"], b["bill_number"]) for b in bills})
+    committee_reviews = convert_committee_reviews({(b["session_slug"], b["bill_number"]): b["name"] for b in bills})
 
     # 議案・一般質問の id（UUID v5）が重なったら止める（名前が重なったときも、ここで止まる）
     ids_seen: dict[str, str] = {}
@@ -1159,6 +1220,7 @@ export interface TakayamaSeedCommitteeExchange {{
   part?: number;
   part_no?: number;
   questioner_committee?: string;
+  about_bills?: string[];
 }}
 
 export interface TakayamaSeedCommitteePart {{
@@ -1213,6 +1275,7 @@ export interface TakayamaSeedCommitteeReview {{
       decided: string[];
       next_day: {{ date: string; words: {{ role: string; text: string }}[] }};
     }};
+    about_bills?: {{ labels: Record<string, string>; tagged: string[][] }};
   }};
   search_text: string;
   exchange_count: number;

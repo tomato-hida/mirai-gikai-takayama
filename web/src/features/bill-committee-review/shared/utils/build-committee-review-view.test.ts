@@ -175,6 +175,7 @@ describe("buildCommitteeReviewView", () => {
       no: 1,
       questioner: "水野千惠子委員",
       questionerCommittee: null,
+      aboutBills: null,
       pointLabels: ["論点③"],
       question: "どう算出したか。",
       answers: [{ role: "指令課長", summary: "答えた。", dateNote: null }],
@@ -1120,6 +1121,35 @@ describe("連合審査会・別の委員会の論点整理の回・議案の結�
     expect(v.notes).toEqual(COMMITTEE_REVIEW_NOTES);
   });
 
+  it("同じ日の論点整理の回が2つ以上（令和5年12月の議第106〜108号）：本会議の質疑の行に回の議案番号を添える", () => {
+    const round = (bill: string) => ({
+      date: "2023-12-06",
+      bills: [bill],
+      sources: [bill],
+      honkaigi_shitsugi: "本会議における質疑はありませんでした。",
+    });
+    const v = buildCommitteeReviewView(
+      record(
+        { ronten_date: "2023-12-06", shinsa_dates: ["2023-12-14"] },
+        {
+          joint_bills: ["議第106号", "議第107号", "議第108号"],
+          ronten_rounds: [
+            round("議第106号"),
+            round("議第107号"),
+            round("議第108号"),
+          ],
+          points: [],
+        }
+      )
+    );
+    const lines = v.summaryLines.filter((l) => l.startsWith("本会議の質疑"));
+    expect(lines).toEqual([
+      "本会議の質疑（令和5年12月6日の論点整理・議第106号）：「本会議における質疑はありませんでした。」",
+      "本会議の質疑（令和5年12月6日の論点整理・議第107号）：「本会議における質疑はありませんでした。」",
+      "本会議の質疑（令和5年12月6日の論点整理・議第108号）：「本会議における質疑はありませんでした。」",
+    ]);
+  });
+
   it("連合審査会の無い議案は、注記・出典・札・まとめの行がこれまでのまま", () => {
     const v = buildCommitteeReviewView(record());
     expect(v.notes).toEqual(COMMITTEE_REVIEW_NOTES);
@@ -1265,5 +1295,139 @@ describe("採決のあとの協議（令和6年3月の議第39号）", () => {
     expect(b.summaryLines).toEqual(a.summaryLines);
     expect(b.notes).toEqual(a.notes);
     expect(b.discussion).toEqual(a.discussion);
+  });
+});
+
+describe("buildCommitteeReviewView のどの議案についての問いかの札（令和5年12月の指定管理者の一括審査）", () => {
+  const bills = ["議第143号", "議第144号", "議第145号"];
+  const labels = {
+    議第143号: "飛騨たかね工房　ほか2施設",
+    議第144号: "道の駅ななもり清見",
+    議第145号: "飛驒民俗村",
+  };
+  function ex(no: number, about?: string[]): CommitteeExchange {
+    return {
+      no,
+      questioner: "益田大輔",
+      questioner_title: "委員",
+      points: [],
+      question: `問い${no}`,
+      question_is_quote: false,
+      answers: [{ role: "商工課長", summary: `答弁${no}` }],
+      untouched: null,
+      ...(about ? { about_bills: about } : {}),
+    };
+  }
+  const tagged = record(
+    {},
+    {
+      joint_bills: bills,
+      points: [],
+      exchanges: [
+        ex(1, ["議第145号"]),
+        ex(2),
+        ex(3, ["議第143号", "議第145号"]),
+        ex(4, ["議第143号"]),
+      ],
+      about_bills: {
+        labels,
+        tagged: [["議第145号"], ["議第143号", "議第145号"], ["議第143号"]],
+      },
+    }
+  );
+
+  it("その議案のページ：この議案の札は目立つ方、ほかの議案は件名のかっこの中、札の無い問いは札なし、記録の順のまま", () => {
+    const v = buildCommitteeReviewView(tagged, "議第145号");
+    expect(v.exchanges.map((e) => e.key)).toEqual([1, 2, 3, 4]);
+    expect(v.exchanges.map((e) => e.aboutBills)).toEqual([
+      { label: "この議案（議第145号）についての問い", self: true },
+      null,
+      {
+        label:
+          "議第143号（飛騨たかね工房　ほか2施設）とこの議案（議第145号）についての問い",
+        self: true,
+      },
+      {
+        label: "議第143号（飛騨たかね工房　ほか2施設）についての問い",
+        self: false,
+      },
+    ]);
+    expect(v.aboutBillsIntro).toEqual({
+      note: "この質疑は、議第143号から議第145号までの3件を一括して審査したものです。問いか答弁に議案番号か施設の名前が出ているものにだけ、どの議案についての問いかの札を付けています。札の無い問いは、全体についての問いか、どの議案についての問いかが記録の字から決まらない問いです。",
+      countLine: "この議案についての問い：2（一括審査の質疑4のうち）",
+    });
+  });
+
+  it("2つにまたがる問いは、ほかの議案のページでは番号を2つ並べる（控えめな方）", () => {
+    const v = buildCommitteeReviewView(tagged, "議第144号");
+    expect(v.exchanges[2].aboutBills).toEqual({
+      label:
+        "議第143号（飛騨たかね工房　ほか2施設）と議第145号（飛驒民俗村）についての問い",
+      self: false,
+    });
+    expect(v.exchanges.every((e) => !e.aboutBills?.self)).toBe(true);
+  });
+
+  it("名指しの問いが無い議案は、0のときの言い方", () => {
+    const v = buildCommitteeReviewView(tagged, "議第144号");
+    expect(v.aboutBillsIntro?.countLine).toBe(
+      "この議案を名指しした問いは、記録に見当たりません（3件を一括した質疑4は、下に並べています）"
+    );
+  });
+
+  it("議案が分からないときは数の行を出さず、札はどれも控えめな方", () => {
+    const v = buildCommitteeReviewView(tagged);
+    expect(v.aboutBillsIntro?.countLine).toBeNull();
+    expect(v.exchanges[0].aboutBills?.self).toBe(false);
+  });
+
+  it("札の無い審査は、前のまま（札も説明も無い）", () => {
+    const v = buildCommitteeReviewView(record(), "議第19号");
+    expect(v.aboutBillsIntro).toBeNull();
+    expect(v.exchanges.every((e) => e.aboutBills === null)).toBe(true);
+  });
+
+  it("続き番号でない一括審査は「、」でつなぐ", () => {
+    const v = buildCommitteeReviewView(
+      record(
+        {},
+        {
+          joint_bills: ["議第130号", "議第132号"],
+          exchanges: [ex(1, ["議第130号"])],
+          about_bills: {
+            labels: { 議第130号: "A", 議第132号: "B" },
+            tagged: [["議第130号"]],
+          },
+        }
+      ),
+      "議第132号"
+    );
+    expect(v.aboutBillsIntro?.note).toMatch(
+      /^この質疑は、議第130号、議第132号の2件を一括して審査したものです。/
+    );
+  });
+
+  it("委員間討議の〔…〕の行は「」に入れず、記録の字のまま（「省略」の言葉は足さない）", () => {
+    const v = buildCommitteeReviewView(
+      record(
+        {},
+        {
+          discussion: {
+            held: false,
+            quotes: [
+              "本案について、委員間討議の申出はありませんか。",
+              "〔「なし」と呼ぶ者あり〕",
+            ],
+            statements: [],
+            closing: null,
+          },
+        }
+      )
+    );
+    const line = v.summaryLines.find((x) => x.startsWith("委員間討議："));
+    expect(line).toBe(
+      "委員間討議：「本案について、委員間討議の申出はありませんか。」〔「なし」と呼ぶ者あり〕"
+    );
+    expect(v.summaryLines.join("")).not.toContain("省略");
   });
 });

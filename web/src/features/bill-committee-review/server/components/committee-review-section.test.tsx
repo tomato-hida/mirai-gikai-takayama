@@ -843,3 +843,84 @@ describe("CommitteeReviewSection の採決のあとの協議（令和6年3月の
     expect(screen.queryByText("決まったこと")).toBeNull();
   });
 });
+
+describe("CommitteeReviewSection のどの議案についての問いかの札", () => {
+  function about(): CommitteeReviewRecord {
+    const r = record(4);
+    r.review.joint_bills = ["議第143号", "議第144号", "議第145号"];
+    r.review.exchanges[0].about_bills = ["議第145号"];
+    r.review.exchanges[2].about_bills = ["議第143号", "議第145号"];
+    r.review.about_bills = {
+      labels: {
+        議第143号: "飛騨たかね工房　ほか2施設",
+        議第144号: "道の駅ななもり清見",
+        議第145号: "飛驒民俗村",
+      },
+      tagged: [["議第145号"], ["議第143号", "議第145号"]],
+    };
+    return r;
+  }
+
+  it("問いの頭の行に札を出し、この議案のものと、ほかの議案のものを見分ける。説明と数は見出しのすぐ下（畳んだ本文の外）", () => {
+    const { container } = render(
+      <CommitteeReviewSection reviews={[about()]} billNumber="議第145号" />
+    );
+    // 札の文は、議案番号を折らない span で分かれるので、札の箱の文字（textContent）で見る
+    const tagEls = [...container.querySelectorAll("[data-about-bills]")];
+    expect(tagEls).toHaveLength(2);
+    expect(
+      tagEls.map((x) => [x.textContent, x.getAttribute("data-about-bills")])
+    ).toEqual([
+      ["この議案（議第145号）についての問い", "self"],
+      [
+        "議第143号（飛騨たかね工房　ほか2施設）とこの議案（議第145号）についての問い",
+        "self",
+      ],
+    ]);
+    // 議案番号は途中で折らない
+    const nowrap = [...tagEls[1].querySelectorAll(".whitespace-nowrap")].map(
+      (x) => x.textContent
+    );
+    expect(nowrap).toEqual(["議第143号", "議第145号"]);
+    const count = screen.getByText(
+      "この議案についての問い：2（一括審査の質疑4のうち）"
+    );
+    // 説明と数は、高さを抑える本文（チェックボックスの次の箱）の外で、チェックボックスより前にある
+    const toggle = container.querySelector('input[type="checkbox"]');
+    expect(toggle).not.toBeNull();
+    expect(
+      count.compareDocumentPosition(toggle as Element) &
+        Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+    expect(
+      screen.getByText(/^この質疑は、議第143号から議第145号まで/)
+    ).toBeInTheDocument();
+  });
+
+  it("ほかの議案のページでは、札は控えめな方。名指しの問いが無い議案は0のときの言い方", () => {
+    const { container } = render(
+      <CommitteeReviewSection reviews={[about()]} billNumber="議第144号" />
+    );
+    const tags = [...container.querySelectorAll("[data-about-bills]")];
+    expect(tags.map((x) => x.getAttribute("data-about-bills"))).toEqual([
+      "other",
+      "other",
+    ]);
+    expect(
+      screen.getByText(
+        "この議案を名指しした問いは、記録に見当たりません（3件を一括した質疑4は、下に並べています）"
+      )
+    ).toBeInTheDocument();
+  });
+
+  it("札の無い審査は、札も説明も出さない（議案番号を渡しても前のまま）", () => {
+    const plain = render(<CommitteeReviewSection reviews={[record(4)]} />);
+    const html = plain.container.innerHTML;
+    plain.unmount();
+    const withNumber = render(
+      <CommitteeReviewSection reviews={[record(4)]} billNumber="議第3号" />
+    );
+    expect(withNumber.container.innerHTML).toBe(html);
+    expect(withNumber.container.querySelector("[data-about-bills]")).toBeNull();
+  });
+});

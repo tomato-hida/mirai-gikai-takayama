@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { CommitteeReviewListRecord } from "../types";
 import {
+  aboutBillsSessionCounts,
   buildCommitteeReviewList,
   compareBillNumber,
   partsPointLabel,
@@ -456,5 +457,46 @@ describe("閉会中の継続審査の札", () => {
       null,
       "論点整理：令和6年10月11日　審査：令和6年10月18日",
     ]);
+  });
+});
+
+describe("aboutBillsSessionCounts（どの議案についての問いかの札。2026-12-18）", () => {
+  it("札がある一括審査が無い会期は null（0とは数えない）", () => {
+    expect(
+      aboutBillsSessionCounts([rec({}), rec({ jointKey: "議第1号・議第2号" })])
+    ).toBeNull();
+    expect(aboutBillsSessionCounts([])).toBeNull();
+  });
+
+  it("まとまりの数・議案の数・名指しの問いが無い議案の数（2つにまたがる札はどちらにも数える）", () => {
+    const tagged = [["議第2号"], ["議第2号", "議第3号"]];
+    const jk = "議第1号・議第2号・議第3号";
+    const rows = ["議第1号", "議第2号", "議第3号"].map((n) =>
+      rec({ billNumber: n, jointKey: jk, aboutBillsTagged: tagged })
+    );
+    const other = rec({
+      billNumber: "議第9号",
+      committeeName: "福祉文教委員会",
+      jointKey: "議第9号・議第10号",
+      aboutBillsTagged: [["議第9号"]],
+    });
+    const other2 = rec({
+      billNumber: "議第10号",
+      committeeName: "福祉文教委員会",
+      jointKey: "議第9号・議第10号",
+      aboutBillsTagged: [["議第9号"]],
+    });
+    expect(
+      aboutBillsSessionCounts([
+        ...rows,
+        other,
+        other2,
+        rec({ billNumber: "議第20号" }),
+      ])
+    ).toEqual({
+      groupCount: 2,
+      billCount: 5,
+      unnamedBillCount: 2,
+    });
   });
 });

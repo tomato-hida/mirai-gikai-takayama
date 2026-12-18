@@ -67,6 +67,12 @@
 - 出席者の一覧に載っていない理事者の見出しを、記録のファイルと行番号で指し、役職だけを当てる（speaker は null）
   （令和7年3月14日の予算決算の735・738行「◎森本総務課職員」）
 
+例外（ROSTER_GROUP_LINES）:
+- 出席者の一覧で、欄の名前（「理事者」）の字が抜けている所を、記録のファイルと行番号で（その行から始まる欄）指す
+  （令和5年12月18日の産業建設委員会の17行：「市長　田中　明君」の行の頭に「理事者」が無く、そのままでは
+  市長からあとが出席議員の欄に入る）。指した行から、その欄として読む。指した行が一覧の続きの行でないとき、
+  その行で欄が変わらないとき（もう同じ欄のとき）は止まる。この表に無いファイルは、これまでと同じ
+
 行番号は 1 から数える（CRLF を1つの改行として数える）。標準ライブラリだけで動く。
 """
 
@@ -212,6 +218,18 @@ FILES = [
     "2024-03-19_yosan-kessan_shinsa.txt",
     "2024-03-21_yosan-kessan_shinsa.txt",
     "2024-03-22_yosan-kessan_shinsa.txt",
+    # 令和5年第5回定例会（12月）総務環境委員会
+    "2023-12-06_soumu-kankyou_ronten.txt",
+    "2023-12-14_soumu-kankyou_shinsa.txt",
+    # 令和5年第5回定例会（12月）福祉文教委員会（13日は追加の議第170・171号の論点整理）
+    "2023-12-06_fukushi-bunkyou_ronten.txt",
+    "2023-12-13_fukushi-bunkyou_ronten.txt",
+    "2023-12-15_fukushi-bunkyou_shinsa.txt",
+    # 令和5年第5回定例会（12月）産業建設委員会
+    "2023-12-06_sangyou-kensetsu_ronten.txt",
+    "2023-12-18_sangyou-kensetsu_shinsa.txt",
+    # 令和5年第5回定例会（12月）予算決算特別委員会（互選と議第164〜168・172号）
+    "2023-12-19_yosan-kessan_shinsa.txt",
 ]
 
 # 行の頭に全角の空白が無いが、前の発言の続きとして扱う行（記録のファイル → 行番号。1 から数える）
@@ -262,6 +280,12 @@ HEADING_CHAR_VARIANTS: dict[str, dict[str, str]] = {
     "2024-12-17_sangyou-kensetsu_shinsa.txt": {"崎": "﨑"},
 }
 
+# 出席者の一覧で、欄の名前の字が抜けている行（記録のファイル → 行番号 → 欄の名前）
+ROSTER_GROUP_LINES: dict[str, dict[int, str]] = {
+    # 17行「　…市長　…田中　明君」の頭に「理事者」が無い（2026-12-18、令和5年12月18日の産業建設）
+    "2023-12-18_sangyou-kensetsu_shinsa.txt": {17: "理事者"},
+}
+
 HEAD_RE = re.compile(r"^([○◆◎])([^　\s]+)　")
 CONT_RE = re.compile(r"^　(?!　)\S")
 # 出席者の一覧の行：「出席議員　…委員長　…西本泰輝君」「　…　榎　隆司君」
@@ -278,11 +302,13 @@ def fail(msg: str) -> None:
     sys.exit(1)
 
 
-def read_roster(lines: list[str]) -> list[dict]:
+def read_roster(lines: list[str], name: str = "") -> list[dict]:
     """冒頭の出席者の一覧を読む。役職が空の行は、前の行の役職を引き継ぐ。"""
     roster: list[dict] = []
     group = None
     role = None
+    group_lines = ROSTER_GROUP_LINES.get(name, {})
+    used_group_lines: set[int] = set()
     for i, line in enumerate(lines):
         if HEAD_RE.match(line) or line.startswith("　　　　　午"):
             break
@@ -291,6 +317,11 @@ def read_roster(lines: list[str]) -> list[dict]:
             group, body = g.group(1), g.group(2)
         elif group and ROSTER_CONT_RE.match(line):
             body = ROSTER_CONT_RE.match(line).group(1)
+            if i + 1 in group_lines:
+                if group_lines[i + 1] == group:
+                    fail(f"{name}: 欄の名前の抜けとして指した {i + 1} 行は、もう {group} の欄です")
+                group, role = group_lines[i + 1], None
+                used_group_lines.add(i + 1)
         else:
             if line.strip() == "" and group:
                 break
@@ -315,6 +346,8 @@ def read_roster(lines: list[str]) -> list[dict]:
         roster.append(item)
     if not roster:
         fail("出席者の一覧が見つかりません")
+    if used_group_lines != set(group_lines):
+        fail(f"{name}: 欄の名前の抜けとして指した行 {sorted(set(group_lines) - used_group_lines)} が、一覧の続きの行ではありません")
     return roster
 
 
@@ -363,7 +396,7 @@ def resolve_heading(heading: str, marker: str, roster: list[dict]) -> dict:
 def split_file(name: str) -> dict:
     raw = (SRC_DIR / name).read_bytes().decode("utf-8")
     lines = raw.split("\r\n")
-    roster = read_roster(lines)
+    roster = read_roster(lines, name)
     segments: list[dict] = []
     cont_lines = CONTINUATION_LINES.get(name, set())
     used_cont: set[int] = set()

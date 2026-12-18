@@ -687,5 +687,178 @@ class SessionTableTest(unittest.TestCase):
         self.assertEqual([p["no"] for p in b["parts"]], list(range(1, 10)))
 
 
+R5 = "reiwa5-12-teireikai"
+
+
+def r5_group(cdir: str, first: str) -> dict:
+    return next(b for b in ct.SESSIONS[R5][cdir]["bills"] if b["bill_numbers"][0] == first)
+
+
+class FileNameRuleTest(unittest.TestCase):
+    """下書きのファイル名（2026-12-18）：前からの会期は「・」でつなぐまま、令和5年12月からは続き番号の3件以上を「〜」で。"""
+
+    def test_old_sessions_joined(self) -> None:
+        # 前からの会期の表のどのまとまりも、ファイル名は「・」でつないだもの（名前を変えない）
+        for s in ct.JOINED_NAME_SESSIONS:
+            for c in ct.SESSIONS[s].values():
+                for b in c["bills"]:
+                    self.assertEqual(ct.file_key(b["bill_numbers"], s), "・".join(b["bill_numbers"]))
+        self.assertEqual(ct.JOINED_NAME_SESSIONS, set(ct.SESSIONS) - {R5})
+
+    def test_old_drafts_names(self) -> None:
+        # 前からの会期の下書きのファイル名・区切りのフォルダ名に「〜」は無い（新しい会期は「〜」の形を使う）
+        for s in ct.JOINED_NAME_SESSIONS:
+            for p in (ct.DRAFTS_ROOT / s).rglob("*.json"):
+                self.assertNotIn("〜", str(p.relative_to(ct.DRAFTS_ROOT)))
+
+    def test_new_session(self) -> None:
+        self.assertEqual(ct.file_key([f"議第{n}号" for n in range(136, 163)], R5), "議第136号〜議第162号")
+        self.assertEqual(ct.file_key(["議第106号", "議第107号", "議第108号"], R5), "議第106号〜議第108号")
+        self.assertEqual(ct.file_key(["議第113号", "議第114号"], R5), "議第113号・議第114号")
+        self.assertEqual(ct.file_key(["議第164号"], R5), "議第164号")
+        self.assertEqual(ct.file_key(["議第63号", "議第68号", "議第69号"], R5), "議第63号・議第68号・議第69号")
+        self.assertEqual(ct.file_key(["議第1号", "議第2号", "認第3号"], R5), "議第1号・議第2号・認第3号")
+        self.assertEqual(ct.file_key(["議第107号", "議第108号", "議第109号"], "reiwa6-12-teireikai"), "議第107号・議第108号・議第109号")
+
+    def test_find_bill_both_forms(self) -> None:
+        for name in ("議第136号〜議第162号", "・".join(f"議第{n}号" for n in range(136, 163)), "議第150号"):
+            cdir, _, b = ct.find_bill(name, R5)
+            self.assertEqual((cdir, b["bill_numbers"][0]), ("sangyou-kensetsu", "議第136号"))
+        _, _, b = ct.find_bill("議第107号・議第108号・議第109号・議第110号・議第111号・議第112号・議第113号", "reiwa6-12-teireikai")
+        self.assertEqual(len(b["bill_numbers"]), 7)
+
+    def test_check_wants_new_name(self) -> None:
+        # 令和5年12月の27件の下書きを「・」の名前で置くと、ファイル名で止まる（中身の bill_numbers が正）
+        b = r5_group("sangyou-kensetsu", "議第136号")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name, want in (("・".join(b["bill_numbers"])[:40] + ".json", True), ("議第136号〜議第162号.json", False)):
+                dst = root / R5 / "sangyou-kensetsu" / name
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                dst.write_text(json.dumps({"bill_numbers": b["bill_numbers"], "session": R5, "committee": "産業建設委員会"}, ensure_ascii=False), encoding="utf-8")
+                saved = ct.DRAFTS_ROOT
+                ct.DRAFTS_ROOT = root
+                try:
+                    errs = ct.check_draft(dst, quiet=True)  # 中身の無い下書きなので、ほかの誤りも出る
+                finally:
+                    ct.DRAFTS_ROOT = saved
+                self.assertEqual(any("は 議第136号〜議第162号.json" in e for e in errs), want, errs[:3])
+
+
+class AboutBillsTest(unittest.TestCase):
+    """やり取りの about_bills（どの議案のことか。2026-12-18）：指定管理者の一括審査の2つのまとまりだけ。記録の行で確かめる。"""
+
+    def setUp(self) -> None:
+        self.b = r5_group("sangyou-kensetsu", "議第136号")
+        sh = ct.SESSIONS[R5]["sangyou-kensetsu"]["shinsa"]
+        self.lines = ct.load_lines(sh["file"])
+        a, z = self.b["range"]
+        self.sp = {s["start_line"]: s for s in ct.speeches(ct.load_split(sh["file"])) if a <= s["start_line"] <= z}
+        # 235行：片野委員の問い（236行で議第138号の番号と施設の名前を挙げる）。答弁は次の ◎
+        self.q = 235
+        self.ans = min(ln for ln, s in self.sp.items() if s["marker"] == "◎" and ln > self.q)
+        self.word = "パスカル清見"
+        self.cl = 236  # 問いの発言の2行目（開始行でなくても、発言の中の行ならよい）
+        self.assertIn(self.word, self.lines[self.cl - 1])
+
+    def run_check(self, about, b=None) -> list[str]:
+        e = {"no": 1, "question_lines": [self.q], "answers": [{"lines": [self.ans]}], "about_bills": about}
+        errs: list[str] = []
+        ct.check_about_bills("やり取り1", e, b or self.b, self.sp, self.lines, errs)
+        return errs
+
+    def test_ok(self) -> None:
+        self.assertEqual(self.run_check({"bills": ["議第138号"], "clue": f"「{self.word}」（{self.cl}行）"}), [])
+
+    def test_empty_ok(self) -> None:
+        self.assertEqual(self.run_check({"bills": [], "clue": None}), [])
+        self.assertEqual(self.run_check(None), [])
+
+    def test_outside_group(self) -> None:
+        errs = self.run_check({"bills": ["議第116号"], "clue": f"「{self.word}」（{self.cl}行）"})
+        self.assertTrue(any("bill_numbers）にありません" in e for e in errs), errs)
+
+    def test_order_and_dup(self) -> None:
+        errs = self.run_check({"bills": ["議第145号", "議第143号"], "clue": f"「{self.word}」（{self.cl}行）"})
+        self.assertTrue(any("まとまりの順" in e for e in errs), errs)
+        errs = self.run_check({"bills": ["議第138号", "議第138号"], "clue": f"「{self.word}」（{self.cl}行）"})
+        self.assertTrue(any("同じ番号が2つ" in e for e in errs), errs)
+
+    def test_clue_needed_and_checked(self) -> None:
+        self.assertTrue(any("clue がありません" in e for e in self.run_check({"bills": ["議第138号"], "clue": None})))
+        self.assertTrue(any("（○行）の形" in e for e in self.run_check({"bills": ["議第138号"], "clue": self.word})))
+        self.assertTrue(any("行にありません" in e for e in self.run_check({"bills": ["議第138号"], "clue": f"「飛騨民俗村です」（{self.cl}行）"})))
+        self.assertTrue(any("clue は null" in e for e in self.run_check({"bills": [], "clue": f"「{self.word}」（{self.cl}行）"})))
+
+    def test_clue_line_in_exchange(self) -> None:
+        # 「」の字が行にあっても、このやり取りの問い・答弁の発言の外の行なら止まる
+        other = next(ln for ln, s in self.sp.items() if s["marker"] == "◆" and ln > self.ans + 5)
+        word = ct.line_body(self.lines[other - 1])[:6]
+        errs = self.run_check({"bills": ["議第138号"], "clue": f"「{word}」（{other}行）"})
+        self.assertTrue(any("問いか答弁の発言の中にありません" in e for e in errs), errs)
+
+    def test_shape(self) -> None:
+        self.assertTrue(any("{bills, clue}" in e for e in self.run_check(["議第138号"])))
+        self.assertTrue(any("{bills, clue}" in e for e in self.run_check({"bills": ["議第138号"]})))
+
+    def test_only_allowed_groups(self) -> None:
+        # 令和5年12月のほかの一括審査（議第113・114号）・令和6年12月の一括審査では使えない
+        for b in (r5_group("fukushi-bunkyou", "議第113号"), r5_group("soumu-kankyou", "議第106号"),
+                  next(x for x in ct.SESSIONS["reiwa6-12-teireikai"]["fukushi-bunkyou"]["bills"] if len(x["bill_numbers"]) == 7)):
+            errs = self.run_check({"bills": [], "clue": None}, b=b)
+            self.assertTrue(any("about_bills_allowed" in e for e in errs), errs)
+        allowed = [(s, b["bill_numbers"][0]) for s, cs in ct.SESSIONS.items() for c in cs.values() for b in c["bills"] if b.get("about_bills_allowed")]
+        self.assertEqual(allowed, [(R5, "議第116号"), (R5, "議第136号")])
+
+    def test_old_draft_with_about_bills(self) -> None:
+        # 前の会期の一括審査の下書き（令和6年12月の福祉文教 議第107〜113号）に足すと、check で止まる
+        rel = ("reiwa6-12-teireikai", "fukushi-bunkyou", "議第107号・議第108号・議第109号・議第110号・議第111号・議第112号・議第113号.json")
+        src = ct.DRAFTS_ROOT.joinpath(*rel)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            dst = root.joinpath(*rel)
+            dst.parent.mkdir(parents=True)
+            shutil.copy(src, dst)
+            saved = ct.DRAFTS_ROOT
+            ct.DRAFTS_ROOT = root
+            try:
+                self.assertEqual(ct.check_draft(dst, quiet=True), [])
+                d = json.loads(dst.read_text(encoding="utf-8"))
+                d["shinsa"]["exchanges"][0]["about_bills"] = {"bills": ["議第107号"], "clue": "「図書館」（1行）"}
+                dst.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+                errs = ct.check_draft(dst, quiet=True)
+            finally:
+                ct.DRAFTS_ROOT = saved
+        self.assertTrue(any("about_bills_allowed" in e for e in errs), errs)
+
+    def test_note_fields(self) -> None:
+        d = {"shinsa": {"exchanges": [{"about_bills": {"bills": ["議第138号"], "clue": "「x」（1行）"}}]}}
+        self.assertIn(("exchanges[0].about_bills.clue", "「x」（1行）"), ct.note_fields(d))
+
+
+class R5SessionTableTest(unittest.TestCase):
+    """令和5年12月定例会の表：4委員会・21のまとまり・69件、論点が委員長のまとめの行にそのままある。"""
+
+    def test_count(self) -> None:
+        cs = ct.SESSIONS[R5]
+        self.assertEqual([len(c["bills"]) for c in cs.values()], [5, 8, 2, 6])
+        self.assertEqual(sum(len(b["bill_numbers"]) for c in cs.values() for b in c["bills"]), 69)
+
+    def test_points_in_sources(self) -> None:
+        for c in ct.SESSIONS[R5].values():
+            for b in c["bills"]:
+                rt = b.get("ronten", c["ronten"])
+                if rt is None:
+                    self.assertEqual(b["points"], [])
+                    continue
+                r = ct.load_lines(rt["file"])
+                more = {no: m for m in b.get("ronten_more", []) for no in m["point_nos"]}
+                for i, p in enumerate(b["points"], 1):
+                    m = more.get(i)
+                    rr = ct.load_lines(m["file"]) if m else r
+                    srcs = [ct.line_body(rr[ln - 1]) for ln in (m["source_lines"] if m else b["source_lines"])]
+                    self.assertTrue(any(p in s for s in srcs), (b["bill_numbers"], p))
+
+
 if __name__ == "__main__":
     unittest.main()
