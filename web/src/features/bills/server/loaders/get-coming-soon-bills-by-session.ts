@@ -1,7 +1,7 @@
 import { unstable_cache } from "next/cache";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
-import { CACHE_TAGS } from "@/lib/cache-tags";
+import { CACHE_TAGS, DATA_CACHE_REVALIDATE_SECONDS } from "@/lib/cache-tags";
 import type { ComingSoonBill } from "../../shared/types";
 import {
   findComingSoonBills,
@@ -56,7 +56,7 @@ const _getCachedComingSoonBillsBySession = unstable_cache(
   },
   ["coming-soon-bills-by-session"],
   {
-    revalidate: 600,
+    revalidate: DATA_CACHE_REVALIDATE_SECONDS,
     tags: [CACHE_TAGS.BILLS],
   }
 );

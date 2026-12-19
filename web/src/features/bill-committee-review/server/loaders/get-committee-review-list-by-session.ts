@@ -1,6 +1,6 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
-import { CACHE_TAGS } from "@/lib/cache-tags";
+import { CACHE_TAGS, DATA_CACHE_REVALIDATE_SECONDS } from "@/lib/cache-tags";
 import type { CommitteeReviewListRecord } from "../../shared/types";
 import { findCommitteeReviewListBySession } from "../repositories/bill-committee-review-repository";
 
@@ -13,7 +13,7 @@ export const getCommitteeReviewListBySession = unstable_cache(
     findCommitteeReviewListBySession(councilSessionId),
   ["committee-review-list-by-session"],
   {
-    revalidate: 600,
+    revalidate: DATA_CACHE_REVALIDATE_SECONDS,
     tags: [CACHE_TAGS.BILLS],
   }
 );

@@ -1,8 +1,8 @@
 import { unstable_cache } from "next/cache";
-import { CACHE_TAGS } from "@/lib/cache-tags";
+import { CACHE_TAGS, DATA_CACHE_REVALIDATE_SECONDS } from "@/lib/cache-tags";
 import type { CouncilSession } from "../../shared/types";
-import { getActiveCouncilSession } from "./get-active-council-session";
 import { findPreviousCouncilSession } from "../repositories/council-session-repository";
+import { getActiveCouncilSession } from "./get-active-council-session";
 
 /**
  * 前回の定例会を取得
@@ -26,7 +26,7 @@ const _getCachedPreviousCouncilSession = unstable_cache(
   },
   ["previous-council-session"],
   {
-    revalidate: 3600, // 1時間
+    revalidate: DATA_CACHE_REVALIDATE_SECONDS,
     tags: [CACHE_TAGS.COUNCIL_SESSIONS],
   }
 );

@@ -2,7 +2,7 @@ import { unstable_cache } from "next/cache";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
 import { getActiveCouncilSession } from "@/features/council-sessions/server/loaders/get-active-council-session";
-import { CACHE_TAGS } from "@/lib/cache-tags";
+import { CACHE_TAGS, DATA_CACHE_REVALIDATE_SECONDS } from "@/lib/cache-tags";
 import type { ComingSoonBill } from "../../shared/types";
 import {
   findComingSoonBills,
@@ -63,7 +63,7 @@ const _getCachedComingSoonBills = unstable_cache(
   },
   ["coming-soon-bills-list"],
   {
-    revalidate: 600, // 10分（600秒）
+    revalidate: DATA_CACHE_REVALIDATE_SECONDS,
     tags: [CACHE_TAGS.BILLS],
   }
 );

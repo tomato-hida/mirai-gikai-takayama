@@ -1,6 +1,6 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
-import { CACHE_TAGS } from "@/lib/cache-tags";
+import { CACHE_TAGS, DATA_CACHE_REVALIDATE_SECONDS } from "@/lib/cache-tags";
 import { findSessionIdsWithPublishedQuestions } from "../repositories/general-questions-repository";
 
 /** 高山市版: 公開の一般質問が1件以上ある会期の id */
@@ -14,7 +14,7 @@ const _getCached = unstable_cache(
   },
   ["session-ids-with-questions"],
   {
-    revalidate: 600,
+    revalidate: DATA_CACHE_REVALIDATE_SECONDS,
     tags: [CACHE_TAGS.GENERAL_QUESTIONS, CACHE_TAGS.COUNCIL_SESSIONS],
   }
 );

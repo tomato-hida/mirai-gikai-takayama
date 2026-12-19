@@ -1,5 +1,5 @@
 import { unstable_cache } from "next/cache";
-import { CACHE_TAGS } from "@/lib/cache-tags";
+import { CACHE_TAGS, DATA_CACHE_REVALIDATE_SECONDS } from "@/lib/cache-tags";
 import type { CommitteeReviewRecord } from "../../shared/types";
 import { findCommitteeReviewsByBillId } from "../repositories/bill-committee-review-repository";
 
@@ -12,7 +12,7 @@ export const getCommitteeReviewsByBillId = unstable_cache(
     findCommitteeReviewsByBillId(billId),
   ["committee-reviews-by-bill-id"],
   {
-    revalidate: 600,
+    revalidate: DATA_CACHE_REVALIDATE_SECONDS,
     tags: [CACHE_TAGS.BILLS],
   }
 );

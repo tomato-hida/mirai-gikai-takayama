@@ -1,17 +1,17 @@
 import { unstable_cache } from "next/cache";
 import { findCommitteeExchangeCountsByBillIds } from "@/features/bill-committee-review/server/repositories/bill-committee-review-repository";
-import { committeeQuestionCountField } from "../../shared/utils/committee-question-count";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
 import { getPreviousCouncilSession } from "@/features/council-sessions/server/loaders/get-previous-council-session";
 import type { CouncilSession } from "@/features/council-sessions/shared/types";
-import { CACHE_TAGS } from "@/lib/cache-tags";
+import { CACHE_TAGS, DATA_CACHE_REVALIDATE_SECONDS } from "@/lib/cache-tags";
 import type { BillWithContent } from "../../shared/types";
+import { committeeQuestionCountField } from "../../shared/utils/committee-question-count";
 import {
+  countPublishedBillsByDietSession,
+  findBillIdsWithPublicInterview,
   findPreviousSessionBills,
   findTagsByBillIds,
-  findBillIdsWithPublicInterview,
-  countPublishedBillsByDietSession,
 } from "../repositories/bill-repository";
 
 const MAX_PREVIEW_BILLS = 5;
@@ -87,7 +87,7 @@ const _getCachedPreviousSessionBills = unstable_cache(
   },
   ["previous-session-bills"],
   {
-    revalidate: 600, // 10分
+    revalidate: DATA_CACHE_REVALIDATE_SECONDS,
     tags: [CACHE_TAGS.BILLS, CACHE_TAGS.INTERVIEW_CONFIGS],
   }
 );
@@ -101,7 +101,7 @@ const _getCachedPreviousSessionBillCount = unstable_cache(
   },
   ["previous-session-bill-count"],
   {
-    revalidate: 600,
+    revalidate: DATA_CACHE_REVALIDATE_SECONDS,
     tags: [CACHE_TAGS.BILLS],
   }
 );

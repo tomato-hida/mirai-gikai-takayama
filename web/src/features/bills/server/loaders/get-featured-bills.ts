@@ -1,15 +1,15 @@
 import { unstable_cache } from "next/cache";
 import { findCommitteeExchangeCountsByBillIds } from "@/features/bill-committee-review/server/repositories/bill-committee-review-repository";
-import { committeeQuestionCountField } from "../../shared/utils/committee-question-count";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
 import { getActiveCouncilSession } from "@/features/council-sessions/server/loaders/get-active-council-session";
-import { CACHE_TAGS } from "@/lib/cache-tags";
+import { CACHE_TAGS, DATA_CACHE_REVALIDATE_SECONDS } from "@/lib/cache-tags";
 import type { BillWithContent } from "../../shared/types";
+import { committeeQuestionCountField } from "../../shared/utils/committee-question-count";
 import {
+  findBillIdsWithPublicInterview,
   findFeaturedBillsWithContents,
   findTagsByBillIds,
-  findBillIdsWithPublicInterview,
 } from "../repositories/bill-repository";
 
 /**
@@ -65,7 +65,7 @@ const _getCachedFeaturedBills = unstable_cache(
   },
   ["featured-bills-list"],
   {
-    revalidate: 600, // 10分（600秒）
+    revalidate: DATA_CACHE_REVALIDATE_SECONDS,
     tags: [CACHE_TAGS.BILLS, CACHE_TAGS.INTERVIEW_CONFIGS],
   }
 );

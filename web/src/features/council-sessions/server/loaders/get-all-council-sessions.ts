@@ -1,5 +1,5 @@
 import { unstable_cache } from "next/cache";
-import { CACHE_TAGS } from "@/lib/cache-tags";
+import { CACHE_TAGS, DATA_CACHE_REVALIDATE_SECONDS } from "@/lib/cache-tags";
 import type { CouncilSession } from "../../shared/types";
 import { findAllCouncilSessions } from "../repositories/council-session-repository";
 
@@ -16,7 +16,7 @@ const _getCachedAllCouncilSessions = unstable_cache(
   },
   ["all-council-sessions"],
   {
-    revalidate: 3600, // 1 hour
+    revalidate: DATA_CACHE_REVALIDATE_SECONDS,
     tags: [CACHE_TAGS.COUNCIL_SESSIONS],
   }
 );

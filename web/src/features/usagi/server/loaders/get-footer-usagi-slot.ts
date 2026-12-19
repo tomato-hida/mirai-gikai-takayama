@@ -3,7 +3,7 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import { findLatestUpdatedAts } from "@/features/ai-readers/server/repositories/ai-readers-repository";
 import { latestJapanDate } from "@/features/ai-readers/shared/latest-japan-date";
-import { CACHE_TAGS } from "@/lib/cache-tags";
+import { CACHE_TAGS, DATA_CACHE_REVALIDATE_SECONDS } from "@/lib/cache-tags";
 import { readOrFallback } from "@/lib/read-or-fallback";
 import {
   FOOTER_USAGI_FALLBACK_SLOT,
@@ -20,7 +20,7 @@ const getCachedFooterUsagiSlot = unstable_cache(
     pickFooterUsagiSlot(latestJapanDate(await findLatestUpdatedAts())),
   ["footer-usagi-slot"],
   {
-    revalidate: 600,
+    revalidate: DATA_CACHE_REVALIDATE_SECONDS,
     tags: [
       CACHE_TAGS.BILLS,
       CACHE_TAGS.COUNCIL_SESSIONS,

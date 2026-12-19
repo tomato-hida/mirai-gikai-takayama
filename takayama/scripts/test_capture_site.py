@@ -4,6 +4,7 @@ import sys
 import tempfile
 import threading
 import unittest
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -75,6 +76,69 @@ class TestCapture(unittest.TestCase):
     def test_title_は1行目_svg_の_title_は外さない(self):
         t = cs.visible_text("<svg><title>図</title></svg><p>本文</p><title>ページ | site</title>")
         self.assertEqual(t.split("\n"), ["[title] ページ | site", "図", "本文"])
+
+
+SITEMAP2 = "<urlset>" + "".join(
+    f"<url><loc>https://example.invalid{p}</loc></url>"
+    for p in ["/", "/sessions", "/faq"]
+    + [f"/sessions/s{i}/{k}" for i in range(6) for k in ("bills", "questions")]
+    + [f"/bills/b{i:02d}" for i in range(30)]
+    + [f"/questions/q{i:02d}" for i in range(20)]
+) + "</urlset>"
+
+
+class TestSample(unittest.TestCase):
+    def test_抜き取りは毎回同じで_数が収まる(self):
+        sm = cs.sitemap_paths(SITEMAP2)
+        a, b = cs.sample_paths(sm), cs.sample_paths(sm)
+        self.assertEqual(a, b)
+        self.assertLessEqual(len(a), 60)
+        for p in cs.SAMPLE_FIXED + cs.BIG_BILLS + [cs.NOT_FOUND_BILL]:
+            self.assertIn(p, a)
+        self.assertEqual(sum(1 for p in a if p.startswith("/bills/b")), cs.SAMPLE_BILLS)
+        self.assertEqual(sum(1 for p in a if p.startswith("/questions/q")), cs.SAMPLE_QUESTIONS)
+        self.assertIn("/sessions/s0/bills", a)
+        self.assertIn("/sessions/s5/bills", a)
+
+    def test_会期を指すと_その会期の議案と一般質問を足す(self):
+        body_of = {
+            "/sitemap.xml": SITEMAP2,
+            "/sessions/s2/bills": "".join(f'<a href="/bills/b{i:02d}">' for i in range(15)),
+            "/sessions/s2/questions": "".join(f'<a href="/questions/q{i:02d}">' for i in range(9)),
+        }
+        got = []
+
+        def fetcher(url, timeout=0):
+            path = url.replace("http://x", "")
+            got.append(path)
+            return 200, body_of.get(path, "<html><title>t</title></html>")
+
+        cap = cs.Capturer("http://x", Path(tempfile.mkdtemp()), fetcher=fetcher, sleep=lambda s: None)
+        meta = cap.run("sample", ["s2"])
+        for i in range(cs.SESSION_BILLS):
+            self.assertIn(f"/bills/b{i:02d}", cap.index)
+        for i in range(cs.SESSION_QUESTIONS):
+            self.assertIn(f"/questions/q{i:02d}", cap.index)
+        self.assertEqual(len(got), len(set(got)))  # 同じページを2回取らない
+        self.assertEqual(meta["fetched"], len(got))
+        self.assertLessEqual(meta["pages"], 60)
+
+    def test_本番の全ページは合図なしでは取らない_何も取りにいかない(self):
+        with mock.patch.object(cs, "fetch") as f, mock.patch.object(cs.Capturer, "run") as run:
+            with self.assertRaises(SystemExit) as e:
+                cs.main(["capture", tempfile.mkdtemp(), "--all"])
+            self.assertEqual(e.exception.code, cs.EXIT_NEEDS_APPROVAL)
+            f.assert_not_called()
+            run.assert_not_called()
+
+    def test_本番のふだんは抜き取り_手元は全ページ(self):
+        modes = []
+        with mock.patch.object(cs.Capturer, "run", lambda self, mode="all", sessions=None: modes.append(mode) or {
+            "pages": 0, "sitemap_urls": 0, "workers": 2, "sec": 0, "fetched": 0}):
+            cs.main(["capture", tempfile.mkdtemp()])
+            cs.main(["capture", tempfile.mkdtemp(), "--base", "http://localhost:3002"])
+            cs.main(["capture", tempfile.mkdtemp(), "--all", "--use-cache-quota"])
+        self.assertEqual(modes, ["sample", "all", "all"])
 
 
 class TestClassify(unittest.TestCase):

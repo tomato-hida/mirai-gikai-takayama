@@ -1,6 +1,6 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
-import { CACHE_TAGS } from "@/lib/cache-tags";
+import { CACHE_TAGS, DATA_CACHE_REVALIDATE_SECONDS } from "@/lib/cache-tags";
 import type { CouncilSession } from "../../shared/types";
 import { findCouncilSessionById } from "../repositories/council-session-repository";
 
@@ -17,7 +17,7 @@ const _getCached = unstable_cache(
   // schedule_milestones を足してシェイプが変わったため -v2（CLAUDE.md 規約）
   ["council-session-by-id-v2"],
   {
-    revalidate: 3600,
+    revalidate: DATA_CACHE_REVALIDATE_SECONDS,
     tags: [CACHE_TAGS.COUNCIL_SESSIONS],
   }
 );

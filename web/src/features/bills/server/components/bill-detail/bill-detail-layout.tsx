@@ -36,7 +36,10 @@ export async function BillDetailLayout({
 
   const [interviewConfig, publicReportsResult, committeeReviews] =
     await Promise.all([
-      getInterviewConfig(bill.id),
+      // 高山市版: インタビューを止めているあいだは読まない（議案のページごとに覚える仕組みへ書き込んでいた。運用 第3段階）
+      siteConfig.features.aiInterview
+        ? getInterviewConfig(bill.id)
+        : Promise.resolve(null),
       getPublicReportsByBillId(bill.id),
       isPreview
         ? findCommitteeReviewsByBillIdAdmin(bill.id)

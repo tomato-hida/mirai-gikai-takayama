@@ -1,7 +1,7 @@
 import "server-only";
 import { createPublicClient } from "@mirai-gikai/supabase";
 import { unstable_cache } from "next/cache";
-import { CACHE_TAGS } from "@/lib/cache-tags";
+import { CACHE_TAGS, DATA_CACHE_REVALIDATE_SECONDS } from "@/lib/cache-tags";
 import type { CouncilSession } from "../../shared/types";
 import { parseSessionMilestones } from "../../shared/utils/parse-session-milestones";
 
@@ -37,7 +37,7 @@ const _getCachedCouncilSessionBySlug = unstable_cache(
   },
   ["council-session-by-slug-v2"],
   {
-    revalidate: 3600, // 1時間
+    revalidate: DATA_CACHE_REVALIDATE_SECONDS,
     tags: [CACHE_TAGS.COUNCIL_SESSIONS],
   }
 );

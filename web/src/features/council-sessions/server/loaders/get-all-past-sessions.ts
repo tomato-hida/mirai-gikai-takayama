@@ -1,6 +1,6 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
-import { CACHE_TAGS } from "@/lib/cache-tags";
+import { CACHE_TAGS, DATA_CACHE_REVALIDATE_SECONDS } from "@/lib/cache-tags";
 import type { PastCouncilSession } from "../../shared/types";
 import { findAllPastCouncilSessions } from "../repositories/council-session-repository";
 
@@ -18,7 +18,7 @@ const _getCachedAllPastSessions = unstable_cache(
   // hasBills / hasQuestions を追加したため -v3
   ["all-past-sessions-v3"],
   {
-    revalidate: 3600,
+    revalidate: DATA_CACHE_REVALIDATE_SECONDS,
     tags: [
       CACHE_TAGS.COUNCIL_SESSIONS,
       CACHE_TAGS.BILLS,
