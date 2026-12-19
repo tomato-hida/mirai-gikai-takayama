@@ -143,3 +143,26 @@ describe("buildSitemap", () => {
     expect(home).toEqual({ url: "https://example.jp/" });
   });
 });
+
+describe("buildSitemap（高山市版: 議員。2026-12-19）", () => {
+  it("議員の一覧と議員のページ（氏名は符号化した形）を、一般質問のあと・「AI で読む方へ」の前に入れる", () => {
+    const urls = buildSitemap(
+      input({ memberNames: ["丸山純平", "水野千惠子"] })
+    ).map((e) => e.url);
+    const at = urls.indexOf("https://example.jp/members");
+    expect(at).toBeGreaterThan(0);
+    expect(urls.slice(at, at + 4)).toEqual([
+      "https://example.jp/members",
+      `https://example.jp/members/${encodeURIComponent("丸山純平")}`,
+      `https://example.jp/members/${encodeURIComponent("水野千惠子")}`,
+      "https://example.jp/for-ai-readers",
+    ]);
+    expect(urls.every((u) => /^[\x21-\x7e]+$/.test(u))).toBe(true);
+  });
+
+  it("議員が無ければ /members も入れない（前と同じ）", () => {
+    expect(buildSitemap(input()).some((e) => e.url.includes("/members"))).toBe(
+      false
+    );
+  });
+});

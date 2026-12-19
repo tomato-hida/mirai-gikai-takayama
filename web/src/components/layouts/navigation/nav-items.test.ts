@@ -6,7 +6,7 @@ import {
 } from "./nav-items";
 
 describe("buildPcNavItems", () => {
-  it("全パーツ有効時は首長役職付きの5項目を返す", () => {
+  it("全パーツ有効時は首長役職付きの6項目を返す（高山市版：議員を含む）", () => {
     const items = buildPcNavItems(
       {
         bills: true,
@@ -22,6 +22,7 @@ describe("buildPcNavItems", () => {
       "一般質問",
       "委員会",
       "議案",
+      "議員",
       "町長会見",
     ]);
   });
@@ -37,7 +38,12 @@ describe("buildPcNavItems", () => {
       },
       "町長"
     );
-    expect(items.map((i) => i.label)).toEqual(["ホーム", "一般質問", "定例会"]);
+    expect(items.map((i) => i.label)).toEqual([
+      "ホーム",
+      "一般質問",
+      "定例会",
+      "議員",
+    ]);
   });
 });
 
@@ -118,6 +124,7 @@ describe("buildPcNavItems（高山市版: 委員会）", () => {
       "一般質問",
       "議案",
       "委員会",
+      "議員",
     ]);
     const committee = items.find((i) => i.label === "委員会");
     expect(committee?.href).toBe("/committee-reviews");
@@ -143,11 +150,47 @@ describe("buildPcNavItems（高山市版: 委員会）", () => {
       "ホーム",
       "一般質問",
       "議案",
+      "議員",
     ]);
     expect(
       buildPcNavItems(features, "市長", { hasCommitteeReviews: false }).map(
         (i) => i.label
       )
-    ).toEqual(["ホーム", "一般質問", "議案"]);
+    ).toEqual(["ホーム", "一般質問", "議案", "議員"]);
+  });
+});
+
+describe("buildPcNavItems（高山市版: 議員）", () => {
+  const features = {
+    bills: true,
+    generalQuestions: true,
+    committeeMinutes: false,
+    pressConferences: false,
+    search: true,
+  };
+
+  it("委員会のあとに「議員」（先は /members）。議員のページでも選ばれた形", () => {
+    const items = buildPcNavItems(features, "市長", {
+      hasCommitteeReviews: true,
+    });
+    const member = items.find((i) => i.label === "議員");
+    expect(items.map((i) => i.label).slice(-2)).toEqual(["委員会", "議員"]);
+    expect(member?.href).toBe("/members");
+    expect(member && isNavItemActive(member, "/members")).toBe(true);
+    expect(
+      member &&
+        isNavItemActive(member, `/members/${encodeURIComponent("倉田博之")}`)
+    ).toBe(true);
+    expect(member && isNavItemActive(member, "/bills")).toBe(false);
+  });
+
+  it("議案も一般質問も切ってあるときは出さない", () => {
+    expect(
+      buildPcNavItems({
+        ...features,
+        bills: false,
+        generalQuestions: false,
+      }).map((i) => i.label)
+    ).toEqual(["ホーム"]);
   });
 });

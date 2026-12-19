@@ -6,6 +6,8 @@ import {
   afterVoteReadingLine,
   buildAiReadersDocument,
   committeeReviewCountsLine,
+  MEMBER_ENTRANCES_HEADING,
+  MEMBER_READING_LINES,
   PETITION_READING_LINE,
   PROPOSAL_READING_LINE,
   petitionLine,
@@ -637,5 +639,48 @@ describe("請願の審査の1行と読み方（2026-12-18、令和5年 第11段�
     expect(petitionLine({})).toBeNull();
     const md = toAiReadersMarkdown(doc([plain]));
     expect(md).not.toContain("請願の審査");
+  });
+});
+
+describe("議員ごとの入口（2026-12-19、議員 第1段階）", () => {
+  const base = {
+    sessionNames: ["会期A"],
+    lastUpdated: { year: 2026, month: 12, day: 19 },
+    committeeReviewCount: 0,
+    webUrl: `${PROD_URL}/`,
+    sessionEntrances: [],
+  };
+  const members = [
+    { seat: 1, name: "丸山純平", questionCount: 14, reviewBillCount: 47 },
+    { seat: 2, name: "中村匠郎", questionCount: 9, reviewBillCount: 29 },
+  ];
+
+  it("議席番号の順に、氏名・数・読める形の URL を行の終わりに", () => {
+    const doc = buildAiReadersDocument({ ...base, memberEntrances: members });
+    const s = doc.sections.find((x) => x.heading === MEMBER_ENTRANCES_HEADING);
+    expect(s?.lines).toEqual([
+      `議員ごとのページの URL です。議席番号の順に並べています。議員の一覧は ${PROD_URL}/members にあります。`,
+      `・1番 丸山純平（一般質問 14回、委員会で問いをした議案 47件）：${PROD_URL}/members/丸山純平`,
+      `・2番 中村匠郎（一般質問 9回、委員会で問いをした議案 29件）：${PROD_URL}/members/中村匠郎`,
+    ]);
+    // ページでは URL の所だけがリンクになる
+    expect(splitLineByUrl(s?.lines[1] ?? "").filter((p) => p.isUrl)).toEqual([
+      { text: `${PROD_URL}/members/丸山純平`, isUrl: true },
+    ]);
+    const reading = doc.sections.find(
+      (x) => x.heading === "書いてあることの読み方"
+    );
+    expect(reading?.lines.slice(-4)).toEqual([...MEMBER_READING_LINES]);
+  });
+
+  it("議員が無ければ、節も読み方の3文も出さない（前と同じ）", () => {
+    const doc = buildAiReadersDocument(base);
+    expect(
+      doc.sections.some((x) => x.heading === MEMBER_ENTRANCES_HEADING)
+    ).toBe(false);
+    const reading = doc.sections.find(
+      (x) => x.heading === "書いてあることの読み方"
+    );
+    expect(reading?.lines.some((l) => l.includes("議員のページ"))).toBe(false);
   });
 });

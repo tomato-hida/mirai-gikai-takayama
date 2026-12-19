@@ -64,6 +64,9 @@ SAMPLE_FIXED = [
 # いちばん大きい議案のページ（令和6年3月 議第39号、令和5年9月 認第1号）
 BIG_BILLS = ["/bills/6d867f82-6bd4-58e1-93ff-66fd27680e35", "/bills/228f92e9-8770-5e2e-8585-ec630589330b"]
 NOT_FOUND_BILL = "/bills/00000000-0000-4000-8000-000000000000"
+# 議員の一覧と、議員のページを決まった3人（議員 第2段階。議長をした人・問いが0で委員間討議で発言した行がある人・会派が変わった人）。
+# 氏名の URL はサイトマップと同じ符号化した形。サイトマップに無くても取る（議員のページを出す前は 404 になる）
+SAMPLE_MEMBERS = ["/members"] + ["/members/" + quote(n) for n in ("榎隆司", "倉田博之", "西本泰輝")]
 SAMPLE_SESSIONS = 3  # 会期の一覧を取る会期の数（サイトマップの並びの、はじめ・まんなか・おわり）
 SAMPLE_BILLS = 8
 SAMPLE_QUESTIONS = 4
@@ -132,7 +135,7 @@ def sample_paths(sitemap: list[str]) -> list[str]:
              if p in in_map]
     bills = sorted(p for p in sitemap if p.startswith("/bills/") and p not in BIG_BILLS)
     questions = sorted(p for p in sitemap if p.startswith("/questions/"))
-    out = SAMPLE_FIXED + BIG_BILLS + [NOT_FOUND_BILL] + lists + spread(bills, SAMPLE_BILLS) + spread(questions, SAMPLE_QUESTIONS)
+    out = SAMPLE_FIXED + SAMPLE_MEMBERS + BIG_BILLS + [NOT_FOUND_BILL] + lists + spread(bills, SAMPLE_BILLS) + spread(questions, SAMPLE_QUESTIONS)
     return list(dict.fromkeys(out))
 
 

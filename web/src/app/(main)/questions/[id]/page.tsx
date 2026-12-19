@@ -11,6 +11,7 @@ import { questionHasAnswers } from "@/features/general-questions/shared/utils/an
 import { formatQuestionDate } from "@/features/general-questions/shared/utils/format-question-date";
 import { buildQuestionSourceBox } from "@/features/general-questions/shared/utils/question-source-box";
 import { questionTypeLabel } from "@/features/general-questions/shared/utils/question-type-label";
+import { MemberNameLink } from "@/features/members/server/components/member-name-link";
 import { routes } from "@/lib/routes";
 import { toSafeExternalUrl } from "@/lib/utils/safe-url";
 
@@ -79,7 +80,8 @@ export default async function GeneralQuestionDetailPage({ params }: Props) {
       </div>
       <div className="mb-6">
         <h1 className="font-rounded text-2xl font-bold text-mirai-text pc:text-3xl">
-          {question.questioner_name} 議員
+          {/* 高山市版: 氏名を議員のページへのリンクに（議員の表にいる人だけ。2026-12-19、議員 第1段階） */}
+          <MemberNameLink name={question.questioner_name} /> 議員
         </h1>
         <p className="mt-1 text-sm text-mirai-text-secondary">
           {question.questioner_party && (

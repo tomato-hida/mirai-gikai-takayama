@@ -1343,6 +1343,138 @@ def convert_committee_reviews(bill_keys: set[tuple[str, str]] | dict[tuple[str, 
     return out
 
 
+MEMBERS_FILE = REPO_ROOT / "takayama" / "data" / "members" / "members.json"
+MEMBERS_OUT_FILE = REPO_ROOT / "web" / "src" / "features" / "members" / "shared" / "members-data.generated.ts"
+MEMBERS_BEGIN = "/* BEGIN_MEMBERS_JSON */"
+MEMBERS_END = "/* END_MEMBERS_JSON */"
+
+
+def bill_number_sort_key(n: str) -> tuple:
+    """議案番号の並び（web の compareBillNumber と同じ：議第を先に、数字は数として）"""
+    m = re.match(r"^(.*?)第(\d+)号", n)
+    if not m:
+        return (2, n, 10**9, n)
+    return (0 if m[1] == "議" else 1, m[1], int(m[2]), n)
+
+
+def member_committee_years(members: dict, name: str) -> list[dict]:
+    """正副委員長の報告の年ごとに、その年の常任委員会の所属と、委員長・副委員長の印"""
+    out = []
+    for c in members["committee_chairs"]:
+        assigned = next(
+            s["committees"]
+            for s in members["standing_committees"]
+            if s["from"] <= c["from"] and (s["until"] is None or c["from"] < s["until"])
+        )
+        for cname, ms in assigned.items():
+            if name in ms:
+                roles = c["committees"][cname]
+                role = "委員長" if roles["委員長"] == name else "副委員長" if roles["副委員長"] == name else None
+                out.append({"from": c["from"], "until": c["until"], "committee": cname, "role": role})
+    return out
+
+
+def build_members_index(sessions: list[dict], bills: list[dict], committee_reviews: list[dict], general_questions: list[dict]) -> dict:
+    """議員の表（data/members/members.json）と、議員ごとの委員会の問いの索引（web の生成物に入れる）。
+    問いの数え方はサイトと同じ：やり取り（review.exchanges）の問いをした人に1つ。請願の審査の、審査の日の答えの無い問い
+    （petition.unanswered）も、その人の問いに数える（exchange_count と同じ）。一括審査は、まとまりで1回。
+    請願の参考人招致のやり取り（petition.hearing.exchanges）は別の数（hearing）。
+    委員間討議で発言したか（discussion.statements の委員の発言）は印だけ。問いが0でも、委員間討議で発言した議案は入れる
+    （questions 0・discussion true。議員 第2段階。問いをした議案の数には入れない）"""
+    members = json.loads(MEMBERS_FILE.read_text(encoding="utf-8"))
+    names = [m["name"] for m in members["members"]]
+    bill_id = {(b["session_slug"], b["bill_number"]): b["id"] for b in bills}
+    start = {s["slug"]: s["start_date"] for s in sessions}
+
+    groups: dict[tuple[str, str, str], dict] = {}
+    for r in committee_reviews:
+        key = (r["session_slug"], r["joint_key"] or r["bill_number"], r["committee_name"])
+        if key not in groups:
+            groups[key] = r
+    per: dict[str, list[dict]] = {n: [] for n in names}
+    total = 0
+    for (slug, _, committee), r in groups.items():
+        rv = r["review"]
+        # 一括審査は joint_key（議案番号を「・」でつないだもの）。1件だけの議案は joint_key が null
+        nums = r["joint_key"].split("・") if r["joint_key"] else [r["bill_number"]]
+        asked: dict[str, int] = {}
+        for e in rv["exchanges"]:
+            asked[e["questioner"]] = asked.get(e["questioner"], 0) + 1
+        pet = rv.get("petition") or {}
+        for u in pet.get("unanswered") or []:
+            asked[u["speaker"]] = asked.get(u["speaker"], 0) + 1
+        hearing: dict[str, int] = {}
+        for e in (pet.get("hearing") or {}).get("exchanges") or []:
+            hearing[e["questioner"]] = hearing.get(e["questioner"], 0) + 1
+        spoke = {x["speaker"] for x in rv["discussion"]["statements"] if not x.get("chair")}
+        if sum(asked.values()) != r["exchange_count"]:
+            fail(f"議員の索引：{slug} {committee} {'・'.join(nums)} の問いの数 {sum(asked.values())} が exchange_count {r['exchange_count']} と違います")
+        total += r["exchange_count"]
+        for n in sorted(set(asked) | set(hearing) | spoke):
+            if n not in per:
+                fail(f"議員の索引：問いをした人・委員間討議で発言した人「{n}」が議員の表にありません（{slug} {committee}）")
+            if asked.get(n, 0) == 0 and hearing.get(n, 0) == 0 and n not in spoke:
+                continue
+            per[n].append(
+                {
+                    "session": slug,
+                    "committee": committee,
+                    "committee_order": r["committee_order"],
+                    "bills": [{"id": bill_id[(slug, x)], "number": x} for x in sorted(nums, key=bill_number_sort_key)],
+                    "questions": asked.get(n, 0),
+                    "hearing_questions": hearing.get(n, 0),
+                    "discussion": n in spoke,
+                }
+            )
+    want = sum(r["exchange_count"] for r in groups.values())
+    if total != want or sum(e["questions"] for es in per.values() for e in es) != want:
+        fail(f"議員の索引：問いの合計が会期ごとの質疑の数（{want}）と合いません")
+    for es in per.values():
+        es.sort(key=lambda e: (-int(start[e["session"]].replace("-", "")), e["committee_order"], bill_number_sort_key(e["bills"][0]["number"])))
+    # 断り書きの案B（「議長の間に一般質問をした議長はいません」）が記録と合うか。議長だった期間
+    # （選挙の日から次の選挙の日の前まで）に、その議員の一般質問の日があれば数える。0 のときだけ画面に出す
+    chair_questions = [
+        f"{q['questioner_name']} {q['question_date']}"
+        for p in members["presiding"]
+        if p["role"] == "議長"
+        for q in general_questions
+        if q["questioner_name"] == p["name"] and p["elected_on"] <= q["question_date"] and (p["until"] is None or q["question_date"] < p["until"])
+    ]
+    return {
+        "term_label": members["term_label"],
+        "chair_general_questions": len(chair_questions),
+        "covered_sessions": sorted({r["session_slug"] for r in committee_reviews}, key=lambda x: start[x], reverse=True),
+        "exchange_total": want,
+        "members": [
+            {
+                "seat": m["seat"],
+                "name": m["name"],
+                "parties": m["parties"],
+                "presiding": [{"role": p["role"], "from": p["elected_on"], "until": p["until"]} for p in members["presiding"] if p["name"] == m["name"]],
+                "committees": member_committee_years(members, m["name"]),
+                "reviews": [{k: v for k, v in e.items() if k != "committee_order"} for e in per[m["name"]]],
+            }
+            for m in members["members"]
+        ],
+    }
+
+
+def write_members_index(index: dict) -> None:
+    body = json.dumps(index, ensure_ascii=False, separators=(",", ":"))
+    ts = f"""// このファイルは自動生成です。手で編集しないでください。
+// 生成元: takayama/data/members/members.json（議員の表）、takayama/committee/*.committee.json（委員会の審査）
+// 生成方法: python takayama/scripts/convert_sessions.py（Codespaces では python3）
+// 照合方法: python takayama/scripts/verify_seed.py
+// 議案の名前・会期の名前・一般質問は入れていない（DB から読む）。議案の id は seed の議案の id と同じ（UUID v5）
+
+import type {{ MembersData }} from "./types";
+
+export const membersData: MembersData = {MEMBERS_BEGIN} {body} {MEMBERS_END};
+"""
+    MEMBERS_OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+    MEMBERS_OUT_FILE.write_text(ts, encoding="utf-8", newline="\n")
+
+
 def main() -> None:
     files = [p for p in sorted(DATA_DIR.glob("*.json")) if not p.name.endswith(QUESTIONS_SUFFIX)]
     if not files:
@@ -1630,7 +1762,15 @@ export interface TakayamaSeedData {{
 export const takayamaSeed: TakayamaSeedData = {BEGIN_MARK} {body} {END_MARK};
 """
     OUT_FILE.write_text(ts, encoding="utf-8", newline="\n")
+    members_index = build_members_index(sessions, bills, committee_reviews, general_questions)
+    write_members_index(members_index)
     print(f"生成しました: {OUT_FILE.relative_to(REPO_ROOT)}")
+    print(f"生成しました: {MEMBERS_OUT_FILE.relative_to(REPO_ROOT)}")
+    print(
+        f"  議員 {len(members_index['members'])} 人 / 委員会で問いをした議案の組 {sum(1 for m in members_index['members'] for e in m['reviews'] if e['questions'] or e['hearing_questions'])}"
+        f"（問いが0で委員間討議で発言した組 {sum(1 for m in members_index['members'] for e in m['reviews'] if not e['questions'] and not e['hearing_questions'])}） / "
+        f"問いの合計 {sum(e['questions'] for m in members_index['members'] for e in m['reviews'])}（会期ごとの質疑の数 {members_index['exchange_total']}）"
+    )
     print(f"  会期 {len(sessions)} 件 / 議案 {len(bills)} 件 / タグ {len(tags)} 件 / 一般質問 {len(general_questions)} 件 / 委員会の審査 {len(committee_reviews)} 件")
     for s in sessions:
         n = sum(1 for b in bills if b["session_slug"] == s["slug"])

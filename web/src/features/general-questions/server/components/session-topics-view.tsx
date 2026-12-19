@@ -15,6 +15,7 @@ import {
   Landmark,
 } from "lucide-react";
 import Link from "next/link";
+import { MemberNameLink } from "@/features/members/server/components/member-name-link";
 import { routes } from "@/lib/routes";
 import type { GeneralQuestion } from "../../shared/types";
 import { sessionHasAnswers } from "../../shared/utils/answer-status";
@@ -172,9 +173,15 @@ function TopicCard({
           {questionDate ? `${questionDate}　` : ""}
           {/* 高山市版: 答弁がまだ無い質問は「通告より」 */}
           {entry.hasAnswers ? (
-            <>{entry.questioner.name}議員の質問より</>
+            <>
+              <MemberNameLink name={entry.questioner.name} />
+              議員の質問より
+            </>
           ) : (
-            <>{entry.questioner.name}議員の通告より</>
+            <>
+              <MemberNameLink name={entry.questioner.name} />
+              議員の通告より
+            </>
           )}
         </p>
         <Link

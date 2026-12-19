@@ -1,0 +1,809 @@
+{
+  "_note": "いまの任期（令和5年5月〜）の議員の表。氏名・議席番号・議長と副議長・常任委員会の所属と正副委員長は、会議録の行（source）の字から取った（takayama/scripts/members_tool.py check で、その行にその氏名があることを確かめる）。会派は、一般質問の通告の順序表の字を、会期ごとに data/<会期>.questions.json から写したもの（一般質問をしていない会期の会派は書かない）。議長・副議長の until は次の選挙の日（いまの人は null）。常任委員会の所属は令和5年5月11日と令和7年5月12日の選任、正副委員長は毎年5月の臨時会の報告から。予算決算特別委員会（議長を除く全員が入る）・議会運営委員会・そのほかの特別委員会は持たない。票の数・写真・連絡先・経歴などは持たない。",
+  "term_label": "令和5年5月〜",
+  "seats_source": {
+    "file": "takayama/sources/kaigiroku/2023-05-11_dai1gou.txt",
+    "line": 213
+  },
+  "members": [
+    {
+      "seat": 1,
+      "name": "丸山純平",
+      "parties": [
+        {
+          "party": "みんなで未来をつくる会",
+          "sessions": [
+            "reiwa5-06-teireikai",
+            "reiwa5-09-teireikai",
+            "reiwa5-12-teireikai",
+            "reiwa6-03-teireikai",
+            "reiwa6-06-teireikai",
+            "reiwa6-09-teireikai",
+            "reiwa6-12-teireikai",
+            "reiwa7-03-teireikai",
+            "reiwa7-06-teireikai",
+            "reiwa7-09-teireikai",
+            "reiwa7-12-teireikai",
+            "reiwa8-03-teireikai",
+            "reiwa8-06-teireikai"
+          ]
+        },
+        {
+          "party": "無会派",
+          "sessions": [
+            "reiwa8-09-teireikai",
+            "reiwa8-12-teireikai"
+          ]
+        }
+      ]
+    },
+    {
+      "seat": 2,
+      "name": "中村匠郎",
+      "parties": [
+        {
+          "party": "新政たかやま",
+          "sessions": [
+            "reiwa5-09-teireikai",
+            "reiwa5-12-teireikai",
+            "reiwa6-03-teireikai",
+            "reiwa6-09-teireikai",
+            "reiwa7-03-teireikai",
+            "reiwa7-06-teireikai",
+            "reiwa7-09-teireikai",
+            "reiwa8-03-teireikai"
+          ]
+        },
+        {
+          "party": "あかつき",
+          "sessions": [
+            "reiwa8-09-teireikai"
+          ]
+        }
+      ]
+    },
+    {
+      "seat": 3,
+      "name": "戸田柳平",
+      "parties": [
+        {
+          "party": "新政たかやま",
+          "sessions": [
+            "reiwa5-09-teireikai",
+            "reiwa5-12-teireikai",
+            "reiwa6-06-teireikai",
+            "reiwa6-12-teireikai",
+            "reiwa7-06-teireikai",
+            "reiwa7-12-teireikai"
+          ]
+        },
+        {
+          "party": "あかつき",
+          "sessions": [
+            "reiwa8-06-teireikai",
+            "reiwa8-12-teireikai"
+          ]
+        }
+      ]
+    },
+    {
+      "seat": 4,
+      "name": "益田大輔",
+      "parties": [
+        {
+          "party": "みんなで未来をつくる会",
+          "sessions": [
+            "reiwa5-06-teireikai",
+            "reiwa5-09-teireikai",
+            "reiwa5-12-teireikai",
+            "reiwa6-03-teireikai",
+            "reiwa6-06-teireikai",
+            "reiwa6-09-teireikai",
+            "reiwa6-12-teireikai",
+            "reiwa7-03-teireikai",
+            "reiwa7-06-teireikai",
+            "reiwa7-09-teireikai",
+            "reiwa7-12-teireikai",
+            "reiwa8-03-teireikai",
+            "reiwa8-06-teireikai"
+          ]
+        }
+      ]
+    },
+    {
+      "seat": 5,
+      "name": "坂下美千代",
+      "parties": [
+        {
+          "party": "日本共産党高山市議団",
+          "sessions": [
+            "reiwa5-06-teireikai",
+            "reiwa5-09-teireikai",
+            "reiwa5-12-teireikai",
+            "reiwa6-03-teireikai",
+            "reiwa6-06-teireikai",
+            "reiwa6-09-teireikai",
+            "reiwa6-12-teireikai",
+            "reiwa7-03-teireikai",
+            "reiwa7-06-teireikai",
+            "reiwa7-09-teireikai",
+            "reiwa7-12-teireikai",
+            "reiwa8-03-teireikai",
+            "reiwa8-06-teireikai",
+            "reiwa8-09-teireikai",
+            "reiwa8-12-teireikai"
+          ]
+        }
+      ]
+    },
+    {
+      "seat": 6,
+      "name": "平戸芳文",
+      "parties": [
+        {
+          "party": "新政たかやま",
+          "sessions": [
+            "reiwa5-09-teireikai",
+            "reiwa5-12-teireikai",
+            "reiwa6-06-teireikai",
+            "reiwa6-12-teireikai",
+            "reiwa7-06-teireikai",
+            "reiwa7-09-teireikai",
+            "reiwa8-06-teireikai"
+          ]
+        },
+        {
+          "party": "市政クラブ",
+          "sessions": [
+            "reiwa8-12-teireikai"
+          ]
+        }
+      ]
+    },
+    {
+      "seat": 7,
+      "name": "片野晶子",
+      "parties": [
+        {
+          "party": "無会派",
+          "sessions": [
+            "reiwa5-06-teireikai",
+            "reiwa5-09-teireikai",
+            "reiwa5-12-teireikai",
+            "reiwa6-03-teireikai",
+            "reiwa6-06-teireikai",
+            "reiwa6-09-teireikai",
+            "reiwa6-12-teireikai",
+            "reiwa7-03-teireikai"
+          ]
+        },
+        {
+          "party": "創政クラブ",
+          "sessions": [
+            "reiwa7-06-teireikai",
+            "reiwa7-09-teireikai",
+            "reiwa7-12-teireikai",
+            "reiwa8-03-teireikai",
+            "reiwa8-06-teireikai",
+            "reiwa8-09-teireikai",
+            "reiwa8-12-teireikai"
+          ]
+        }
+      ]
+    },
+    {
+      "seat": 8,
+      "name": "水野千惠子",
+      "parties": [
+        {
+          "party": "新政たかやま",
+          "sessions": [
+            "reiwa5-06-teireikai",
+            "reiwa5-12-teireikai",
+            "reiwa6-06-teireikai",
+            "reiwa6-09-teireikai",
+            "reiwa7-03-teireikai",
+            "reiwa7-09-teireikai"
+          ]
+        },
+        {
+          "party": "あかつき",
+          "sessions": [
+            "reiwa8-06-teireikai",
+            "reiwa8-12-teireikai"
+          ]
+        }
+      ]
+    },
+    {
+      "seat": 9,
+      "name": "石原正裕",
+      "parties": [
+        {
+          "party": "新政たかやま",
+          "sessions": [
+            "reiwa5-06-teireikai",
+            "reiwa5-12-teireikai",
+            "reiwa6-06-teireikai",
+            "reiwa6-12-teireikai",
+            "reiwa7-06-teireikai",
+            "reiwa7-12-teireikai"
+          ]
+        }
+      ]
+    },
+    {
+      "seat": 10,
+      "name": "西本泰輝",
+      "parties": [
+        {
+          "party": "新政たかやま",
+          "sessions": [
+            "reiwa5-06-teireikai",
+            "reiwa5-12-teireikai",
+            "reiwa6-06-teireikai",
+            "reiwa6-12-teireikai",
+            "reiwa7-06-teireikai",
+            "reiwa7-12-teireikai"
+          ]
+        },
+        {
+          "party": "あかつき",
+          "sessions": [
+            "reiwa8-06-teireikai",
+            "reiwa8-12-teireikai"
+          ]
+        }
+      ]
+    },
+    {
+      "seat": 11,
+      "name": "伊東寿充",
+      "parties": [
+        {
+          "party": "新政たかやま",
+          "sessions": [
+            "reiwa6-09-teireikai",
+            "reiwa8-09-teireikai",
+            "reiwa8-12-teireikai"
+          ]
+        }
+      ]
+    },
+    {
+      "seat": 12,
+      "name": "西田稔",
+      "parties": [
+        {
+          "party": "新政たかやま",
+          "sessions": [
+            "reiwa5-06-teireikai",
+            "reiwa5-09-teireikai",
+            "reiwa6-03-teireikai",
+            "reiwa6-09-teireikai",
+            "reiwa7-03-teireikai",
+            "reiwa7-09-teireikai",
+            "reiwa7-12-teireikai",
+            "reiwa8-03-teireikai",
+            "reiwa8-06-teireikai",
+            "reiwa8-09-teireikai",
+            "reiwa8-12-teireikai"
+          ]
+        }
+      ]
+    },
+    {
+      "seat": 13,
+      "name": "沼津光夫",
+      "parties": [
+        {
+          "party": "新政たかやま",
+          "sessions": [
+            "reiwa5-09-teireikai",
+            "reiwa6-03-teireikai"
+          ]
+        },
+        {
+          "party": "市政クラブ",
+          "sessions": [
+            "reiwa8-12-teireikai"
+          ]
+        }
+      ]
+    },
+    {
+      "seat": 14,
+      "name": "榎隆司",
+      "parties": [
+        {
+          "party": "新政たかやま",
+          "sessions": [
+            "reiwa6-09-teireikai",
+            "reiwa6-12-teireikai",
+            "reiwa7-09-teireikai",
+            "reiwa8-03-teireikai"
+          ]
+        }
+      ]
+    },
+    {
+      "seat": 15,
+      "name": "山腰恵一",
+      "parties": [
+        {
+          "party": "高山市議会公明党",
+          "sessions": [
+            "reiwa5-06-teireikai",
+            "reiwa5-09-teireikai",
+            "reiwa5-12-teireikai",
+            "reiwa6-03-teireikai",
+            "reiwa7-06-teireikai",
+            "reiwa7-09-teireikai",
+            "reiwa7-12-teireikai",
+            "reiwa8-03-teireikai",
+            "reiwa8-06-teireikai",
+            "reiwa8-09-teireikai",
+            "reiwa8-12-teireikai"
+          ]
+        }
+      ]
+    },
+    {
+      "seat": 16,
+      "name": "渡辺甚一",
+      "parties": [
+        {
+          "party": "新政たかやま",
+          "sessions": [
+            "reiwa5-06-teireikai",
+            "reiwa5-12-teireikai",
+            "reiwa7-12-teireikai"
+          ]
+        }
+      ]
+    },
+    {
+      "seat": 17,
+      "name": "岩垣和彦",
+      "parties": [
+        {
+          "party": "創政・改革クラブ",
+          "sessions": [
+            "reiwa5-06-teireikai",
+            "reiwa5-09-teireikai",
+            "reiwa6-03-teireikai",
+            "reiwa6-06-teireikai",
+            "reiwa6-09-teireikai",
+            "reiwa7-03-teireikai"
+          ]
+        },
+        {
+          "party": "創政クラブ",
+          "sessions": [
+            "reiwa7-09-teireikai",
+            "reiwa8-03-teireikai",
+            "reiwa8-09-teireikai",
+            "reiwa8-12-teireikai"
+          ]
+        }
+      ]
+    },
+    {
+      "seat": 18,
+      "name": "中筬博之",
+      "parties": [
+        {
+          "party": "高山市議会公明党",
+          "sessions": [
+            "reiwa5-06-teireikai",
+            "reiwa5-09-teireikai",
+            "reiwa5-12-teireikai",
+            "reiwa6-03-teireikai",
+            "reiwa6-06-teireikai",
+            "reiwa6-09-teireikai",
+            "reiwa6-12-teireikai",
+            "reiwa7-03-teireikai",
+            "reiwa7-06-teireikai",
+            "reiwa7-09-teireikai",
+            "reiwa7-12-teireikai",
+            "reiwa8-03-teireikai",
+            "reiwa8-06-teireikai",
+            "reiwa8-09-teireikai",
+            "reiwa8-12-teireikai"
+          ]
+        }
+      ]
+    },
+    {
+      "seat": 19,
+      "name": "倉田博之",
+      "parties": [
+        {
+          "party": "創政・改革クラブ",
+          "sessions": [
+            "reiwa5-06-teireikai",
+            "reiwa5-09-teireikai",
+            "reiwa5-12-teireikai",
+            "reiwa6-03-teireikai",
+            "reiwa6-06-teireikai",
+            "reiwa6-09-teireikai",
+            "reiwa6-12-teireikai",
+            "reiwa7-03-teireikai"
+          ]
+        },
+        {
+          "party": "創政クラブ",
+          "sessions": [
+            "reiwa7-06-teireikai",
+            "reiwa7-09-teireikai",
+            "reiwa7-12-teireikai",
+            "reiwa8-03-teireikai",
+            "reiwa8-06-teireikai",
+            "reiwa8-09-teireikai",
+            "reiwa8-12-teireikai"
+          ]
+        }
+      ]
+    },
+    {
+      "seat": 20,
+      "name": "松山篤夫",
+      "parties": [
+        {
+          "party": "未来",
+          "sessions": [
+            "reiwa5-06-teireikai",
+            "reiwa5-09-teireikai",
+            "reiwa5-12-teireikai",
+            "reiwa6-03-teireikai",
+            "reiwa6-06-teireikai",
+            "reiwa6-09-teireikai",
+            "reiwa6-12-teireikai",
+            "reiwa7-03-teireikai",
+            "reiwa7-06-teireikai",
+            "reiwa7-09-teireikai",
+            "reiwa7-12-teireikai",
+            "reiwa8-03-teireikai",
+            "reiwa8-06-teireikai",
+            "reiwa8-09-teireikai",
+            "reiwa8-12-teireikai"
+          ]
+        }
+      ]
+    },
+    {
+      "seat": 21,
+      "name": "上嶋希代子",
+      "parties": [
+        {
+          "party": "日本共産党高山市議団",
+          "sessions": [
+            "reiwa5-06-teireikai",
+            "reiwa5-09-teireikai",
+            "reiwa6-03-teireikai",
+            "reiwa6-06-teireikai",
+            "reiwa6-09-teireikai",
+            "reiwa6-12-teireikai",
+            "reiwa7-03-teireikai",
+            "reiwa7-06-teireikai",
+            "reiwa7-09-teireikai",
+            "reiwa7-12-teireikai",
+            "reiwa8-03-teireikai",
+            "reiwa8-06-teireikai",
+            "reiwa8-09-teireikai",
+            "reiwa8-12-teireikai"
+          ]
+        }
+      ]
+    },
+    {
+      "seat": 22,
+      "name": "車戸明良",
+      "parties": [
+        {
+          "party": "未来",
+          "sessions": [
+            "reiwa5-12-teireikai",
+            "reiwa6-03-teireikai",
+            "reiwa6-06-teireikai",
+            "reiwa6-12-teireikai",
+            "reiwa7-03-teireikai",
+            "reiwa7-06-teireikai",
+            "reiwa7-12-teireikai",
+            "reiwa8-03-teireikai",
+            "reiwa8-06-teireikai",
+            "reiwa8-12-teireikai"
+          ]
+        }
+      ]
+    },
+    {
+      "seat": 23,
+      "name": "水門義昭",
+      "parties": [
+        {
+          "party": "新政たかやま",
+          "sessions": [
+            "reiwa6-12-teireikai",
+            "reiwa8-09-teireikai",
+            "reiwa8-12-teireikai"
+          ]
+        }
+      ]
+    },
+    {
+      "seat": 24,
+      "name": "小井戸真人",
+      "parties": [
+        {
+          "party": "無会派",
+          "sessions": [
+            "reiwa5-06-teireikai",
+            "reiwa5-09-teireikai",
+            "reiwa6-03-teireikai",
+            "reiwa6-06-teireikai",
+            "reiwa6-09-teireikai",
+            "reiwa7-03-teireikai",
+            "reiwa7-09-teireikai",
+            "reiwa8-03-teireikai",
+            "reiwa8-09-teireikai"
+          ]
+        }
+      ]
+    }
+  ],
+  "presiding": [
+    {
+      "role": "議長",
+      "name": "水門義昭",
+      "elected_on": "2023-05-11",
+      "source": {
+        "file": "takayama/sources/kaigiroku/2023-05-11_dai1gou.txt",
+        "line": 176
+      },
+      "until": "2024-05-13"
+    },
+    {
+      "role": "副議長",
+      "name": "榎隆司",
+      "elected_on": "2023-05-11",
+      "source": {
+        "file": "takayama/sources/kaigiroku/2023-05-11_dai1gou.txt",
+        "line": 263
+      },
+      "until": "2024-05-13"
+    },
+    {
+      "role": "議長",
+      "name": "渡辺甚一",
+      "elected_on": "2024-05-13",
+      "source": {
+        "file": "takayama/sources/kaigiroku/2024-05-13_dai1gou.txt",
+        "line": 636
+      },
+      "until": "2025-05-12"
+    },
+    {
+      "role": "副議長",
+      "name": "山腰恵一",
+      "elected_on": "2024-05-13",
+      "source": {
+        "file": "takayama/sources/kaigiroku/2024-05-13_dai1gou.txt",
+        "line": 718
+      },
+      "until": "2025-05-12"
+    },
+    {
+      "role": "議長",
+      "name": "伊東寿充",
+      "elected_on": "2025-05-12",
+      "source": {
+        "file": "takayama/sources/kaigiroku/2025-05-12_dai1gou.txt",
+        "line": 659
+      },
+      "until": "2026-05-11"
+    },
+    {
+      "role": "副議長",
+      "name": "沼津光夫",
+      "elected_on": "2025-05-12",
+      "source": {
+        "file": "takayama/sources/kaigiroku/2025-05-12_dai1gou.txt",
+        "line": 742
+      },
+      "until": "2026-05-11"
+    },
+    {
+      "role": "議長",
+      "name": "榎隆司",
+      "elected_on": "2026-05-11",
+      "source": {
+        "file": "takayama/sources/kaigiroku/2026-05-11_dai1gou.txt",
+        "line": 376
+      },
+      "until": null
+    },
+    {
+      "role": "副議長",
+      "name": "石原正裕",
+      "elected_on": "2026-05-11",
+      "source": {
+        "file": "takayama/sources/kaigiroku/2026-05-11_dai1gou.txt",
+        "line": 459
+      },
+      "until": null
+    }
+  ],
+  "standing_committees": [
+    {
+      "from": "2023-05-11",
+      "until": "2025-05-12",
+      "source": {
+        "file": "takayama/sources/kaigiroku/2023-05-11_dai1gou.txt",
+        "line": 341
+      },
+      "committees": {
+        "総務環境委員会": [
+          "戸田柳平",
+          "平戸芳文",
+          "石原正裕",
+          "伊東寿充",
+          "西田稔",
+          "岩垣和彦",
+          "上嶋希代子",
+          "車戸明良"
+        ],
+        "福祉文教委員会": [
+          "益田大輔",
+          "坂下美千代",
+          "水野千惠子",
+          "沼津光夫",
+          "榎隆司",
+          "山腰恵一",
+          "倉田博之",
+          "小井戸真人"
+        ],
+        "産業建設委員会": [
+          "丸山純平",
+          "中村匠郎",
+          "片野晶子",
+          "西本泰輝",
+          "渡辺甚一",
+          "中筬博之",
+          "松山篤夫",
+          "水門義昭"
+        ]
+      }
+    },
+    {
+      "from": "2025-05-12",
+      "until": null,
+      "source": {
+        "file": "takayama/sources/kaigiroku/2025-05-12_dai1gou.txt",
+        "line": 836
+      },
+      "committees": {
+        "総務環境委員会": [
+          "中村匠郎",
+          "水野千惠子",
+          "西本泰輝",
+          "榎隆司",
+          "山腰恵一",
+          "渡辺甚一",
+          "倉田博之",
+          "車戸明良"
+        ],
+        "福祉文教委員会": [
+          "丸山純平",
+          "戸田柳平",
+          "坂下美千代",
+          "片野晶子",
+          "西田稔",
+          "中筬博之",
+          "水門義昭",
+          "伊東寿充"
+        ],
+        "産業建設委員会": [
+          "益田大輔",
+          "平戸芳文",
+          "石原正裕",
+          "沼津光夫",
+          "岩垣和彦",
+          "松山篤夫",
+          "上嶋希代子",
+          "小井戸真人"
+        ]
+      }
+    }
+  ],
+  "committee_chairs": [
+    {
+      "from": "2023-05-11",
+      "until": "2024-05-13",
+      "source": {
+        "file": "takayama/sources/kaigiroku/2023-05-11_dai1gou.txt",
+        "line": 357
+      },
+      "committees": {
+        "総務環境委員会": {
+          "委員長": "車戸明良",
+          "副委員長": "西田稔"
+        },
+        "福祉文教委員会": {
+          "委員長": "沼津光夫",
+          "副委員長": "水野千惠子"
+        },
+        "産業建設委員会": {
+          "委員長": "渡辺甚一",
+          "副委員長": "西本泰輝"
+        }
+      }
+    },
+    {
+      "from": "2024-05-13",
+      "until": "2025-05-12",
+      "source": {
+        "file": "takayama/sources/kaigiroku/2024-05-13_dai1gou.txt",
+        "line": 824
+      },
+      "committees": {
+        "総務環境委員会": {
+          "委員長": "石原正裕",
+          "副委員長": "上嶋希代子"
+        },
+        "福祉文教委員会": {
+          "委員長": "榎隆司",
+          "副委員長": "水野千惠子"
+        },
+        "産業建設委員会": {
+          "委員長": "西本泰輝",
+          "副委員長": "片野晶子"
+        }
+      }
+    },
+    {
+      "from": "2025-05-12",
+      "until": "2026-05-11",
+      "source": {
+        "file": "takayama/sources/kaigiroku/2025-05-12_dai1gou.txt",
+        "line": 852
+      },
+      "committees": {
+        "総務環境委員会": {
+          "委員長": "西本泰輝",
+          "副委員長": "中村匠郎"
+        },
+        "福祉文教委員会": {
+          "委員長": "西田稔",
+          "副委員長": "戸田柳平"
+        },
+        "産業建設委員会": {
+          "委員長": "小井戸真人",
+          "副委員長": "益田大輔"
+        }
+      }
+    },
+    {
+      "from": "2026-05-11",
+      "until": null,
+      "source": {
+        "file": "takayama/sources/kaigiroku/2026-05-11_dai1gou.txt",
+        "line": 564
+      },
+      "committees": {
+        "総務環境委員会": {
+          "委員長": "西本泰輝",
+          "副委員長": "水野千惠子"
+        },
+        "福祉文教委員会": {
+          "委員長": "西田稔",
+          "副委員長": "丸山純平"
+        },
+        "産業建設委員会": {
+          "委員長": "小井戸真人",
+          "副委員長": "平戸芳文"
+        }
+      }
+    }
+  ]
+}

@@ -299,6 +299,7 @@ def main() -> None:
     c_summary = verify_committee_reviews(gen)
     h_summary = verify_hidden_names(gen)
     id_summary = verify_ids(gen)
+    m_summary = verify_members(gen)
 
     if errors:
         print(f"照合に失敗しました（{len(errors)} 件）", file=sys.stderr)
@@ -317,6 +318,94 @@ def main() -> None:
     print(c_summary)
     print(h_summary)
     print(id_summary)
+    print(m_summary)
+
+
+MEMBERS_FILE = REPO_ROOT / "takayama" / "data" / "members" / "members.json"
+MEMBERS_GENERATED = REPO_ROOT / "web" / "src" / "features" / "members" / "shared" / "members-data.generated.ts"
+# 会期ごとの質疑の数の合計（2026-12-19 の21会期）。会期を足したら、この数も直す
+EXPECTED_EXCHANGE_TOTAL = 4787
+
+
+def load_members_generated() -> dict:
+    text = MEMBERS_GENERATED.read_text(encoding="utf-8")
+    a, b = "/* BEGIN_MEMBERS_JSON */", "/* END_MEMBERS_JSON */"
+    return json.loads(text[text.index(a) + len(a) : text.index(b)])
+
+
+def verify_members(gen: dict) -> str:
+    """議員の索引（web の生成物）を、seed の委員会の審査から別のやり方で数え直して比べる。
+    convert は (会期, joint_key か議案番号, 委員会) でまとめるが、ここでは同じ会期・委員会で review が一字も同じ行を1つにまとめる"""
+    idx = load_members_generated()
+    table = json.loads(MEMBERS_FILE.read_text(encoding="utf-8"))
+    names = [m["name"] for m in table["members"]]
+    check([m["name"] for m in idx["members"]] == names, "議員の索引：議員の並びが議員の表と違います")
+    check([m["seat"] for m in idx["members"]] == [m["seat"] for m in table["members"]], "議員の索引：議席番号が議員の表と違います")
+    for im, tm in zip(idx["members"], table["members"]):
+        check(im["parties"] == tm["parties"], f"議員の索引 {tm['name']}：会派が議員の表と違います")
+
+    groups: dict[tuple[str, str, str], list[dict]] = {}
+    for r in gen["committeeReviews"]:
+        groups.setdefault((r["session_slug"], r["committee_name"], json.dumps(r["review"], ensure_ascii=False, sort_keys=True)), []).append(r)
+    want: dict[tuple, tuple[int, int, bool]] = {}
+    total = 0
+    outside: dict[str, int] = {}
+    for (slug, committee, _), rows in groups.items():
+        rv = rows[0]["review"]
+        nums = tuple(sorted(r["bill_number"] for r in rows))
+        total += rows[0]["exchange_count"]
+        people = [e["questioner"] for e in rv["exchanges"]] + [u["speaker"] for u in ((rv.get("petition") or {}).get("unanswered") or [])]
+        hear = [e["questioner"] for e in (((rv.get("petition") or {}).get("hearing") or {}).get("exchanges") or [])]
+        spoke = {x["speaker"] for x in rv["discussion"]["statements"] if not x.get("chair")}
+        # 問いが0でも、委員間討議で発言した議案は入る（議員 第2段階）
+        for n in set(people) | set(hear) | spoke:
+            check(n in names, f"議員の索引：{slug} {committee} の「{n}」が議員の表にありません")
+            want[(n, slug, committee, nums)] = (people.count(n), hear.count(n), n in spoke)
+        # 委員でない人の問い（常任委員会だけ。審査の日に、その委員会の委員でない人）
+        day = rows[0]["shinsa_dates"][0]
+        assigned = next(
+            (s["committees"] for s in table["standing_committees"] if s["from"] <= day and (s["until"] is None or day < s["until"])),
+            None,
+        )
+        if assigned and committee in assigned:
+            for n in people:
+                if n not in assigned[committee]:
+                    outside[f"{slug} {committee} {'・'.join(nums)} {n}"] = outside.get(f"{slug} {committee} {'・'.join(nums)} {n}", 0) + 1
+    got: dict[tuple, tuple[int, int, bool]] = {}
+    bill_ids = {(b["session_slug"], b["bill_number"]): b["id"] for b in gen["bills"]}
+    for m in idx["members"]:
+        for e in m["reviews"]:
+            nums = tuple(sorted(b["number"] for b in e["bills"]))
+            got[(m["name"], e["session"], e["committee"], nums)] = (e["questions"], e["hearing_questions"], e["discussion"])
+            for b in e["bills"]:
+                check(bill_ids.get((e["session"], b["number"])) == b["id"], f"議員の索引 {m['name']} {e['session']} {b['number']}：議案の id が seed と違います")
+    check(got == want, f"議員の索引：数え直した組と違います（索引だけ {len(set(got) - set(want))}・数え直しだけ {len(set(want) - set(got))}・数の違い {sum(1 for k in set(got) & set(want) if got[k] != want[k])}）")
+    q_total = sum(v[0] for v in got.values())
+    check(q_total == total == EXPECTED_EXCHANGE_TOTAL == idx["exchange_total"], f"議員の索引：問いの合計 {q_total}・会期ごとの質疑の数 {total}・決めた数 {EXPECTED_EXCHANGE_TOTAL} が合いません")
+    check(idx["covered_sessions"] == sorted({r["session_slug"] for r in gen["committeeReviews"]}, key=lambda x: next(s["start_date"] for s in gen["sessions"] if s["slug"] == x), reverse=True), "議員の索引：委員会の審査の入っている会期が違います")
+    # 断り書きの案B：議長だった期間に、その議員の一般質問が無いこと（別のやり方：会期ごとに、その会期の初めの日にだれが議長かで見る）
+    chair_q = 0
+    for q in gen["generalQuestions"]:
+        start = next(x["start_date"] for x in gen["sessions"] if x["slug"] == q["session_slug"])
+        chairs = sorted((p for p in table["presiding"] if p["role"] == "議長" and p["elected_on"] <= start), key=lambda p: p["elected_on"])
+        if chairs and chairs[-1]["name"] == q["questioner_name"]:
+            chair_q += 1
+    check(chair_q == idx["chair_general_questions"], f"議員の索引：議長の間の一般質問の数 {idx['chair_general_questions']} が数え直し {chair_q} と違います")
+    gq = sum(1 for q in gen["generalQuestions"] if q["questioner_name"] in names)
+    # 議員のページは、大項目の題を summary（「…日・○番目。」＋題を「／」でつないだもの）から取る。題に「／」があると分けられない
+    for q in gen["generalQuestions"]:
+        titles = [t["title"] for t in q["topics"]]
+        head, _, rest = q["summary"].partition("。")
+        check(re.fullmatch(r"\d{4}年\d{1,2}月\d{1,2}日・\d+番目", head) is not None and rest.split("／") == titles,
+              f"一般質問 {q['session_slug']} {q['questioner_name']}：summary から大項目の題が取れません（題に「／」がある、など）")
+    check(gq == len(gen["generalQuestions"]), "議員の索引：議員の表にいない人の一般質問があります")
+    line = (
+        f"  議員の索引：24人・問いの合計 {q_total}（会期ごとの質疑の数と同じ）・組 {len(got)}（うち問いが0で委員間討議で発言した組 {sum(1 for v in got.values() if v[0] == 0 and v[1] == 0)}）。一般質問 {gq} 件は、どれも表の24人。"
+        f"議長の間に一般質問をした議長の一般質問 {chair_q}（0 のときだけ断り書きの案B を出す）。審査の日にその常任委員会の委員でない人の問い：{sum(outside.values())}"
+    )
+    for k, v in sorted(outside.items()):
+        line += f"\n    - {k}：{v}問"
+    return line
 
 
 def verify_ids(gen: dict) -> str:

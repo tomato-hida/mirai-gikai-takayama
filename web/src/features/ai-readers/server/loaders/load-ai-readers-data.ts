@@ -11,6 +11,9 @@ import {
   totalCommitteeReviewCounts,
 } from "@/features/bill-committee-review/shared/utils/build-committee-review-list";
 import { findPublishedGeneralQuestionsBySession } from "@/features/general-questions/server/repositories/general-questions-repository";
+import { countQuestionsByMember } from "@/features/members/server/repositories/members-repository";
+import { buildMemberListRows } from "@/features/members/shared/members";
+import { membersData } from "@/features/members/shared/members-data.generated";
 import { CACHE_TAGS, DATA_CACHE_REVALIDATE_SECONDS } from "@/lib/cache-tags";
 import { env } from "@/lib/env";
 import type {
@@ -76,7 +79,8 @@ async function loadSessionEntrances(): Promise<AiReadersSessionEntrance[]> {
  */
 export const loadAiReadersData = unstable_cache(
   readAiReadersData,
-  ["ai-readers-data"],
+  // 高山市版: 議員ごとの入口を足して形が変わったので v2（2026-12-19、議員 第1段階）
+  ["ai-readers-data-v2"],
   {
     revalidate: DATA_CACHE_REVALIDATE_SECONDS,
     tags: [
@@ -88,18 +92,36 @@ export const loadAiReadersData = unstable_cache(
 );
 
 async function readAiReadersData(): Promise<AiReadersDynamic> {
-  const [sessionNames, updatedAts, committeeReviewCount, sessionEntrances] =
-    await Promise.all([
-      findCouncilSessionNamesOldestFirst(),
-      findLatestUpdatedAts(),
-      countCommitteeReviews(),
-      loadSessionEntrances(),
-    ]);
+  const [
+    sessionNames,
+    updatedAts,
+    committeeReviewCount,
+    sessionEntrances,
+    questionCounts,
+  ] = await Promise.all([
+    findCouncilSessionNamesOldestFirst(),
+    findLatestUpdatedAts(),
+    countCommitteeReviews(),
+    loadSessionEntrances(),
+    countQuestionsByMember(),
+  ]);
+  // 議員ごとの入口：議員の一覧のページと同じ数え方（DB にある会期の分だけ）
+  const memberEntrances = buildMemberListRows(
+    membersData,
+    new Set(sessionEntrances.map((e) => e.slug)),
+    new Map(Object.entries(questionCounts))
+  ).map((r) => ({
+    seat: r.seat,
+    name: r.name,
+    questionCount: r.questionCount,
+    reviewBillCount: r.reviewBillCount,
+  }));
   return {
     sessionNames,
     lastUpdated: latestJapanDate(updatedAts),
     committeeReviewCount,
     webUrl: env.webUrl,
     sessionEntrances,
+    memberEntrances,
   };
 }

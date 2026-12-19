@@ -87,6 +87,11 @@ export function buildPcNavItems(
     });
   }
 
+  // 高山市版: 議員の一覧（委員会のあと。2026-12-19、議員 第1段階）。/members/<氏名> でも選ばれた形になる
+  if (features.bills || features.generalQuestions) {
+    items.push({ href: routes.members(), label: "議員" });
+  }
+
   if (features.pressConferences) {
     items.push({
       href: routes.pressConferences(),

@@ -66,7 +66,51 @@ export type AiReadersDynamic = {
   webUrl: string;
   /** 会期ごとの入口（開始日の新しい順） */
   sessionEntrances: AiReadersSessionEntrance[];
+  /** 議員ごとの入口（議席番号の順。2026-12-19、議員 第1段階）。無ければ節を出さない */
+  memberEntrances?: AiReadersMemberEntrance[];
 };
+
+/** 議員ごとの入口の1行（数は議員の一覧のページと同じ数え方） */
+export type AiReadersMemberEntrance = {
+  seat: number;
+  name: string;
+  questionCount: number;
+  reviewBillCount: number;
+};
+
+export const MEMBER_ENTRANCES_HEADING = "議員ごとの入口";
+
+/**
+ * 「議員ごとの入口」（2026-12-19、議員 第1段階）。24人を議席番号の順に、氏名・URL・数。
+ * URL は氏名の字のまま（読める形）。行の終わりに置く（ページで URL をリンクにするとき、URL のあとに字が続かないように）
+ */
+function memberEntranceSections(
+  entrances: AiReadersMemberEntrance[] | undefined,
+  webUrl: string
+): AiReadersSection[] {
+  if (!entrances || entrances.length === 0) return [];
+  const url = webUrl.replace(/\/+$/, "");
+  return [
+    {
+      heading: MEMBER_ENTRANCES_HEADING,
+      lines: [
+        `議員ごとのページの URL です。議席番号の順に並べています。議員の一覧は ${url}/members にあります。`,
+        ...entrances.map(
+          (e) =>
+            `・${e.seat}番 ${e.name}（一般質問 ${e.questionCount}回、委員会で問いをした議案 ${e.reviewBillCount}件）：${url}/members/${e.name}`
+        ),
+      ],
+    },
+  ];
+}
+
+/** 「書いてあることの読み方」の、議員のページの説明（議員ごとの入口があるときだけ出す。3文） */
+export const MEMBER_READING_LINES = [
+  "・議員のページには、その議員の議席番号、通告に書かれた会派、議長・副議長だった期間、常任委員会の所属と、一般質問の大項目、委員会で問いをした議案と問いの数が並んでいます。URL は、/members/ のあとに氏名の字を付けたものです。",
+  "・委員会の問いの数は、記録の発言をこのサイトがやり取りに分けて数えたもので、一括して審査された議案の問いは、まとまりで1回と数えています。",
+  "・本会議での質疑・討論は、議員のページに入っていません。それぞれの議案のページにあります。",
+  "・議員のページの一般質問は、大項目の題だけです。問いと答弁の要約は、それぞれの一般質問のページにあります。",
+] as const;
 
 export type AiReadersSection = {
   heading: string;
@@ -322,6 +366,7 @@ export function buildAiReadersDocument(
         ],
       },
       ...sessionEntranceSections(dynamic.sessionEntrances, dynamic.webUrl),
+      ...memberEntranceSections(dynamic.memberEntrances, dynamic.webUrl),
       {
         heading: "書いてあることの読み方",
         lines: [
@@ -331,6 +376,9 @@ export function buildAiReadersDocument(
           "・要約にある「今月」「本年」「昨年」「今年度」「来年度」は、質問や審査のあった日を基準にした言葉です。",
           "・状態の札の「可決」には認定・同意・承認を、「否決」には不採択を含みます。正確な言葉は、札のすぐ下の1行（上程・付託・結果）にあります。",
           "・議案番号は、年ごとに1から振り直されます。番号は、会期と組にして読んでください。",
+          ...(dynamic.memberEntrances && dynamic.memberEntrances.length > 0
+            ? MEMBER_READING_LINES
+            : []),
         ],
       },
       ...committeeReviewSections(

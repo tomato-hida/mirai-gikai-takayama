@@ -93,8 +93,11 @@ class TestSample(unittest.TestCase):
         a, b = cs.sample_paths(sm), cs.sample_paths(sm)
         self.assertEqual(a, b)
         self.assertLessEqual(len(a), 60)
-        for p in cs.SAMPLE_FIXED + cs.BIG_BILLS + [cs.NOT_FOUND_BILL]:
+        for p in cs.SAMPLE_FIXED + cs.SAMPLE_MEMBERS + cs.BIG_BILLS + [cs.NOT_FOUND_BILL]:
             self.assertIn(p, a)
+        # 議員の一覧と決まった3人（議員 第2段階）。ふだんの抜き取りは40ページまで
+        self.assertEqual(len(cs.SAMPLE_MEMBERS), 4)
+        self.assertLessEqual(len(a), 40)
         self.assertEqual(sum(1 for p in a if p.startswith("/bills/b")), cs.SAMPLE_BILLS)
         self.assertEqual(sum(1 for p in a if p.startswith("/questions/q")), cs.SAMPLE_QUESTIONS)
         self.assertIn("/sessions/s0/bills", a)

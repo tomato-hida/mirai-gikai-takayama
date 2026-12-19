@@ -50,6 +50,10 @@ export const routes = {
   questions: () => "/questions" as const,
   questionDetail: (id: string) => `/questions/${id}` as const,
 
+  // ── 議員（高山市版。URL は氏名の字のまま。例：/members/倉田博之） ──
+  members: () => "/members" as const,
+  memberDetail: (name: string) => `/members/${name}` as const,
+
   // ── 委員会の審査（高山市版。委員会の審査が入っている最新の会期へ移る） ──
   committeeReviews: () => "/committee-reviews" as const,
 

@@ -395,6 +395,7 @@ PowerShell での打ち方は確かめていません。
 委員会の質疑の数には2つの数え方がある。委員会の審査の一覧と「AI で読む方へ」・`/llms.txt` は、一括審査の質疑をまとまりで1回と数える（18会期で4,173問。令和6年5月の臨時会は委員会の審査が無い）。DB の `exchange_count` を議案の行ごとに足すと、一括審査の質疑がまとまりの議案の数だけ重なる（6,749。令和5年12月の指定管理者の一括審査は、27件に57問、20件に26問が重なる）。
 前の年（令和7年以前）の会期の入れ方（軽くする線、記者会見の PDF、特別委員会の付託）は [takayama/README.md](takayama/README.md) の「前の年（令和7年以前）の会期を足すとき」にあります。
 変換の決まり（状態・経過の1行・タグ・出典など）は [takayama/README.md](takayama/README.md) にあります。
+議員の一覧と議員ごとのページ（`/members`、2026-12-19 から。手元だけ）の索引も、同じ変換で作り直されます。会期を足したら、議員の表 `takayama/data/members/members.json` の会派（会期の slug）を足し、`python takayama/scripts/members_tool.py check` を通します（[takayama/README.md](takayama/README.md) の「議員」）。手元のサイトマップの URL は929（904 に議員の一覧と24人）。
 
 手順は Git Bash で打ちます（Windows では `python`、Codespaces では `python3`）。
 
