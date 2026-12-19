@@ -188,9 +188,9 @@ export const siteConfig = {
      */
     showTeamMiraiSection: false as boolean,
     /**
-     * 高山市版: ホームのキャッチコピーの下に出す、プレオープン中のお知らせ（2行）。
-     * 正式に開くときに false にすると消える。
+     * 高山市版: ホームのキャッチコピーの下に、プレオープン中のお知らせ（2行）を出すか。
+     * false のときは、同じ場所に載せている範囲の2行を出す。2026-12-19 に false にした（プレオープンを外した）。
      */
-    preOpenNotice: true as boolean,
+    preOpenNotice: false as boolean,
   },
 } as const;

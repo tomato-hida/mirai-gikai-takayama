@@ -42,9 +42,10 @@ export function Hero() {
       )}
 
       <div className="py-4 space-y-3 text-sm leading-relaxed">
-        {/* 高山市版: プレオープン中のお知らせ。2行の切れ目は <br /> で固定。正式に開くときは features.preOpenNotice を false に */}
-        {/* lg:-mr-2：lg 以上（左右の余白 32px）で、1行目（約643px）が本文の幅（636px）で折れないよう、右の余白に8pxはみ出してよいことにする */}
-        {siteConfig.features.preOpenNotice && (
+        {/* 高山市版: 載せている範囲の2行。2行の切れ目は <br /> で固定。「会期の一覧」の4文字だけをリンクにする */}
+        {/* features.preOpenNotice が true のときは、プレオープン中のお知らせ（前の文）を出す。
+            lg:-mr-2：lg 以上（左右の余白 32px）で、前の文の1行目（約643px）が本文の幅（636px）で折れないよう、右の余白に8pxはみ出してよいことにする */}
+        {siteConfig.features.preOpenNotice ? (
           <p data-testid="pre-open-notice" className="lg:-mr-2">
             {
               "プレオープン中です。いまの議員の任期（令和5年5月〜）の分を、新しい会期から順に載せています。"
@@ -59,12 +60,25 @@ export function Hero() {
             </Link>
             {"」で見られます。"}
           </p>
+        ) : (
+          <p data-testid="coverage-notice">
+            {"いまの議員の任期（令和5年5月〜）の分を載せています。"}
+            <br />
+            {"入っている会期は「"}
+            <Link
+              href={routes.sessions() as Route}
+              className="underline underline-offset-2 hover:text-primary-accent"
+            >
+              会期の一覧
+            </Link>
+            {"」で見られます。"}
+          </p>
         )}
         <h2 className="font-bold">このサイトの使い方</h2>
         <div className="space-y-1">
           <p>
             {
-              "・上の「一般質問」「議案」「委員会」を押すと、それぞれの一覧に移ります。"
+              "・上の「一般質問」「議案」「委員会」「議員」を押すと、それぞれの一覧に移ります。"
             }
           </p>
           <p>{"・会期ごとの議案は、その下に並んでいる会期名から選べます。"}</p>
