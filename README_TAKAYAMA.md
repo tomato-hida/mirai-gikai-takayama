@@ -348,7 +348,7 @@ web/public/google75a0fe9c6927b1d0.html は Google Search Console の確認用。
   | Node.js Version | 24.x | `web/package.json` の `engines.node` が `24.x`。文書では `engines` が画面の設定より勝つ。Code Check も Node 24・pnpm 10 |
   | 環境変数 | 上の「1. 公開側（web）の環境変数」 | |
 
-- 関数の置き場所（リージョン）：文書では Hobby（無料）は「1つのリージョン」まで、既定は `iad1`（米国東部）。東京は `hnd1`。Hobby で `hnd1` を選べるかは、文書に書いていない（**要確認**）。入れるなら `web/vercel.json` に `"regions": ["hnd1"]`（まだ入れていない。とまとが決める）。DB が東京にあるので、`iad1` のままだと DB への往復が太平洋を渡る
+- 関数の置き場所（リージョン）：**東京（`hnd1`）**。`web/vercel.json` の `"regions": ["hnd1"]` で決めている（2026-12-22 から。画面の設定より勝つ）。DB が東京にあるので、近くに置く。その前は既定の `iad1`（米国東部）で、DB への往復が太平洋を渡っていた。Hobby（無料）でも、1か所なら選べる（文書：[vercel.json の regions](https://vercel.com/docs/project-configuration/vercel-json#regions)）。覚える仕組み（Runtime Cache）は置き場所ごとに別なので、置き場所を変えると、はじめは空から覚え直す（その分、枠への書き込みが増える）。どこで動いたかは、応答の `x-vercel-id` の2つ目（`hnd1::hnd1::…`）で見る
 - テンプレートにあった Vercel へのデプロイの workflow（`.github/_disabled/deploy_web.yml`）は止めたまま。使わない
 - 関数の応答は 4.5MB まで（ストリーミングの応答は別。[Functions limitations](https://vercel.com/docs/functions/limitations)）。いちばん大きい議案の詳細は約2.6MB（2026-12-13、`next start` で測った。応答はストリーミング）
 
