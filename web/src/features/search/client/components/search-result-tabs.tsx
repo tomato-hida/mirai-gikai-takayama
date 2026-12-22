@@ -19,10 +19,15 @@ import type {
   BillSearchResult,
   CommitteeSearchResult,
   QuestionSearchResult,
+  SearchResultGroup,
   SearchResults,
   SearchTab,
 } from "../../shared/types/search-types";
 import { SEARCH_QUERY_TOO_LONG_MESSAGE } from "../../shared/utils/search-query-limit";
+import {
+  hasTooManySearchTerms,
+  TOO_MANY_SEARCH_TERMS_MESSAGE,
+} from "../../shared/utils/split-search-terms";
 
 const TAB_LABELS: Record<SearchTab, string> = {
   all: "すべて",
@@ -33,6 +38,9 @@ const TAB_LABELS: Record<SearchTab, string> = {
 
 const isArchiveLayout = siteConfig.homeLayout === "archive";
 const SECTION_LIMIT = isArchiveLayout ? 4 : 3;
+const RESULT_LIST_CLASS = isArchiveLayout
+  ? "grid gap-3 pc:grid-cols-2"
+  : "flex flex-col gap-3";
 const RESULT_CARD_CLASS = isArchiveLayout
   ? "flex h-full flex-col border border-mirai-border rounded-xl p-4 bg-white hover:bg-archive-surface-tint transition-colors"
   : "block border border-mirai-border rounded-lg p-4 bg-white hover:bg-mirai-surface transition-colors";
@@ -139,42 +147,52 @@ function CommitteeCard({ committee }: { committee: CommitteeSearchResult }) {
 
 function ResultSection<T>({
   title,
-  items,
+  group: { total, items },
   renderCard,
 }: {
   title: string;
-  items: T[];
+  group: SearchResultGroup<T>;
   renderCard: (item: T, i: number) => React.ReactNode;
 }) {
-  const [expanded, setExpanded] = useState(false);
-  const visible = expanded ? items : items.slice(0, SECTION_LIMIT);
-  const remaining = items.length - SECTION_LIMIT;
+  const rest = items.slice(SECTION_LIMIT);
+  // 高山市版: 上限を超えて当たったときは、当たった件数と出している件数を書く
+  const isCut = total > items.length;
 
   return (
     <section>
       <h2 className="text-sm font-semibold text-mirai-text-secondary mb-3">
         {title}
         <span className="ml-2 text-mirai-text-muted font-normal">
-          {items.length}件
+          {isCut ? `${total}件のうち${items.length}件` : `${items.length}件`}
         </span>
       </h2>
-      <div
-        className={
-          isArchiveLayout ? "grid gap-3 pc:grid-cols-2" : "flex flex-col gap-3"
-        }
-      >
-        {visible.map((item, i) => renderCard(item, i))}
+      {isCut && (
+        <p className="-mt-2 mb-3 text-xs text-mirai-text-muted">
+          {`${total}件当たりました。ここに出しているのは${items.length}件です。空白で区切って言葉を足すと絞れます。`}
+        </p>
+      )}
+      <div className={RESULT_LIST_CLASS}>
+        {items.slice(0, SECTION_LIMIT).map((item, i) => renderCard(item, i))}
       </div>
-      {remaining > 0 && !expanded && (
-        <Button
-          variant="ghost"
-          size="sm"
-          className="mt-3 w-full text-mirai-text-muted border border-mirai-border"
-          onClick={() => setExpanded(true)}
-        >
-          <ChevronDown className="size-4 mr-1" />
-          残り{remaining}件を表示
-        </Button>
+      {/* 高山市版: 残りのカードもはじめから HTML に入れて畳んでおく（スクリプトを動かさない AI にも読めて、
+          スクリプトなしでも開ける）。開いたあとはボタンを出さない */}
+      {rest.length > 0 && (
+        <details className="group/rest mt-3">
+          <Button
+            asChild
+            variant="ghost"
+            size="sm"
+            className="w-full text-mirai-text-muted border border-mirai-border group-open/rest:hidden [&::-webkit-details-marker]:hidden"
+          >
+            <summary>
+              <ChevronDown className="size-4 mr-1" />
+              残り{rest.length}件を表示
+            </summary>
+          </Button>
+          <div className={RESULT_LIST_CLASS}>
+            {rest.map((item, i) => renderCard(item, SECTION_LIMIT + i))}
+          </div>
+        </details>
       )}
     </section>
   );
@@ -210,7 +228,9 @@ export function SearchResultTabs({ query, results, tooLong = false }: Props) {
   }
 
   const { bills, questions, committees } = results;
-  const totalCount = bills.length + questions.length + committees.length;
+  const totalCount = bills.total + questions.total + committees.total;
+  // 高山市版: 6つ目からの言葉は使っていない
+  const tooManyTerms = hasTooManySearchTerms(query);
 
   if (totalCount === 0) {
     return (
@@ -219,6 +239,9 @@ export function SearchResultTabs({ query, results, tooLong = false }: Props) {
           「{query}」に一致する結果はありませんでした
         </p>
         <p className="text-xs">別のキーワードで試してみてください</p>
+        {tooManyTerms && (
+          <p className="mt-1 text-xs">{TOO_MANY_SEARCH_TERMS_MESSAGE}</p>
+        )}
       </div>
     );
   }
@@ -226,13 +249,13 @@ export function SearchResultTabs({ query, results, tooLong = false }: Props) {
   const tabs: { key: SearchTab; count: number }[] = [
     { key: "all", count: totalCount },
     ...(siteConfig.features.bills
-      ? [{ key: "bills" as const, count: bills.length }]
+      ? [{ key: "bills" as const, count: bills.total }]
       : []),
     ...(siteConfig.features.generalQuestions
-      ? [{ key: "questions" as const, count: questions.length }]
+      ? [{ key: "questions" as const, count: questions.total }]
       : []),
     ...(siteConfig.features.committeeMinutes
-      ? [{ key: "committees" as const, count: committees.length }]
+      ? [{ key: "committees" as const, count: committees.total }]
       : []),
   ];
 
@@ -240,6 +263,9 @@ export function SearchResultTabs({ query, results, tooLong = false }: Props) {
     <div>
       <p className="text-xs text-mirai-text-muted mb-4">
         「{query}」の検索結果 全{totalCount}件
+        {tooManyTerms && (
+          <span className="block">{TOO_MANY_SEARCH_TERMS_MESSAGE}</span>
+        )}
       </p>
 
       <div className="flex gap-2 mb-6 flex-wrap">
@@ -270,30 +296,30 @@ export function SearchResultTabs({ query, results, tooLong = false }: Props) {
       </div>
 
       <div className="flex flex-col gap-8">
-        {(tab === "all" || tab === "bills") && bills.length > 0 && (
+        {(tab === "all" || tab === "bills") && bills.total > 0 && (
           <ResultSection
             title="議案"
-            items={bills}
+            group={bills}
             renderCard={(bill) => <BillCard key={bill.id} bill={bill} />}
           />
         )}
-        {(tab === "all" || tab === "questions") && questions.length > 0 && (
+        {(tab === "all" || tab === "questions") && questions.total > 0 && (
           <ResultSection
             title="一般質問"
-            items={questions}
+            group={questions}
             renderCard={(q) => <QuestionCard key={q.id} question={q} />}
           />
         )}
-        {(tab === "all" || tab === "committees") && committees.length > 0 && (
+        {(tab === "all" || tab === "committees") && committees.total > 0 && (
           <ResultSection
             title="委員会"
-            items={committees}
+            group={committees}
             renderCard={(c) => <CommitteeCard key={c.id} committee={c} />}
           />
         )}
-        {((tab === "bills" && bills.length === 0) ||
-          (tab === "questions" && questions.length === 0) ||
-          (tab === "committees" && committees.length === 0)) && (
+        {((tab === "bills" && bills.total === 0) ||
+          (tab === "questions" && questions.total === 0) ||
+          (tab === "committees" && committees.total === 0)) && (
           <p className="text-center py-10 text-sm text-mirai-text-muted">
             {TAB_LABELS[tab]}に一致する結果はありませんでした。
           </p>

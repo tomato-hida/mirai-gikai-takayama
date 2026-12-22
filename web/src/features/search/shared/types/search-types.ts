@@ -31,8 +31,14 @@ export type CommitteeSearchResult = {
   matchedTopics: string[];
 };
 
+/** 高山市版: 当たった件数の全部（total）と、そのうち画面に出すもの（items） */
+export type SearchResultGroup<T> = {
+  total: number;
+  items: T[];
+};
+
 export type SearchResults = {
-  bills: BillSearchResult[];
-  questions: QuestionSearchResult[];
-  committees: CommitteeSearchResult[];
+  bills: SearchResultGroup<BillSearchResult>;
+  questions: SearchResultGroup<QuestionSearchResult>;
+  committees: SearchResultGroup<CommitteeSearchResult>;
 };

@@ -137,8 +137,13 @@ export function SessionBillsBar({ sessions, pathname, mode }: Props) {
                     ほか{rest}件 ▾
                   </button>
                 </PopoverTrigger>
-                <PopoverContent className="w-auto p-2" align="start">
-                  <ul className="flex flex-col gap-1">
+                {/* 会期が増えても画面からはみ出さないよう、高さを画面の残りまでにする。
+                    会期の並びだけを中で送り、「会期の一覧」はいつも下に見せる */}
+                <PopoverContent
+                  className="flex w-auto max-h-[calc(var(--radix-popover-content-available-height)-16px)] flex-col p-2"
+                  align="start"
+                >
+                  <ul className="flex min-h-0 flex-col gap-1 overflow-y-auto">
                     {sessions.slice(shown).map((session) => {
                       const isActive = session.slug === currentSlug;
                       return (
@@ -153,15 +158,15 @@ export function SessionBillsBar({ sessions, pathname, mode }: Props) {
                         </li>
                       );
                     })}
-                    <li className="border-t border-mirai-border pt-1">
-                      <Link
-                        href={routes.sessions() as Route}
-                        className="block px-4 py-2.5 text-sm text-mirai-text hover:underline"
-                      >
-                        会期の一覧
-                      </Link>
-                    </li>
                   </ul>
+                  <div className="mt-1 shrink-0 border-t border-mirai-border pt-1">
+                    <Link
+                      href={routes.sessions() as Route}
+                      className="block px-4 py-2.5 text-sm text-mirai-text hover:underline"
+                    >
+                      会期の一覧
+                    </Link>
+                  </div>
                 </PopoverContent>
               </Popover>
             </li>

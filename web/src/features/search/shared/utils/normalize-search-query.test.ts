@@ -18,16 +18,27 @@ describe("normalizeDigits", () => {
 });
 
 describe("buildSearchPatterns", () => {
-  it("数字を半角にそろえる前と後で違えば、両方のパターンを返す", () => {
+  it("数字があれば、半角と全角の両方のパターンを返す（どちらで打っても同じ組）", () => {
     expect(buildSearchPatterns("議第７５号")).toEqual([
       "%議第７５号%",
       "%議第75号%",
     ]);
+    expect(buildSearchPatterns("議第75号")).toEqual([
+      "%議第75号%",
+      "%議第７５号%",
+    ]);
   });
 
-  it("そろえても変わらなければ、パターンは1つ", () => {
+  it("全角と半角が混ざっていれば、打ったまま・全部半角・全部全角の3つ", () => {
+    expect(buildSearchPatterns("国道1５8号")).toEqual([
+      "%国道1５8号%",
+      "%国道158号%",
+      "%国道１５８号%",
+    ]);
+  });
+
+  it("数字が無ければ、パターンは1つ", () => {
     expect(buildSearchPatterns("継続費")).toEqual(["%継続費%"]);
-    expect(buildSearchPatterns("請願第1号")).toEqual(["%請願第1号%"]);
   });
 
   it("実効文字が残らなければ空配列", () => {

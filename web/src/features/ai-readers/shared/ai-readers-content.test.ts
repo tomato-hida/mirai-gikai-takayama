@@ -226,7 +226,7 @@ describe("latestJapanDate", () => {
 });
 
 describe("令和7年以前の会期について（2026-12-16、令和6年12月を入れたあとも本当の文に）", () => {
-  it("「新しい会期から順に」、補正予算書の細目も入れていないこと", () => {
+  it("いまの任期の分を入れていること、補正予算書の細目を入れていないこと", () => {
     const doc = buildAiReadersDocument({
       sessionNames: [],
       lastUpdated: null,
@@ -238,7 +238,7 @@ describe("令和7年以前の会期について（2026-12-16、令和6年12月�
       (s) => s.heading === "令和7年以前の会期について"
     );
     expect(sec?.lines.slice(0, 2)).toEqual([
-      "・令和7年以前の会期は、いまの議員の任期（令和5年5月から）の分を、新しい会期から順に入れています。入っている会期は、上の一覧のとおりです。",
+      "・令和7年以前の会期は、いまの議員の任期（令和5年5月から）の分を入れています。入っている会期は、上の一覧のとおりです。",
       "・令和7年以前の予算と決算の議案は、市の「提出議案の概要」「当初予算の概要」と会議録から作っています。予算書・補正予算書・決算書の細目（事業ごとの金額、継続費、債務負担行為、地方債など）は入れていません。",
     ]);
   });
@@ -305,6 +305,7 @@ describe("会期ごとの入口", () => {
       "　一般質問（14人）：https://mirai-gikai-takayama.vercel.app/sessions/reiwa8-09-teireikai/questions",
       "　委員会の審査（議案21件・質疑98問）：https://mirai-gikai-takayama.vercel.app/sessions/reiwa8-09-teireikai/committee-reviews",
       "すべてのページの URL は、サイトマップ（https://mirai-gikai-takayama.vercel.app/sitemap.xml）にあります。",
+      "検索は、/search?q= のあとに言葉を付けた URL で引けます。言葉を空白で区切ると、全部の言葉が入ったものを探します。出るのは、議案と一般質問のそれぞれ50件までで、それより多く当たったときは、当たった件数も書いています。もれなく調べるときは、会期ごとのページから見てください。",
     ]);
   });
 
@@ -319,7 +320,7 @@ describe("会期ごとの入口", () => {
       }),
     ]);
     const lines = doc.sections[1].lines;
-    expect(lines.slice(2, -1)).toEqual([
+    expect(lines.slice(2, -2)).toEqual([
       "・臨時会",
       `　議案（2件）：${PROD_URL}/sessions/rinji/bills`,
       "・定例会",
@@ -334,7 +335,7 @@ describe("会期ごとの入口", () => {
     expect(doc.sections[1].lines).toContain(
       `　議案（1件）：${PROD_URL}/sessions/s/bills`
     );
-    expect(doc.sections[1].lines.at(-1)).toBe(
+    expect(doc.sections[1].lines.at(-2)).toBe(
       `すべてのページの URL は、サイトマップ（${PROD_URL}/sitemap.xml）にあります。`
     );
   });
