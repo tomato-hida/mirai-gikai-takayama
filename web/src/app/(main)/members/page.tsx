@@ -10,6 +10,7 @@ import {
   buildMemberListRows,
   MEMBERS_TITLE,
   membersIntro,
+  resignedLabel,
 } from "@/features/members/shared/members";
 import { membersData } from "@/features/members/shared/members-data.generated";
 import { routes } from "@/lib/routes";
@@ -18,7 +19,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: `${MEMBERS_TITLE} | ${siteConfig.siteName}`,
-  description: `${siteConfig.councilName}の、いまの任期の議員の一覧です。議員ごとに、一般質問と委員会での問いを並べています。`,
+  description: `${siteConfig.councilName}の、いまの任期に在職した議員の一覧です。議員ごとに、一般質問と委員会での問いを並べています。`,
 };
 
 /**
@@ -46,7 +47,11 @@ export default async function MembersPage() {
           {MEMBERS_TITLE}
         </h1>
         <p className="mt-2 text-sm text-mirai-text-secondary">
-          {membersIntro(rows.length, membersData.term_label)}
+          {membersIntro(
+            rows.length,
+            membersData.term_label,
+            rows.filter((r) => r.resignedOn).length
+          )}
         </p>
       </div>
       <div className="rounded-[28px] bg-white p-3 pc:p-6">
@@ -62,6 +67,11 @@ export default async function MembersPage() {
                 </span>
                 <span className="min-w-[7em] font-bold text-mirai-text">
                   {r.name}
+                  {r.resignedOn && (
+                    <span className="ml-2 text-xs font-normal text-mirai-text-secondary">
+                      {resignedLabel(r.resignedOn)}
+                    </span>
+                  )}
                   {r.role && (
                     <span className="ml-2 rounded border border-gray-300 px-1.5 text-xs font-normal text-mirai-text-secondary">
                       {r.role}

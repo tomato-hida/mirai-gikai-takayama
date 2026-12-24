@@ -39,6 +39,8 @@ export type MemberReview = {
 export type MemberEntry = {
   seat: number;
   name: string;
+  /** 辞職の日（任期の途中で辞職した議員だけ。ほかは null）。理由は持たない */
+  resigned_on: string | null;
   parties: MemberParty[];
   presiding: MemberPresiding[];
   committees: MemberCommittee[];

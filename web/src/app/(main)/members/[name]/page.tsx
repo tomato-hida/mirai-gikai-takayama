@@ -10,6 +10,7 @@ import { getAllCouncilSessions } from "@/features/council-sessions/server/loader
 import { getMemberPageRows } from "@/features/members/server/loaders/get-member-page-rows";
 import {
   buildMemberPage,
+  committeePeriodLabel,
   DISCUSSION_MARK,
   discussionOnlyLabel,
   findMember,
@@ -18,6 +19,7 @@ import {
   missingReviewNote,
   partyLabel,
   periodLabel,
+  resignedLabel,
 } from "@/features/members/shared/members";
 import { membersData } from "@/features/members/shared/members-data.generated";
 import { routes } from "@/lib/routes";
@@ -78,6 +80,11 @@ export default async function MemberPage({ params }: Props) {
         <h1 className="font-rounded text-2xl font-bold text-mirai-text pc:text-3xl">
           {member.name} 議員
         </h1>
+        {member.resigned_on && (
+          <p className="mt-1 text-sm text-mirai-text-secondary">
+            {resignedLabel(member.resigned_on)}
+          </p>
+        )}
         <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm text-mirai-text">
           <dt className="text-mirai-text-secondary">議席番号</dt>
           <dd>{member.seat}番</dd>
@@ -97,7 +104,8 @@ export default async function MemberPage({ params }: Props) {
                 <ul>
                   {member.committees.map((c) => (
                     <li key={c.from}>
-                      {periodLabel(c.from, c.until, false)}：{c.committee}
+                      {committeePeriodLabel(c, member.resigned_on)}：
+                      {c.committee}
                       {c.role ? `（${c.role}）` : ""}
                     </li>
                   ))}

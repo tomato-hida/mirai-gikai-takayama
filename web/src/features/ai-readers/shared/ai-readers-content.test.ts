@@ -652,8 +652,20 @@ describe("議員ごとの入口（2026-12-19、議員 第1段階）", () => {
     sessionEntrances: [],
   };
   const members = [
-    { seat: 1, name: "丸山純平", questionCount: 14, reviewBillCount: 47 },
-    { seat: 2, name: "中村匠郎", questionCount: 9, reviewBillCount: 29 },
+    {
+      seat: 1,
+      name: "丸山純平",
+      resignedOn: null,
+      questionCount: 14,
+      reviewBillCount: 47,
+    },
+    {
+      seat: 2,
+      name: "中村匠郎",
+      resignedOn: null,
+      questionCount: 9,
+      reviewBillCount: 29,
+    },
   ];
 
   it("議席番号の順に、氏名・数・読める形の URL を行の終わりに", () => {
@@ -672,6 +684,25 @@ describe("議員ごとの入口（2026-12-19、議員 第1段階）", () => {
       (x) => x.heading === "書いてあることの読み方"
     );
     expect(reading?.lines.slice(-4)).toEqual([...MEMBER_READING_LINES]);
+  });
+
+  it("辞職した議員の行は、かっこの頭に辞職の日（議員 第3段階）", () => {
+    const doc = buildAiReadersDocument({
+      ...base,
+      memberEntrances: [
+        {
+          seat: 4,
+          name: "益田大輔",
+          resignedOn: "2026-08-17",
+          questionCount: 13,
+          reviewBillCount: 138,
+        },
+      ],
+    });
+    const s = doc.sections.find((x) => x.heading === MEMBER_ENTRANCES_HEADING);
+    expect(s?.lines[1]).toBe(
+      `・4番 益田大輔（令和8年8月17日 辞職。一般質問 13回、委員会で問いをした議案 138件）：${PROD_URL}/members/益田大輔`
+    );
   });
 
   it("議員が無ければ、節も読み方の3文も出さない（前と同じ）", () => {

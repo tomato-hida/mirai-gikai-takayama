@@ -80,7 +80,7 @@ async function loadSessionEntrances(): Promise<AiReadersSessionEntrance[]> {
 export const loadAiReadersData = unstable_cache(
   readAiReadersData,
   // 高山市版: 議員ごとの入口を足して形が変わったので v2（2026-12-19、議員 第1段階）
-  ["ai-readers-data-v2"],
+  ["ai-readers-data-v3"],
   {
     revalidate: DATA_CACHE_REVALIDATE_SECONDS,
     tags: [
@@ -113,6 +113,7 @@ async function readAiReadersData(): Promise<AiReadersDynamic> {
   ).map((r) => ({
     seat: r.seat,
     name: r.name,
+    resignedOn: r.resignedOn,
     questionCount: r.questionCount,
     reviewBillCount: r.reviewBillCount,
   }));

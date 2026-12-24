@@ -3,6 +3,7 @@
  * 文言はここだけで持つ。変えるときは、ページと llms.txt が同じ中身になっているか確かめること。
  * 会期名・最終更新日・委員会の審査がある議案の数・会期ごとの入口の件数は DB から差し込む（load-ai-readers-data.ts）。
  */
+import { resignedLabel } from "@/features/members/shared/members";
 
 /** 会期ごとの入口の1かたまり（数は会期ごとのページと同じ数え方） */
 export type AiReadersSessionEntrance = {
@@ -74,6 +75,8 @@ export type AiReadersDynamic = {
 export type AiReadersMemberEntrance = {
   seat: number;
   name: string;
+  /** 辞職の日（辞職した議員だけ。ほかは null） */
+  resignedOn: string | null;
   questionCount: number;
   reviewBillCount: number;
 };
@@ -97,7 +100,7 @@ function memberEntranceSections(
         `議員ごとのページの URL です。議席番号の順に並べています。議員の一覧は ${url}/members にあります。`,
         ...entrances.map(
           (e) =>
-            `・${e.seat}番 ${e.name}（一般質問 ${e.questionCount}回、委員会で問いをした議案 ${e.reviewBillCount}件）：${url}/members/${e.name}`
+            `・${e.seat}番 ${e.name}（${e.resignedOn ? `${resignedLabel(e.resignedOn)}。` : ""}一般質問 ${e.questionCount}回、委員会で問いをした議案 ${e.reviewBillCount}件）：${url}/members/${e.name}`
         ),
       ],
     },

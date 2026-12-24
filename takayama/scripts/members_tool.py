@@ -10,6 +10,9 @@
 - 正副委員長：source の行に「<委員会の名前の頭>委員長、<氏名>議員、同副委員長、<氏名>議員」がある。委員長・副委員長は、そのとき所属している委員
 - 会派：parties の会期ごとに、data/<会期>.questions.json に、その議員の通告があり、会派の字が同じ。
   通告のある会期は、どれも parties のどこかに1回だけ入っている（抜け・重なりなし）。並びは会期の日の順
+- 辞職（resigned を持つ議員だけ）：source の行に「<月>月<日>日、<氏名>議員から」「議員を辞職」「許可」がある（数字は全角・半角を同じに見る）。
+  記録の日（ファイル名の日付）は辞職の日より後。vacancy_source の行は「<議席番号>番」だけで、1つ上の行が「◯欠員」の見出し。
+  辞職の日より後に始まった会期に、その議員の通告が無い
 - 氏名の字：表の24人の氏名は、通告（questions.json の name）と、委員会の審査の問いをした人（committee/*.committee.json）の字と一字も同じ
 """
 
@@ -178,6 +181,28 @@ def check(data: dict, questions: list[tuple[str, str, list[dict]]] | None = None
             if q["name"] not in name_set:
                 errors.append(f"氏名：通告 {slug} の「{q['name']}」が表にありません")
 
+    # 辞職（2026-12-24、議員 第3段階）
+    for m in members:
+        r = m.get("resigned")
+        if not r:
+            continue
+        y, mo, d = (int(x) for x in r["date"].split("-"))
+        line = norm(source_line(r["source"]))
+        for w in (f"{mo}月{d}日、{m['name']}議員から", "議員を辞職", "許可"):
+            if w not in line:
+                errors.append(f"辞職 {m['name']}：{r['source']['file']} {r['source']['line']}行に「{w}」がありません")
+        day = Path(r["source"]["file"]).name[:10]
+        if not day > r["date"]:
+            errors.append(f"辞職 {m['name']}：記録の日 {day} が辞職の日 {r['date']} より後ではありません")
+        vs = r["vacancy_source"]
+        vpath = REPO_ROOT / vs["file"]
+        vlines = vpath.read_text(encoding="utf-8").splitlines()
+        if norm(vlines[vs["line"] - 1]).strip() != f"{m['seat']}番" or not vlines[vs["line"] - 2].startswith("◯欠員"):
+            errors.append(f"辞職 {m['name']}：{vs['file']} {vs['line']}行が欠員の「{m['seat']}番」ではありません")
+        for first_day, slug, qs in questions:
+            if first_day > r["date"] and any(q["name"] == m["name"] for q in qs):
+                errors.append(f"辞職 {m['name']}：辞職のあとの会期 {slug} に通告があります")
+
     # 委員会の問いをした人の字
     if committee_names is None:
         committee_names = committee_questioners()
@@ -210,7 +235,8 @@ def main() -> None:
     print(
         f"議員の表 OK：{len(data['members'])}人・記録の行 {lines} を照らした（議長・副議長 {len(data['presiding'])}、"
         f"所属 {len(data['standing_committees'])}、正副委員長 {len(data['committee_chairs'])}）。"
-        f"会派が変わった議員 {len(party_changes)}人"
+        f"会派が変わった議員 {len(party_changes)}人。"
+        f"辞職した議員 {sum(1 for m in data['members'] if m.get('resigned'))}人（記録の行 {2 * sum(1 for m in data['members'] if m.get('resigned'))}）"
     )
 
 

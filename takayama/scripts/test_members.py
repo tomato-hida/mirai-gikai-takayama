@@ -44,6 +44,25 @@ class MembersTableTest(unittest.TestCase):
         d["presiding"][0]["source"]["line"] += 1
         self.assertTrue(any("議長に当選" in e for e in members_tool.check(d)))
 
+    def test_resigned(self) -> None:
+        # 辞職（議員 第3段階）：諸般の報告の行・欠員の行・辞職のあとの通告
+        resigned = [m["name"] for m in self.data["members"] if m.get("resigned")]
+        self.assertEqual(resigned, ["益田大輔"])
+        i = next(i for i, m in enumerate(self.data["members"]) if m.get("resigned"))
+        d = copy.deepcopy(self.data)
+        d["members"][i]["resigned"]["date"] = "2026-08-18"  # 日がちがう
+        self.assertTrue(any("8月18日、益田大輔議員から" in e for e in members_tool.check(d)))
+        d = copy.deepcopy(self.data)
+        d["members"][i]["resigned"]["source"]["line"] += 1
+        self.assertTrue(any("辞職 益田大輔" in e for e in members_tool.check(d)))
+        d = copy.deepcopy(self.data)
+        d["members"][i]["resigned"]["vacancy_source"]["line"] -= 1
+        self.assertTrue(any("欠員" in e for e in members_tool.check(d)))
+        d = copy.deepcopy(self.data)
+        d["members"][i]["resigned"]["date"] = "2026-05-01"  # 辞職のあとの会期（6月）に通告がある形
+        errs = members_tool.check(d)
+        self.assertTrue(any("辞職のあとの会期 reiwa8-06-teireikai" in e for e in errs), errs)
+
     def test_until_must_be_next_election(self) -> None:
         d = copy.deepcopy(self.data)
         d["presiding"][0]["until"] = None

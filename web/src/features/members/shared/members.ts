@@ -8,6 +8,7 @@
  */
 import type {
   MemberBillRow,
+  MemberCommittee,
   MemberEntry,
   MemberQuestionRow,
   MemberReview,
@@ -16,8 +17,34 @@ import type {
 } from "./types";
 
 export const MEMBERS_TITLE = "議員";
-export function membersIntro(count: number, termLabel: string): string {
-  return `いまの任期（${termLabel}）の議員${count}人です。議席番号の順に並べています。`;
+export function membersIntro(
+  count: number,
+  termLabel: string,
+  resignedCount = 0
+): string {
+  // 辞職した議員がいれば「在職した議員」と言い、その数を1文で（議員 第3段階）
+  return resignedCount > 0
+    ? `いまの任期（${termLabel}）に在職した議員${count}人です。うち${resignedCount}人は辞職しています。議席番号の順に並べています。`
+    : `いまの任期（${termLabel}）の議員${count}人です。議席番号の順に並べています。`;
+}
+
+/**
+ * 常任委員会の所属の期間。辞職した議員は、辞職の日より後まで続く所属の終わりを辞職の日で区切る
+ * （例「令和8年5月〜令和8年8月17日」。議員 第3段階）。ほかの議員は前と同じ（月まで）
+ */
+export function committeePeriodLabel(
+  c: Pick<MemberCommittee, "from" | "until">,
+  resignedOn: string | null
+): string {
+  if (resignedOn && (c.until === null || c.until > resignedOn)) {
+    return `${reiwaDate(c.from, false)}〜${reiwaDate(resignedOn)}`;
+  }
+  return periodLabel(c.from, c.until, false);
+}
+
+/** 辞職の印（日付だけ。理由は書かない）。例「令和8年8月17日 辞職」 */
+export function resignedLabel(isoDate: string): string {
+  return `${reiwaDate(isoDate)} 辞職`;
 }
 
 /** 断り書き（小さい字）。どの案でも出す2つ */
@@ -165,6 +192,8 @@ export function discussionOnlyLabel(count: number): string | null {
 export type MemberListRow = {
   seat: number;
   name: string;
+  /** 辞職の日（辞職した議員だけ） */
+  resignedOn: string | null;
   party: string | null;
   role: "議長" | "副議長" | null;
   questionCount: number;
@@ -180,6 +209,7 @@ export function buildMemberListRows(
   return data.members.map((m) => ({
     seat: m.seat,
     name: m.name,
+    resignedOn: m.resigned_on,
     party: latestParty(m, dbSessionSlugs),
     role: currentRole(m),
     questionCount: questionCountByName.get(m.name) ?? 0,

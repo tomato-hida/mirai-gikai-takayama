@@ -2,8 +2,11 @@ import { describe, expect, it } from "vitest";
 import {
   buildMemberListRows,
   buildMemberPage,
+  committeePeriodLabel,
   currentRole,
   discussionOnlyLabel,
+  membersIntro,
+  resignedLabel,
   findMember,
   memberNotes,
   MEMBER_NOTES,
@@ -21,6 +24,7 @@ import type { MemberEntry, MembersData } from "./types";
 const member: MemberEntry = {
   seat: 19,
   name: "倉田博之",
+  resigned_on: null,
   parties: [
     {
       party: "創政・改革クラブ",
@@ -366,6 +370,7 @@ describe("議員の一覧", () => {
       {
         seat: 19,
         name: "倉田博之",
+        resignedOn: null,
         party: "創政クラブ",
         role: null,
         questionCount: 14,
@@ -383,5 +388,64 @@ describe("議員の一覧", () => {
     expect(rows.map((r) => r.seat)).toEqual(
       Array.from({ length: 24 }, (_, i) => i + 1)
     );
+  });
+});
+
+describe("辞職（議員 第3段階）", () => {
+  it("一覧の頭の文は、辞職した議員がいれば「在職した議員」とその数", () => {
+    expect(membersIntro(24, "令和5年5月〜")).toBe(
+      "いまの任期（令和5年5月〜）の議員24人です。議席番号の順に並べています。"
+    );
+    expect(membersIntro(24, "令和5年5月〜", 1)).toBe(
+      "いまの任期（令和5年5月〜）に在職した議員24人です。うち1人は辞職しています。議席番号の順に並べています。"
+    );
+  });
+
+  it("印は日付だけ。生成物では益田大輔だけが辞職の日を持ち、数は変わらない", () => {
+    expect(resignedLabel("2026-08-17")).toBe("令和8年8月17日 辞職");
+    expect(
+      membersData.members
+        .filter((m) => m.resigned_on)
+        .map((m) => [m.seat, m.name, m.resigned_on])
+    ).toEqual([[4, "益田大輔", "2026-08-17"]]);
+    const rows = buildMemberListRows(
+      membersData,
+      new Set(membersData.covered_sessions),
+      new Map()
+    );
+    expect(rows.map((r) => r.seat)).toEqual(
+      Array.from({ length: 24 }, (_, i) => i + 1)
+    );
+    expect(rows[3].resignedOn).toBe("2026-08-17");
+    expect(rows.filter((r) => r.resignedOn).length).toBe(1);
+  });
+});
+
+describe("常任委員会の期間（辞職した議員だけ、辞職の日で区切る）", () => {
+  it("辞職した議員は、続いている所属の終わりを辞職の日に。前に終わった所属は月まで", () => {
+    expect(
+      committeePeriodLabel({ from: "2026-05-11", until: null }, "2026-08-17")
+    ).toBe("令和8年5月〜令和8年8月17日");
+    expect(
+      committeePeriodLabel(
+        { from: "2025-05-12", until: "2026-05-11" },
+        "2026-08-17"
+      )
+    ).toBe("令和7年5月〜令和8年5月");
+  });
+
+  it("ほかの議員は前と同じ", () => {
+    expect(
+      committeePeriodLabel({ from: "2026-05-11", until: null }, null)
+    ).toBe("令和8年5月〜");
+    const masuda = membersData.members.find((m) => m.name === "益田大輔");
+    expect(
+      masuda?.committees.map((c) => committeePeriodLabel(c, masuda.resigned_on))
+    ).toEqual([
+      "令和5年5月〜令和6年5月",
+      "令和6年5月〜令和7年5月",
+      "令和7年5月〜令和8年5月",
+      "令和8年5月〜令和8年8月17日",
+    ]);
   });
 });
