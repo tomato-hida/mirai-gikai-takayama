@@ -4,18 +4,22 @@ import { CommitteeReviewSection } from "@/features/bill-committee-review/server/
 import { getCommitteeReviewsByBillId } from "@/features/bill-committee-review/server/loaders/get-committee-reviews-by-bill-id";
 import { findCommitteeReviewsByBillIdAdmin } from "@/features/bill-committee-review/server/repositories/bill-committee-review-repository";
 import type { DifficultyLevelEnum } from "@/features/bill-difficulty/shared/types";
+import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
 import { InterviewLandingSection } from "@/features/interview-config/client/components/interview-landing-section";
 import { getInterviewConfig } from "@/features/interview-config/server/loaders/get-interview-config";
 import { BillInterviewOpinionsSection } from "@/features/interview-report/server/components/bill-interview-opinions-section";
 import { getPublicReportsByBillId } from "@/features/interview-report/server/loaders/get-public-reports-by-bill-id";
+import { readOrFallback } from "@/lib/read-or-fallback";
 import { BillDetailClient } from "../../../client/components/bill-detail/bill-detail-client";
 import { BillDisclaimer } from "../../../client/components/bill-detail/bill-disclaimer";
 import { BillStatusProgress } from "../../../client/components/bill-detail/bill-status-progress";
 import { FactionStanceCard } from "../../../client/components/bill-detail/faction-stance-card";
 import type { BillWithContent } from "../../../shared/types";
+import { getYosanNaviLinks } from "../../../shared/utils/yosan-navi-links";
 import { BillShareButtons } from "../share/bill-share-buttons";
 import { BillContent } from "./bill-content";
 import { BillDetailHeader } from "./bill-detail-header";
+import { YosanNaviSection } from "./yosan-navi-section";
 
 interface BillDetailLayoutProps {
   bill: BillWithContent;
@@ -34,7 +38,7 @@ export async function BillDetailLayout({
     (bill.status === "preparing" ||
       (bill.faction_stances && bill.faction_stances.length > 0));
 
-  const [interviewConfig, publicReportsResult, committeeReviews] =
+  const [interviewConfig, publicReportsResult, committeeReviews, sessions] =
     await Promise.all([
       // 高山市版: インタビューを止めているあいだは読まない（議案のページごとに覚える仕組みへ書き込んでいた。運用 第3段階）
       siteConfig.features.aiInterview
@@ -44,7 +48,15 @@ export async function BillDetailLayout({
       isPreview
         ? findCommitteeReviewsByBillIdAdmin(bill.id)
         : getCommitteeReviewsByBillId(bill.id),
+      // 高山市版: 会期の slug を引く。ヘッダーと同じ覚えたものを使う（新しく覚えるものを足さない）。読めなければ、リンクを出さずにページは出す
+      readOrFallback(getAllCouncilSessions(), [], "予算ナビへのリンクの会期"),
     ]);
+
+  // 高山市版: 当初予算の議案だけに付ける、予算ナビへのリンク
+  const yosanNaviLinks = getYosanNaviLinks(
+    sessions.find((s) => s.id === bill.council_session_id)?.slug,
+    bill.bill_number
+  );
 
   const isArchiveLayout = siteConfig.homeLayout === "archive";
 
@@ -67,6 +79,9 @@ export async function BillDetailLayout({
               statusNote={bill.status_note}
             />
           </div>
+
+          {/* 高山市版: 予算ナビへのリンク（版で変わらない。表に無い議案では出さない） */}
+          <YosanNaviSection links={yosanNaviLinks} />
 
           {/* 高山市版: 委員会の審査（版で変わらない。無い議案では出さない） */}
           <CommitteeReviewSection
@@ -135,6 +150,9 @@ export async function BillDetailLayout({
               statusNote={bill.status_note}
             />
           </div>
+
+          {/* 高山市版: 予算ナビへのリンク（版で変わらない。表に無い議案では出さない） */}
+          <YosanNaviSection links={yosanNaviLinks} />
 
           {/* 高山市版: 委員会の審査（版で変わらない。無い議案では出さない） */}
           <CommitteeReviewSection
