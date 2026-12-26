@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ExternalTextLink } from "@/components/external-text-link";
 import { Container } from "@/components/layouts/container";
 import { routes } from "@/lib/routes";
 import {
@@ -27,8 +28,19 @@ const faqs: FaqItem[] = [
   },
   {
     question: "高山市や高山市議会の公式サービスですか？",
-    answer:
-      "いいえ。高山市や高山市議会の公式サービスではありません。個人が、市議会の公表資料をもとに作っています。",
+    answer: (
+      <>
+        {
+          "いいえ。高山市や高山市議会の公式サービスではありません。個人が、市議会の公表資料をもとに作っています。高山市議会の公式サイトは、このサイトとは別にあります："
+        }
+        <ExternalTextLink
+          href={siteConfig.councilBaseUrl}
+          className="whitespace-nowrap underline underline-offset-2"
+        >
+          高山市議会の公式サイト
+        </ExternalTextLink>
+      </>
+    ),
   },
   {
     question: "チームみらいの公式サービスですか？",

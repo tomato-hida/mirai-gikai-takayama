@@ -108,14 +108,17 @@ export function CouncilSessionBillList({
       {/* 議会リンク */}
       {session.council_url && (
         <div className="flex flex-wrap items-center gap-1 text-[13px] font-medium text-mirai-text">
-          {sessionTitle}に上程された全ての議案は
+          <span>
+            {sessionTitle}に
+            <span className="inline-block">上程された全ての議案は</span>
+          </span>
           <a
             href={session.council_url}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 underline underline-offset-2 hover:text-primary-accent"
           >
-            {siteConfig.councilName}情報へ
+            市の「提出議案」のページへ
             <ExternalLink className="h-3 w-3" />
           </a>
         </div>

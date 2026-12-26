@@ -1,6 +1,6 @@
 import { toJsxRuntime } from "hast-util-to-jsx-runtime";
-import type { ReactElement } from "react";
-import { Fragment } from "react";
+import type { ComponentProps, ReactElement } from "react";
+import { createElement, Fragment } from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
 import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
 import remarkBreaks from "remark-breaks";
@@ -8,6 +8,7 @@ import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
+import { ExternalTextLink } from "@/components/external-text-link";
 import { LongPressSection } from "@/features/bills/client/components/bill-detail/long-press-section";
 import { DifficultyInfoCard } from "@/features/bills/server/components/bill-detail/difficulty-info-card";
 import { rehypeEmbedYouTube } from "./rehype-embed-youtube";
@@ -37,6 +38,15 @@ const sanitizeSchema = {
     "td",
   ],
 };
+
+/**
+ * 高山市版: 外部リンク（議案の「出典」）には、外へ出る印を付ける。字と住所は変えない。
+ */
+function MarkdownLink({ href, children, ...props }: ComponentProps<"a">) {
+  return href && /^https?:\/\//.test(href)
+    ? createElement(ExternalTextLink, { href, children })
+    : createElement("a", { href, ...props }, children);
+}
 
 /**
  * MarkdownテキストをReact Elementに変換
@@ -81,6 +91,7 @@ export async function parseMarkdown(markdown: string): Promise<ReactElement> {
     jsx,
     jsxs,
     components: {
+      a: MarkdownLink,
       LongPressSection, // Client Componentとして水和
       DifficultyInfoCard, // Client Componentとして水和
     },

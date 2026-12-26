@@ -16,4 +16,22 @@ https://www.youtube.com/watch?v=safe123`;
     expect(html).not.toContain("onload");
     expect(html).toContain('src="https://www.youtube.com/embed/safe123"');
   });
+
+  it("外部リンクは、字と住所を変えずに、新しいタブと外へ出る印を付ける", async () => {
+    const html = renderToStaticMarkup(
+      await parseMarkdown("- [a_b.pdf](https://example.com/a_b.pdf#page=3)")
+    );
+    expect(html).toMatch(
+      /<a href="https:\/\/example\.com\/a_b\.pdf#page=3" target="_blank" rel="noopener noreferrer"[^>]*>a_b\.pdf<svg[^>]*aria-hidden="true"/
+    );
+    expect(html.match(/<svg/g)).toHaveLength(1);
+  });
+
+  it("サイトの中のリンクには印を付けない", async () => {
+    const html = renderToStaticMarkup(
+      await parseMarkdown("[よくあるご質問](/faq)")
+    );
+    expect(html).toContain('<a href="/faq">よくあるご質問</a>');
+    expect(html).not.toContain("<svg");
+  });
 });

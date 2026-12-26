@@ -3,6 +3,7 @@
  * 文言はここだけで持つ。変えるときは、ページと llms.txt が同じ中身になっているか確かめること。
  * 会期名・最終更新日・委員会の審査がある議案の数・会期ごとの入口の件数は DB から差し込む（load-ai-readers-data.ts）。
  */
+import { siteConfig } from "@/config/site.config";
 import { resignedLabel } from "@/features/members/shared/members";
 
 /** 会期ごとの入口の1かたまり（数は会期ごとのページと同じ数え方） */
@@ -364,6 +365,7 @@ export function buildAiReadersDocument(
         heading: "このサイトについて",
         lines: [
           "・高山市や高山市議会の公式サイトではありません。政党が運営するものでもありません。個人が、市議会の公表資料をもとに作ったまとめです。",
+          `・高山市議会の公式サイトは、このサイトとは別にあります：${siteConfig.councilBaseUrl}`,
           `・入っているのは、次の会期です。最終更新は${formatLastUpdated(dynamic.lastUpdated)}です。`,
           ...sessionNameLines(dynamic.sessionNames),
           "・答弁と委員会の質疑の要約は AI が作り、載せる前に、別の AI が会議録や委員会記録と並べてすべて読んで直しています。数字は機械で照らしています。運営者がすべてを原本と照らしたわけではありません。",

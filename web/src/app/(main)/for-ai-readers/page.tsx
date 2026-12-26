@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ExternalTextLink } from "@/components/external-text-link";
 import {
   LegalPageLayout,
   LegalParagraph,
@@ -21,7 +22,8 @@ export const metadata: Metadata = {
 
 /**
  * 高山市版: 「AI で読む方へ」。文言は ai-readers-content.ts にあり、/llms.txt と同じ中身を出す。
- * 「・」は箇条書きの部品を使わず、文字のまま出す。行の中の URL（会期ごとの入口）はリンクにする。
+ * 「・」は箇条書きの部品を使わず、文字のまま出す。行の中の URL はリンクにする。
+ * サイトの外の URL（高山市議会の公式サイト）だけ、外へ出る印を付ける。
  */
 export default async function ForAiReadersPage() {
   const doc = buildAiReadersDocument(await loadAiReadersData());
@@ -34,8 +36,23 @@ export default async function ForAiReadersPage() {
           <div className="space-y-1">
             {section.lines.map((line) => (
               <LegalParagraph key={line}>
-                {splitLineByUrl(line).map((part, i) =>
-                  part.isUrl ? (
+                {splitLineByUrl(line).map((part, i) => {
+                  if (!part.isUrl) {
+                    return part.text;
+                  }
+                  if (part.text === siteConfig.councilBaseUrl) {
+                    return (
+                      <ExternalTextLink
+                        // biome-ignore lint/suspicious/noArrayIndexKey: 行を分けた順は変わらない
+                        key={i}
+                        href={part.text}
+                        className="break-words underline underline-offset-2"
+                      >
+                        {part.text}
+                      </ExternalTextLink>
+                    );
+                  }
+                  return (
                     <a
                       // biome-ignore lint/suspicious/noArrayIndexKey: 行を分けた順は変わらない
                       key={i}
@@ -44,10 +61,8 @@ export default async function ForAiReadersPage() {
                     >
                       {part.text}
                     </a>
-                  ) : (
-                    part.text
-                  )
-                )}
+                  );
+                })}
               </LegalParagraph>
             ))}
           </div>

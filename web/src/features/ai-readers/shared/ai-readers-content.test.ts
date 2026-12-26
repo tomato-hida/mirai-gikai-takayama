@@ -29,12 +29,12 @@ describe("buildAiReadersDocument", () => {
       webUrl: PROD_URL,
       sessionEntrances: [],
     });
-    expect(doc.sections[0].lines.slice(1, 4)).toEqual([
+    expect(doc.sections[0].lines.slice(2, 5)).toEqual([
       "・入っているのは、次の会期です。最終更新は2026年12月2日です。",
       "　・会期A",
       "　・会期B",
     ]);
-    expect(doc.sections[0].lines[4]).toBe(
+    expect(doc.sections[0].lines[5]).toBe(
       "・答弁と委員会の質疑の要約は AI が作り、載せる前に、別の AI が会議録や委員会記録と並べてすべて読んで直しています。数字は機械で照らしています。運営者がすべてを原本と照らしたわけではありません。"
     );
   });
@@ -47,7 +47,7 @@ describe("buildAiReadersDocument", () => {
       webUrl: PROD_URL,
       sessionEntrances: [],
     });
-    expect(doc.sections[0].lines.slice(1, 3)).toEqual([
+    expect(doc.sections[0].lines.slice(2, 4)).toEqual([
       "・入っているのは、次の会期です。最終更新は（不明）です。",
       "　（まだ会期がありません）",
     ]);
@@ -65,6 +65,10 @@ describe("buildAiReadersDocument", () => {
       doc.sections.find((s) => s.heading === heading)?.lines[0];
     expect(first("このサイトについて")).toBe(
       "・高山市や高山市議会の公式サイトではありません。政党が運営するものでもありません。個人が、市議会の公表資料をもとに作ったまとめです。"
+    );
+    // 1行目のすぐ下に、高山市議会の公式サイトの住所
+    expect(doc.sections[0].lines[1]).toBe(
+      "・高山市議会の公式サイトは、このサイトとは別にあります：https://www.city.takayama.lg.jp/gikai/index.html"
     );
     expect(first("人に伝えるとき")).toBe(
       "・内容を引用するときは、各ページの「出典」にある市の資料（提出議案の資料、一般質問通告書、会議録、委員会記録）を示してください。"
