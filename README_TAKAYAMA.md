@@ -480,6 +480,7 @@ seed は、**指した会期の行だけ**を生成物のとおりにする（`p
 ## 止めている自動処理・AI 向けの設定
 
 - GitHub Actions は `code_check.yml`（lint・型チェック・ビルド・単体テスト）だけを残しています。secrets は使わず、Supabase も起動しません。止めたものは [.github/_disabled/README.md](.github/_disabled/README.md) に一覧があります。
+- 作業用のリポジトリにだけ、市のサイトへのリンクが開けるかを決まった時刻に確かめる `link.yml` を足してあります（2026-12-26）。公開用の写しには入れていません。
 - テンプレートにあった AI ツールの設定・スキル・フックは [docs/upstream-ai-tools/](docs/upstream-ai-tools/README.md) に移してあり、読み込まれません。
 - AI エージェント向けのルールは [AGENTS.md](AGENTS.md) です。
 

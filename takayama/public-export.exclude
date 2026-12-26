@@ -14,3 +14,6 @@ takayama/sources/isshitsu*.txt
 # AGENTS.md へのシンボリックリンク
 CLAUDE.md
 GEMINI.md
+# 市へのリンクの確かめ。作業用でだけ動かす（公開用でも動くと、2つのリポジトリから市のサイトへ行ってしまう）
+.github/workflows/link.yml
+takayama/link-check
