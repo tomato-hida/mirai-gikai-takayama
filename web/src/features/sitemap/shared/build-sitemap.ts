@@ -5,7 +5,7 @@ import { routes } from "@/lib/routes";
  * 高山市版: サイトマップに入れるページを組み立てる（DB は読まない。テストできるように分けてある）
  *
  * 入れるもの：ホーム、会期の一覧、会期ごとの議案の一覧・一般質問・委員会の一覧（その会期に中身があるものだけ）、
- * 議案の詳細、一般質問の詳細、議員の一覧と議員のページ（URL は氏名を符号化した形）、「AI で読む方へ」、よくあるご質問、利用規約、プライバシーポリシー。
+ * 議案の詳細、一般質問の詳細、議員の一覧と議員のページ（URL は氏名を符号化した形）、市長の答弁（会期の一覧と会期ごと）、「AI で読む方へ」、よくあるご質問、利用規約、プライバシーポリシー。
  * 入れないもの：/preview、/dev、/api、検索、切ってある機能のページ（/committees、/press-conferences、/report など）、
  * ほかのページへ移るだけの URL（/bills、/questions、/committee-reviews）。
  * published でない議案・一般質問は入れない（呼ぶ側で読むときにも絞る。ここでもう一度絞る）。
@@ -43,6 +43,8 @@ export type SitemapInput = {
   committeeReviews: SitemapCommitteeReview[];
   /** 議員の氏名（議席番号の順。2026-12-19、議員 第1段階）。URL は氏名を符号化した形で入れる */
   memberNames?: string[];
+  /** 市長の答弁のページがある会期の slug（新しい順。2026-12-29）。DB に無い会期は入れない */
+  mayorSlugs?: string[];
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -140,6 +142,15 @@ export function buildSitemap(input: SitemapInput): MetadataRoute.Sitemap {
       entries.push(
         withDate(routes.memberDetail(encodeURIComponent(name)), siteDate)
       );
+    }
+  }
+
+  const slugs = new Set(input.sessions.map((s) => s.slug));
+  const mayorSlugs = (input.mayorSlugs ?? []).filter((x) => slugs.has(x));
+  if (mayorSlugs.length > 0) {
+    entries.push(withDate(routes.mayor(), siteDate));
+    for (const slug of mayorSlugs) {
+      entries.push(withDate(routes.mayorSession(slug), siteDate));
     }
   }
 

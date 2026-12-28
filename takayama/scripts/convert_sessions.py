@@ -1477,6 +1477,164 @@ export const membersData: MembersData = {MEMBERS_BEGIN} {body} {MEMBERS_END};
     MEMBERS_OUT_FILE.write_text(ts, encoding="utf-8", newline="\n")
 
 
+MAYOR_OUT_FILE = REPO_ROOT / "web" / "src" / "features" / "mayor" / "server" / "mayor-answers.generated.ts"
+MAYOR_BEGIN = "/* BEGIN_MAYOR_JSON */"
+MAYOR_END = "/* END_MAYOR_JSON */"
+# 答えた人の役職が、この字とちょうど同じ答弁だけ（「副市長」「市長公室長」などは入れない）
+MAYOR_ROLE = "市長"
+
+
+def load_referrals() -> dict[str, dict]:
+    """会期ごとの、委員会に付託された議案の番号と、議決の結果がまだ1つも無い会期かどうか（data/*.json から）。"""
+    out: dict[str, dict] = {}
+    for path in sorted(DATA_DIR.glob("*.json")):
+        if path.name.endswith(QUESTIONS_SUFFIX):
+            continue
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        out[raw["session"].get("slug") or path.stem] = {
+            "referred": {b["bill_number"] for b in raw["bills"] if b.get("committee")},
+            "undecided": all(not b.get("result") for b in raw["bills"]),
+        }
+    return out
+
+
+def mayor_topic_answers(topic: dict, answer_topic: dict, where: str) -> list[dict]:
+    """一般質問の大項目の中の、市長の答弁。others は、同じ問い（通告の小項目への始めの問い、または再質問1つ）に、
+    市長のほかの人も続けて答えているか。seed の行は、小項目の中の問いの切れ目（main と re、re と re）を持たないので、answers/ の切れ目で見る"""
+    if len(topic["exchanges"]) != len(answer_topic["items"]):
+        fail(f"市長の索引：{where} の小項目の数が、answers/ と違います")
+    out = []
+    for ex, item in zip(topic["exchanges"], answer_topic["items"]):
+        others = [any(a["answerer_role"] != MAYOR_ROLE for a in src["answers"]) for src in item["exchanges"] for _ in src["answers"]]
+        if [a["answer_summary"] for a in ex["answers"]] != [a["summary"] for src in item["exchanges"] for a in src["answers"]]:
+            fail(f"市長の索引：{where} の答弁の並びが、answers/ と違います")
+        for a, o in zip(ex["answers"], others):
+            if a["answerer_role"] == MAYOR_ROLE:
+                out.append({"summary": a["answer_summary"], "re": a["kind"] == "re", "others": o})
+    return out
+
+
+def build_mayor_index(sessions: list[dict], bills: list[dict], committee_reviews: list[dict], general_questions: list[dict], referrals: dict[str, dict]) -> dict:
+    """市長の答弁のページ（/mayor）の索引。役職が「市長」とちょうど同じ答弁の要約を、会期（新しい順）ごとに並べる。
+    要約は seed に入る字のまま（書き直さない）。委員会は、市長が答えた問いごとに、問いの要約と、その市長の答弁。要約1つを1と数える。一括審査は、まとまりで1つ（議案の名前を並べる）。
+
+    入っている・いないの印（0と「まだ」を取り違えないため）：
+    - question_state：loaded（答弁が入っている）／pending（通告だけ）／none（通告が無い）
+    - committee_state：loaded（付託された議案の審査が全部入っている）／partial（一部だけ）／
+      pending（まだ。付託の記録も結果も無い会期を含む）／none（付託された議案が無い）"""
+    bill_of = {(b["session_slug"], b["bill_number"]): b for b in bills}
+    out: list[dict] = []
+    for s in sorted(sessions, key=lambda x: x["start_date"], reverse=True):
+        slug = s["slug"]
+        qs = sorted((q for q in general_questions if q["session_slug"] == slug), key=lambda q: (q["question_date"], q["question_order"]))
+        loaded = [q for q in qs if any("exchanges" in t for t in q["topics"])]
+        if loaded and len(loaded) != len(qs):
+            fail(f"市長の索引：{slug} の一般質問に、答弁の入っているものと、いないものがあります")
+        questions = []
+        raw_answers = load_answers(slug)
+        for q in loaded:
+            topics = []
+            for t, answer_topic in zip(q["topics"], raw_answers[q["questioner_name"]]["topics"], strict=True):
+                answers = mayor_topic_answers(t, answer_topic, f"{slug} {q['questioner_name']}")
+                if answers:
+                    topics.append({"title": t["title"], "answers": answers})
+            if topics:
+                questions.append(
+                    {"id": q["id"], "date": q["question_date"], "order": q["question_order"], "questioner": q["questioner_name"], "topics": topics}
+                )
+
+        rows = [r for r in committee_reviews if r["session_slug"] == slug]
+        groups: dict[tuple[str, str], dict] = {}
+        for r in rows:
+            groups.setdefault((r["committee_name"], r["joint_key"] or r["bill_number"]), r)
+        reviews = []
+        for r in sorted(
+            groups.values(),
+            key=lambda r: (r["committee_order"], r["committee_name"], min(bill_number_sort_key(n) for n in (r["joint_key"] or r["bill_number"]).split("・"))),
+        ):
+            exchanges = []
+            for e in r["review"]["exchanges"]:
+                answers = []
+                for a in e["answers"]:
+                    if a["role"] != MAYOR_ROLE:
+                        continue
+                    if a.get("date"):
+                        fail(f"市長の索引：{slug} {r['committee_name']} {r['bill_number']} に、別の日の委員会での市長の答弁があります（画面に日付を出す形がまだ無い）")
+                    answers.append(a["summary"])
+                if not answers:
+                    continue
+                if not e["question"] or not e["questioner"]:
+                    fail(f"市長の索引：{slug} {r['committee_name']} {r['bill_number']} の問い{e['no']}に、問いの要約か委員の名前がありません")
+                ex = {
+                    "questioner": e["questioner"],
+                    "questioner_title": e["questioner_title"],
+                    "question": e["question"],
+                    "question_is_quote": e["question_is_quote"],
+                    "answers": answers,
+                    "others": any(a["role"] != MAYOR_ROLE for a in e["answers"]),
+                }
+                # 議案のページで問いに付く札（連合審査会の委員の委員会・どの議案についての問いか）。あるものだけ
+                if e.get("questioner_committee"):
+                    ex["questioner_committee"] = e["questioner_committee"]
+                if e.get("about_bills"):
+                    ex["about_bills"] = {"bills": e["about_bills"], "labels": r["review"]["about_bills"]["labels"]}
+                exchanges.append(ex)
+            if exchanges:
+                nums = sorted((r["joint_key"] or r["bill_number"]).split("・"), key=bill_number_sort_key)
+                reviews.append(
+                    {
+                        "committee": r["committee_name"],
+                        "dates": r["shinsa_dates"],
+                        "bills": [{"id": bill_of[(slug, n)]["id"], "number": n, "name": bill_of[(slug, n)]["name"]} for n in nums],
+                        "exchanges": exchanges,
+                    }
+                )
+
+        referred = referrals[slug]["referred"]
+        reviewed = {r["bill_number"] for r in rows}
+        if reviewed - referred:
+            fail(f"市長の索引：{slug} に、付託の記録が無いのに委員会の審査がある議案があります（{'・'.join(sorted(reviewed - referred))}）")
+        if referred and reviewed == referred:
+            committee_state = "loaded"
+        elif reviewed:
+            committee_state = "partial"
+        elif referred or referrals[slug]["undecided"]:
+            committee_state = "pending"
+        else:
+            committee_state = "none"
+        out.append(
+            {
+                "slug": slug,
+                "question_state": "loaded" if loaded else "pending" if qs else "none",
+                "question_answers": sum(len(t["answers"]) for q in questions for t in q["topics"]),
+                "committee_state": committee_state,
+                "referred_bills": len(referred),
+                "reviewed_bills": len(reviewed),
+                "committee_answers": sum(len(e["answers"]) for r in reviews for e in r["exchanges"]),
+                "questions": questions,
+                "reviews": reviews,
+            }
+        )
+    return {"sessions": out}
+
+
+def write_mayor_index(index: dict) -> None:
+    body = json.dumps(index, ensure_ascii=False, separators=(",", ":"))
+    ts = f"""// このファイルは自動生成です。手で編集しないでください。
+// 生成元: takayama/answers/*.answers.json（一般質問の答弁）、takayama/committee/*.committee.json（委員会の審査）、takayama/data/*.json
+// 生成方法: python takayama/scripts/convert_sessions.py（Codespaces では python3）
+// 照合方法: python takayama/scripts/verify_seed.py
+// 役職が「市長」とちょうど同じ答弁の要約と、委員会はその問いの要約。others は、同じ問いに市長のほかの人も答えている印。字は seed に入るものと同じ。会期の名前は入れていない（DB から読む）
+// 要約の字が入って大きいので、サーバーの側だけで読む（"use client" の部品から読むと、ビルドが止まる）
+import "server-only";
+import type {{ MayorData }} from "../shared/types";
+
+export const mayorData: MayorData = {MAYOR_BEGIN} {body} {MAYOR_END};
+"""
+    MAYOR_OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+    MAYOR_OUT_FILE.write_text(ts, encoding="utf-8", newline="\n")
+
+
 def main() -> None:
     files = [p for p in sorted(DATA_DIR.glob("*.json")) if not p.name.endswith(QUESTIONS_SUFFIX)]
     if not files:
@@ -1766,8 +1924,15 @@ export const takayamaSeed: TakayamaSeedData = {BEGIN_MARK} {body} {END_MARK};
     OUT_FILE.write_text(ts, encoding="utf-8", newline="\n")
     members_index = build_members_index(sessions, bills, committee_reviews, general_questions)
     write_members_index(members_index)
+    mayor_index = build_mayor_index(sessions, bills, committee_reviews, general_questions, load_referrals())
+    write_mayor_index(mayor_index)
     print(f"生成しました: {OUT_FILE.relative_to(REPO_ROOT)}")
     print(f"生成しました: {MEMBERS_OUT_FILE.relative_to(REPO_ROOT)}")
+    print(f"生成しました: {MAYOR_OUT_FILE.relative_to(REPO_ROOT)}")
+    print(
+        f"  市長の答弁：一般質問 {sum(x['question_answers'] for x in mayor_index['sessions'])} / 委員会 {sum(x['committee_answers'] for x in mayor_index['sessions'])}"
+        f"（会期のページ {sum(1 for x in mayor_index['sessions'] if x['question_answers'] or x['committee_answers'])}）"
+    )
     print(
         f"  議員 {len(members_index['members'])} 人 / 委員会で問いをした議案の組 {sum(1 for m in members_index['members'] for e in m['reviews'] if e['questions'] or e['hearing_questions'])}"
         f"（問いが0で委員間討議で発言した組 {sum(1 for m in members_index['members'] for e in m['reviews'] if not e['questions'] and not e['hearing_questions'])}） / "

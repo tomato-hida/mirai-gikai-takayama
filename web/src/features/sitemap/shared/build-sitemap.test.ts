@@ -144,6 +144,29 @@ describe("buildSitemap", () => {
   });
 });
 
+describe("buildSitemap（高山市版: 市長の答弁。2026-12-29）", () => {
+  it("DB にある会期だけ、/mayor と会期のページを「AI で読む方へ」の前に入れる", () => {
+    const i = input();
+    const slug = i.sessions.find((s) => s.slug)?.slug ?? "";
+    const urls = buildSitemap(
+      input({ mayorSlugs: [slug, "db-ni-nai-kaiki"] })
+    ).map((e) => e.url);
+    const at = urls.indexOf("https://example.jp/mayor");
+    expect(at).toBeGreaterThan(0);
+    expect(urls.slice(at, at + 3)).toEqual([
+      "https://example.jp/mayor",
+      `https://example.jp/mayor/${slug}`,
+      "https://example.jp/for-ai-readers",
+    ]);
+  });
+
+  it("無ければ /mayor も入れない（前と同じ）", () => {
+    expect(buildSitemap(input()).some((e) => e.url.includes("/mayor"))).toBe(
+      false
+    );
+  });
+});
+
 describe("buildSitemap（高山市版: 議員。2026-12-19）", () => {
   it("議員の一覧と議員のページ（氏名は符号化した形）を、一般質問のあと・「AI で読む方へ」の前に入れる", () => {
     const urls = buildSitemap(

@@ -308,6 +308,7 @@ describe("会期ごとの入口", () => {
       "　議案（33件）：https://mirai-gikai-takayama.vercel.app/sessions/reiwa8-09-teireikai/bills",
       "　一般質問（14人）：https://mirai-gikai-takayama.vercel.app/sessions/reiwa8-09-teireikai/questions",
       "　委員会の審査（議案21件・質疑98問）：https://mirai-gikai-takayama.vercel.app/sessions/reiwa8-09-teireikai/committee-reviews",
+      "市長が一般質問と委員会で答えた答弁の要約を、会期ごとに並べたページ：https://mirai-gikai-takayama.vercel.app/mayor",
       "すべてのページの URL は、サイトマップ（https://mirai-gikai-takayama.vercel.app/sitemap.xml）にあります。",
       "検索は、/search?q= のあとに言葉を付けた URL で引けます。言葉を空白で区切ると、全部の言葉が入ったものを探します。出るのは、議案と一般質問のそれぞれ50件までで、それより多く当たったときは、当たった件数も書いています。もれなく調べるときは、会期ごとのページから見てください。",
     ]);
@@ -324,7 +325,7 @@ describe("会期ごとの入口", () => {
       }),
     ]);
     const lines = doc.sections[1].lines;
-    expect(lines.slice(2, -2)).toEqual([
+    expect(lines.slice(2, -3)).toEqual([
       "・臨時会",
       `　議案（2件）：${PROD_URL}/sessions/rinji/bills`,
       "・定例会",

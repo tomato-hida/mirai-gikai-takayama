@@ -54,6 +54,10 @@ export const routes = {
   members: () => "/members" as const,
   memberDetail: (name: string) => `/members/${name}` as const,
 
+  // ── 市長の答弁（高山市版。会期ごと） ──
+  mayor: () => "/mayor" as const,
+  mayorSession: (slug: string) => `/mayor/${slug}` as const,
+
   // ── 委員会の審査（高山市版。委員会の審査が入っている最新の会期へ移る） ──
   committeeReviews: () => "/committee-reviews" as const,
 

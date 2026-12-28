@@ -300,6 +300,7 @@ def main() -> None:
     h_summary = verify_hidden_names(gen)
     id_summary = verify_ids(gen)
     m_summary = verify_members(gen)
+    mayor_summary = verify_mayor(gen)
 
     if errors:
         print(f"照合に失敗しました（{len(errors)} 件）", file=sys.stderr)
@@ -319,6 +320,7 @@ def main() -> None:
     print(h_summary)
     print(id_summary)
     print(m_summary)
+    print(mayor_summary)
 
 
 MEMBERS_FILE = REPO_ROOT / "takayama" / "data" / "members" / "members.json"
@@ -407,6 +409,102 @@ def verify_members(gen: dict) -> str:
     for k, v in sorted(outside.items()):
         line += f"\n    - {k}：{v}問"
     return line
+
+
+MAYOR_GENERATED = REPO_ROOT / "web" / "src" / "features" / "mayor" / "server" / "mayor-answers.generated.ts"
+# 市長の答弁の数（2026-12-29 の21会期。一般質問・委員会）。会期や審査を足したら、この表も直す
+EXPECTED_MAYOR = {
+    "reiwa5-06-teireikai": (22, 2),
+    "reiwa5-09-teireikai": (24, 15),
+    "reiwa5-12-teireikai": (21, 8),
+    "reiwa6-03-teireikai": (23, 28),
+    "reiwa6-06-teireikai": (21, 0),
+    "reiwa6-09-teireikai": (17, 12),
+    "reiwa6-12-teireikai": (12, 8),
+    "reiwa7-03-teireikai": (18, 12),
+    "reiwa7-06-teireikai": (16, 0),
+    "reiwa7-09-teireikai": (18, 5),
+    "reiwa7-12-teireikai": (18, 1),
+    "reiwa8-03-teireikai": (16, 13),
+    "reiwa8-06-teireikai": (23, 0),
+    "reiwa8-09-teireikai": (27, 0),
+}
+# そのうち、同じ問いに市長のほかの人も答えた答弁の数（一般質問・委員会）
+EXPECTED_MAYOR_OTHERS = (43, 28)
+
+
+def load_mayor_generated() -> dict:
+    text = MAYOR_GENERATED.read_text(encoding="utf-8")
+    a, b = "/* BEGIN_MAYOR_JSON */", "/* END_MAYOR_JSON */"
+    return json.loads(text[text.index(a) + len(a) : text.index(b)])
+
+
+def verify_mayor(gen: dict) -> str:
+    """市長の索引（web の生成物）を、変換のもとのファイル（answers/・committee/）から数え直して比べる。
+    convert は seed の行から作るが、ここではもとのファイルの答弁を順に拾い、要約の字の並びが一字も同じことを見る"""
+    idx = {s["slug"]: s for s in load_mayor_generated()["sessions"]}
+    start = {s["slug"]: s["start_date"] for s in gen["sessions"]}
+    check(list(idx) == sorted(start, key=lambda x: start[x], reverse=True), "市長の索引：会期の並びが新しい順ではないか、抜けています")
+    q_ids = {(q["session_slug"], q["questioner_name"]): q for q in gen["generalQuestions"]}
+    bill_of = {(b["session_slug"], b["bill_number"]): b for b in gen["bills"]}
+
+    # 委員会は、問いの字と委員の名前も比べる。others は、同じ問い（answers/ の exchanges 1つ・委員会のやり取り1つ）に、市長のほかの人も答えた印
+    others = lambda xs, key: any(x.get(key) != "市長" for x in xs)  # noqa: E731
+    want_q: dict[str, list] = {}
+    for p in sorted((REPO_ROOT / "takayama" / "answers").glob("*.answers.json")):
+        raw = json.loads(p.read_text(encoding="utf-8"))
+        rows = want_q.setdefault(raw["session_slug"], [])
+        for q in sorted(raw["questions"], key=lambda q: (q["date"], q["order"])):
+            for t in q["topics"]:
+                for it in t["items"]:
+                    for ex in it["exchanges"]:
+                        for a in ex["answers"]:
+                            if a["answerer_role"] == "市長":
+                                rows.append((q_ids[(raw["session_slug"], q["questioner"])]["id"], q["questioner"], q["date"], q["order"], t["title"], a["summary"], ex["kind"] == "re", others(ex["answers"], "answerer_role")))
+    want_c: dict[str, list] = {}
+    for p in sorted((REPO_ROOT / "takayama" / "committee").glob("*.committee.json")):
+        raw = json.loads(p.read_text(encoding="utf-8"))
+        rows = want_c.setdefault(raw["session_slug"], [])
+        for r in raw["reviews"]:
+            for e in r["shinsa"]["exchanges"]:
+                for a in e["answers"]:
+                    if a.get("role") == "市長":
+                        rows.append((r["committee"], tuple(sorted(r["bill_numbers"])), (e["questioner"], e["question_summary"] or e["question_quote"], a["summary"], others(e["answers"], "role"))))
+
+    n_q = n_c = n_oq = n_oc = 0
+    for slug, s in idx.items():
+        got_q = [
+            (q["id"], q["questioner"], q["date"], q["order"], t["title"], a["summary"], a["re"], a["others"]) for q in s["questions"] for t in q["topics"] for a in t["answers"]
+        ]
+        check(got_q == want_q.get(slug, []), f"市長の索引 {slug}：一般質問の答弁が、もとのファイルと違います（索引 {len(got_q)}・もと {len(want_q.get(slug, []))}）")
+        got_c = [
+            (r["committee"], tuple(sorted(b["number"] for b in r["bills"])), (e["questioner"], e["question"], x, e["others"]))
+            for r in s["reviews"]
+            for e in r["exchanges"]
+            for x in e["answers"]
+        ]
+        check(all(x[2][0] and x[2][1] for x in got_c), f"市長の索引 {slug}：問いの無い委員会の答弁があります")
+        n_oq += sum(x[-1] for x in got_q)
+        n_oc += sum(x[2][-1] for x in got_c)
+        # 委員会と議案の並びは変換の決まり（委員会の順・議案番号の順）なので、まとまりごとに、中の順まで比べる
+        by = lambda rows: {k: [x[2] for x in rows if x[:2] == k] for k in {x[:2] for x in rows}}  # noqa: E731
+        check(by(got_c) == by(want_c.get(slug, [])) and len(got_c) == len(want_c.get(slug, [])), f"市長の索引 {slug}：委員会の問いか答弁が、もとのファイルと違います")
+        check((s["question_answers"], s["committee_answers"]) == (len(got_q), len(got_c)), f"市長の索引 {slug}：数が、並んでいる答弁の数と違います")
+        check((len(got_q), len(got_c)) == EXPECTED_MAYOR.get(slug, (0, 0)), f"市長の索引 {slug}：答弁の数 {len(got_q)}・{len(got_c)} が、決めた数 {EXPECTED_MAYOR.get(slug, (0, 0))} と違います")
+        for r in s["reviews"]:
+            for b in r["bills"]:
+                g = bill_of.get((slug, b["number"]))
+                check(g is not None and (g["id"], g["name"]) == (b["id"], b["name"]), f"市長の索引 {slug} {b['number']}：議案の id か名前が seed と違います")
+        # 入っている・いないの印
+        has_notice = any(q["session_slug"] == slug for q in gen["generalQuestions"])
+        check(s["question_state"] == ("loaded" if slug in want_q else "pending" if has_notice else "none"), f"市長の索引 {slug}：一般質問の印が違います")
+        referred = sum(1 for b in gen["bills"] if b["session_slug"] == slug and re.search(r"付託 (?!なし)", b["status_note"] or ""))
+        reviewed = len({r["bill_number"] for r in gen["committeeReviews"] if r["session_slug"] == slug})
+        check((s["referred_bills"], s["reviewed_bills"]) == (referred, reviewed), f"市長の索引 {slug}：付託・審査の議案の数 {s['referred_bills']}・{s['reviewed_bills']} が数え直し {referred}・{reviewed} と違います")
+        n_q += len(got_q)
+        n_c += len(got_c)
+    check((n_oq, n_oc) == EXPECTED_MAYOR_OTHERS, f"市長の索引：ほかの人も答えた問いの答弁の数 {n_oq}・{n_oc} が、決めた数 {EXPECTED_MAYOR_OTHERS} と違います")
+    return f"  市長の索引：一般質問 {n_q}・委員会 {n_c}（役職が「市長」とちょうど同じ答弁）。委員会の答弁は全部に問いがある。同じ問いにほかの人も答えたもの {n_oq}・{n_oc}。問いと答弁の要約は、もとのファイルと一字も違いません"
 
 
 def verify_ids(gen: dict) -> str:

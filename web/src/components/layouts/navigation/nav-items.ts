@@ -92,6 +92,11 @@ export function buildPcNavItems(
     items.push({ href: routes.members(), label: "議員" });
   }
 
+  // 高山市版: 市長の答弁（議員のあと。2026-12-29）。/mayor/<会期> でも選ばれた形になる
+  if (features.bills && features.generalQuestions) {
+    items.push({ href: routes.mayor(), label: "市長の答弁" });
+  }
+
   if (features.pressConferences) {
     items.push({
       href: routes.pressConferences(),

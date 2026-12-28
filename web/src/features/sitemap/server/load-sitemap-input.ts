@@ -3,6 +3,8 @@ import "server-only";
 import { createPublicClient } from "@mirai-gikai/supabase";
 import { findLatestUpdatedAts } from "@/features/ai-readers/server/repositories/ai-readers-repository";
 import { latestJapanDate } from "@/features/ai-readers/shared/latest-japan-date";
+import { mayorData } from "@/features/mayor/server/mayor-answers.generated";
+import { mayorPageSlugs } from "@/features/mayor/shared/mayor";
 import { membersData } from "@/features/members/shared/members-data.generated";
 import { env } from "@/lib/env";
 import type { SitemapInput } from "../shared/build-sitemap";
@@ -102,5 +104,6 @@ export async function loadSitemapInput(): Promise<SitemapInput> {
     questions,
     committeeReviews,
     memberNames: membersData.members.map((m) => m.name),
+    mayorSlugs: mayorPageSlugs(mayorData),
   };
 }

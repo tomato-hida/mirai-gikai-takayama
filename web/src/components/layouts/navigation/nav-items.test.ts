@@ -6,7 +6,7 @@ import {
 } from "./nav-items";
 
 describe("buildPcNavItems", () => {
-  it("全パーツ有効時は首長役職付きの6項目を返す（高山市版：議員を含む）", () => {
+  it("全パーツ有効時は首長役職付きの7項目を返す（高山市版：議員・市長の答弁を含む）", () => {
     const items = buildPcNavItems(
       {
         bills: true,
@@ -23,6 +23,7 @@ describe("buildPcNavItems", () => {
       "委員会",
       "議案",
       "議員",
+      "市長の答弁",
       "町長会見",
     ]);
   });
@@ -125,6 +126,7 @@ describe("buildPcNavItems（高山市版: 委員会）", () => {
       "議案",
       "委員会",
       "議員",
+      "市長の答弁",
     ]);
     const committee = items.find((i) => i.label === "委員会");
     expect(committee?.href).toBe("/committee-reviews");
@@ -151,12 +153,13 @@ describe("buildPcNavItems（高山市版: 委員会）", () => {
       "一般質問",
       "議案",
       "議員",
+      "市長の答弁",
     ]);
     expect(
       buildPcNavItems(features, "市長", { hasCommitteeReviews: false }).map(
         (i) => i.label
       )
-    ).toEqual(["ホーム", "一般質問", "議案", "議員"]);
+    ).toEqual(["ホーム", "一般質問", "議案", "議員", "市長の答弁"]);
   });
 });
 
@@ -174,7 +177,18 @@ describe("buildPcNavItems（高山市版: 議員）", () => {
       hasCommitteeReviews: true,
     });
     const member = items.find((i) => i.label === "議員");
-    expect(items.map((i) => i.label).slice(-2)).toEqual(["委員会", "議員"]);
+    expect(items.map((i) => i.label).slice(-3)).toEqual([
+      "委員会",
+      "議員",
+      "市長の答弁",
+    ]);
+    // 市長の答弁（2026-12-29）：先は /mayor。会期のページでも選ばれた形。議員とは取り違えない
+    const mayor = items.find((i) => i.label === "市長の答弁");
+    expect(mayor?.href).toBe("/mayor");
+    expect(mayor && isNavItemActive(mayor, "/mayor/reiwa8-09-teireikai")).toBe(
+      true
+    );
+    expect(mayor && isNavItemActive(mayor, "/members")).toBe(false);
     expect(member?.href).toBe("/members");
     expect(member && isNavItemActive(member, "/members")).toBe(true);
     expect(
