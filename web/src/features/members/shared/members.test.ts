@@ -3,9 +3,11 @@ import {
   buildMemberListRows,
   buildMemberPage,
   committeePeriodLabel,
+  currentParty,
   currentRole,
   discussionOnlyLabel,
   membersIntro,
+  partyRosterNote,
   resignedLabel,
   findMember,
   memberNotes,
@@ -25,6 +27,7 @@ const member: MemberEntry = {
   seat: 19,
   name: "倉田博之",
   resigned_on: null,
+  party: "創政クラブ",
   parties: [
     {
       party: "創政・改革クラブ",
@@ -80,6 +83,12 @@ const member: MemberEntry = {
 };
 const data: MembersData = {
   term_label: "令和5年5月〜",
+  party_roster: {
+    title: "高山市議会議員 会派別名簿",
+    as_of: "2026-10-14",
+    page_url: "https://www.city.takayama.lg.jp/gikai/1002215/1004700.html",
+    pdf_url: "https://www.city.takayama.lg.jp/x.pdf",
+  },
   chair_general_questions: 0,
   covered_sessions: ["reiwa9-03-teireikai", "reiwa8-12-teireikai"],
   exchange_total: 10,
@@ -287,12 +296,19 @@ describe("議員のページ", () => {
     expect(v.parties).toEqual([
       { party: "創政クラブ", sessions: ["reiwa8-12-teireikai"] },
     ]);
+    // 一覧の会派は名簿の字（DB の会期によらない）。名簿に無い人（辞職）だけ、DB にある会期の最後の通告の会派
     const rows = buildMemberListRows(
       data,
       new Set(["reiwa5-06-teireikai"]),
       new Map()
     );
-    expect(rows[0].party).toBe("創政・改革クラブ");
+    expect(rows[0].party).toBe("創政クラブ");
+    const resigned = buildMemberListRows(
+      { ...data, members: [{ ...member, party: null }] },
+      new Set(["reiwa5-06-teireikai"]),
+      new Map()
+    );
+    expect(resigned[0].party).toBe("創政・改革クラブ");
   });
 
   it("DB で引く議案の id は、索引の議案（重なりなし）", () => {
@@ -447,5 +463,49 @@ describe("常任委員会の期間（辞職した議員だけ、辞職の日で�
       "令和7年5月〜令和8年5月",
       "令和8年5月〜令和8年8月17日",
     ]);
+  });
+});
+
+describe("いまの会派（市の会派別名簿）", () => {
+  it("名簿の会派を出す。通告の会派とは別に持つ", () => {
+    const m = { ...member, party: "あかつき" };
+    expect(currentParty(m, new Set(["reiwa8-12-teireikai"]))).toBe("あかつき");
+  });
+
+  it("辞職した議員（名簿に無い）は、最後の通告のときの会派", () => {
+    const m = { ...member, party: null, resigned_on: "2026-08-17" };
+    expect(currentParty(m, new Set(["reiwa8-12-teireikai"]))).toBe(
+      "創政クラブ"
+    );
+  });
+
+  it("一覧の出典の1行", () => {
+    expect(partyRosterNote(data.party_roster, false)).toBe(
+      "会派は、市の会派別名簿（令和8年10月14日現在）による。"
+    );
+    expect(partyRosterNote(data.party_roster, true)).toBe(
+      "会派は、市の会派別名簿（令和8年10月14日現在）による。辞職した議員は、最後の通告のときの会派。"
+    );
+  });
+
+  it("生成物：辞職した議員のほかは名簿の会派を持ち、違っていた3人は名簿の会派", () => {
+    const byName = new Map(membersData.members.map((m) => [m.name, m]));
+    expect(membersData.members.filter((m) => m.party).length).toBe(23);
+    expect(byName.get("益田大輔")?.party).toBeNull();
+    expect(byName.get("石原正裕")?.party).toBe("あかつき");
+    expect(byName.get("榎隆司")?.party).toBe("無会派");
+    expect(byName.get("渡辺甚一")?.party).toBe("市政クラブ");
+    const rows = buildMemberListRows(
+      membersData,
+      new Set(membersData.covered_sessions),
+      new Map()
+    );
+    expect(rows.find((r) => r.name === "石原正裕")?.party).toBe("あかつき");
+    expect(rows.find((r) => r.name === "益田大輔")?.party).toBe(
+      "みんなで未来をつくる会"
+    );
+    expect(membersData.party_roster.page_url).toMatch(
+      /^https:\/\/www\.city\.takayama\.lg\.jp\//
+    );
   });
 });

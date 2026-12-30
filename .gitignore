@@ -19,3 +19,6 @@ tmp_*
 
 # Python（takayama/scripts）
 __pycache__/
+
+# 市の会派別名簿の PDF（members_tool.py roster で照らすときだけ手元に置く。作業用にも入れない。2026-12-30）
+takayama/sources/kaiha/*.pdf

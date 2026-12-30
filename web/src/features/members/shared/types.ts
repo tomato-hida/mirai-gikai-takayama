@@ -41,6 +41,9 @@ export type MemberEntry = {
   name: string;
   /** 辞職の日（任期の途中で辞職した議員だけ。ほかは null）。理由は持たない */
   resigned_on: string | null;
+  /** いまの会派（市の会派別名簿の字。party_roster の日の時点）。辞職した議員は null */
+  party: string | null;
+  /** 通告のときの会派（会期ごと） */
   parties: MemberParty[];
   presiding: MemberPresiding[];
   committees: MemberCommittee[];
@@ -48,8 +51,19 @@ export type MemberEntry = {
   reviews: MemberReview[];
 };
 
+/** いまの会派の出典：市の会派別名簿（PDF の写しは持たない。出典はリンク） */
+export type MemberPartyRoster = {
+  title: string;
+  /** 名簿の「現在」の日（YYYY-MM-DD） */
+  as_of: string;
+  /** 名簿を置いてある市のページ */
+  page_url: string;
+  pdf_url: string;
+};
+
 export type MembersData = {
   term_label: string;
+  party_roster: MemberPartyRoster;
   /** 議長だった期間に、その議員がした一般質問の数（変換が数える）。0 のときだけ断り書きの案B を出す */
   chair_general_questions: number;
   /** 委員会の審査が索引に入っている会期の slug（新しい順） */

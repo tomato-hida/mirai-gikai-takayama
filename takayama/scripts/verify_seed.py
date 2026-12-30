@@ -346,6 +346,8 @@ def verify_members(gen: dict) -> str:
     for im, tm in zip(idx["members"], table["members"]):
         check(im["parties"] == tm["parties"], f"議員の索引 {tm['name']}：会派が議員の表と違います")
         check(im["resigned_on"] == (tm.get("resigned") or {}).get("date"), f"議員の索引 {tm['name']}：辞職の日が議員の表と違います")
+        check(im["party"] == tm.get("party"), f"議員の索引 {tm['name']}：いまの会派が議員の表と違います")
+    check(idx["party_roster"] == {k: table["party_roster"][k] for k in ("title", "as_of", "page_url", "pdf_url")}, "議員の索引：会派別名簿の出典が議員の表と違います")
 
     groups: dict[tuple[str, str, str], list[dict]] = {}
     for r in gen["committeeReviews"]:

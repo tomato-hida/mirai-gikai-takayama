@@ -1442,6 +1442,8 @@ def build_members_index(sessions: list[dict], bills: list[dict], committee_revie
     ]
     return {
         "term_label": members["term_label"],
+        # いまの会派の出典（市の会派別名簿。2026-12-30）。PDF の写しは入れない
+        "party_roster": {k: members["party_roster"][k] for k in ("title", "as_of", "page_url", "pdf_url")},
         "chair_general_questions": len(chair_questions),
         "covered_sessions": sorted({r["session_slug"] for r in committee_reviews}, key=lambda x: start[x], reverse=True),
         "exchange_total": want,
@@ -1451,6 +1453,8 @@ def build_members_index(sessions: list[dict], bills: list[dict], committee_revie
                 "name": m["name"],
                 # 辞職の日（議員 第3段階）。辞職していない人は null。理由は持たない
                 "resigned_on": (m.get("resigned") or {}).get("date"),
+                # いまの会派（会派別名簿の字）。辞職した人は null。parties は通告のときの会派
+                "party": m.get("party"),
                 "parties": m["parties"],
                 "presiding": [{"role": p["role"], "from": p["elected_on"], "until": p["until"]} for p in members["presiding"] if p["name"] == m["name"]],
                 "committees": member_committee_years(members, m["name"]),

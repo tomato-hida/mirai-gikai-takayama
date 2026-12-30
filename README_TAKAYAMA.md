@@ -231,7 +231,7 @@ Codespaces での起動は、12月に確かめた手順を [docs/20261219_高山
    python takayama/scripts/verify_seed.py
    ```
 
-   未対応の状態や区分が出てくると、変換はエラーで止まります（[takayama/README.md](takayama/README.md) の「次の会期（定例会・臨時会）を足すとき」）。会期を足したら、議員の表 `takayama/data/members/members.json` の会派（会期の slug）も足し、`python takayama/scripts/members_tool.py check` を通します（下の「議員のページの作り」）。
+   未対応の状態や区分が出てくると、変換はエラーで止まります（[takayama/README.md](takayama/README.md) の「次の会期（定例会・臨時会）を足すとき」）。会期を足したら、議員の表 `takayama/data/members/members.json` の会派（会期の slug）も足し、市の会派別名簿が新しくなっていないかも見て（[takayama/README.md](takayama/README.md) の「次の会期を足すとき」の5）、`python takayama/scripts/members_tool.py check` を通します（下の「議員のページの作り」）。
 
 3. 手元の DB に入れる（Docker Desktop と Supabase が起動していること）。手元では `pnpm seed` に何も書かなければ `--all`（表を全部消してから入れる。管理画面で手で直した内容があれば消える）。会期を指すなら `pnpm seed --sessions <slug>`。
 
@@ -257,7 +257,7 @@ Codespaces での起動は、12月に確かめた手順を [docs/20261219_高山
 - 一覧 `/members` と、議員ごとのページ `/members/<氏名>`。DB の表は足していません。
 - **一般質問**は、ページが DB から引きます（`questioner_name`）。
 - **委員会での問い**は、変換（`convert_sessions.py`）が作る索引 `web/src/features/members/shared/members-data.generated.ts` から出します（手で編集しない）。
-- **議員の表** `takayama/data/members/members.json` は手で書いた表です。議席は、令和5年5月の臨時会の本会議の記録（`takayama/sources/kaigiroku/2023-05-11_dai1gou.txt`）の行から取っています。会派は、一般質問の通告の会派を会期ごとに書いたものです。確かめは `python takayama/scripts/members_tool.py check`。
+- **議員の表** `takayama/data/members/members.json` は手で書いた表です。議席は、令和5年5月の臨時会の本会議の記録（`takayama/sources/kaigiroku/2023-05-11_dai1gou.txt`）の行から取っています。いまの会派は、市の「会派別名簿」（PDF。リポジトリには入れず、出典はリンク）の字で、名簿の日付つきで持ちます。会期ごとの「通告のときの会派」は、一般質問の通告の会派を書いたものです。確かめは `python takayama/scripts/members_tool.py check`。
 - くわしい決まりは [takayama/README.md](takayama/README.md) の「議員」にあります。
 
 ### 次の選挙のあとに直す所

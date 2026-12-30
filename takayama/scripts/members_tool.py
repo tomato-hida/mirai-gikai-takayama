@@ -1,6 +1,7 @@
 """議員の表（takayama/data/members/members.json）を、記録の行と照らす。
 
   python takayama/scripts/members_tool.py check
+  python takayama/scripts/members_tool.py roster <会派別名簿の PDF>   # 手元に名簿の PDF があるとき（pdftotext を使う）
 
 確かめること（違いがあれば終了コード 1）：
 - 議席：seats_source の行に、議員ごとに「<議席番号>番<氏名>議員」がある（数字は全角・半角を同じに見る）。24人、議席番号は 1〜24 の1つずつ
@@ -13,6 +14,11 @@
 - 辞職（resigned を持つ議員だけ）：source の行に「<月>月<日>日、<氏名>議員から」「議員を辞職」「許可」がある（数字は全角・半角を同じに見る）。
   記録の日（ファイル名の日付）は辞職の日より後。vacancy_source の行は「<議席番号>番」だけで、1つ上の行が「◯欠員」の見出し。
   辞職の日より後に始まった会期に、その議員の通告が無い
+- いまの会派（2026-12-30）：party_roster は、title・as_of（YYYY-MM-DD）・page_url・pdf_url（どちらも市のサイト）を持つ。
+  辞職していない議員は、どれも party（名簿の会派の字）を持ち、辞職した議員は持たない。
+  名簿の as_of より後に始まった会期の通告の会派が party と違えば、名簿が古いので止める（会派別名簿を見直す）
+- roster：名簿の PDF の字（pdftotext -raw）を読み、会派ごとの構成員と構成人数を取り出し、表の party と照らす。
+  氏名は、名簿の字から空白と「（議長）」などのかっこ書きを除いて比べる。名簿の「現在」の日が as_of と同じか、表に無い人・名簿に無い人がいないかも見る
 - 氏名の字：表の24人の氏名は、通告（questions.json の name）と、委員会の審査の問いをした人（committee/*.committee.json）の字と一字も同じ
 """
 
@@ -203,6 +209,36 @@ def check(data: dict, questions: list[tuple[str, str, list[dict]]] | None = None
             if first_day > r["date"] and any(q["name"] == m["name"] for q in qs):
                 errors.append(f"辞職 {m['name']}：辞職のあとの会期 {slug} に通告があります")
 
+    # いまの会派（市の会派別名簿。2026-12-30）
+    roster = data.get("party_roster")
+    if not isinstance(roster, dict):
+        errors.append("会派別名簿：party_roster がありません")
+    else:
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(roster.get("as_of", ""))):
+            errors.append(f"会派別名簿：as_of「{roster.get('as_of')}」が日付の形ではありません")
+        for k in ("page_url", "pdf_url"):
+            if not str(roster.get(k, "")).startswith("https://www.city.takayama.lg.jp/"):
+                errors.append(f"会派別名簿：{k} が市のサイトの URL ではありません")
+        if not roster.get("title"):
+            errors.append("会派別名簿：title がありません")
+        for m in members:
+            if m.get("resigned"):
+                if "party" in m:
+                    errors.append(f"いまの会派 {m['name']}：辞職した議員が party を持っています")
+                continue
+            if not m.get("party"):
+                errors.append(f"いまの会派 {m['name']}：party がありません")
+                continue
+            for first_day, slug, qs in questions:
+                if first_day <= str(roster.get("as_of", "")):
+                    continue
+                for q in qs:
+                    if q["name"] == m["name"] and q["party"] != m["party"]:
+                        errors.append(
+                            f"いまの会派 {m['name']}：名簿（{roster.get('as_of')} 現在）のあとの会期 {slug} の通告の会派「{q['party']}」が"
+                            f"「{m['party']}」と違います（会派別名簿を見直す）"
+                        )
+
     # 委員会の問いをした人の字
     if committee_names is None:
         committee_names = committee_questioners()
@@ -219,7 +255,108 @@ def standing_at(data: dict, day: str) -> dict | None:
     return None
 
 
+ROSTER_GROUP = re.compile(r"^(\S+) ([0-9]+)名 (.+)$")
+ROSTER_DATE = re.compile(r"令和([0-9]+)年([0-9]+)月([0-9]+)日現在")
+
+
+def roster_name(s: str) -> str:
+    """名簿の氏名の字から、代表者の印・空白・「（議長）」などのかっこ書きを除く（字体は変えない）"""
+    s = s.replace("◎", "")
+    s = re.sub(r"（[^）]*）|\([^)]*\)", "", s)
+    return re.sub(r"\s", "", s)
+
+
+def parse_roster(text: str) -> tuple[str | None, list[tuple[str, int, list[str]]], list[str]]:
+    """pdftotext -raw の字から、（「現在」の日、[(会派, 構成人数, [氏名…])…]、名簿の字の氏名と比べる字が違うもの）を返す"""
+    lines = [norm(l).strip() for l in text.replace("\f", "\n").splitlines()]
+    as_of = None
+    groups: list[tuple[str, int, list[str]]] = []
+    spaced: list[str] = []
+    for l in lines:
+        if not l:
+            continue
+        md = ROSTER_DATE.search(l)
+        if md and as_of is None:
+            y, mo, d = (int(x) for x in md.groups())
+            as_of = f"{2018 + y:04d}-{mo:02d}-{d:02d}"
+            continue
+        if l.startswith("会 派 名") or l.startswith("会派名"):
+            continue
+        mg = ROSTER_GROUP.match(l)
+        if mg:
+            groups.append((mg.group(1), int(mg.group(2)), []))
+            raw = mg.group(3)
+        elif groups:
+            raw = l
+        else:
+            continue
+        name = roster_name(raw)
+        if name != raw.replace("◎", "").strip():
+            spaced.append(raw.replace("◎", "").strip())
+        groups[-1][2].append(name)
+    return as_of, groups, spaced
+
+
+def roster_compare(data: dict, text: str) -> tuple[list[str], list[tuple[int, str, str | None, str | None, str]]]:
+    """名簿の字と表を照らす。（違い、[(議席, 氏名, 表の party, 名簿の会派, 最後の通告の会派)…]）"""
+    errors: list[str] = []
+    as_of, groups, _ = parse_roster(text)
+    if as_of != data["party_roster"]["as_of"]:
+        errors.append(f"会派別名簿：PDF の「現在」の日 {as_of} が as_of {data['party_roster']['as_of']} と違います")
+    by_name: dict[str, str] = {}
+    for party, count, names in groups:
+        if len(names) != count:
+            errors.append(f"会派別名簿：{party} の構成人数 {count}名 と、読めた氏名 {len(names)}人が違います")
+        for n in names:
+            if n in by_name:
+                errors.append(f"会派別名簿：{n} が2つの会派にあります")
+            by_name[n] = party
+    rows = []
+    table_names = set()
+    for m in data["members"]:
+        table_names.add(m["name"])
+        got = by_name.get(m["name"])
+        last = m["parties"][-1]["party"] if m["parties"] else None
+        rows.append((m["seat"], m["name"], m.get("party"), got, last))
+        if m.get("resigned"):
+            if got is not None:
+                errors.append(f"会派別名簿：辞職した {m['name']} が名簿にあります")
+            continue
+        if got is None:
+            errors.append(f"会派別名簿：{m['name']} が名簿にありません")
+        elif got != m.get("party"):
+            errors.append(f"会派別名簿：{m['name']} の名簿の会派「{got}」と表「{m.get('party')}」が違います")
+    for n in sorted(set(by_name) - table_names):
+        errors.append(f"会派別名簿：名簿の {n} が表にありません")
+    return errors, rows
+
+
+def roster_main(pdf: str) -> None:
+    import subprocess
+
+    data = json.loads(MEMBERS_FILE.read_text(encoding="utf-8"))
+    text = subprocess.run(["pdftotext", "-raw", "-enc", "UTF-8", pdf, "-"], capture_output=True, check=True).stdout.decode("utf-8")
+    errors, rows = roster_compare(data, text)
+    _, _, spaced = parse_roster(text)
+    print(f"| 議席 | 氏名 | 名簿（{data['party_roster']['as_of']} 現在） | 表の party | 最後の通告の会派 | |")
+    print("|---|---|---|---|---|---|")
+    for seat, name, party, got, last in rows:
+        mark = "辞職" if got is None and party is None else ("名簿と違う" if got != party else ("通告から変わった" if got != last else ""))
+        print(f"| {seat} | {name} | {got or '—'} | {party or '—'} | {last or '—'} | {mark} |")
+    if spaced:
+        print(f"名簿の字に空白・かっこ書きがある氏名（除いて比べた）：{'、'.join(spaced)}")
+    if errors:
+        print(f"会派別名簿：違い {len(errors)} 件")
+        for e in errors:
+            print(f"  - {e}")
+        sys.exit(1)
+    print(f"会派別名簿 OK：名簿の {sum(1 for r in rows if r[3])}人が、表の party と同じ")
+
+
 def main() -> None:
+    if len(sys.argv) == 3 and sys.argv[1] == "roster":
+        roster_main(sys.argv[2])
+        return
     if len(sys.argv) != 2 or sys.argv[1] != "check":
         print(__doc__)
         sys.exit(2)
@@ -235,7 +372,8 @@ def main() -> None:
     print(
         f"議員の表 OK：{len(data['members'])}人・記録の行 {lines} を照らした（議長・副議長 {len(data['presiding'])}、"
         f"所属 {len(data['standing_committees'])}、正副委員長 {len(data['committee_chairs'])}）。"
-        f"会派が変わった議員 {len(party_changes)}人。"
+        f"会派が変わった議員 {len(party_changes)}人（通告のとき）。"
+        f"いまの会派は会派別名簿（{data['party_roster']['as_of']} 現在）の {sum(1 for m in data['members'] if m.get('party'))}人。"
         f"辞職した議員 {sum(1 for m in data['members'] if m.get('resigned'))}人（記録の行 {2 * sum(1 for m in data['members'] if m.get('resigned'))}）"
     )
 

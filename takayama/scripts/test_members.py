@@ -63,6 +63,61 @@ class MembersTableTest(unittest.TestCase):
         errs = members_tool.check(d)
         self.assertTrue(any("辞職のあとの会期 reiwa8-06-teireikai" in e for e in errs), errs)
 
+    def test_current_party_from_roster(self) -> None:
+        # いまの会派（市の会派別名簿。2026-12-30）
+        d = copy.deepcopy(self.data)
+        self.assertEqual(sum(1 for m in d["members"] if m.get("party")), 23)
+        i = next(i for i, m in enumerate(d["members"]) if m["name"] == "石原正裕")
+        del d["members"][i]["party"]
+        self.assertTrue(any("いまの会派 石原正裕：party がありません" in e for e in members_tool.check(d)))
+        d = copy.deepcopy(self.data)
+        j = next(i for i, m in enumerate(d["members"]) if m.get("resigned"))
+        d["members"][j]["party"] = "無会派"
+        self.assertTrue(any("辞職した議員が party" in e for e in members_tool.check(d)))
+        d = copy.deepcopy(self.data)
+        d["party_roster"]["pdf_url"] = "https://example.com/x.pdf"
+        self.assertTrue(any("pdf_url" in e for e in members_tool.check(d)))
+        # 名簿のあとの会期（12月）の通告の会派と違えば、名簿が古いので止める
+        d = copy.deepcopy(self.data)
+        k = next(i for i, m in enumerate(d["members"]) if m["name"] == "倉田博之")
+        d["members"][k]["party"] = "未来"
+        errs = members_tool.check(d)
+        self.assertTrue(any("会派別名簿を見直す" in e and "reiwa8-12-teireikai" in e for e in errs), errs)
+        # 名簿の日を前にずらすと、9月の通告（中村匠郎のあかつき）も照らす。どれも同じなので違いは出ない
+        d = copy.deepcopy(self.data)
+        d["party_roster"]["as_of"] = "2026-08-01"
+        self.assertEqual(members_tool.check(d), [])
+
+    def test_parse_roster(self) -> None:
+        # pdftotext -raw の字の形（会派・構成人数・1人目が1行、続く人が1行ずつ。代表者は◎）
+        text = (
+            "高山市議会議員 会派別名簿 （令和8年10月14日現在)\n会 派 名 構成人数 代表者 構 成 員\n"
+            "あかつき ５名 中村匠郎\n戸田柳平\n◎ 水野千惠子\n石原正裕\n西本泰輝\n"
+            "新政たかやま ３名 伊東寿充\n西田　稔\n◎ 水門義昭\n"
+            "無会派 １名 榎　隆司（議長）\n\f"
+        )
+        as_of, groups, spaced = members_tool.parse_roster(text)
+        self.assertEqual(as_of, "2026-10-14")
+        self.assertEqual(
+            groups,
+            [
+                ("あかつき", 5, ["中村匠郎", "戸田柳平", "水野千惠子", "石原正裕", "西本泰輝"]),
+                ("新政たかやま", 3, ["伊東寿充", "西田稔", "水門義昭"]),
+                ("無会派", 1, ["榎隆司"]),
+            ],
+        )
+        self.assertEqual(len(spaced), 2)
+        errs, rows = members_tool.roster_compare(self.data, text)
+        # この字には一部の会派しかないので、名簿に無い人が出る。名簿にある人の会派は表と同じ
+        self.assertFalse(any("違います" in e and "名簿の会派" in e for e in errs), errs)
+        self.assertTrue(any("倉田博之 が名簿にありません" in e for e in errs))
+        bad = text.replace("あかつき ５名", "あかつき ４名")
+        errs, _ = members_tool.roster_compare(self.data, bad)
+        self.assertTrue(any("構成人数 4名" in e for e in errs), errs)
+        bad = text.replace("石原正裕", "XX").replace("伊東寿充", "石原正裕")
+        errs, _ = members_tool.roster_compare(self.data, bad)
+        self.assertTrue(any("石原正裕 の名簿の会派「新政たかやま」と表「あかつき」" in e for e in errs), errs)
+
     def test_until_must_be_next_election(self) -> None:
         d = copy.deepcopy(self.data)
         d["presiding"][0]["until"] = None

@@ -2,6 +2,7 @@ import type { Route } from "next";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ExternalTextLink } from "@/components/external-text-link";
 import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
 import { getAllCouncilSessions } from "@/features/council-sessions/server/loaders/get-all-council-sessions";
@@ -10,6 +11,7 @@ import {
   buildMemberListRows,
   MEMBERS_TITLE,
   membersIntro,
+  partyRosterNote,
   resignedLabel,
 } from "@/features/members/shared/members";
 import { membersData } from "@/features/members/shared/members-data.generated";
@@ -23,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * 高山市版: 議員の一覧。議席番号の順に、氏名・いちばん新しい通告の会派・数を並べる（数で並べ替えない）
+ * 高山市版: 議員の一覧。議席番号の順に、氏名・いまの会派（市の会派別名簿。辞職した議員は最後の通告のとき）・数を並べる（数で並べ替えない）
  */
 export default async function MembersPage() {
   if (!siteConfig.features.bills && !siteConfig.features.generalQuestions) {
@@ -52,6 +54,18 @@ export default async function MembersPage() {
             membersData.term_label,
             rows.filter((r) => r.resignedOn).length
           )}
+        </p>
+        <p className="mt-1 text-sm text-mirai-text-secondary">
+          {partyRosterNote(
+            membersData.party_roster,
+            rows.some((r) => r.resignedOn)
+          )}
+          <ExternalTextLink
+            href={membersData.party_roster.page_url}
+            className="ml-1 underline underline-offset-2"
+          >
+            会派別名簿（高山市のサイト）
+          </ExternalTextLink>
         </p>
       </div>
       <div className="rounded-[28px] bg-white p-3 pc:p-6">

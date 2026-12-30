@@ -123,7 +123,26 @@ export function partiesInSessions(
   });
 }
 
-/** いちばん新しい通告の会派（一覧に出す。DB にある会期の分から）。通告が無ければ null */
+/**
+ * 一覧と議員のページの頭に出す会派。いまの会派（市の会派別名簿）があればそれ。
+ * 辞職した議員は名簿に無いので、最後の通告のときの会派（DB にある会期の分から）。どちらも無ければ null
+ */
+export function currentParty(
+  m: MemberEntry,
+  slugs: Set<string>
+): string | null {
+  return m.party ?? latestParty(m, slugs);
+}
+
+/** 一覧に添える出典の1行の字（リンクはページの側で付ける）。例「会派は、市の会派別名簿（令和8年10月14日現在）による。」 */
+export function partyRosterNote(
+  roster: MembersData["party_roster"],
+  hasResigned: boolean
+): string {
+  return `会派は、市の会派別名簿（${reiwaDate(roster.as_of)}現在）による。${hasResigned ? "辞職した議員は、最後の通告のときの会派。" : ""}`;
+}
+
+/** いちばん新しい通告の会派（DB にある会期の分から）。通告が無ければ null */
 export function latestParty(m: MemberEntry, slugs: Set<string>): string | null {
   const ps = partiesInSessions(m, slugs);
   return ps.length > 0 ? ps[ps.length - 1].party : null;
@@ -210,7 +229,7 @@ export function buildMemberListRows(
     seat: m.seat,
     name: m.name,
     resignedOn: m.resigned_on,
-    party: latestParty(m, dbSessionSlugs),
+    party: currentParty(m, dbSessionSlugs),
     role: currentRole(m),
     questionCount: questionCountByName.get(m.name) ?? 0,
     reviewBillCount: reviewCounts(reviewsInSessions(m, dbSessionSlugs))
@@ -240,7 +259,7 @@ export type MemberReviewSession = {
 };
 
 export type MemberPageView = {
-  /** 会派（DB にある会期の通告の分だけ） */
+  /** 通告のときの会派（DB にある会期の通告の分だけ） */
   parties: MemberEntry["parties"];
   questionCount: number;
   questionSessions: MemberQuestionSession[];

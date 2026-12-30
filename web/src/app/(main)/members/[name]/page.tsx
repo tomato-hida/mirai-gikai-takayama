@@ -2,6 +2,7 @@ import { ChevronLeft } from "lucide-react";
 import type { Metadata, Route } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ExternalTextLink } from "@/components/external-text-link";
 import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
 import { COMMITTEE_REVIEW_ANCHOR } from "@/features/bill-committee-review/server/components/committee-review-section";
@@ -18,6 +19,7 @@ import {
   memberNotes,
   missingReviewNote,
   partyLabel,
+  reiwaDate,
   periodLabel,
   resignedLabel,
 } from "@/features/members/shared/members";
@@ -88,9 +90,24 @@ export default async function MemberPage({ params }: Props) {
         <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm text-mirai-text">
           <dt className="text-mirai-text-secondary">議席番号</dt>
           <dd>{member.seat}番</dd>
-          {view.parties.length > 0 && (
+          {member.party && (
             <>
               <dt className="text-mirai-text-secondary">会派</dt>
+              <dd>
+                {member.party}（
+                <ExternalTextLink
+                  href={membersData.party_roster.page_url}
+                  className="underline underline-offset-2"
+                >
+                  市の会派別名簿
+                </ExternalTextLink>
+                、{reiwaDate(membersData.party_roster.as_of)}現在）
+              </dd>
+            </>
+          )}
+          {view.parties.length > 0 && (
+            <>
+              <dt className="text-mirai-text-secondary">通告のときの会派</dt>
               <dd>{view.parties.map(partyLabel).join("、")}</dd>
             </>
           )}
