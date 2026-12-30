@@ -384,7 +384,7 @@ export type CommitteePartRow = {
 export type CommitteeExchangeGroup = {
   no: number;
   anchorId: string;
-  /** 「区切り1　第８款消防費（令和8年3月16日）　21問」 */
+  /** 「議第28号　区切り1　第８款消防費（令和8年3月16日）　21問」 */
   heading: string;
   exchanges: CommitteeExchangeView[];
   /** 質疑が無い区切りだけ：見出しの下に出す2行（質疑が0問の議案と同じ） */

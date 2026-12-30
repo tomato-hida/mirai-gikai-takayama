@@ -479,7 +479,7 @@ export function aboutBillsCount(
 /**
  * DB の review を、欄の部品に渡す形にする。
  * billNumber は、いま見ている議案の番号（どの議案についての問いかの札がある一括審査で、「この議案」の札と数に使う。
- * ほかの審査では使わない）
+ * 区切りを持つ議案では、質疑の区切りの見出しの頭に付ける。ほかの審査では使わない）
  */
 export function buildCommitteeReviewView(
   record: CommitteeReviewRecord,
@@ -719,7 +719,7 @@ export function buildCommitteeReviewView(
         return {
           no: p.no,
           anchorId: committeePartAnchorId(p.no),
-          heading: `区切り${p.no}　${p.label}（${formatReiwaDate(p.date)}）　${list.length}問`,
+          heading: `${billNumber ? `${billNumber}　` : ""}区切り${p.no}　${p.label}（${formatReiwaDate(p.date)}）　${list.length}問`,
           exchanges: list,
           // 質疑が無い区切りだけ、質疑が0問の議案と同じ2行
           noQuestionLines:

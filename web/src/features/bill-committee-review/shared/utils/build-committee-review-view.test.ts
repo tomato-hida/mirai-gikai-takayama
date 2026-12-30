@@ -685,12 +685,17 @@ describe("buildCommitteeReviewView（審査の区切りを持つ議案。3月の
     ]);
   });
 
-  it("質疑は区切りごとに分け、見出しに区切りの名前・日・問いの数、番号は区切りの中の番号", () => {
-    const v = buildCommitteeReviewView(parts28);
+  it("質疑は区切りごとに分け、見出しに議案の番号・区切りの名前・日・問いの数、番号は区切りの中の番号", () => {
+    const v = buildCommitteeReviewView(parts28, "議第28号");
     expect(v.exchangesLabel).toBe("質疑と答弁の要約（記録の順）　3問");
     expect(v.exchangeGroups?.map((g) => g.heading)).toEqual([
-      "区切り1　第８款消防費（令和8年3月16日）　2問",
-      "区切り9　一般会計全般（令和8年3月17日）　1問",
+      "議第28号　区切り1　第８款消防費（令和8年3月16日）　2問",
+      "議第28号　区切り9　一般会計全般（令和8年3月17日）　1問",
+    ]);
+    // 区切りの表の名前には番号を付けない
+    expect(v.partRows?.map((p) => p.label)).toEqual([
+      "第８款消防費",
+      "一般会計全般",
     ]);
     expect(
       v.exchangeGroups?.map((g) => g.exchanges.map((e) => [e.key, e.no]))
@@ -703,6 +708,15 @@ describe("buildCommitteeReviewView（審査の区切りを持つ議案。3月の
     ]);
     // 論点整理の回が無いので、論点の札は付けない
     expect(v.exchanges.every((e) => e.pointLabels.length === 0)).toBe(true);
+  });
+
+  it("区切りの見出しの番号は、渡した議案の番号（決算は「認第○号」）。番号が無い議案は、番号も頭の空きも付けない", () => {
+    const heading = (billNumber: string | null) =>
+      buildCommitteeReviewView(parts28, billNumber).exchangeGroups?.[0].heading;
+    expect(heading("認第1号")).toBe(
+      "認第1号　区切り1　第８款消防費（令和8年3月16日）　2問"
+    );
+    expect(heading(null)).toBe("区切り1　第８款消防費（令和8年3月16日）　2問");
   });
 
   it("答弁のあとの委員長の言葉は chairAfter に、記録の文字のまま「」で（前・途中には入れない）", () => {

@@ -321,7 +321,9 @@ describe("CommitteeReviewSection の審査の区切り（3月の議第28号の�
   };
 
   it("審査の方法の行、区切りの表（説明なし・表の下の1行）、表の名前から区切りの見出しへ飛ぶ", () => {
-    const { container } = render(<CommitteeReviewSection reviews={[rec28]} />);
+    const { container } = render(
+      <CommitteeReviewSection reviews={[rec28]} billNumber="議第28号" />
+    );
     expect(
       screen.getByText("委員長が述べた審査の方法：「審査の方法の全文」")
     ).toBeInTheDocument();
@@ -355,7 +357,15 @@ describe("CommitteeReviewSection の審査の区切り（3月の議第28号の�
     }
     expect(
       container.querySelector("#committee-review-part-1")?.textContent
-    ).toBe("区切り1　第８款消防費（令和8年3月16日）　3問");
+    ).toBe("議第28号　区切り1　第８款消防費（令和8年3月16日）　3問");
+    // 日付と問いの数は途中で折らない
+    expect(
+      [
+        ...container.querySelectorAll(
+          "#committee-review-part-1 .whitespace-nowrap"
+        ),
+      ].map((x) => x.textContent)
+    ).toEqual(["令和8年3月16日", "3問"]);
   });
 
   it("区切りごとに畳む（3問以上は閉じた高さ 240px）。閉じたままでも全部の文字を描き、番号は区切りの中の番号", () => {

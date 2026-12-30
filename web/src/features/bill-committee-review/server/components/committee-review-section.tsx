@@ -81,6 +81,26 @@ function AboutBillsLabel({ label }: { label: string }) {
     </>
   );
 }
+
+/** 区切りの見出しの日付（「令和8年3月16日」）と問いの数（「79問」）を、途中で折らない。文字は変えない */
+function PartHeading({ heading }: { heading: string }) {
+  const parts = heading.split(/(令和[0-9元]+年[0-9]+月[0-9]+日|[0-9]+問$)/);
+  return (
+    <>
+      {parts.map((p, i) =>
+        // 分けた並びの奇数番目が、日付か問いの数
+        i % 2 === 1 ? (
+          // biome-ignore lint/suspicious/noArrayIndexKey: 文を切っただけの並びで、変わらない
+          <span key={i} className="whitespace-nowrap">
+            {p}
+          </span>
+        ) : (
+          p
+        )
+      )}
+    </>
+  );
+}
 // 区切りの表：幅の狭い画面（sm 未満）では1つの区切りを1つの箱に積む。審査の日と質疑の数は途中で折らない
 const PART_CELL_NOWRAP = `${CELL_COUNT} whitespace-nowrap`;
 
@@ -88,7 +108,7 @@ interface CommitteeReviewSectionProps {
   reviews: CommitteeReviewRecord[];
   /**
    * いま見ている議案の番号。どの議案についての問いかの札がある一括審査（令和5年12月の指定管理者の2つ）で、
-   * 「この議案」の札と数に使う。ほかの審査の画面は変わらない
+   * 「この議案」の札と数に使う。区切りを持つ議案では、質疑の区切りの見出しの頭に付ける。ほかの審査の画面は変わらない
    */
   billNumber?: string | null;
 }
@@ -1013,7 +1033,7 @@ function ClampedBlock({
           id={labelId}
           className="scroll-mt-24 px-4 py-3 text-sm font-semibold pc:scroll-mt-36"
         >
-          {label}
+          <PartHeading heading={label} />
         </p>
       ) : badge ? (
         <p className="px-4 py-3 text-sm font-semibold">
